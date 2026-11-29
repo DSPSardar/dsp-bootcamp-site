@@ -25,8 +25,6 @@ import GlobalSection from '@/components/home/GlobalSection'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { faqPageLd } from '@/lib/schema'
 import { agency, founder, mastery, pillars, site } from '@/config/site'
-import { bunnyConfigured } from '@/lib/mastery/bunny'
-import { STUDENT_BUILDS } from '@/app/mastery/students'
 import './home.css'
 
 export const metadata: Metadata = {
@@ -129,12 +127,12 @@ function ZaraButton({ cta, label = 'Talk to Zara on WhatsApp', light = false }: 
 }
 
 export default function HomePage() {
-  // Real student stories, on camera — the same Bunny embeds published on
-  // /mastery (the /api/video allowlist already covers these GUIDs).
-  const stories = STUDENT_BUILDS
-    .filter((v) => !v.portrait)
-    .map((v) => ({ ...v, src: bunnyConfigured ? `/api/video/${v.guid}` : null }))
-    .filter((v) => v.src)
+  const certs = [
+    { img: '/mastery/cert-claude-101.jpg', name: 'Claude 101', by: 'Anthropic' },
+    { img: '/mastery/cert-claude-code-101.jpg', name: 'Claude Code 101', by: 'Anthropic' },
+    { img: '/mastery/cert-claude-cowork.jpg', name: 'Claude Cowork', by: 'Anthropic' },
+    { img: '/mastery/cert-dsp-master.jpg', name: 'DSP Master', by: 'DSP · verifiable URL' },
+  ]
 
   return (
     <SiteShell mainClassName="home-main">
@@ -402,28 +400,26 @@ export default function HomePage() {
               <Link prefetch={false} className="btn btn-ghost" href="/mastery/curriculum">See all {mastery.modules} modules</Link>
             </div>
           </div>
-          <div data-reveal="">
-            {stories.length > 0 && (
-              <div className="video-grid one">
-                {stories.slice(0, 2).map((v) => (
-                  <div key={v.guid}>
-                    <div className="video-frame">
-                      <iframe
-                        src={v.src!}
-                        title={`${v.name} — DSP student story`}
-                        loading="lazy"
-                        allow="accelerometer;gyroscope;encrypted-media;picture-in-picture"
-                        allowFullScreen
-                      />
-                    </div>
-                    <p className="video-caption"><strong>{v.name} · {v.where}</strong> — {v.line}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-            <p className="fineprint">
-              Student stories are real recordings, shown with consent. Results depend on the work you put in — individual students, not a promise of income.
-            </p>
+          <div className="offer" data-reveal="">
+            <p className="k">What you leave with</p>
+            <p className="offer-title">One AI agent, live on a public URL. Then your own.</p>
+            <ul>
+              <li><CheckIcon /> A working AI agent, built by you from an empty folder to a live URL</li>
+              <li><CheckIcon /> Job description, memory, tools, APIs, MCP, testing, security, deployment</li>
+              <li><CheckIcon /> Selling agents to clients: discovery, proposal and pricing templates</li>
+              <li><CheckIcon /> A DSP Master certificate with a public verification page showing your agent</li>
+            </ul>
+            <div className="certs">
+              {certs.map((c) => (
+                <figure key={c.name}>
+                  <Image src={c.img} alt={`${c.name} certificate, ${c.by}`} width={450} height={302} sizes="(max-width: 560px) 45vw, 12vw" />
+                  <figcaption>{c.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <TrackedLink className="paylink" href="/mastery" event="academy_cta_click" params={{ cta: 'home_offer_program' }}>
+              See the full program, format and curriculum →
+            </TrackedLink>
           </div>
         </div>
       </section>
