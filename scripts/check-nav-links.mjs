@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 
 // V3 primary nav (owner ruling 15 Sep 2026), identical on both shells:
-// AI Employees · Agent Hub · Pricing · Mastery · Case Studies · About · Blog
+// AI Employees · Agent Hub · Mastery · Case Studies · About · Blog
 // + one CTA [Talk to Zara] → WhatsApp (agency.zaraDemoWaNumber). Agent Hub
 // is a homepage anchor. /agents, /channelops, /academy/bootcamp and /contact
 // are out of nav but stay live via the footers.
@@ -17,7 +17,6 @@ const navSources = [
 const requiredLinks = [
   '/ai-employees',
   '/#agent-hub',
-  '/pricing',
   '/mastery',
   '/agents/case-studies',
   '/about',

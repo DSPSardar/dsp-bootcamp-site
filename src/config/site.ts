@@ -197,12 +197,14 @@ export const agency = {
    *  DSP's own sales recorded in the platform; `footnote` is printed under
    *  every stat block that shows it. Update `pkr` and `asOf` together, from
    *  the dashboard, never by estimate. */
+  // 30 Nov 2026: "Revenue: Rs. 8,150,000", DSP Reports header (all time),
+  // owner screenshot of dspagenthub.com/dsp-reports.
   revenue: {
-    pkr: 4_232_000,
-    display: 'PKR 4.2M+',
-    label: 'closed through DSP Agent Hub',
+    pkr: 8_150_000,
+    display: 'PKR 8.1M+',
+    label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
-    asOf: '2026-09-15',
+    asOf: '2026-11-30',
   },
 
   /** Product proof bar — our own DSP Agent Hub numbers (DSP tenant). Update
@@ -213,13 +215,15 @@ export const agency = {
       `zeroTakeoverPct`: Agent Hub Reports, 90-day view, `kpiAsOf`
       (owner figures, 11 Sept 2026). */
   proof: {
-    leads: 1_290,
-    sales: 350,
-    zeroTakeoverPct: 48.5,
+    // 30 Nov 2026, owner screenshot of DSP Reports (90-day view): Total
+    // Leads 4,377 · Enrolled 488 (all time) · AI Handle Rate 48.0%.
+    leads: 4_377,
+    sales: 488,
+    zeroTakeoverPct: 48.0,
     daysToLive: 7,
-    asOf: '2026-09-15',
+    asOf: '2026-11-30',
     kpiSource: 'Agent Hub Reports, 90-day view',
-    kpiAsOf: '2026-09-11',
+    kpiAsOf: '2026-11-30',
   },
 
   /** Zara's public WhatsApp demo line — confirmed Aug 2026: Zara works as
@@ -522,8 +526,9 @@ export const entity = {
    *  old bootcamp `studentsTrained: '180+'` was an estimate (batches x 30
    *  seats) and is retired. Never estimate this figure — read it off the
    *  dashboard and move `studentsEnrolledAsOf` with it. */
-  studentsEnrolled: 350,
-  studentsEnrolledAsOf: '2026-09-15',
+  // 30 Nov 2026: "Enrolled: 488", DSP Reports header (owner screenshot).
+  studentsEnrolled: 488,
+  studentsEnrolledAsOf: '2026-11-30',
 } as const
 
 /** ─── Distribution engine (homepage §06) — owner dashboards, 15 Sep 2026 ───
@@ -569,29 +574,29 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'leads',
     stage: 'Leads',
-    display: '1,290',
-    exact: 1_290,
+    display: '4,377',
+    exact: 4_377,
     metric: 'leads processed by Zara on DSP Agent Hub',
     source: 'DSP Agent Hub Reports',
-    period: 'as of 11 Sept 2026 (90-day view)',
+    period: 'as of 30 Nov 2026 (90-day view)',
   },
   {
     id: 'customers',
     stage: 'Customers',
-    display: '350',
-    exact: 350,
-    metric: 'students in DSP AI Agent Mastery',
-    source: 'DSP Agent Hub · ASOS student dashboard',
-    period: 'as of 15 Sep 2026',
+    display: '488',
+    exact: 488,
+    metric: 'students enrolled, fee recorded',
+    source: 'DSP Agent Hub · DSP Reports',
+    period: 'as of 30 Nov 2026',
   },
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'PKR 4.2M+',
-    exact: 'Rs. 4,232,000',
+    display: 'PKR 8.1M+',
+    exact: 'Rs. 8,150,000',
     metric: 'revenue closed through DSP Agent Hub',
     source: 'DSP Agent Hub · ASOS',
-    period: 'as of 15 Sep 2026',
+    period: 'as of 30 Nov 2026',
   },
 ]
 

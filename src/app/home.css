@@ -293,3 +293,26 @@
   .dsp-site .hub-flow li{grid-template-columns:36px 1fr}
   .dsp-site .hub-flow li .who{display:none}
 }
+
+/* ---------- V4 (30 Nov 2026) · WhatsApp sales agent homepage ---------- */
+.dsp-site .hero-under{margin-top:1rem;font-size:.95rem;color:#C9D6EC}
+.dsp-site .closing-line{margin-top:1.8rem;font-family:var(--disp);font-weight:600;font-size:1.15rem;color:var(--navy);max-width:44rem}
+.dsp-site .closing-line + .hero-ctas{margin-top:1.2rem}
+.dsp-site ol.steps{list-style:none;padding:0}
+.dsp-site .founder-quote{margin-top:1.6rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent-bright);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0}
+.dsp-site .founder-quote p{font-family:var(--serif);font-size:1.25rem;line-height:1.4;color:#fff}
+.dsp-site .founder-quote footer{margin-top:.6rem;font-size:.88rem;color:#C9D6EC}
+.dsp-site .prompts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.4rem;padding:0}
+.dsp-site .prompts li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.45rem 1rem;font-size:.92rem;color:#DDE6F5}
+.dsp-site .fit .card.not{background:var(--paper-2)}
+.dsp-site .fit .x{flex:none;width:1em;font-weight:700;color:var(--muted);line-height:1.3}
+.dsp-site .final p + p{margin-top:.6rem}
+.dsp-site .final p{max-width:44rem;margin-inline:auto}
+.dsp-site .founder-photo{width:100%;max-width:320px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;justify-self:center}
+.dsp-site .video-grid.one{grid-template-columns:1fr;margin-top:0}
+.dsp-site .sticky-wa{display:none}
+@media (max-width:720px){
+  .dsp-site .sticky-wa{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(14,17,22,.92);backdrop-filter:blur(8px)}
+  .dsp-site .sticky-wa .btn{width:100%}
+  .dsp-site .home-main{padding-bottom:76px}
+}
