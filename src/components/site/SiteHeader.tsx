@@ -6,7 +6,7 @@ import { agency, site } from '@/config/site'
 import TrackedLink from '@/components/site/TrackedLink'
 
 // V3 nav (owner ruling 15 Sep 2026), identical on both shells:
-// AI Employees · Agent Hub · Pricing · Mastery · Case Studies · About · Blog
+// AI Employees · Agent Hub · Mastery · Case Studies · About · Blog
 // + one CTA [Talk to Zara] → WhatsApp (Zara answers the site line; see
 // agency.zaraDemoWaNumber). Agent Hub is a homepage section, so it is an
 // anchor. /agents, /channelops, /academy/bootcamp and /contact are out of
@@ -15,7 +15,6 @@ import TrackedLink from '@/components/site/TrackedLink'
 const links = [
   { label: 'AI Employees', href: '/ai-employees' },
   { label: 'Agent Hub', href: '/#agent-hub' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'Mastery', href: '/mastery' },
   { label: 'Case Studies', href: '/agents/case-studies' },
   { label: 'About', href: '/about' },

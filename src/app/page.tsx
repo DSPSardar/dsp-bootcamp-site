@@ -1,76 +1,132 @@
-// src/app/page.tsx — company homepage, V3 (Sept 2026): DSP as an AI
-// Employee company. Twelve sections in the brief's order, AI-Employee
-// primary, with Agent Hub (the product) and Mastery (the education gateway)
-// each given one section. Learn → Build → Deploy is the spine. After the
-// twelve come the fundamentals reading block (§13, the eight blog pillars),
-// the FAQ and the survey strip.
+// src/app/page.tsx — company homepage, V4 (30 Nov 2026): DSP as the
+// WhatsApp sales agent specialist. One visitor (a business owner who gets
+// WhatsApp inquiries), one promise (every lead answered and closed on
+// WhatsApp), one proof (DSP's own sales through Zara), one action (message
+// Zara). Mastery keeps one band low on the page as the second door.
 //
-// Every number on this page is read from src/config/site.ts, where each one
-// names its dashboard and period (agency.proof, agency.revenue,
-// distribution, entity.studentsEnrolled). Every visual that is not a real
-// capture is labelled "Illustrative". Nothing is invented.
+// Owner rulings, 30 Nov 2026:
+//  · No agent prices anywhere on this page — price is discussed on a call.
+//  · Zara is the only AI Employee shown here (Adam, Maya and Emma are off
+//    the homepage; their own pages stay live).
+//  · No Mastery price here either (ruling of 15 Sep 2026 still stands).
+//
+// Every number is read from src/config/site.ts, where each one names its
+// source and date. The hero conversation is labelled "Illustrative".
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import SiteShell from '@/components/site/SiteShell'
 import TrackedLink from '@/components/site/TrackedLink'
 import ProofCounters from '@/components/site/ProofCounters'
-import Evolution from '@/components/home/Evolution'
 import RevealObserver from '@/components/home/RevealObserver'
 import HeroEmployee from '@/components/home/HeroEmployee'
-import EmployeeGrid from '@/components/home/EmployeeGrid'
 import AgentHubSection from '@/components/home/AgentHubSection'
-import DistributionEngine from '@/components/home/DistributionEngine'
-import EmployeeEngine from '@/components/home/EmployeeEngine'
-import Journey from '@/components/home/Journey'
 import GlobalSection from '@/components/home/GlobalSection'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { faqPageLd } from '@/lib/schema'
-import { agency, entity, founder, mastery, pillars, site, waLink } from '@/config/site'
+import { agency, founder, mastery, pillars, site } from '@/config/site'
 import { bunnyConfigured } from '@/lib/mastery/bunny'
 import { STUDENT_BUILDS } from '@/app/mastery/students'
 import './home.css'
 
 export const metadata: Metadata = {
-  title: { absolute: 'DSP — AI Employees for Business | Digital Services Program' },
+  title: { absolute: 'WhatsApp AI Sales Agent for Business | Digital Services Program' },
   description:
-    'DSP builds AI Employees for business — AI sales, support, booking and order-taking staff on WhatsApp and phone, run on DSP Agent Hub — and teaches you to build your own in DSP AI Agent Mastery, a self-paced program.',
+    'Zara answers every WhatsApp lead in seconds, qualifies them and closes the sale. She sold PKR 8 million for our own business. Live on your number in 7 days.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: '/',
-    title: 'DSP — Don’t just use AI. Build the employee.',
+    title: 'Your best salesperson never sleeps. | DSP',
     description:
-      'DSP builds AI Employees for business — and teaches you how to build them yourself. Learn → Build → Deploy.',
+      'A WhatsApp AI sales agent that answers every lead in seconds, qualifies them and closes the sale. Proven on DSP’s own business.',
     images: [{ url: '/og-card.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DSP — Don’t just use AI. Build the employee.',
-    description: 'AI Employees for business, DSP Agent Hub, and DSP AI Agent Mastery, the self-paced program to build your own.',
+    title: 'Your best salesperson never sleeps. | DSP',
+    description: 'A WhatsApp AI sales agent that answers every lead in seconds and closes the sale. Proven on DSP’s own business.',
     images: ['/og-card.png'],
   },
 }
 
-// FAQ — the top objections. Every answer is already published on /mastery
-// or /ai-employees (nothing new asserted). Mirrored in FAQPage JSON-LD.
+// FAQ — the objections a business owner raises first. Mirrored in FAQPage
+// JSON-LD. No prices in any answer.
 const faqs = [
-  { q: 'What exactly is an AI Employee?',
-    a: 'A trained AI agent that handles one job in your business — sales, support, bookings, or phone orders — on your own WhatsApp number or phone line, 24 hours a day. It has a job description, a knowledge base, tools, guardrails, and a human it escalates to.' },
-  { q: 'What is DSP Agent Hub?',
-    a: 'DSP Agent Hub (ASOS — AI Sales OS) is the platform every DSP AI Employee runs on: leads, conversations, follow-ups, sales, AI insights and analytics in one pipeline. DSP runs its own admissions on it — Zara, our AI Sales Employee, answers the DSP WhatsApp line.' },
-  { q: 'Can I hire one, or do I have to build it?',
-    a: 'Both doors are open. DSP builds and runs AI Employees for businesses — live within 7 days of a discovery call, with published USD pricing. Or you learn to build your own in DSP AI Agent Mastery, the same method our team uses.' },
-  { q: 'I have never coded. Can I really build one?',
-    a: 'Yes. That is the audience Mastery was built for. You describe what you want and Claude Code writes the code. Your job is to plan, direct, test and ship — which is what the program teaches. If you can write a clear WhatsApp message, you can write a Job Description.' },
-  { q: 'Do I get a recognised certificate?',
-    a: 'Two kinds. The DSP Master certificate has a public verification page showing the live agent you built — proof of work, not attendance. Separately, Module 3 walks you through Anthropic’s free Claude training, so you finish holding three of their completion badges with your name on them. Neither is a university accreditation; what employers and clients actually check is the working agent behind the link.' },
-  { q: 'Is it in Urdu or English?',
-    a: 'Lectures are taught in an Urdu–English mix, the way DSP teaches live. All templates, slides and downloads are in English. AI Employees answer customers in either language.' },
+  { q: 'Will customers know they are talking to AI?',
+    a: 'Zara introduces herself by name and never pretends to be a person. Most customers care about one thing: a fast, correct answer.' },
+  { q: 'What if she says something wrong?',
+    a: 'She only uses the facts and prices you approve. When she is not sure, she hands the chat to your team instead of guessing.' },
+  { q: 'Does it work on my existing WhatsApp number?',
+    a: 'It runs on the official WhatsApp Business Platform from Meta. We set it up on your business number or a new one, whichever you prefer.' },
+  { q: 'Can my team still reply themselves?',
+    a: 'Yes. Any chat can be taken over by a human, and handed back to Zara when you are done.' },
+  { q: 'Which languages does she speak?',
+    a: 'English, Urdu and Roman Urdu. She replies the way your customer wrote.' },
+  { q: 'How long until she is live?',
+    a: `${agency.proof.daysToLive} days from the day you give us your product details and prices.` },
+  { q: 'Will she message people who never contacted me?',
+    a: 'No. Zara answers people who message you first. We do not send bulk messages to bought lists.' },
+  { q: 'What do I need to start?',
+    a: 'A WhatsApp Business number, your product details, and 30 minutes of your time.' },
+  { q: 'What results should I expect?',
+    a: 'It depends on your leads, your offer and your price. Our own sales came from our own leads and our own course. We will give you an honest estimate on the first call.' },
 ]
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+
+const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
+const CALL_HREF = '/contact'
+
+const problems = [
+  { t: 'Slow replies', d: 'A lead answered in one minute buys. A lead answered tomorrow forgets you.' },
+  { t: 'Tired teams', d: 'People answer the same ten questions all day, then miss the one buyer who was ready.' },
+  { t: 'No follow-up', d: '“I will think about it” is where most sales end. Nobody messages them again.' },
+]
+
+const steps = [
+  { t: 'We learn your business', d: 'One call. Your products, your prices, the common questions, and how your best salesperson talks.' },
+  { t: 'We train your agent', d: 'She gets your knowledge, your tone and your rules: what to say, what never to say, and when to call a human.' },
+  { t: 'She starts selling', d: 'On your WhatsApp Business number. You watch every conversation in your dashboard and step in whenever you want.' },
+]
+
+const does = [
+  { t: 'Replies in seconds', d: '2 PM or 2 AM, the first answer arrives before the customer puts the phone down.' },
+  { t: 'Qualifies every lead', d: 'She asks the right questions and tells you who is hot, who is warm and who is only looking.' },
+  { t: 'Speaks your customer’s language', d: 'English, Urdu or Roman Urdu. She replies the way your customer wrote.' },
+  { t: 'Handles the hard questions', d: 'Fees, installments, “let me think about it”. She has an answer you approved.' },
+  { t: 'Takes the payment proof', d: 'She collects the screenshot and sends it to you. A sale counts only when you confirm the money.' },
+  { t: 'Knows when to step back', d: 'Complaints, refunds and unusual requests go straight to a human, with the full chat attached.' },
+]
+
+const fitYes = [
+  'Customers already message you on WhatsApp',
+  'You run ads or post content and inquiries arrive daily',
+  'Your team repeats the same answers all day',
+  'You sell courses, property, clinic visits, travel, services or products with a clear offer',
+]
+const fitNo = [
+  'You have no leads coming in yet',
+  'You want an agent that sends bulk messages to strangers',
+  'Every sale needs a custom quote written by an expert',
+  'You want to replace your whole team on day one',
+]
+
+function ZaraButton({ cta, label = 'Talk to Zara on WhatsApp', light = false }: { cta: string; label?: string; light?: boolean }) {
+  return (
+    <TrackedLink
+      className={light ? 'btn btn-ghost-light' : 'btn btn-gold'}
+      href={ZARA_HREF}
+      target="_blank"
+      rel="noopener"
+      event="whatsapp_cta_click"
+      params={{ cta }}
+    >
+      <WhatsAppIcon /> {label}
+    </TrackedLink>
+  )
+}
 
 export default function HomePage() {
   // Real student stories, on camera — the same Bunny embeds published on
@@ -79,13 +135,6 @@ export default function HomePage() {
     .filter((v) => !v.portrait)
     .map((v) => ({ ...v, src: bunnyConfigured ? `/api/video/${v.guid}` : null }))
     .filter((v) => v.src)
-
-  const certs = [
-    { img: '/mastery/cert-claude-101.jpg', name: 'Claude 101', by: 'Anthropic' },
-    { img: '/mastery/cert-claude-code-101.jpg', name: 'Claude Code 101', by: 'Anthropic' },
-    { img: '/mastery/cert-claude-cowork.jpg', name: 'Claude Cowork', by: 'Anthropic' },
-    { img: '/mastery/cert-dsp-master.jpg', name: 'DSP Master', by: 'DSP · verifiable URL' },
-  ]
 
   return (
     <SiteShell mainClassName="home-main">
@@ -99,296 +148,326 @@ export default function HomePage() {
       <section className="hero-dark home-hero">
         <div className="wrap">
           <div>
-            <p className="eyebrow">DSP · AI Employee company</p>
-            <h1>Don&apos;t just use AI. <em>Build the employee.</em></h1>
+            <p className="eyebrow">The WhatsApp Sales Agent</p>
+            <h1>Your best salesperson <em>never sleeps.</em></h1>
             <p className="sub">
-              DSP builds AI Employees for business — and teaches you how to build them yourself.
+              Zara answers every WhatsApp lead in seconds, qualifies them, and closes the sale.
+              She sold PKR 8 million for our own business. Now she can sell for yours.
             </p>
             <div className="hero-ctas">
-              <TrackedLink className="btn btn-gold" href="/ai-employees" event="agents_cta_click" params={{ cta: 'home_hero_explore' }}>
-                Explore AI Employees
-              </TrackedLink>
-              <TrackedLink className="btn btn-ghost-light" href="/mastery" event="academy_cta_click" params={{ cta: 'home_hero_mastery' }}>
-                Start AI Mastery
+              <ZaraButton cta="home_hero_zara" />
+              <TrackedLink className="btn btn-ghost-light" href={CALL_HREF} event="agents_cta_click" params={{ cta: 'home_hero_call' }}>
+                Book a free setup call
               </TrackedLink>
             </div>
-            <p className="hero-proofline" aria-label="Learn, build, deploy">
-              <span><b>Learn</b> · {mastery.shortName}</span>
-              <span><b>Build</b> · {agency.hubName}</span>
-              <span><b>Deploy</b> · AI Employees</span>
+            <p className="hero-under">Live in {agency.proof.daysToLive} days. Your number. Your brand. Your customers.</p>
+            <p className="hero-proofline" aria-label="DSP's own results">
+              <span><b>{agency.revenue.display}</b> sold on WhatsApp</span>
+              <span><b>{agency.proof.leads.toLocaleString('en-US')}</b> leads handled</span>
+              <span><b>{agency.proof.zeroTakeoverPct}%</b> with no human takeover</span>
             </p>
           </div>
           <HeroEmployee />
         </div>
       </section>
 
-      {/* ============ 02 · THE EVOLUTION OF WORK ============ */}
+      {/* ============ 02 · THE PROBLEM ============ */}
       <section>
         <div className="wrap">
           <div className="sec-head">
-            <p className="eyebrow">The evolution of work</p>
-            <h2>Software stopped waiting for instructions.</h2>
-            <p>Five steps from a page that displays to a team that works. Most businesses are still on step one.</p>
-          </div>
-          <Evolution />
-        </div>
-      </section>
-
-      {/* ============ 03 · MEET THE AI EMPLOYEES ============ */}
-      <section className="band-paper" style={{ paddingTop: 0 }} id="employees">
-        <div className="wrap" style={{ paddingTop: 88 }}>
-          <div className="sec-head">
-            <p className="eyebrow">Meet the AI Employees</p>
-            <h2>Digital staff, each with one job.</h2>
+            <p className="eyebrow">The problem</p>
+            <h2>Your leads are not cold. They are waiting.</h2>
             <p>
-              Four roles DSP builds and runs today. Every one has a job description, a knowledge base,
-              the tools to act, and a human to escalate to — and reports its work on {agency.hubName}.
+              Someone sees your ad at 11 PM and messages you on WhatsApp. You reply at 10 AM. By then
+              they have asked three other businesses, and one of them answered. You did not lose that
+              sale to a better product. You lost it to a faster reply.
             </p>
           </div>
-          <EmployeeGrid />
-          <p style={{ marginTop: '1.6rem' }}>
-            <TrackedLink className="arrow-link" href="/ai-employees" event="agents_cta_click" params={{ cta: 'home_employees_all' }}>
-              See the full team, the honest human-vs-AI comparison, and how hiring works →
-            </TrackedLink>
-          </p>
+          <div className="grid-3" data-reveal="stagger">
+            {problems.map((p) => (
+              <div className="card" key={p.t}>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="closing-line">You are already paying for these leads. Zara makes sure none of them are wasted.</p>
+          <div className="hero-ctas"><ZaraButton cta="home_problem_zara" /></div>
         </div>
       </section>
 
-      {/* ============ 04 · DSP AGENT HUB ============ */}
-      <AgentHubSection />
-
-      {/* ============ 05 · REAL BUSINESS PROOF ============ */}
+      {/* ============ 03 · THE PROOF STORY ============ */}
       <section className="band-dark proof-v2" id="results">
         <div className="wrap">
           <div className="proof-hero" data-reveal="">
-            <p className="eyebrow">Real business proof</p>
+            <p className="eyebrow">We are our own first customer</p>
             <p className="big">{agency.revenue.display}</p>
             <p className="lbl">{agency.revenue.label}</p>
             <p className="src">
-              Source: {agency.hubName} (ASOS) dashboard, Rs. {agency.revenue.pkr.toLocaleString('en-US')}
+              Source: {agency.hubName} (ASOS) dashboard, DSP&apos;s own account
               <br />as of {fmtDate(agency.revenue.asOf)}
             </p>
             <p className="footnote">{agency.revenue.footnote}</p>
           </div>
           <div>
             <div className="sec-head" style={{ marginBottom: '1.4rem' }}>
-              <h2>The same AI Employee that runs DSP&apos;s sales runs yours.</h2>
+              <h2>We did not build this for a pitch deck. We built it to sell our own course.</h2>
+              <p>
+                In 2026 our Facebook page reached 15 million views. Thousands of people messaged us on
+                WhatsApp, at every hour, in English, Urdu and Roman Urdu. No team could answer them all.
+              </p>
+              <p>
+                So we built Zara. She answered every message, explained the program, handled the fee
+                question, asked for payment, and handed the difficult conversations to a human.
+              </p>
             </div>
             <div className="proof-grid" data-reveal="stagger">
               <ProofCounters />
-              <div>
-                <strong>{entity.studentsEnrolled}</strong>
-                <span>students in {mastery.shortName}</span>
-              </div>
-              <div>
-                <strong>24/7</strong>
-                <span>every lead answered, in English or Urdu</span>
-              </div>
               <p className="proof-note">
-                Sales and time-to-live: {agency.hubName}, DSP tenant, as of {fmtDate(agency.proof.asOf)}.
+                Sales and time-to-live: {agency.hubName}, DSP account, as of {fmtDate(agency.proof.asOf)}.
                 Leads and zero-takeover rate: {agency.proof.kpiSource}, as of {fmtDate(agency.proof.kpiAsOf)}.
-                Students: ASOS dashboard, as of {fmtDate(entity.studentsEnrolledAsOf)}. Our own numbers, updated from the dashboard, never estimated.
+                These are DSP&apos;s own figures. Your results depend on your leads, your offer and your price.
               </p>
             </div>
+            <blockquote className="founder-quote">
+              <p>
+                &ldquo;I teach people to build AI agents. Then I ran my own business on one. The numbers
+                on this page are from my own dashboard.&rdquo;
+              </p>
+              <footer>
+                <Link prefetch={false} href={founder.path}>{founder.name}</Link>, Founder
+              </footer>
+            </blockquote>
           </div>
         </div>
       </section>
 
-      {/* ============ 06 · DISTRIBUTION ENGINE ============ */}
+      {/* ============ 04 · THE REAL DASHBOARD (Agent Hub) ============ */}
+      <AgentHubSection />
+
+      {/* ============ 05 · HOW IT WORKS ============ */}
+      <section id="how-it-works">
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="eyebrow">How it works</p>
+            <h2>Live in {agency.proof.daysToLive} days. Three steps.</h2>
+          </div>
+          <ol className="grid-3 steps" data-reveal="stagger">
+            {steps.map((s, i) => (
+              <li className="card" key={s.t}>
+                <p className="kicker">Step {i + 1}</p>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="closing-line">You stay in control. Every chat is visible. Every payment is confirmed by you.</p>
+          <div className="hero-ctas">
+            <TrackedLink className="btn btn-gold" href={CALL_HREF} event="agents_cta_click" params={{ cta: 'home_steps_call' }}>
+              Book a free setup call
+            </TrackedLink>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 06 · WHAT THE AGENT DOES ============ */}
+      <section className="band-paper">
+        <div className="wrap">
+          <div className="sec-head">
+            <p className="eyebrow">What Zara does</p>
+            <h2>One agent. The whole sale.</h2>
+          </div>
+          <div className="grid-3" data-reveal="stagger">
+            {does.map((d) => (
+              <div className="card" key={d.t}>
+                <h3>{d.t}</h3>
+                <p>{d.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="closing-line">She does the hundred conversations. You do the five that need you.</p>
+          <div className="hero-ctas"><ZaraButton cta="home_does_zara" /></div>
+        </div>
+      </section>
+
+      {/* ============ 07 · LIVE DEMO ============ */}
+      <section className="band-teal" id="demo">
+        <div className="wrap">
+          <div className="sec-head center">
+            <p className="eyebrow">Live demo</p>
+            <h2>Do not take our word for it. Take hers.</h2>
+            <p>
+              Zara is live right now on our own WhatsApp number. Message her as if you were a customer.
+              Ask the price. Push back. Try Urdu. See how she sells. Then imagine her answering your customers.
+            </p>
+          </div>
+          <div className="hero-ctas" style={{ justifyContent: 'center' }}>
+            <ZaraButton cta="home_demo_zara" label="Message Zara on WhatsApp" />
+          </div>
+          <ul className="prompts" aria-label="Things to ask Zara">
+            <li>&ldquo;What is the fee?&rdquo;</li>
+            <li>&ldquo;Mujhe sochne ka time chahiye&rdquo;</li>
+            <li>&ldquo;Can I pay in installments?&rdquo;</li>
+          </ul>
+          <p className="small-print" style={{ textAlign: 'center' }}>No form. No signup. Opens WhatsApp directly.</p>
+        </div>
+      </section>
+
+      {/* ============ 08 · WHO IT IS FOR ============ */}
       <section>
         <div className="wrap">
           <div className="sec-head">
-            <p className="eyebrow">DSP distribution engine</p>
-            <h2>Attention that turns into customers.</h2>
-            <p>
-              DSP earns its own demand: a Facebook page in the millions of views, a WhatsApp line an AI
-              Employee answers, and a pipeline that closes. Each stage, from its own dashboard.
-            </p>
+            <p className="eyebrow">Who it is for</p>
+            <h2>Built for businesses that sell in the chat.</h2>
           </div>
-          <DistributionEngine />
+          <div className="grid-2 fit" data-reveal="stagger">
+            <div className="card">
+              <h3>Zara is right for you if</h3>
+              <ul className="check-list">
+                {fitYes.map((t) => <li key={t}><CheckIcon /> {t}</li>)}
+              </ul>
+            </div>
+            <div className="card not">
+              <h3>Zara is not for you if</h3>
+              <ul className="check-list">
+                {fitNo.map((t) => <li key={t}><span className="x" aria-hidden="true">×</span> {t}</li>)}
+              </ul>
+            </div>
+          </div>
+          <p className="closing-line">We say no to businesses we cannot help. If Zara is not a fit, we will tell you on the first call.</p>
         </div>
       </section>
 
-      {/* ============ 07 · DSP AI EMPLOYEE ENGINE ============ */}
-      <section className="band-ink engine" id="how-it-works">
-        <div className="wrap">
+      {/* ============ 09 · GET STARTED (no prices — owner ruling) ============ */}
+      <section className="band-ink final">
+        <div className="wrap" style={{ textAlign: 'center' }}>
+          <h2>One salesperson who works every hour of every day.</h2>
+          <p>
+            A sales rep answers for 8 hours. Zara answers for 24. She never takes leave and never forgets a follow-up.
+          </p>
+          <p>
+            Tell us what you sell and how your customers buy. We will show you exactly what Zara would do for you.
+          </p>
+          <div className="hero-ctas" style={{ justifyContent: 'center' }}>
+            <TrackedLink className="btn btn-gold" href={CALL_HREF} event="agents_cta_click" params={{ cta: 'home_start_call' }}>
+              Book a free setup call
+            </TrackedLink>
+            <ZaraButton cta="home_start_zara" label="Message Zara first" light />
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 10 · FOUNDER AND TRUST ============ */}
+      <section>
+        <div className="wrap split founder-block">
           <div data-reveal="">
-            <p className="eyebrow">How it works</p>
-            <h2>How an AI model becomes an AI Employee.</h2>
-            <p style={{ marginTop: '1rem' }}>
-              A model on its own answers questions. Give it a role, your knowledge, memory, tools,
-              connections, a workflow, guardrails and a loop — and it does a job. This is the system
-              behind every DSP Employee, and the syllabus of {mastery.shortName}.
+            <p className="eyebrow">Who is behind it</p>
+            <h2>Built by a teacher. Proven by a business.</h2>
+            <p style={{ marginTop: '1rem', color: 'var(--navy-soft)', fontSize: '1.08rem' }}>
+              {founder.name} has taught and consulted in technology since 2002, in London, the UAE and
+              Pakistan. He is a Google-certified AI trainer and an Anthropic-verified educator. He did
+              not start by selling agents. He started by running his own company on one.
             </p>
             <p style={{ marginTop: '1rem' }}>
-              <Link prefetch={false} className="arrow-link" href="/what-is-an-ai-employee" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>
-                Read the definition: what is an AI Employee? →
-              </Link>
+              <Link prefetch={false} className="arrow-link" href={founder.path}>About {founder.name} →</Link>
             </p>
           </div>
-          <EmployeeEngine />
+          <Image className="founder-photo" src={founder.image} alt={`${founder.name}, founder of Digital Services Program`} width={416} height={520} sizes="(max-width: 960px) 60vw, 320px" />
         </div>
       </section>
+      <GlobalSection />
 
-      {/* ============ 08 · AI MASTERY ============ */}
+      {/* ============ 11 · SECOND DOOR: MASTERY ============ */}
       <section className="mastery-block" id="mastery">
         <div className="wrap">
           <div data-reveal="">
-            <p className="eyebrow">{mastery.shortName}</p>
-            <h2>Build your first AI Employee.</h2>
+            <p className="eyebrow">Not a business owner?</p>
+            <h2>Learn to build agents like Zara.</h2>
             <p style={{ marginTop: '1rem', color: 'var(--navy-soft)', fontSize: '1.08rem' }}>
-              {mastery.name}{' '}is the education gateway into the DSP ecosystem: recorded lectures, one
-              real AI Employee built from an empty folder to a live URL, then your own. The method is
-              the one DSP&apos;s team uses on client builds.
+              {mastery.name}{' '}is the full program behind this page, taught by the founder. Recorded
+              lectures, one real AI agent built from an empty folder to a live URL, then your own.
             </p>
             <ul className="facts">
               <li><CheckIcon /> {mastery.modules} modules · {mastery.lectureHours} hours of recorded lectures</li>
               <li><CheckIcon /> Self-paced · {mastery.access.toLowerCase()} access</li>
               <li><CheckIcon /> One month of supervised support and weekend live sessions</li>
               <li><CheckIcon /> Taught in Urdu and English · materials in English</li>
-              <li><CheckIcon /> No coding background needed — Claude Code writes the code</li>
+              <li><CheckIcon /> No coding background needed</li>
               <li><CheckIcon /> Four certificates — three issued by Anthropic, one by DSP</li>
             </ul>
             <div className="hero-ctas">
               <TrackedLink className="btn btn-gold" href="/mastery" event="academy_cta_click" params={{ cta: 'home_mastery' }}>
-                Start AI Mastery
+                See AI Agent Mastery
               </TrackedLink>
-              <Link prefetch={false} className="btn btn-ghost" href="/mastery/curriculum">See all 16 modules</Link>
-            </div>
-            <div className="taught">
-              <Image src={founder.image} alt="" width={104} height={130} />
-              <span>
-                <b>Taught by <Link prefetch={false} href={founder.path}>{founder.name}</Link>, the founder</b>
-                Teaching technology since 2002 · Google-certified AI trainer · Anthropic-verified educator
-              </span>
+              <Link prefetch={false} className="btn btn-ghost" href="/mastery/curriculum">See all {mastery.modules} modules</Link>
             </div>
           </div>
-          <div className="offer" data-reveal="">
-            <p className="k">What you leave with</p>
-            <p className="offer-title">One AI Employee, live on a public URL — then your own.</p>
-            <ul>
-              <li><CheckIcon /> A café ordering AI Employee, built by you from an empty folder to a live URL</li>
-              <li><CheckIcon /> Job Description, memory, tools, APIs, MCP, testing, security, deployment</li>
-              <li><CheckIcon /> Selling agents to clients: discovery, proposal and pricing templates</li>
-              <li><CheckIcon /> A DSP Master certificate with a public verification page showing your agent</li>
-            </ul>
-            <div className="certs">
-              {certs.map((c) => (
-                <figure key={c.name}>
-                  <Image src={c.img} alt={`${c.name} certificate, ${c.by}`} width={450} height={302} sizes="(max-width: 560px) 45vw, 12vw" />
-                  <figcaption>{c.name}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <TrackedLink className="paylink" href="/mastery" event="academy_cta_click" params={{ cta: 'home_offer_program' }}>
-              See the full program, format and curriculum →
+          <div data-reveal="">
+            {stories.length > 0 && (
+              <div className="video-grid one">
+                {stories.slice(0, 2).map((v) => (
+                  <div key={v.guid}>
+                    <div className="video-frame">
+                      <iframe
+                        src={v.src!}
+                        title={`${v.name} — DSP student story`}
+                        loading="lazy"
+                        allow="accelerometer;gyroscope;encrypted-media;picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <p className="video-caption"><strong>{v.name} · {v.where}</strong> — {v.line}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            <p className="fineprint">
+              Student stories are real recordings, shown with consent. Results depend on the work you put in — individual students, not a promise of income.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 12 · FAQ ============ */}
+      <section className="band-paper">
+        <div className="wrap">
+          <div className="sec-head center">
+            <p className="eyebrow">FAQ</p>
+            <h2>The questions every owner asks first.</h2>
+          </div>
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 13 · FINAL CTA ============ */}
+      <section className="band-ink final">
+        <div className="wrap" style={{ textAlign: 'center' }}>
+          <h2>Tonight, someone will message your business. Who answers?</h2>
+          <p>Meet the agent that answers every time.</p>
+          <div className="hero-ctas" style={{ justifyContent: 'center' }}>
+            <ZaraButton cta="home_final_zara" />
+            <TrackedLink className="btn btn-ghost-light" href={CALL_HREF} event="agents_cta_click" params={{ cta: 'home_final_call' }}>
+              Book a free setup call
             </TrackedLink>
           </div>
         </div>
       </section>
 
-      {/* ============ 09 · WHAT YOU BUILD ============ */}
-      <section className="band-paper">
-        <div className="wrap">
-          <div className="sec-head">
-            <p className="eyebrow">What you build</p>
-            <h2>One working AI Employee, end to end.</h2>
-            <p>The build every Mastery student ships — a simplified version of <Link prefetch={false} href="/agents">the multi-tenant agents DSP builds and runs for clients</Link>.</p>
-          </div>
-          <ol className="flow" data-reveal="stagger">
-            <li><small>starts with</small>Customer</li>
-            <li className="arrow" aria-hidden="true">→</li>
-            <li><small>reaches you via</small>WhatsApp · Web · Voice</li>
-            <li className="arrow" aria-hidden="true">→</li>
-            <li className="core"><small>handled by</small>Your AI Employee</li>
-            <li className="arrow" aria-hidden="true">→</li>
-            <li><small>drawing on</small>Knowledge · Memory · Tools</li>
-            <li className="arrow" aria-hidden="true">→</li>
-            <li><small>working in</small>CRM · Calendar · Sheets · Email</li>
-            <li className="arrow" aria-hidden="true">→</li>
-            <li><small>ending in</small>Booked · Answered · Sold</li>
-          </ol>
-          {stories.length > 0 && (
-            <div className="video-grid" data-reveal="stagger">
-              {stories.map((v) => (
-                <div key={v.guid}>
-                  <div className="video-frame">
-                    <iframe
-                      src={v.src!}
-                      title={`${v.name} — DSP student story`}
-                      loading="lazy"
-                      allow="accelerometer;gyroscope;encrypted-media;picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                  <p className="video-caption"><strong>{v.name} · {v.where}</strong> — {v.line}</p>
-                </div>
-              ))}
-            </div>
-          )}
-          <p className="fineprint">
-            Student stories are real recordings, shown with consent. Results depend on the work you put in — individual students, not a promise of income.
-          </p>
-        </div>
-      </section>
-
-      {/* ============ 10 · LEARN → BUILD → DEPLOY → SCALE ============ */}
+      {/* ============ 14 · THE FUNDAMENTALS ============ */}
+      {/* Crawl depth (Search Console, 18 Sep 2026): this page takes ~95% of
+          the site's clicks, so the eight blog pillars stay linked from here.
+          They come from site.ts `pillars`, the registry both footers read. */}
       <section>
         <div className="wrap">
           <div className="sec-head">
-            <p className="eyebrow">The DSP ecosystem</p>
-            <h2>Learn. Build. Deploy. Scale.</h2>
-            <p>One path, whether you start as a student or as a business owner.</p>
-          </div>
-          <Journey />
-        </div>
-      </section>
-
-      {/* ============ 11 · GLOBAL ============ */}
-      <GlobalSection />
-
-      {/* ============ 12 · FINAL CTA ============ */}
-      <section className="band-ink final">
-        <div className="wrap" style={{ textAlign: 'center' }}>
-          <h2>The future of work is digital employees.</h2>
-          <p>Learn to build them. Deploy them. Scale them.</p>
-          <div className="hero-ctas" style={{ justifyContent: 'center' }}>
-            <TrackedLink className="btn btn-gold" href="/mastery" event="academy_cta_click" params={{ cta: 'home_final_mastery' }}>
-              Start AI Mastery
-            </TrackedLink>
-            <TrackedLink className="btn btn-ghost-light" href="/ai-employees" event="agents_cta_click" params={{ cta: 'home_final_explore' }}>
-              Explore AI Employees
-            </TrackedLink>
-          </div>
-          <p style={{ marginTop: '1.4rem', fontSize: '.95rem' }}>
-            Prefer to talk?{' '}
-            <TrackedLink
-              href={waLink('Hi DSP, I have a question about AI Employees or AI Mastery.')}
-              target="_blank"
-              rel="noopener"
-              event="whatsapp_cta_click"
-              params={{ cta: 'home_final' }}
-              className="inline-cta"
-            >
-              <WhatsAppIcon /> WhatsApp {site.whatsappDisplay}
-            </TrackedLink>
-          </p>
-        </div>
-      </section>
-
-      {/* ============ 13 · THE FUNDAMENTALS ============ */}
-      {/* Crawl depth (Search Console, 18 Sep 2026): every non-blog URL is
-          indexed, but only 9 of 43 blog posts are and 30 sit at "Discovered
-          — currently not indexed". This page takes ~95% of the site's clicks
-          and linked to no post at all, so nothing downstream inherited any
-          authority. The eight pillars come from site.ts `pillars`, the same
-          registry both footers read. Copy follows the homepage rule (owner
-          ruling 15 Sep 2026): no price, enrol, Academy, course or bootcamp
-          wording on `/`. */}
-      <section className="band-paper">
-        <div className="wrap">
-          <div className="sec-head">
-            <p className="eyebrow">Know what you&apos;re building</p>
+            <p className="eyebrow">Know what you&apos;re buying</p>
             <h2>The fundamentals, written plainly.</h2>
             <p>No hype, no jargon.</p>
           </div>
@@ -406,27 +485,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ FAQ ============ */}
-      <section>
-        <div className="wrap">
-          <div className="sec-head center">
-            <p className="eyebrow">FAQ</p>
-            <h2>The questions everyone asks first.</h2>
-          </div>
-          <div className="faq-list">
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ============ RESEARCH ============ */}
-      {/* The survey needs responses, not just crawling, and this page carries
-          almost all of the site's traffic — a footer link alone would not do it. */}
       <section className="band-paper" style={{ padding: '44px 0' }}>
         <div className="wrap" style={{ textAlign: 'center' }}>
           <p className="eyebrow" style={{ justifyContent: 'center' }}>Research</p>
@@ -437,6 +496,11 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* Mobile-only sticky action: the same WhatsApp button, always in reach. */}
+      <div className="sticky-wa">
+        <ZaraButton cta="home_sticky_zara" />
+      </div>
     </SiteShell>
   )
 }

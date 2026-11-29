@@ -197,12 +197,16 @@ export const agency = {
    *  DSP's own sales recorded in the platform; `footnote` is printed under
    *  every stat block that shows it. Update `pkr` and `asOf` together, from
    *  the dashboard, never by estimate. */
+  // 30 Nov 2026: owner-confirmed Rs. 8 million, the ASOS dashboard figure
+  // shown on screen in the /mastery sales video recorded 25 Nov 2026. `pkr`
+  // is the rounded figure, not an exact dashboard read: do not print it as
+  // an exact amount.
   revenue: {
-    pkr: 4_232_000,
-    display: 'PKR 4.2M+',
-    label: 'closed through DSP Agent Hub',
+    pkr: 8_000_000,
+    display: 'PKR 8M+',
+    label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
-    asOf: '2026-09-15',
+    asOf: '2026-11-25',
   },
 
   /** Product proof bar — our own DSP Agent Hub numbers (DSP tenant). Update
@@ -587,11 +591,11 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'PKR 4.2M+',
-    exact: 'Rs. 4,232,000',
+    display: 'PKR 8M+',
+    exact: 'Rs. 8,000,000',
     metric: 'revenue closed through DSP Agent Hub',
     source: 'DSP Agent Hub · ASOS',
-    period: 'as of 15 Sep 2026',
+    period: 'as of 25 Nov 2026',
   },
 ]
 

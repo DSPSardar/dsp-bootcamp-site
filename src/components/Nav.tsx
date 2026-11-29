@@ -6,12 +6,11 @@ import { agency, site } from '@/config/site'
 import { track } from '@/lib/track'
 
 // V3 nav (owner ruling 15 Sep 2026), identical to SiteHeader on the company
-// shell: AI Employees · Agent Hub · Pricing · Mastery · Case Studies · About ·
+// shell: AI Employees · Agent Hub · Mastery · Case Studies · About ·
 // Blog + one CTA [Talk to Zara] → WhatsApp. Guarded by test:nav.
 const links = [
   { label: 'AI Employees', href: '/ai-employees' },
   { label: 'Agent Hub', href: '/#agent-hub' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'Mastery', href: '/mastery' },
   { label: 'Case Studies', href: '/agents/case-studies' },
   { label: 'About', href: '/about' },
