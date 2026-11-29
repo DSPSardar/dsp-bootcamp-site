@@ -204,7 +204,7 @@ export default function HomePage() {
             <p className="big">{agency.revenue.display}</p>
             <p className="lbl">{agency.revenue.label}</p>
             <p className="src">
-              Source: {agency.hubName} (ASOS) dashboard, DSP&apos;s own account
+              Source: {agency.hubName} (ASOS) dashboard, Rs. {agency.revenue.pkr.toLocaleString('en-US')}
               <br />as of {fmtDate(agency.revenue.asOf)}
             </p>
             <p className="footnote">{agency.revenue.footnote}</p>
