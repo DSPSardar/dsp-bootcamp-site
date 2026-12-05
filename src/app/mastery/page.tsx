@@ -147,16 +147,16 @@ export default function MasteryPage() {
 </div></nav>
 
 
-{/* 1. WELCOME VIDEO — the page opens on the eight-minute proof video */}
+{/* 1. WELCOME VIDEO — the page opens on the fourteen-minute AI employees video */}
 {/* WELCOME VIDEO */}
 {welcomeSrc && (
 <section id="welcome" className="page-first"><div className="wrap">
-  <div className="eyebrow">Eight minutes of live proof</div>
-  <h2>How to do the AI Agentic and Claude course, from basic to advanced level.</h2>
-  <p className="lead" style={{marginBottom:'28px'}}>Sardar opens the real numbers on screen: the ASOS sales dashboard at Rs. 8 million in revenue, the Facebook insights showing 15 million views in 2026, and the student dashboard you get on day one. Recorded live by Sardar, not a marketing team.</p>
+  <div className="eyebrow">Fourteen minutes inside the course</div>
+  <h2>Meet the 12 AI employees you get with this course.</h2>
+  <p className="lead" style={{marginBottom:'28px'}}>Sardar opens the student dashboard and puts the AI Brain to work: the 12 AI employees that arrive with one folder, and live demos of them planning YouTube content, drafting an email and building a Facebook poster. Recorded live by Sardar, not a marketing team.</p>
   <LazyEmbed
     src={welcomeSrc}
-    title="How to do the AI Agentic and Claude course, from basic to advanced level"
+    title="Meet the 12 AI employees you get with DSP AI Agent Mastery"
     caption="Click here to watch the video to change your life today"
     poster={mastery.welcomePoster ?? undefined}
     load="click"
@@ -354,7 +354,7 @@ export default function MasteryPage() {
     <p className="byline">Written by <Link href="/sardar-ghaffar">Sardar Ghaffar</Link> · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
     <div className="cta-row">
       <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.hero)} event="whatsapp_click" params={{ location: 'hero' }}>Start building <span className="price-tag">$100 · one-time</span></TrackedLink>
-      <a className="btn btn-ghost" href="#welcome">Watch the 8-minute video</a>
+      <a className="btn btn-ghost" href="#welcome">Watch the 14-minute video</a>
     </div>
     <p className="paynote"><TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'hero' }}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink></p>
     <div className="trust">
@@ -552,7 +552,7 @@ export default function MasteryPage() {
       <p>Founding price. Lifetime access. One month of supervised support included. No subscription, no upsell required to finish.</p>
       <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.offer)} event="whatsapp_click" params={{ location: 'offer' }}>Enrol now — $100</TrackedLink>
       <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'offer' }} style={{marginTop:'10px'}}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink>
-      <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 8-minute video first</a></p>
+      <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 14-minute video first</a></p>
       <div className="guarantee">Money-back guarantee on Module 1. If it isn&apos;t for you, ask before you start Module 2 and we refund in full.</div>
       <div className="pay">Pakistan: bank transfer · JazzCash · Easypaisa<br />Card checkout coming shortly — email us to pay by card today</div>
     </aside>
