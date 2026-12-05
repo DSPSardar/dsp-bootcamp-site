@@ -2444,7 +2444,7 @@
       "status": "Located",
       "chapters": [],
       "kind": "welcome",
-      "note": "Student dashboard Start-here video only. Public /mastery uses 00-W05. Do not change unless Sardar asks.",
+      "note": "Student dashboard Start-here video only. Public /mastery uses 00-W06. Do not change unless Sardar asks.",
       "bunny": {
         "guid": "9e8e4a5e-3924-4c08-adc9-fbbabaca108d",
         "status": "ready",
@@ -2476,6 +2476,27 @@
         "aspect": 1.7778
       },
       "master": "00-W05_8-Million-PKR-with-Claude_v0.mp4"
+    },
+    {
+      "file": "00-W06_Meet-Your-12-AI-Employees.mp4",
+      "folder": "00-Welcome",
+      "title": "Meet your 12 AI employees",
+      "youtube_id": null,
+      "minutes": 14,
+      "source": "LOCAL",
+      "status": "Located",
+      "chapters": [],
+      "kind": "welcome",
+      "note": "Public /mastery sales video since 5 Dec 2026 (replaced 00-W05). Same Bunny video as AI Brain Lesson 3 (ai-brain.json L03). Published as recorded, no blur, on Sardar's instruction.",
+      "bunny": {
+        "guid": "df381d84-9e56-442c-adb9-7d7f0dbc09ec",
+        "status": "ready",
+        "version": 1,
+        "uploaded_at": "2026-12-05T15:27:00.000Z",
+        "length_sec": 834,
+        "aspect": 1.7778
+      },
+      "master": "AIB-L03_Meet-Your-12-AI-Employees_v1.mp4"
     }
   ],
   "vault": [
