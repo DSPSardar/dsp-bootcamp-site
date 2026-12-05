@@ -87,3 +87,22 @@
 .app .ust-foot .btn{white-space:nowrap}
 .app .ust-note{padding:9px 14px 12px;font-family:var(--mono);font-size:10.5px;line-height:1.6;color:var(--muted);border-top:1px solid rgba(245,241,230,.06)}
 @media(max-width:560px){.app .ust-float{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border-width:1px 0 0}.app .ust-fab{right:14px;bottom:14px}}
+
+/* ---- AI Brain section ---------------------------------------------------- */
+.app .brain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1100px){.app .brain-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.app .brain-grid{grid-template-columns:1fr}}
+.app .brain-card{display:block;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,23,48,.5);color:var(--cream);text-decoration:none}
+.app a.brain-card:hover,.app .brain-card.on{border-color:var(--gold)}
+.app .brain-thumb{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#0A1730;margin-bottom:12px}
+.app .brain-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.app .brain-tag{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:99px;background:rgba(10,23,48,.85);border:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
+.app .brain-tag.ready{color:var(--gold2);border-color:rgba(212,175,55,.5)}
+.app .brain-card .k,.app .brain-cols .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2)}
+.app .brain-card .n{font-weight:600;margin-top:4px}
+.app .brain-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.app .brain-cols.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.app .brain-cols,.app .brain-cols.three{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.app .brain-cols,.app .brain-cols.three{grid-template-columns:1fr}}
+.app .brain-cols p{margin:6px 0 0}
+.app .brain-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.8}

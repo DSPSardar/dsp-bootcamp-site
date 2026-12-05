@@ -1,0 +1,112 @@
+import brain from '@/content/mastery/ai-brain.json'
+import { requireStudent } from '@/lib/mastery/auth'
+import BunnyPlayer from '@/components/mastery/BunnyPlayer'
+
+type BrainLesson = { id: string; title: string; blurb: string; thumb: string; bunny?: { guid: string; status: string; aspect?: number } | null }
+const lessons = brain.lessons as BrainLesson[]
+const isReady = (l: BrainLesson) => l.bunny?.status === 'ready'
+
+const SETUP_PROMPT = `This folder is my AI Brain. Read README.md and AGENTS.md.
+Then do a read test and a write test and tell me the result.
+After that, run the brain-setup skill: interview me one question at a time
+and fill in my Context files. Ask in the language I answer in.`
+
+const RECALL_PROMPT = `Read my AI Brain. Tell me in five lines who I am, what my business sells,
+who my customers are, and how I like you to write.`
+
+/** AI Brain: a standalone section of the student dashboard. It is NOT a course module on purpose —
+ *  it sits outside course.json so it never touches progress, unlocking, the capstone gate or the
+ *  certificate count. To put a video in a box: upload it to the Bunny library and set that lesson's
+ *  `bunny` in src/content/mastery/ai-brain.json to { "guid": "...", "status": "ready" }. */
+export default async function AiBrainPage({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
+  await requireStudent()
+  const { v } = await searchParams
+  const current = lessons.find((l) => l.id === v && isReady(l)) ?? lessons.find(isReady) ?? null
+  const { pack, teams } = brain
+
+  return (
+    <>
+      <div className="panel">
+        <div className="eyebrow">New · included with your course</div>
+        <h1>Your AI Brain and {pack.employees} AI Employees</h1>
+        <p className="md" style={{ marginTop: 8 }}>
+          One folder that holds who you are, how you work and your whole AI team. Add it to Claude once, and every
+          chat starts where the last one stopped. All {pack.employees} employees arrive with the folder, so there is
+          nothing to install one by one.
+        </p>
+        <div style={{ display: 'flex', gap: 12, marginTop: 18, flexWrap: 'wrap', alignItems: 'center' }}>
+          <a className="btn btn-gold" href="/api/mastery/ai-brain" download>⬇ Download the AI Brain folder (ZIP)</a>
+          <span className="muted">{pack.file} · {pack.files} files · version {pack.version}</span>
+        </div>
+      </div>
+
+      <div className="panel" id="lessons">
+        <h2>Lessons</h2>
+        {current && (
+          <div style={{ marginBottom: 8 }}>
+            <p className="muted" style={{ margin: '0 0 10px' }}>Now playing · {current.title}</p>
+            <BunnyPlayer videoId={current.bunny!.guid} title={current.title} aspect={current.bunny!.aspect} eager />
+          </div>
+        )}
+        <div className="brain-grid">
+          {lessons.map((l, i) => {
+            const ready = isReady(l)
+            const card = (
+              <>
+                <div className="brain-thumb">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={l.thumb} alt={`Lesson ${i + 1}: ${l.title}`} width={1280} height={720} loading="lazy" />
+                  <span className={`brain-tag ${ready ? 'ready' : ''}`}>{ready ? '▶ Watch' : 'Video coming soon'}</span>
+                </div>
+                <div className="k">Lesson {i + 1} of {lessons.length}</div>
+                <div className="n">{l.title}</div>
+                <p className="muted" style={{ margin: '6px 0 0' }}>{l.blurb}</p>
+              </>
+            )
+            return ready
+              ? <a className={`brain-card ${current?.id === l.id ? 'on' : ''}`} key={l.id} href={`/app/ai-brain?v=${l.id}#lessons`}>{card}</a>
+              : <div className="brain-card" key={l.id}>{card}</div>
+          })}
+        </div>
+      </div>
+
+      <div className="panel">
+        <h2>Install it in three steps</h2>
+        <div className="md">
+          <ol>
+            <li><b>Save the folder.</b> Download the ZIP above, unzip it, and put the DSP-AI-Brain folder somewhere easy to find, such as Documents.</li>
+            <li><b>Add it to Claude.</b> In the Claude desktop app, add the folder to your chat and allow Claude to edit it.</li>
+            <li><b>Paste this prompt.</b> Claude tests the folder, then interviews you and fills in your context files.</li>
+          </ol>
+          <pre><code>{SETUP_PROMPT}</code></pre>
+          <p><b>Then prove it works.</b> Open a new chat, add the folder again, and paste this. If Claude answers correctly, your brain is working.</p>
+          <pre><code>{RECALL_PROMPT}</code></pre>
+        </div>
+        <p className="note">All nine prompts are inside the folder, in START-HERE-PROMPTS.md. Never save passwords, card numbers or ID numbers in the brain.</p>
+      </div>
+
+      <div className="panel">
+        <h2>What is inside the folder</h2>
+        <div className="brain-cols">
+          <div><div className="k">Context</div><p className="muted">Who you are, how you like things done, and your business. Claude fills these in for you.</p></div>
+          <div><div className="k">Employees</div><p className="muted">One file per AI employee. Say the name, give the task.</p></div>
+          <div><div className="k">Projects</div><p className="muted">A brief and a handoff note per project, so work continues where it stopped.</p></div>
+          <div><div className="k">Skills</div><p className="muted">Setup, weekly maintenance and project handoff, run by name.</p></div>
+        </div>
+      </div>
+
+      <div className="panel">
+        <h2>Your {pack.employees} AI employees</h2>
+        <div className="brain-cols three">
+          {teams.map((t) => (
+            <div key={t.name}>
+              <div className="k">{t.name}</div>
+              <ul className="brain-list">{t.employees.map((e) => <li key={e}>{e}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p className="note">To use one, say its name and what you want. Example: Outreach Expert, find 10 clinics in Lahore with no WhatsApp booking and draft a first message for each.</p>
+      </div>
+    </>
+  )
+}

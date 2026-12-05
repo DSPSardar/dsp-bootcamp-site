@@ -27,6 +27,12 @@ export default async function Dashboard() {
         {earned.length > 0 && <div style={{ marginTop: 18 }}>{earned.map((b) => <span className="badge" key={b.name}>{b.name}</span>)}</div>}
       </div>
       <div className="panel">
+        <div className="eyebrow">New · included with your course</div>
+        <h2 style={{ margin: '6px 0 8px' }}>Your AI Brain and 12 AI Employees</h2>
+        <p className="md">One folder that makes Claude remember you and your business, with 12 ready AI employees inside. Download it, add it to Claude, and paste one prompt.</p>
+        <a className="btn btn-ghost" style={{ marginTop: 14 }} href="/app/ai-brain">Open the AI Brain →</a>
+      </div>
+      <div className="panel">
         <h2>How this works</h2>
         <p className="md">Watch the lessons. Build the project — every module has a template and copy-paste prompts in its downloads. Share a screenshot in the DSP group. Lessons are marked complete automatically once you have watched them, and the next module opens — and after your first 10 days every module is open to you. No tests. No grades. One build at a time. New here? <a href="#start-here">Watch the 9-minute walkthrough ↑</a></p>
       </div>
