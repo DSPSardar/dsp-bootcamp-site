@@ -1,0 +1,32 @@
+{
+  "title": "AI Brain and AI Employees",
+  "pack": { "file": "DSP-AI-Brain.zip", "version": "1.0", "updated": "2026-12-05", "files": 28, "employees": 12 },
+  "lessons": [
+    {
+      "id": "L01",
+      "title": "Build Your AI Brain",
+      "blurb": "What the AI Brain is, what is inside the folder, and what Claude now does for you.",
+      "thumb": "/mastery/ai-brain/L01.jpg",
+      "bunny": null
+    },
+    {
+      "id": "L02",
+      "title": "Install Your AI Brain: Live Demo",
+      "blurb": "Download the folder, add it to Claude, paste one prompt, and pass the three tests.",
+      "thumb": "/mastery/ai-brain/L02.jpg",
+      "bunny": null
+    },
+    {
+      "id": "L03",
+      "title": "Meet Your 12 AI Employees",
+      "blurb": "The three teams, what each employee needs, and one live demo of how to give a task.",
+      "thumb": "/mastery/ai-brain/L03.jpg",
+      "bunny": null
+    }
+  ],
+  "teams": [
+    { "name": "Get clients", "employees": ["Outreach Expert", "Competitor Analyst", "Proposal Writer", "Follow-up Manager"] },
+    { "name": "Marketing", "employees": ["Content Creator", "Social Growth Strategist", "YouTube Growth Strategist", "Ads Reviewer"] },
+    { "name": "Run the business", "employees": ["Personal Assistant", "Customer Support", "Website Builder", "Presentation Designer"] }
+  ]
+}

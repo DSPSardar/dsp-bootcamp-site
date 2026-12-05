@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The AI Brain pack is read from disk by its route handler (src/app/api/mastery/ai-brain);
+  // make sure the ZIP ships with that function on Vercel.
+  outputFileTracingIncludes: {
+    '/api/mastery/ai-brain': ['./src/content/mastery/downloads/**/*'],
+  },
   experimental: {
     // Emit each route's CSS as an inline <style> instead of render-blocking
     // <link> requests. PageSpeed measured the two /mastery stylesheets at
