@@ -106,3 +106,5 @@
 @media(max-width:560px){.app .brain-cols,.app .brain-cols.three{grid-template-columns:1fr}}
 .app .brain-cols p{margin:6px 0 0}
 .app .brain-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.8}
+.app .md ol{list-style:decimal;padding-left:22px;margin:0 0 12px}
+.app .md ol li{margin:6px 0}
