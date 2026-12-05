@@ -26,7 +26,13 @@
       "title": "Install Your AI Brain: Live Demo",
       "blurb": "Download the folder, add it to Claude, paste one prompt, and pass the three tests.",
       "thumb": "/mastery/ai-brain/L02.jpg",
-      "bunny": null
+      "bunny": {
+        "guid": "ec5a2555-4ded-4c4b-b6e2-fca90c98e870",
+        "status": "ready",
+        "aspect": 1.7778,
+        "length_sec": 526,
+        "uploaded_at": "2026-12-05"
+      }
     },
     {
       "id": "L03",
