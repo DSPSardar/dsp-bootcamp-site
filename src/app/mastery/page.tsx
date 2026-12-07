@@ -3,7 +3,7 @@ import AskSardarCard from '@/components/sardar/AskSardarCard'
 import Image from 'next/image'
 import Link from 'next/link'
 import { site, waLink, mastery, entity } from '@/config/site'
-import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
+import { welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { getPostBySlug } from '@/lib/posts'
 import TrackedLink from '@/components/site/TrackedLink'
 import MasteryClient from './MasteryClient'
@@ -11,7 +11,6 @@ import LazyEmbed from '@/components/site/LazyEmbed'
 import { breadcrumbLd } from '@/lib/schema'
 import { masterySchema } from './schema'
 import { CANONICAL, PAGE_UPDATED_DISPLAY, PAGE_UPDATED_MONTH, SEO_DESCRIPTION, SEO_TITLE } from './seo'
-import { STUDENT_BUILDS } from './students'
 import { RUNNING_COST_COMPONENTS, RUNNING_COST_ROWS } from './running-costs'
 import '@/app/site.css'
 import SiteHeader from '@/components/site/SiteHeader'
@@ -124,10 +123,6 @@ export const metadata: Metadata = {
 export default function MasteryPage() {
   const enrolHref = mastery.checkoutUrl ?? '/mastery/enrol'
   const welcomeSrc = welcomeEmbedPath
-  // Real student stories, recorded on camera — the same videos that sit in Module 15.
-  const stories = STUDENT_BUILDS
-    .map((v) => ({ ...v, src: bunnyConfigured ? `/api/video/${v.guid}` : null }))
-    .filter((v) => v.src)
   return (
     <>
     {/* Main site nav (AI Employees · Pricing · Blog …) so visitors can leave /mastery */}
@@ -462,34 +457,6 @@ export default function MasteryPage() {
 
 
 
-
-
-{/* STUDENT BUILDS — real students on camera; cards come from ./students.ts */}
-<section id="students"><div className="wrap">
-  <div className="eyebrow">Students</div>
-  <h2>What have students actually built with this course?</h2>
-  <p className="answer">Real builds, on camera. Mohsin, a finance professional in the UK with no software background, built his first website and an AI agent in the program and deployed it live. A student in Pakistan earned PKR 60,000 from AI work before he had finished. Every story below is a lesson inside Module 15, told by the student — not a written quote.</p>
-  <p className="lead" style={{marginBottom:'36px'}}>From the live cohorts this program was recorded in. More builds are added as students give permission to name them.</p>
-  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))',gap:'28px'}}>
-    {stories.map((v) => (
-      <div className="card" key={v.guid} style={{padding:'18px'}}>
-        <LazyEmbed
-          src={v.src!}
-          title={`${v.name} — DSP student story`}
-          portrait={Boolean(v.portrait)}
-          style={{
-            maxWidth:v.portrait?'300px':undefined,
-            margin:v.portrait?'0 auto':undefined,
-            borderRadius:'12px',
-          }}
-        />
-        <p className="built"><b>{v.built}</b>{v.line}</p>
-        <div className="by">{v.name} · {v.where}</div>
-      </div>
-    ))}
-  </div>
-  <p className="muted" style={{marginTop:'22px'}}>Results depend on the work you put in. These are individual students, not a promise of income.</p>
-</div></section>
 
 
 {/* RUNNING COSTS — components always; DSP's own numbers only once real (./running-costs.ts) */}
