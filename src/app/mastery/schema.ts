@@ -194,7 +194,7 @@ const course: JsonLd = {
   },
 }
 
-/* ── VideoObject: the welcome video — the same fourteen-minute video the hero
+/* ── VideoObject: the welcome video — the same sixteen-minute video the hero
  *    button, the pricebox link and the #welcome section all point at ──── */
 // Every field is a fact the page or the Bunny upload record already holds:
 // name = the player's title, description = the #welcome section's copy,
@@ -208,9 +208,9 @@ const welcomeVideo: JsonLd | null =
     ? {
         '@type': 'VideoObject',
         '@id': WELCOME_VIDEO_ID,
-        name: 'Meet the 12 AI employees you get with DSP AI Agent Mastery',
+        name: 'Build your AI Brain and 12 AI employees with DSP AI Agent Mastery',
         description:
-          'A fourteen-minute screen recording by Sardar Ghaffar showing the DSP AI Agent Mastery student dashboard, the AI Brain folder and its 12 AI employees, with live demos of the YouTube Growth Strategist, Personal Assistant and Content Creator.',
+          'A sixteen-minute walkthrough by Sardar Ghaffar of the AI Brain taught in DSP AI Agent Mastery: why AI chats start from zero, the context, skills, project details and instructions a brain holds, and the 12 AI agents built on it for getting clients, marketing and running a business.',
         thumbnailUrl: `${site.url}${mastery.welcomePoster}`,
         uploadDate: welcomeVideoId.uploaded_at,
         ...(welcomeVideoId.length_sec ? { duration: isoDuration(welcomeVideoId.length_sec) } : {}),
