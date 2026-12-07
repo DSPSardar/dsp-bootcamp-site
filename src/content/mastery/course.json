@@ -2497,6 +2497,28 @@
         "aspect": 1.7778
       },
       "master": "AIB-L03_Meet-Your-12-AI-Employees_v1.mp4"
+    },
+    {
+      "file": "00-W07_Build-Your-AI-Brain.mp4",
+      "folder": "00-Welcome",
+      "title": "Build your AI Brain",
+      "youtube_id": null,
+      "minutes": 16,
+      "source": "LOCAL",
+      "status": "Located",
+      "chapters": [],
+      "kind": "welcome",
+      "note": "Public /mastery sales video since 7 Dec 2026 (replaced 00-W06). Sardar's 7 Dec walkthrough of the AI Brain slides, edited cut (DSP AI Brain - edited.mp4).",
+      "master": "00-W07_Build-Your-AI-Brain_v0.mp4",
+      "bunny": {
+        "guid": "a6882e91-4c9c-486b-be05-e1e64e863db5",
+        "status": "ready",
+        "version": 0,
+        "uploaded_at": "2026-12-07T15:22:37.554Z",
+        "length_sec": 954,
+        "thumbnail": "thumbnail.jpg",
+        "aspect": 1.7778
+      }
     }
   ],
   "vault": [
