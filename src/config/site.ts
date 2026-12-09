@@ -199,12 +199,14 @@ export const agency = {
    *  the dashboard, never by estimate. */
   // 30 Nov 2026: "Revenue: Rs. 8,150,000", DSP Reports header (all time),
   // owner screenshot of dspagenthub.com/dsp-reports.
+  // 9 Dec 2026: PKR 8.5 million, figure given by the owner (rounded). Replace
+  // with the exact DSP Reports header figure when it is next read.
   revenue: {
-    pkr: 8_150_000,
-    display: 'PKR 8.1M+',
+    pkr: 8_500_000,
+    display: 'PKR 8.5M',
     label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
-    asOf: '2026-11-30',
+    asOf: '2026-12-09',
   },
 
   /** Product proof bar — our own DSP Agent Hub numbers (DSP tenant). Update
@@ -556,11 +558,13 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'attention',
     stage: 'Attention',
-    display: '10.7M+',
-    exact: 10_732_540,
-    metric: 'views on the DSP Facebook Page',
-    source: 'Facebook Page Insights',
-    period: '17 Jul – 14 Oct 2026 (90 days)',
+    // 9 Dec 2026: "16M reel views", the DSP Facebook Page's own header (owner
+    // screenshot). Facebook rounds it; the header is the only figure it shows.
+    display: '16M',
+    exact: 16_000_000,
+    metric: 'reel views on the DSP Facebook Page',
+    source: 'Facebook Page header',
+    period: 'as of 9 Dec 2026',
   },
   {
     id: 'engagement',
@@ -592,11 +596,11 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'PKR 8.1M+',
-    exact: 'Rs. 8,150,000',
+    display: 'PKR 8.5M',
+    exact: 'Rs. 8,500,000',
     metric: 'revenue closed through DSP Agent Hub',
     source: 'DSP Agent Hub · ASOS',
-    period: 'as of 30 Nov 2026',
+    period: 'as of 9 Dec 2026',
   },
 ]
 
