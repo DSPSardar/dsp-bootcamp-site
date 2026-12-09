@@ -188,9 +188,9 @@ export default function MasteryPage() {
 <div className="wrap proofwrap">
   <ul className="proofbar">
     {/* Order set by the owner, 10 Dec 2026. No Facebook follower count here. */}
-    <li><b>Since 2002</b><span>teaching and consulting</span></li>
+    <li><b>Since 2002</b><span>Sardar Ghaffar has been teaching and consulting</span></li>
     <li className="hl"><b>Harvard</b><span>Sardar Ghaffar studied the agentic AI course</span></li>
-    <li><b>Google and Claude</b><span>verified AI trainer</span></li>
+    <li><b>Google and Claude</b><span>Sardar Ghaffar is a verified AI trainer</span></li>
     <li><b>{mastery.certifiedStudentsDisplay}</b><span>DSP students have earned certificates from Anthropic and DSP</span></li>
     {revenue && <li><b>{revenue.display}</b><span>course revenue</span></li>}
     {attention && <li><b>{attention.display}</b><span>{attention.metric}</span></li>}
