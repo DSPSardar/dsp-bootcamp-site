@@ -124,10 +124,11 @@ export const metadata: Metadata = {
 export default function MasteryPage() {
   const enrolHref = mastery.checkoutUrl ?? '/mastery/enrol'
   const welcomeSrc = welcomeEmbedPath
-  // Real student stories, recorded on camera — the same videos that sit in Module 15.
+  // Real student stories. A card plays its video only when the recording is
+  // on Bunny; otherwise it is a text card. Video cards are listed first.
   const stories = STUDENT_BUILDS
-    .map((v) => ({ ...v, src: bunnyConfigured ? `/api/video/${v.guid}` : null }))
-    .filter((v) => v.src)
+    .map((v) => ({ ...v, src: bunnyConfigured && v.guid ? `/api/video/${v.guid}` : null }))
+    .sort((a, b) => Number(Boolean(b.src)) - Number(Boolean(a.src)))
   return (
     <>
     {/* Main site nav (AI Employees · Pricing · Blog …) so visitors can leave /mastery */}
@@ -468,13 +469,13 @@ export default function MasteryPage() {
 <section id="students"><div className="wrap">
   <div className="eyebrow">Students</div>
   <h2>What have students actually built with this course?</h2>
-  <p className="answer">Real builds, on camera. Mohsin, a finance professional in the UK with no software background, built his first website and an AI agent in the program and deployed it live. A student in Pakistan earned PKR 60,000 from AI work before he had finished. Every story below is a lesson inside Module 15, told by the student — not a written quote.</p>
+  <p className="answer">Real builds by real students. Mohsin, a finance professional in the UK with no software background, built his first website and an AI agent in the program and deployed it live. A student in Pakistan earned PKR 60,000 from AI work before he had finished.</p>
   <p className="lead" style={{marginBottom:'36px'}}>From the live cohorts this program was recorded in. More builds are added as students give permission to name them.</p>
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))',gap:'28px'}}>
     {stories.map((v) => (
-      <div className="card" key={v.guid} style={{padding:'18px'}}>
-        <LazyEmbed
-          src={v.src!}
+      <div className="card" key={v.built} style={{padding:'18px'}}>
+        {v.src && <LazyEmbed
+          src={v.src}
           title={`${v.name} — DSP student story`}
           portrait={Boolean(v.portrait)}
           style={{
@@ -482,7 +483,7 @@ export default function MasteryPage() {
             margin:v.portrait?'0 auto':undefined,
             borderRadius:'12px',
           }}
-        />
+        />}
         <p className="built"><b>{v.built}</b>{v.line}</p>
         <div className="by">{v.name} · {v.where}</div>
       </div>
