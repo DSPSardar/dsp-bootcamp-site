@@ -83,6 +83,9 @@ export const mastery = {
   supportDurationUrdu: 'ایک مہینہ',
   modules: 16,
   lectureHours: '30+',
+  /** DSP students who have earned certificates from Anthropic and DSP —
+   *  figure given by the owner, 10 Dec 2026. Update only on his word. */
+  certifiedStudentsDisplay: '400+',
   /** The refund rule, as Sardar set it on 13 Oct 2026. The seven-day window
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */
@@ -96,7 +99,7 @@ export const mastery = {
    *  welcome-poster.jpg and set this to '/mastery/welcome-poster.jpg'. */
   welcomePoster: '/mastery/welcome-poster-ai-brain.jpg' as string | null,
   url: '/mastery',
-  /** Local payment rails for Pakistan-based students (card checkout pending). */
+  /** Local payment rails. There is no card payment (owner, 10 Dec 2026). */
   pkr: {
     price: 'PKR 30,000',
     bank: {
