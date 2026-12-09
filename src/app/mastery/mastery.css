@@ -335,3 +335,25 @@
 .page-mastery .team li{font-size:14px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(245,241,230,.1);border:1px solid rgba(245,241,230,.18);color:var(--cream)}
 @media(max-width:800px){.page-mastery .stars,.page-mastery .teams{grid-template-columns:minmax(0,1fr)}.page-mastery .star{padding:22px}}
 .page-mastery .stars-top{margin-top:32px;margin-bottom:0}
+
+/* HERO v2 (9 Dec 2026) — AI Brain + 12 AI Employees is the page's one promise */
+.page-mastery .hero h1{font-size:clamp(38px,5.4vw,68px)}
+.page-mastery .hero h1 em{color:#FFC27A}
+.page-mastery .hero-ur{direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',var(--body);font-size:clamp(19px,2.2vw,24px);line-height:2;color:var(--gold2);margin-top:14px}
+.page-mastery .hero .lead{margin:16px 0 24px}
+.page-mastery .pillars{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
+.page-mastery .pillars li{border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;background:rgba(19,43,82,.55);min-width:0}
+.page-mastery .pillars b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;color:#FFC27A}
+.page-mastery .pillars li:nth-child(2) b{color:#5FE0EE}
+.page-mastery .pillars li:nth-child(3) b{color:var(--cream)}
+.page-mastery .pillars li:nth-child(4) b{color:#6BE8A0}
+.page-mastery .pillars span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--cream);line-height:1.3}
+@media(max-width:520px){.page-mastery .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.page-mastery .hero-video{min-width:0}
+.page-mastery .hero-video-note{margin-top:12px;font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:center}
+.page-mastery .proofbar{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;border:1px solid var(--line);border-radius:18px;background:rgba(19,43,82,.45);position:relative}
+.page-mastery .proofbar li{padding:18px 16px;border-right:1px solid var(--line);min-width:0}
+.page-mastery .proofbar li:last-child{border-right:0}
+.page-mastery .proofbar b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.2vw,26px);color:var(--cream);line-height:1.1}
+.page-mastery .proofbar span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.4}
+@media(max-width:900px){.page-mastery .proofbar{grid-template-columns:repeat(2,minmax(0,1fr))}.page-mastery .proofbar li{border-right:0;border-bottom:1px solid var(--line)}.page-mastery .proofbar li:last-child{border-bottom:0;grid-column:1/-1}}
