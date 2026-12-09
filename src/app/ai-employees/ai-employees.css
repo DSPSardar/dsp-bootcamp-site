@@ -1,0 +1,38 @@
+/* /ai-employees page-only styles. The page wears the /mastery shell
+   (.page-mastery, from ../mastery/mastery.css — never edited from here); these
+   rules add the few blocks Mastery does not have. Two colours only, as on
+   /mastery: white, and the button's terracotta (--t-accent fills, --gold2 text). */
+.page-aiemp section.tight{padding:0 0 24px}
+.page-aiemp .samesys-box h2{margin-bottom:16px}
+.page-aiemp .sr{position:absolute;left:-9999px}
+.page-aiemp .star-tag{background:var(--t-accent);color:#fff}
+.page-aiemp .hero .wrap>div{min-width:0}
+.page-aiemp .paynote .paylink{white-space:normal}
+
+/* The 12, team by team */
+.page-aiemp .teamblock{margin-top:44px}
+.page-aiemp .teamblock:first-of-type{margin-top:8px}
+.page-aiemp .teamhead{margin-bottom:20px}
+.page-aiemp .teamhead h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,40px);margin:14px 0 8px;color:var(--cream)}
+.page-aiemp .teamhead p{font-size:17px;color:var(--muted);max-width:720px}
+.page-aiemp .emps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.page-aiemp .emp{display:flex;flex-direction:column;gap:14px;min-width:0;padding:22px;border-radius:20px;border:1.5px solid rgba(217,123,82,.45);background:linear-gradient(165deg,rgba(217,123,82,.18),rgba(14,42,71,.92) 58%)}
+.page-aiemp .emp-top{display:flex;flex-direction:column;gap:12px}
+.page-aiemp .emp-num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--t-accent);color:#fff;font-family:var(--mono);font-size:15px;font-weight:700}
+.page-aiemp .emp h4{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--cream)}
+.page-aiemp .emp-job{font-size:15.5px;line-height:1.55;color:var(--cream)}
+.page-aiemp .emp-say,.page-aiemp .emp-needs{font-size:14px;line-height:1.5;color:var(--muted)}
+.page-aiemp .emp-say{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.page-aiemp .emp b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+@media(max-width:1000px){.page-aiemp .emps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.page-aiemp .emps{grid-template-columns:minmax(0,1fr)}}
+
+/* AI Brain: four parts of the folder */
+.page-aiemp .teams.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.page-aiemp .teams.four .team p{font-size:14.5px;color:var(--cream);opacity:.9}
+.page-aiemp #brain .stars{margin-bottom:0}
+@media(max-width:900px){.page-aiemp .teams.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.page-aiemp .teams.four{grid-template-columns:minmax(0,1fr)}}
+
+/* Comparison: three columns, so it needs less room than Mastery's six */
+.page-aiemp .cmp{min-width:620px}
