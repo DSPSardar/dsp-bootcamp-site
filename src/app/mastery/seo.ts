@@ -11,7 +11,7 @@ import { site, mastery } from '@/config/site'
 // '%s | DSP' template does not double the suffix.
 export const SEO_TITLE = 'AI Agent Course for Beginners in Urdu & English | DSP'
 export const SEO_DESCRIPTION =
-  'Build and deploy an AI agent with 16 self-paced modules in Urdu and English. No coding background needed. Explore the curriculum, fees and support.'
+  'Build your AI Brain and 12 AI Employees, then build and deploy an AI agent: 16 self-paced modules in Urdu and English, with a 30-day supervisor. No coding.'
 
 /** The Course node's description — longer than the meta description, for
  *  the JSON-LD Course and /llms.txt (GEO pass 2026-09-06). Every clause is
@@ -65,7 +65,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-09T14:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-09T15:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).

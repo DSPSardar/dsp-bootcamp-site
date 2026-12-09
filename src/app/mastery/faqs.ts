@@ -10,6 +10,8 @@ import { entity } from '@/config/site'
 export type Faq = { q: string; a: string }
 
 export const MASTERY_FAQS: readonly Faq[] = [
+  { q: 'What is the AI Brain, and what are the 12 AI Employees?',
+    a: 'The AI Brain is one folder that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. Twelve AI Employees come in the same folder: four to get clients, four for marketing and four to run the business. You say the name and give the task. It is included in the fee.' },
   { q: 'I have never coded. Can I really do this?',
     a: 'Yes. That is the audience this was built for. You describe what you want and Claude Code writes the code. Your job is to plan, direct, test and ship — which is what the program teaches. If you can write a clear WhatsApp message, you can write a Job Description.' },
   { q: 'How much time does it take?',
