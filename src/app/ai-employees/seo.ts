@@ -17,4 +17,9 @@
 //                pre-15-Sep positioning, three screens below this page's own
 //                answer-first definition. Visible copy changed, so the date
 //                moves with it (the PR-#26 rule)
-export const PAGE_LAST_MODIFIED = '2026-09-28T14:30:00+05:00'
+//   2026-12-09 · repositioned by owner instruction: the page now presents the
+//                AI Brain with its 12 AI Employees at the one Mastery price in
+//                rupees, on the /mastery visual shell. The hired WhatsApp and
+//                phone agents, the USD packages and the Service node left the
+//                page; title, description, answer, FAQ and schema all changed
+export const PAGE_LAST_MODIFIED = '2026-12-09T18:30:00+05:00'
