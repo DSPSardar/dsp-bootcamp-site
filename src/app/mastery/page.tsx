@@ -183,7 +183,7 @@ export default function MasteryPage() {
     <p className="hero-video-note">Sixteen minutes with Sardar: the AI Brain and the 12 AI Employees, shown live.</p>
   </div>
 </div>
-<div className="wrap">
+<div className="wrap proofwrap">
   <ul className="proofbar">
     <li><b>Since 2002</b><span>24 years teaching in London, the UAE and Pakistan</span></li>
     <li><b>Thousands</b><span>of students taught, in person and online</span></li>

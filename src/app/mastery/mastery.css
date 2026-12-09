@@ -375,3 +375,10 @@
 .page-mastery .samesys-points b{display:block;font-family:var(--display);font-size:18px;color:var(--gold2);margin-bottom:4px}
 .page-mastery .samesys-points span{font-size:14.5px;color:var(--cream)}
 @media(max-width:800px){.page-mastery .samesys-points{grid-template-columns:minmax(0,1fr)}.page-mastery .samesys-box{padding:24px}}
+
+/* PROOF STRIP FIX (9 Dec 2026): the strip sits in its own full-width row. It was
+   inheriting the hero's two-column grid and being squeezed into the left column. */
+.page-mastery .hero .wrap.proofwrap{display:block}
+.page-mastery .proofbar b{font-size:clamp(19px,2vw,24px);overflow-wrap:anywhere}
+.page-mastery .proofbar span{font-size:13px}
+.page-mastery .hero .wrap{align-items:start}
