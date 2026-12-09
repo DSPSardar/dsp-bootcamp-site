@@ -9,8 +9,8 @@
      4.62:1 on panel), --gold2 the lighter tint (#E08D66 — 6.94:1). The
      enrol button uses the shared --t-accent surface with white text.
      Revert this commit to get #D4AF37/#F0D27A back. */
-  --teal:#028090; --teal2:#19B3C4; --gold:#D97B52; --gold2:#E08D66;
-  --cream:#F5F1E6; --muted:#A9B4C8; --line:rgba(245,241,230,.12);
+  --teal:var(--t-accent); --teal2:var(--gold2); --gold:#D97B52; --gold2:#E08D66;
+  --cream:#FFFFFF; --muted:rgba(255,255,255,.74); --line:rgba(245,241,230,.12);
   --serif:var(--font-serif),Georgia,serif;
   --display:var(--font-display),system-ui,sans-serif;
   --body:var(--font-body),system-ui,sans-serif;
@@ -55,7 +55,7 @@
 @media(max-width:820px){.page-mastery .navlinks{display:none}}
 .page-mastery /* HERO */
 .hero{padding:88px 0 72px;position:relative}
-.page-mastery .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 78% 20%,rgba(2,128,144,.22),transparent 60%),radial-gradient(600px 400px at 10% 90%,rgba(217,123,82,.10),transparent 60%);pointer-events:none}
+.page-mastery .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 78% 20%,rgba(217,123,82,.22),transparent 60%),radial-gradient(600px 400px at 10% 90%,rgba(217,123,82,.10),transparent 60%);pointer-events:none}
 .page-mastery .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
 @media(max-width:900px){.page-mastery .hero .wrap{grid-template-columns:1fr}}
 .page-mastery .hero h1 em{font-style:normal;color:var(--gold)}
@@ -217,7 +217,7 @@
 .page-mastery .ef-req{color:var(--gold2)}
 .page-mastery .ef input,.page-mastery .ef select{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:rgba(10,23,48,.6);color:var(--cream);font:inherit;font-size:15px;transition:border-color .15s,box-shadow .15s}
 .page-mastery .ef input::placeholder{color:rgba(169,180,200,.55)}
-.page-mastery .ef input:focus,.page-mastery .ef select:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px rgba(25,179,196,.18)}
+.page-mastery .ef input:focus,.page-mastery .ef select:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px rgba(217,123,82,.18)}
 .page-mastery .ef select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A9B4C8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
 .page-mastery .ef-hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
 
@@ -227,7 +227,7 @@
 .page-mastery .ef-chip.on{border-color:var(--gold);color:var(--cream);background:rgba(217,123,82,.14)}
 
 .page-mastery .ef-drop{border:1.5px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;color:var(--cream);cursor:pointer;background:rgba(10,23,48,.4);transition:border-color .15s,background .15s;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14.5px}
-.page-mastery .ef-drop:hover,.page-mastery .ef-drop.over{border-color:var(--teal2);background:rgba(25,179,196,.07)}
+.page-mastery .ef-drop:hover,.page-mastery .ef-drop.over{border-color:var(--teal2);background:rgba(217,123,82,.07)}
 .page-mastery .ef-drop:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .page-mastery .ef-drop-icon{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal2);margin-bottom:6px;font-size:16px}
 .page-mastery .ef-file{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(10,23,48,.5)}
@@ -244,8 +244,8 @@
 .page-mastery .ef-spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;display:inline-block;animation:efspin .7s linear infinite}
 @keyframes efspin{to{transform:rotate(360deg)}}
 
-.page-mastery .ef-done{text-align:center;padding:34px 20px;border:1px solid rgba(25,179,196,.35);border-radius:14px;background:rgba(25,179,196,.06);margin-top:18px}
-.page-mastery .ef-done-icon{width:52px;height:52px;border-radius:50%;background:rgba(25,179,196,.15);border:1px solid var(--teal2);color:var(--teal2);display:grid;place-items:center;font-size:22px;margin:0 auto 14px}
+.page-mastery .ef-done{text-align:center;padding:34px 20px;border:1px solid rgba(217,123,82,.35);border-radius:14px;background:rgba(217,123,82,.06);margin-top:18px}
+.page-mastery .ef-done-icon{width:52px;height:52px;border-radius:50%;background:rgba(217,123,82,.15);border:1px solid var(--teal2);color:var(--teal2);display:grid;place-items:center;font-size:22px;margin:0 auto 14px}
 .page-mastery .ef-done h3{font-size:20px;margin:0 0 8px}
 .page-mastery .ef-done p{color:var(--muted);font-size:15px;max-width:480px;margin:0 auto;line-height:1.7}
 .page-mastery .ef-done b{color:var(--cream)}
@@ -318,19 +318,19 @@
 .page-mastery .star h3 em{font-style:normal}
 .page-mastery .star p{font-size:16.5px;color:var(--cream);opacity:.9;max-width:640px}
 .page-mastery .star-tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;color:var(--ink)}
-.page-mastery .star-brain{grid-column:1/-1;background:linear-gradient(135deg,rgba(217,123,82,.30),rgba(23,32,74,.9) 55%,rgba(25,179,196,.22));border-color:var(--gold2);box-shadow:0 18px 50px rgba(217,123,82,.18)}
+.page-mastery .star-brain{grid-column:1/-1;background:linear-gradient(135deg,rgba(217,123,82,.30),rgba(23,32,74,.9) 55%,rgba(217,123,82,.22));border-color:var(--gold2);box-shadow:0 18px 50px rgba(217,123,82,.18)}
 .page-mastery .star-brain h3{font-size:clamp(28px,4.4vw,48px)}
-.page-mastery .star-brain h3 em{color:#FFC27A}
-.page-mastery .star-brain .star-tag{background:#FFC27A}
-.page-mastery .star-sup{background:linear-gradient(160deg,rgba(25,179,196,.26),rgba(14,42,71,.9));border-color:var(--teal2)}
-.page-mastery .star-sup h3 em{color:#5FE0EE}
-.page-mastery .star-sup .star-tag{background:#5FE0EE}
-.page-mastery .star-wa{background:linear-gradient(160deg,rgba(37,211,102,.24),rgba(14,42,71,.9));border-color:#34D27B}
-.page-mastery .star-wa h3 em{color:#6BE8A0}
-.page-mastery .star-wa .star-tag{background:#6BE8A0}
+.page-mastery .star-brain h3 em{color:var(--gold2)}
+.page-mastery .star-brain .star-tag{background:var(--gold2)}
+.page-mastery .star-sup{background:linear-gradient(160deg,rgba(217,123,82,.26),rgba(14,42,71,.9));border-color:var(--teal2)}
+.page-mastery .star-sup h3 em{color:var(--gold2)}
+.page-mastery .star-sup .star-tag{background:var(--gold2)}
+.page-mastery .star-wa{background:linear-gradient(160deg,rgba(217,123,82,.24),rgba(14,42,71,.9));border-color:var(--gold2)}
+.page-mastery .star-wa h3 em{color:var(--gold2)}
+.page-mastery .star-wa .star-tag{background:var(--gold2)}
 .page-mastery .teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 .page-mastery .team{background:rgba(10,23,48,.55);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
-.page-mastery .team b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#FFC27A;margin-bottom:10px}
+.page-mastery .team b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
 .page-mastery .team ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .page-mastery .team li{font-size:14px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(245,241,230,.1);border:1px solid rgba(245,241,230,.18);color:var(--cream)}
 @media(max-width:800px){.page-mastery .stars,.page-mastery .teams{grid-template-columns:minmax(0,1fr)}.page-mastery .star{padding:22px}}
@@ -338,15 +338,15 @@
 
 /* HERO v2 (9 Dec 2026) — AI Brain + 12 AI Employees is the page's one promise */
 .page-mastery .hero h1{font-size:clamp(38px,5.4vw,68px)}
-.page-mastery .hero h1 em{color:#FFC27A}
+.page-mastery .hero h1 em{color:var(--gold2)}
 .page-mastery .hero-ur{direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',var(--body);font-size:clamp(19px,2.2vw,24px);line-height:2;color:var(--gold2);margin-top:14px}
 .page-mastery .hero .lead{margin:16px 0 24px}
 .page-mastery .pillars{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
 .page-mastery .pillars li{border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;background:rgba(19,43,82,.55);min-width:0}
-.page-mastery .pillars b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;color:#FFC27A}
-.page-mastery .pillars li:nth-child(2) b{color:#5FE0EE}
+.page-mastery .pillars b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--gold2)}
+.page-mastery .pillars li:nth-child(2) b{color:var(--gold2)}
 .page-mastery .pillars li:nth-child(3) b{color:var(--cream)}
-.page-mastery .pillars li:nth-child(4) b{color:#6BE8A0}
+.page-mastery .pillars li:nth-child(4) b{color:var(--gold2)}
 .page-mastery .pillars span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--cream);line-height:1.3}
 @media(max-width:520px){.page-mastery .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .page-mastery .hero-video{min-width:0}
@@ -357,3 +357,11 @@
 .page-mastery .proofbar b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.2vw,26px);color:var(--cream);line-height:1.1}
 .page-mastery .proofbar span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.4}
 @media(max-width:900px){.page-mastery .proofbar{grid-template-columns:repeat(2,minmax(0,1fr))}.page-mastery .proofbar li{border-right:0;border-bottom:1px solid var(--line)}.page-mastery .proofbar li:last-child{border-bottom:0;grid-column:1/-1}}
+
+/* TWO COLOURS ONLY (owner, 9 Dec 2026): white, and the Enrol button's terracotta.
+   Fills use the button colour itself (--t-accent); accent TEXT on this dark shell
+   uses its lighter tint (--gold2) so it stays readable. No yellow, teal or green. */
+.page-mastery .star-brain .star-tag,.page-mastery .star-sup .star-tag,.page-mastery .star-wa .star-tag{background:var(--t-accent);color:#fff}
+.page-mastery .star-sup,.page-mastery .star-wa{border-color:var(--gold2)}
+.page-mastery .pillars b,.page-mastery .pillars li:nth-child(n) b{color:var(--gold2)}
+.page-mastery .pillars li{border-color:rgba(217,123,82,.45)}
