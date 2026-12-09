@@ -66,14 +66,14 @@ export const bootcamp = {
 
 /** DSP AI Agent Mastery — the self-paced program (approved Aug 2026).
     Distinct from the retired live 30-day program: this is recorded,
-    lifetime-access, $100 one-time, with one month of supervised support. */
+    lifetime-access, PKR 30,000 one-time, with one month of supervised support. */
 export const mastery = {
   name: 'DSP AI Agent Mastery — Zero to Master',
   shortName: 'AI Agent Mastery',
-  priceUsd: 100,
-  priceDisplay: '$100',
-  /** Anchor price shown struck-through after launch */
-  laterPriceDisplay: '$197',
+  /** One price everywhere, in rupees (Sardar, 9 Dec 2026: the dollar price
+   *  was confusing buyers). Do not reintroduce a USD figure for the course. */
+  pricePkr: 30_000,
+  priceDisplay: 'PKR 30,000',
   access: 'Lifetime',
   /** How support is described everywhere (Sardar, 13 Oct 2026: one month, not a year). */
   supportText: 'one month of supervised support',
@@ -98,7 +98,7 @@ export const mastery = {
   url: '/mastery',
   /** Local payment rails for Pakistan-based students (card checkout pending). */
   pkr: {
-    price: 'PKR 28,000',
+    price: 'PKR 30,000',
     bank: {
       title: 'Digital Services Program PVT Ltd',
       name: 'Meezan Bank',

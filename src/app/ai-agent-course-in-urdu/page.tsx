@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 }
 
 const ANSWER =
-  `Yes. ${mastery.name} is an online AI agents course in Urdu and English for learners worldwide: ${mastery.modules} recorded modules where the explanations are in Urdu, the tools and code stay in English, and you build one real AI Employee from an empty folder to a live URL without a coding background. ${mastery.priceDisplay} one-time (${mastery.pkr.price}), lifetime access, ${mastery.supportText}.`
+  `Yes. ${mastery.name} is an online AI agents course in Urdu and English for learners worldwide: ${mastery.modules} recorded modules where the explanations are in Urdu, the tools and code stay in English, and you build one real AI Employee from an empty folder to a live URL without a coding background. ${mastery.priceDisplay} one-time, lifetime access, ${mastery.supportText}.`
 
 const CERTIFICATE_ANSWER =
   `Yes — ${mastery.name} is taught in Urdu and English and guides students toward Anthropic Academy certificates issued by Anthropic, not by DSP, plus the DSP Master Certificate whose public verification page shows the live AI agent the student built and deployed.`
@@ -87,7 +87,7 @@ const URDU = [
   `جی ہاں، AI ایجنٹ کا کورس اردو میں موجود ہے۔ ${mastery.name} میں ${mastery.modules} ماڈیول ہیں جن کی وضاحت اردو میں ہوتی ہے اور ٹولز، کوڈ اور پرامپٹ انگریزی میں رہتے ہیں کیونکہ ٹولز انگریزی ہی سمجھتے ہیں۔ آپ کو کوڈنگ آنے کی ضرورت نہیں: آپ سادہ انگریزی میں بتاتے ہیں کہ ایجنٹ کیا کرے، Claude Code کوڈ لکھتا ہے، اور آپ منصوبہ بنانا، ٹیسٹ کرنا اور غلطی ٹھیک کرنا سیکھتے ہیں۔ اسے DSP میں Vibe Coding کہتے ہیں۔`,
   `کورس ریکارڈڈ اور اپنی رفتار سے ہے، اس لیے سعودی عرب، امارات، برطانیہ، امریکہ، کینیڈا یا آسٹریلیا میں رہنے والے پاکستانی بھی اسی طرح سیکھتے ہیں جیسے لاہور یا اسلام آباد میں۔ ہر ہفتے کے آخر میں لائیو ڈیبگنگ سیشن ہوتا ہے جس میں آپ اپنا پروجیکٹ لاتے ہیں اور غلطیاں کال پر ٹھیک ہوتی ہیں، اور ${mastery.supportDurationUrdu} DSP گروپ میں سپورٹ ملتی ہے۔`,
   `یہ آن لائن AI ایجنٹس کورس اردو سمجھنے والے سیکھنے والوں کے لیے ہے، چاہے آپ کسی بھی ملک میں رہتے ہوں۔ ریکارڈڈ اسباق اپنے مقامی وقت کے مطابق دیکھیں۔ پاکستان سے باہر سے داخلہ لینے سے پہلے DSP سے اپنے ملک کے لیے ادائیگی کا طریقہ اور لائیو سپورٹ کا موجودہ وقت معلوم کریں۔`,
-  `فیس ${mastery.priceDisplay} یعنی ${mastery.pkr.price} یک مشت ہے، تاحیات رسائی کے ساتھ۔ آخر میں آپ کے پاس ایک حقیقی AI Employee لائیو ویب سائٹ پر چل رہا ہوتا ہے، DSP ماسٹر سرٹیفکیٹ جس کے ویریفکیشن پیج پر آپ کا ایجنٹ نظر آتا ہے، اور Anthropic (Claude Academy) کے تین بیجز آپ کے اپنے نام سے۔ استاد ${founder.name} ہیں، جو 2002 سے ٹیکنالوجی پڑھا رہے ہیں اور گوگل اور Anthropic سے تصدیق شدہ AI ٹرینر ہیں۔`,
+  `فیس ${mastery.pkr.price} یک مشت ہے، تاحیات رسائی کے ساتھ۔ آخر میں آپ کے پاس ایک حقیقی AI Employee لائیو ویب سائٹ پر چل رہا ہوتا ہے، DSP ماسٹر سرٹیفکیٹ جس کے ویریفکیشن پیج پر آپ کا ایجنٹ نظر آتا ہے، اور Anthropic (Claude Academy) کے تین بیجز آپ کے اپنے نام سے۔ استاد ${founder.name} ہیں، جو 2002 سے ٹیکنالوجی پڑھا رہے ہیں اور گوگل اور Anthropic سے تصدیق شدہ AI ٹرینر ہیں۔`,
 ]
 
 export default function AiAgentCourseInUrduPage() {
@@ -207,7 +207,7 @@ export default function AiAgentCourseInUrduPage() {
               <td><strong>{mastery.name}</strong></td>
               <td>Urdu explanation, English tools</td>
               <td>Self-paced, {mastery.modules} modules, no coding; weekend live debugging</td>
-              <td>{mastery.priceDisplay} / {mastery.pkr.price} one-time, lifetime</td>
+              <td>{mastery.priceDisplay} one-time, lifetime</td>
               <td>You want a deployed agent without learning Python</td>
             </tr>
             {OTHERS.map((o) => (
@@ -225,7 +225,7 @@ export default function AiAgentCourseInUrduPage() {
 
       <h2>Fees, support and joining from outside Pakistan</h2>
       <p>
-        Tuition is {mastery.priceDisplay} one-time, with lifetime course access and {mastery.supportText}. The Pakistan payment price is {mastery.pkr.price}. Review the <Link href={mastery.url}>current course offer and running-cost explanation</Link>: subscriptions, API usage and hosting can be separate from tuition.
+        Tuition is {mastery.priceDisplay} one-time, with lifetime course access and {mastery.supportText}. Review the <Link href={mastery.url}>current course offer and running-cost explanation</Link>: subscriptions, API usage and hosting can be separate from tuition.
       </p>
       <p>
         If you live outside Pakistan, <a href={waLink('I want to join the online AI agents course in Urdu from outside Pakistan. Please confirm the payment option and current weekend support schedule for my country.')}>ask DSP about international enrollment</a> before sending payment. Tell the team your country and time zone so you can confirm a workable payment route and the current live-support schedule.

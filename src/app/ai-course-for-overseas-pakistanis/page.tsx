@@ -48,7 +48,7 @@ const OPTIONS = [
     by: 'Digital Services Program, Islamabad',
     format: 'Self-paced recorded lectures; weekend live debugging sessions in the Pakistan evening',
     language: 'Urdu and English',
-    price: '$100 one-time (PKR 28,000), lifetime access',
+    price: `${mastery.priceDisplay} one-time, lifetime access`,
     paying: 'Pakistani bank transfer or JazzCash today; card checkout is not live yet — overseas students email or message on WhatsApp for the current route',
     dsp: true,
   },

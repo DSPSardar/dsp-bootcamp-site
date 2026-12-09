@@ -163,7 +163,7 @@ export default function MasteryCurriculumPage() {
         <li><strong>The DSP Master certificate</strong> after the capstone, with a verification page that shows your live agent.</li>
         <li><strong>{mastery.access} access</strong> — redo a module when a tool changes; re-recordings are included.</li>
       </ul>
-      <p className="note">Pricing ({mastery.priceDisplay} one-time / {mastery.pkr.price}), payment options and the enrolment steps are on the <Link href={mastery.url}>{mastery.shortName} page</Link>.</p>
+      <p className="note">Pricing ({mastery.priceDisplay} one-time), payment options and the enrolment steps are on the <Link href={mastery.url}>{mastery.shortName} page</Link>.</p>
     </Guide>
   )
 }

@@ -23,7 +23,7 @@ export default function EnrolForm() {
   const [country, setCountry] = useState('Pakistan')
   const [otherCountry, setOtherCountry] = useState('')
   const [method, setMethod] = useState<(typeof METHODS)[number]>('Bank transfer')
-  const [amount, setAmount] = useState('PKR 28,000')
+  const [amount, setAmount] = useState('PKR 30,000')
 
   const [proof, setProof] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -128,7 +128,7 @@ export default function EnrolForm() {
 
       <div className="ef-field" style={{ maxWidth: 280 }}>
         <label htmlFor="amount">Amount sent</label>
-        <input id="amount" value={amount} onChange={e => setAmount(e.target.value)} placeholder="PKR 28,000" />
+        <input id="amount" value={amount} onChange={e => setAmount(e.target.value)} placeholder="PKR 30,000" />
       </div>
 
       <div className="ef-field">
