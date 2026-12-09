@@ -130,7 +130,7 @@ export default function MasteryPage() {
     .sort((a, b) => Number(Boolean(b.src)) - Number(Boolean(a.src)))
   // Proof strip under the hero: DSP's own published figures (config `distribution`),
   // never typed here by hand.
-  const proof = distribution.filter((d) => ['customers', 'revenue', 'attention'].includes(d.id))
+  const proof = distribution.filter((d) => ['attention', 'revenue'].includes(d.id))
   return (
     <>
     {/* Main site nav (AI Employees · Pricing · Blog …) so visitors can leave /mastery */}
@@ -185,11 +185,26 @@ export default function MasteryPage() {
 </div>
 <div className="wrap">
   <ul className="proofbar">
+    <li><b>Since 2002</b><span>24 years teaching in London, the UAE and Pakistan</span></li>
+    <li><b>Thousands</b><span>of students taught, in person and online</span></li>
     {proof.map((p) => (<li key={p.id}><b>{p.display}</b><span>{p.metric}</span></li>))}
-    <li><b>24 years</b><span>teaching IT in London, the UAE and Pakistan</span></li>
     <li><b>Module 1</b><span>money-back guarantee</span></li>
   </ul>
 </div></header>
+
+{/* SAME SYSTEM — the one claim no other course can make */}
+<section id="same-system" className="samesys"><div className="wrap">
+  <div className="samesys-box">
+    <div className="eyebrow">Not a classroom exercise</div>
+    <h2>You get the system we run DSP on.</h2>
+    <p className="answer">The AI Brain and the 12 AI Employees in this course are the same setup Sardar Ghaffar uses every day to run Digital Services Program. You install the same folder, the same employees and the same way of working, and DSP students are already using it in their own work.</p>
+    <ul className="samesys-points">
+      <li><b>Proven</b><span>It runs a real company every day, not a demo.</span></li>
+      <li><b>Current</b><span>Built in December 2026 on Claude&apos;s newest features.</span></li>
+      <li><b>Kept up to date</b><span>Every update is yours, with lifetime access.</span></li>
+    </ul>
+  </div>
+</div></section>
 
 {/* 2. AI BRAIN + 12 AI EMPLOYEES — what they are, then the three headline inclusions */}
 <section id="employees"><div className="wrap">
@@ -427,7 +442,7 @@ export default function MasteryPage() {
   <div className="eyebrow">Students</div>
   <h2>What have students actually built with this course?</h2>
   <p className="answer">Real builds by real students. Mohsin, a finance professional in the UK with no software background, built his first website and an AI agent in the program and deployed it live. A student in Pakistan earned PKR 60,000 from AI work before he had finished.</p>
-  <p className="lead" style={{marginBottom:'36px'}}>From the live cohorts this program was recorded in. More builds are added as students give permission to name them.</p>
+  <p className="lead" style={{marginBottom:'36px'}}>{entity.studentsEnrolled} paying students have enrolled through DSP Agent Hub so far. These stories are from the live cohorts this program was recorded in, and more are added as students give permission to name them.</p>
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))',gap:'28px'}}>
     {stories.map((v) => (
       <div className="card" key={v.built} style={{padding:'18px'}}>

@@ -365,3 +365,13 @@
 .page-mastery .star-sup,.page-mastery .star-wa{border-color:var(--gold2)}
 .page-mastery .pillars b,.page-mastery .pillars li:nth-child(n) b{color:var(--gold2)}
 .page-mastery .pillars li{border-color:rgba(217,123,82,.45)}
+
+/* SAME SYSTEM band (9 Dec 2026) */
+.page-mastery .samesys{padding:0 0 24px}
+.page-mastery .samesys-box{border:1.5px solid var(--gold2);border-radius:24px;padding:40px;background:linear-gradient(135deg,rgba(217,123,82,.22),rgba(23,32,74,.9) 60%)}
+.page-mastery .samesys-box h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1.08}
+.page-mastery .samesys-points{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.page-mastery .samesys-points li{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(10,23,48,.5);min-width:0}
+.page-mastery .samesys-points b{display:block;font-family:var(--display);font-size:18px;color:var(--gold2);margin-bottom:4px}
+.page-mastery .samesys-points span{font-size:14.5px;color:var(--cream)}
+@media(max-width:800px){.page-mastery .samesys-points{grid-template-columns:minmax(0,1fr)}.page-mastery .samesys-box{padding:24px}}
