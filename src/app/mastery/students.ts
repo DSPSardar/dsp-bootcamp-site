@@ -23,12 +23,16 @@ export type StudentBuild = {
 }
 
 export const STUDENT_BUILDS: readonly StudentBuild[] = [
-  { name: 'Mohsin', where: 'United Kingdom',
-    built: 'First website + AI agent, deployed live',
-    line: 'A finance professional with no software background. He built his first website and AI agent in the program and deployed it live.' },
-  { name: 'DSP student', where: 'Pakistan',
-    built: 'PKR 60,000 of paid AI work',
-    line: 'Earned PKR 60,000 from AI work before he had even finished the training.' },
+  // Added 9 Dec 2026 (owner instruction): recorded by the student and sent to
+  // Sardar on WhatsApp. He gives no name or city on camera, so none is shown.
+  { guid: 'a8ec0ab2-8217-45aa-a9b6-aa6814fe98d3', name: 'DSP student', where: 'Built it for his own company',
+    built: 'Website and dashboard for his company',
+    line: 'Developers in Pakistan and India quoted him a lot of money. He followed Sardar’s website lessons instead, and now builds his company’s website and dashboard himself with AI. He says Sardar kept helping him for two months on a one-week course.', portrait: true },
+  // Added 9 Dec 2026 (owner instruction). She gives her name on camera; it is
+  // held back until the owner confirms its spelling.
+  { guid: 'd888c480-e5d3-4164-b8f9-532ad2169f4d', name: 'DSP student', where: '12 years in EdTech',
+    built: 'Upgraded her skills in agentic AI',
+    line: 'After twelve years working in EdTech she took the DSP course to upgrade her skills in agentic AI. She says the course, the content, the teacher and the support are amazing, and recommends it.' },
   { guid: 'e50847ea-7fa4-4e26-ae72-1273fec6ae33', name: 'DSP student', where: 'Agentic Master Class',
     built: 'Agents, automation and prompt engineering, applied at work',
     line: 'Came for practical skills — AI agents, automation and prompt engineering — and says the training changed how she works.', portrait: true },

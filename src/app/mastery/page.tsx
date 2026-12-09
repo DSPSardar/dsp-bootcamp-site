@@ -441,7 +441,7 @@ export default function MasteryPage() {
 <section id="students"><div className="wrap">
   <div className="eyebrow">Students</div>
   <h2>What have students actually built with this course?</h2>
-  <p className="answer">Real builds by real students. Mohsin, a finance professional in the UK with no software background, built his first website and an AI agent in the program and deployed it live. A student in Pakistan earned PKR 60,000 from AI work before he had finished.</p>
+  <p className="answer">Real builds by real students, in their own words. One needed a website for his company and had been quoted a lot of money by developers in Pakistan and India; he followed the lessons and now builds the website and dashboard himself. A professional with twelve years in EdTech took the course to upgrade her skills in agentic AI and recommends it. Another student came for practical skills in AI agents, automation and prompt engineering, and says the training changed how she works.</p>
   <p className="lead" style={{marginBottom:'36px'}}>{entity.studentsEnrolled} paying students have enrolled through DSP Agent Hub so far. These stories are from the live cohorts this program was recorded in, and more are added as students give permission to name them.</p>
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))',gap:'28px'}}>
     {stories.map((v) => (
