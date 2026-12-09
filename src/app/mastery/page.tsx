@@ -531,8 +531,31 @@ export default function MasteryPage() {
   <div className="eyebrow">What&apos;s included</div>
   <h2>What&apos;s included for {mastery.priceDisplay}?</h2>
   <p className="lead" style={{marginBottom:'28px'}}>Everything you need, nothing you&apos;ll never open.</p>
+  <div className="stars">
+    <div className="star star-brain">
+      <span className="star-tag">Included &middot; no extra fee</span>
+      <h3>Your own <em>AI Brain</em> + <em>12 AI Employees</em></h3>
+      <p>One download, one install video. Twelve ready-made AI employees that work from your own business details, ready the day you install them.</p>
+      <div className="teams">
+        <div className="team"><b>Get clients</b><ul><li>Outreach Expert</li><li>Competitor Analyst</li><li>Proposal Writer</li><li>Follow-up Manager</li></ul></div>
+        <div className="team"><b>Marketing</b><ul><li>Content Creator</li><li>Social Growth Strategist</li><li>YouTube Growth Strategist</li><li>Ads Reviewer</li></ul></div>
+        <div className="team"><b>Run the business</b><ul><li>Personal Assistant</li><li>Customer Support</li><li>Website Builder</li><li>Presentation Designer</li></ul></div>
+      </div>
+    </div>
+    <div className="star star-sup">
+      <span className="star-tag">30 days</span>
+      <h3>A supervisor with you <em>on every step</em></h3>
+      <p>You are never left alone with the videos. For your first 30 days a DSP supervisor teaches you step by step, checks your progress and keeps you moving until your agent is live.</p>
+    </div>
+    <div className="star star-wa">
+      <span className="star-tag">On WhatsApp</span>
+      <h3>Stuck? <em>Sardar debugs your project</em> with you</h3>
+      <p>Send your error on WhatsApp. Sardar Ghaffar helps you debug your own project, so no error stops you from finishing.</p>
+    </div>
+  </div>
   <div className="stack" id="pricing">
     <ul>
+      <li className="hi"><span>AI Brain + 12 AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
       <li><span>30+ hours of lectures, cut and chaptered, across 16 modules</span><span>~30 hrs</span></li>
       <li><span>AI Employee build thread — 8 parts, empty folder to two live cafés</span><span>1 project</span></li>
       <li><span>Original capstone, reviewed by the DSP team</span><span>1 project</span></li>
@@ -540,7 +563,8 @@ export default function MasteryPage() {
       <li><span>AI Employee build-prompts PDF, copy-paste ready</span><span>PDF</span></li>
       <li className="hi"><span>Client Acquisition Kit — discovery sheet, proposal, pricing calculator, contract, outreach pack</span><span>bonus</span></li>
       <li className="hi"><span>One Agent Many Clients blueprint — the multi-tenant model DSP sells</span><span>bonus</span></li>
-      <li className="hi"><span>One month of supervised support — a personal supervisor plus the DSP group</span><span>30 days</span></li>
+      <li className="hi"><span>One month of supervised support — a personal supervisor on every step, plus the DSP group</span><span>30 days</span></li>
+      <li className="hi"><span>WhatsApp debugging — send your error, Sardar helps you fix your project</span><span>WhatsApp</span></li>
       <li className="hi"><span>Live weekend session — bring your build, we debug it on the call, recorded</span><span>every weekend</span></li>
       <li><span>DSP Master certificate with a verifiable URL + 4 milestone badges</span><span>on completion</span></li>
       <li><span>Claude Academy badges: Claude 101, Claude Code 101, Claude Cowork</span><span>issued by Anthropic, USA</span></li>
@@ -548,7 +572,7 @@ export default function MasteryPage() {
     </ul>
     <aside className="pricebox">
       <div className="big">{mastery.priceDisplay}<small>one-time</small></div>
-      <p>Founding price. Lifetime access. One month of supervised support included. No subscription, no upsell required to finish.</p>
+      <p>Founding price. Lifetime access. AI Brain + 12 AI Employees, a 30-day supervisor and WhatsApp debugging included. No subscription, no upsell required to finish.</p>
       <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.offer)} event="whatsapp_click" params={{ location: 'offer' }}>Enrol now — {mastery.priceDisplay}</TrackedLink>
       <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'offer' }} style={{marginTop:'10px'}}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink>
       <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 16-minute video first</a></p>
