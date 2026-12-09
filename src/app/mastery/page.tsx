@@ -163,6 +163,28 @@ export default function MasteryPage() {
     load="click"
     style={{borderRadius:'20px',border:'1px solid var(--line)'}}
   />
+  <div className="stars stars-top">
+    <div className="star star-brain">
+      <span className="star-tag">Included &middot; no extra fee</span>
+      <h3>Your own <em>AI Brain</em> + <em>12 AI Employees</em></h3>
+      <p>One download, one install video. Twelve ready-made AI employees that work from your own business details, ready the day you install them.</p>
+      <div className="teams">
+        <div className="team"><b>Get clients</b><ul><li>Outreach Expert</li><li>Competitor Analyst</li><li>Proposal Writer</li><li>Follow-up Manager</li></ul></div>
+        <div className="team"><b>Marketing</b><ul><li>Content Creator</li><li>Social Growth Strategist</li><li>YouTube Growth Strategist</li><li>Ads Reviewer</li></ul></div>
+        <div className="team"><b>Run the business</b><ul><li>Personal Assistant</li><li>Customer Support</li><li>Website Builder</li><li>Presentation Designer</li></ul></div>
+      </div>
+    </div>
+    <div className="star star-sup">
+      <span className="star-tag">30 days</span>
+      <h3>A supervisor with you <em>on every step</em></h3>
+      <p>You are never left alone with the videos. For your first 30 days a DSP supervisor teaches you step by step, checks your progress and keeps you moving until your agent is live.</p>
+    </div>
+    <div className="star star-wa">
+      <span className="star-tag">On WhatsApp</span>
+      <h3>Stuck? <em>Sardar debugs your project</em> with you</h3>
+      <p>Send your error on WhatsApp. Sardar Ghaffar helps you debug your own project, so no error stops you from finishing.</p>
+    </div>
+  </div>
 </div></section>
 )}
 
@@ -532,28 +554,6 @@ export default function MasteryPage() {
   <div className="eyebrow">What&apos;s included</div>
   <h2>What&apos;s included for {mastery.priceDisplay}?</h2>
   <p className="lead" style={{marginBottom:'28px'}}>Everything you need, nothing you&apos;ll never open.</p>
-  <div className="stars">
-    <div className="star star-brain">
-      <span className="star-tag">Included &middot; no extra fee</span>
-      <h3>Your own <em>AI Brain</em> + <em>12 AI Employees</em></h3>
-      <p>One download, one install video. Twelve ready-made AI employees that work from your own business details, ready the day you install them.</p>
-      <div className="teams">
-        <div className="team"><b>Get clients</b><ul><li>Outreach Expert</li><li>Competitor Analyst</li><li>Proposal Writer</li><li>Follow-up Manager</li></ul></div>
-        <div className="team"><b>Marketing</b><ul><li>Content Creator</li><li>Social Growth Strategist</li><li>YouTube Growth Strategist</li><li>Ads Reviewer</li></ul></div>
-        <div className="team"><b>Run the business</b><ul><li>Personal Assistant</li><li>Customer Support</li><li>Website Builder</li><li>Presentation Designer</li></ul></div>
-      </div>
-    </div>
-    <div className="star star-sup">
-      <span className="star-tag">30 days</span>
-      <h3>A supervisor with you <em>on every step</em></h3>
-      <p>You are never left alone with the videos. For your first 30 days a DSP supervisor teaches you step by step, checks your progress and keeps you moving until your agent is live.</p>
-    </div>
-    <div className="star star-wa">
-      <span className="star-tag">On WhatsApp</span>
-      <h3>Stuck? <em>Sardar debugs your project</em> with you</h3>
-      <p>Send your error on WhatsApp. Sardar Ghaffar helps you debug your own project, so no error stops you from finishing.</p>
-    </div>
-  </div>
   <div className="stack" id="pricing">
     <ul>
       <li className="hi"><span>AI Brain + 12 AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
