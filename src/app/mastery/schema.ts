@@ -114,7 +114,7 @@ const course: JsonLd = {
     'Vercel Deployment and Environment Security',
     'Client Acquisition and Commercial AI Solutions',
   ],
-  // Mirrors the FAQ ("Windows or Mac?", "Is $100 really all I pay?").
+  // Mirrors the FAQ ("Windows or Mac?", "Is PKR 30,000 really all I pay?").
   coursePrerequisites: 'No prior coding required. A Windows or Mac computer and a free Claude account.',
   // Total recorded-lecture time — mastery.lectureHours is '30+'.
   timeRequired: 'PT30H',
@@ -186,8 +186,8 @@ const course: JsonLd = {
   offers: {
     '@type': 'Offer',
     '@id': OFFER_ID,
-    price: mastery.priceUsd.toFixed(2),
-    priceCurrency: 'USD',
+    price: mastery.pricePkr.toFixed(2),
+    priceCurrency: 'PKR',
     category: 'Paid',
     availability: 'https://schema.org/InStock',
     url: CANONICAL,

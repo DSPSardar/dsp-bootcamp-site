@@ -4,7 +4,7 @@ import { modules, titleOf, lessonSlug, type Module, type Lesson } from '@/lib/ma
 export type Chunk = { id: string; kind: string; module: string | null; title: string; path: string | null; text: string }
 const DOCS = (index as { docs: Chunk[] }).docs
 
-/** Free inside the PKR 28,000 fee, but not infinite — a student who needs more than this
+/** Free inside the course fee, but not infinite — a student who needs more than this
  *  in one day needs a human, and that is what the Saturday debugging session is for. */
 export const DAILY_CAP = 40
 

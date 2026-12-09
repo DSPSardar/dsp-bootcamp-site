@@ -70,7 +70,7 @@ const ROWS = [
     claudeCode: 'Yes — from Module 4 (Vibe Coding) onward; it is the main build tool for all 16 modules',
     format: 'Self-paced recorded lectures + weekend live debugging sessions',
     language: 'Urdu and English',
-    price: '$100 one-time (PKR 28,000), lifetime access',
+    price: `${mastery.priceDisplay} one-time, lifetime access`,
     coding: 'None required',
     dsp: true,
   },

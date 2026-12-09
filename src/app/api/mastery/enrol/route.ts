@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase/server'
 import { postAsosEvent } from '@/lib/mastery/asos'
+import { mastery } from '@/config/site'
 
 /** Enrolment API. Called by the admin approval screen, ASOS (on CLOSED_WON), or manually.
  *  POST { email, full_name?, phone?, source, fee?, currency? } with header x-mastery-secret.
@@ -53,7 +54,7 @@ export async function POST(req: Request) {
     if (!res.ok) console.warn('[enrol] set-password email failed', res.status, await res.text())
   } catch (err) { console.warn('[enrol] set-password email threw', err) }
 
-  if (source !== 'asos') void postAsosEvent('enrolled', email, { full_name: full_name ?? null, phone: phone ?? null, source, fee: fee ?? (source === 'pkr' ? 28000 : null), currency: currency ?? 'PKR' })
+  if (source !== 'asos') void postAsosEvent('enrolled', email, { full_name: full_name ?? null, phone: phone ?? null, source, fee: fee ?? (source === 'pkr' ? mastery.pricePkr : null), currency: currency ?? 'PKR' })
 
   return NextResponse.json({ ok: true, user_id: userId, support_until: until.toISOString(), email_sent: emailSent, temp_password: tempPassword, login_url: `${site}/app/login` })
 }

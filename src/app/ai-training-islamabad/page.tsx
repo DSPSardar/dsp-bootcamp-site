@@ -143,7 +143,7 @@ const ROWS: Row[] = [
   {
     name: 'DSP AI Agent Mastery',
     where: `Digital Services Program, F-10 Markaz (online course)`,
-    fee: `${mastery.priceDisplay} one-time (${mastery.pkr.price}), lifetime access`,
+    fee: `${mastery.priceDisplay} one-time, lifetime access`,
     length: `Self-paced — about an hour a day for 30 days, or eight weeks part-time`,
     format: `Recorded lectures (${mastery.modules} modules) + ${mastery.supportText} and a weekend live debugging call`,
     language: 'Urdu and English',
@@ -274,7 +274,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How much does AI training cost in Islamabad?',
-    a: 'From free (NAVTTC, PIAIC) to PKR 75,000 (NUST × atomcamp). Published fees in between: AI Season PKR 3,000–4,500, DSP AI Agent Mastery PKR 28,000 ($100) one-time with lifetime access, Adan Institute PKR 40,000, PIM PKR 51,000. NUST SEECS, COMSATS, Corvit, PNY and Islamabad.ai do not publish fees online — ask them directly.',
+    a: 'From free (NAVTTC, PIAIC) to PKR 75,000 (NUST × atomcamp). Published fees in between: AI Season PKR 3,000–4,500, DSP AI Agent Mastery PKR 30,000 one-time with lifetime access, Adan Institute PKR 40,000, PIM PKR 51,000. NUST SEECS, COMSATS, Corvit, PNY and Islamabad.ai do not publish fees online — ask them directly.',
   },
   {
     q: 'Which institute in Islamabad teaches AI in Urdu?',

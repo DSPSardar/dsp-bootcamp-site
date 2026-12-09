@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabaseServer, supabaseAdmin } from '@/lib/supabase/server'
 import { postAsosEvent } from '@/lib/mastery/asos'
+import { mastery } from '@/config/site'
 
 /** Admin approves/rejects a PKR enrolment request. Returns credentials on approval so the admin can
  *  send them by WhatsApp — never dependent on email delivery. */
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   if (action === 'resync') {
     if (r.status !== 'approved') return NextResponse.json({ error: 'only approved requests can be re-synced' }, { status: 400 })
     const delivered = await postAsosEvent('enrolled', r.email, {
-      full_name: r.full_name, phone: r.phone, source: 'pkr', fee: 28000, currency: 'PKR',
+      full_name: r.full_name, phone: r.phone, source: 'pkr', fee: mastery.pricePkr, currency: 'PKR',
       // The real enrolment date, so ASOS backdates the win instead of dating it today —
       // keeps time-in-stage honest and keeps the welcome automations from re-firing.
       enrolled_at: r.reviewed_at ?? r.created_at ?? null,
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.digitalservicesprogram.com'
   const res = await fetch(`${site}/api/mastery/enrol`, {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-mastery-secret': process.env.MASTERY_ENROL_SECRET! },
-    body: JSON.stringify({ email: r.email, full_name: r.full_name, phone: r.phone, source: 'pkr', fee: 28000, currency: 'PKR' }),
+    body: JSON.stringify({ email: r.email, full_name: r.full_name, phone: r.phone, source: 'pkr', fee: mastery.pricePkr, currency: 'PKR' }),
   })
   const out = await res.json().catch(() => ({}))
   if (!res.ok) {

@@ -24,8 +24,8 @@ import './mastery.css'
 // path (/mastery/enrol) stays reachable as the "Pay directly" secondary next
 // to every primary; it keeps firing begin_enrol.
 const WA_MSG = {
-  nav: 'Hi DSP, I want to enrol in AI Agent Mastery. ($100)',
-  hero: 'Hi DSP, I want to join AI Agent Mastery. ($100)',
+  nav: 'Hi DSP, I want to enrol in AI Agent Mastery.',
+  hero: 'Hi DSP, I want to join AI Agent Mastery.',
   build: 'Hi DSP, I want to build my own AI Employee — tell me about Mastery.',
   certs: 'Hi DSP, I want to enrol in AI Agent Mastery and earn the certificates.',
   offer: "Hi DSP, I'm ready to enrol in AI Agent Mastery.",
@@ -142,7 +142,7 @@ export default function MasteryPage() {
   </div>
   <div className="nav-cta">
     <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'nav' }}>Pay directly</TrackedLink>
-    <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.nav)} event="whatsapp_click" params={{ location: 'nav' }}>Enrol — $100</TrackedLink>
+    <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.nav)} event="whatsapp_click" params={{ location: 'nav' }}>Enrol now</TrackedLink>
   </div>
 </div></nav>
 
@@ -225,7 +225,7 @@ export default function MasteryPage() {
     />
   </div>
   <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.certs)} event="whatsapp_click" params={{ location: 'certificates' }}>Enrol now — $100</TrackedLink>
+    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.certs)} event="whatsapp_click" params={{ location: 'certificates' }}>Enrol now</TrackedLink>
     <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'certificates' }}>Pay directly</TrackedLink>
   </div>
 </div></section>
@@ -311,7 +311,7 @@ export default function MasteryPage() {
     </div>
   </div>
   <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.build)} event="whatsapp_click" params={{ location: 'build' }}>Start building yours <span className="price-tag">$100 · one-time</span></TrackedLink>
+    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.build)} event="whatsapp_click" params={{ location: 'build' }}>Start building yours</TrackedLink>
     <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'build' }}>Pay directly</TrackedLink>
   </div>
 </div></section>
@@ -350,10 +350,10 @@ export default function MasteryPage() {
   <div>
     <div className="eyebrow">Self-paced · Lifetime access · 1 year free support</div>
     <h1>The AI agent course for beginners — go from zero to <em>building, deploying and selling</em> AI agents.</h1>
-    <p className="lead">16 modules, taught in Urdu and English. You build one real AI Employee from an empty folder to a live URL — then your own. No coding background needed. $100 one-time, lifetime access. Updated {PAGE_UPDATED_MONTH}.</p>
+    <p className="lead">16 modules, taught in Urdu and English. You build one real AI Employee from an empty folder to a live URL — then your own. No coding background needed. One-time fee, lifetime access. Updated {PAGE_UPDATED_MONTH}.</p>
     <p className="byline">Written by <Link href="/sardar-ghaffar">Sardar Ghaffar</Link> · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
     <div className="cta-row">
-      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.hero)} event="whatsapp_click" params={{ location: 'hero' }}>Start building <span className="price-tag">$100 · one-time</span></TrackedLink>
+      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.hero)} event="whatsapp_click" params={{ location: 'hero' }}>Start building</TrackedLink>
       <a className="btn btn-ghost" href="#welcome">Watch the 16-minute video</a>
     </div>
     <p className="paynote"><TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'hero' }}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink></p>
@@ -394,7 +394,7 @@ export default function MasteryPage() {
 <section id="what"><div className="wrap">
   <div className="eyebrow">In one paragraph</div>
   <h2>What is this AI agent course, in one paragraph?</h2>
-  <p className="answer">DSP AI Agent Mastery is a self-paced AI agent course for complete beginners. Across 16 modules you build one working AI Employee — a café ordering agent — from an empty folder to a live URL using Claude Code, then learn to sell agents like it to real businesses. Lectures are in Urdu and English. $100, lifetime access.</p>
+  <p className="answer">DSP AI Agent Mastery is a self-paced AI agent course for complete beginners. Across 16 modules you build one working AI Employee — a café ordering agent — from an empty folder to a live URL using Claude Code, then learn to sell agents like it to real businesses. Lectures are in Urdu and English. {mastery.priceDisplay} one-time, lifetime access.</p>
   <div className="tscroll" style={{maxWidth:'780px'}}>
     <table className="glance">
       <caption style={{position:'absolute',left:'-9999px'}}>DSP AI Agent Mastery at a glance</caption>
@@ -404,7 +404,7 @@ export default function MasteryPage() {
         <tr><th scope="row">Language</th><td>Urdu–English lectures, English materials</td></tr>
         <tr><th scope="row">Project</th><td>One real AI Employee → live URL, plus your own capstone</td></tr>
         <tr><th scope="row">Certificates</th><td>DSP Master certificate (verifiable URL) + 3 Claude Academy badges from Anthropic</td></tr>
-        <tr><th scope="row">Price</th><td>$100 one-time · bank transfer, JazzCash, Easypaisa · card on request</td></tr>
+        <tr><th scope="row">Price</th><td>{mastery.priceDisplay} one-time · bank transfer, JazzCash, Easypaisa · card on request</td></tr>
       </tbody>
     </table>
   </div>
@@ -529,7 +529,7 @@ export default function MasteryPage() {
 
 <section id="included"><div className="wrap">
   <div className="eyebrow">What&apos;s included</div>
-  <h2>What&apos;s included for $100?</h2>
+  <h2>What&apos;s included for {mastery.priceDisplay}?</h2>
   <p className="lead" style={{marginBottom:'28px'}}>Everything you need, nothing you&apos;ll never open.</p>
   <div className="stack" id="pricing">
     <ul>
@@ -547,10 +547,9 @@ export default function MasteryPage() {
       <li><span>Lifetime access and every future update</span><span>lifetime</span></li>
     </ul>
     <aside className="pricebox">
-      <div className="strike">Later: $197</div>
-      <div className="big">$100<small>one-time</small></div>
+      <div className="big">{mastery.priceDisplay}<small>one-time</small></div>
       <p>Founding price. Lifetime access. One month of supervised support included. No subscription, no upsell required to finish.</p>
-      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.offer)} event="whatsapp_click" params={{ location: 'offer' }}>Enrol now — $100</TrackedLink>
+      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.offer)} event="whatsapp_click" params={{ location: 'offer' }}>Enrol now — {mastery.priceDisplay}</TrackedLink>
       <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'offer' }} style={{marginTop:'10px'}}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink>
       <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 16-minute video first</a></p>
       <div className="guarantee">Money-back guarantee on Module 1. If it isn&apos;t for you, ask before you start Module 2 and we refund in full.</div>
@@ -567,7 +566,7 @@ export default function MasteryPage() {
 <section id="compare"><div className="wrap">
   <div className="eyebrow">Compared</div>
   <h2>How does this compare to other AI agent courses for beginners?</h2>
-  <p className="answer">There are excellent free and university options, and for some people they are the better choice. Here is where each fits: Mastery is the one built for non-coders, that ends in one deployed multi-tenant project, that teaches you to sell it, and that you can pay for from Pakistan in Urdu-taught lectures for $100 once.</p>
+  <p className="answer">There are excellent free and university options, and for some people they are the better choice. Here is where each fits: Mastery is the one built for non-coders, that ends in one deployed multi-tenant project, that teaches you to sell it, and that you can pay for from Pakistan in Urdu-taught lectures for {mastery.priceDisplay} once.</p>
   <div className="tscroll">
     <table className="cmp">
       <thead><tr><th scope="col"></th><th scope="col">DSP AI Agent Mastery</th><th scope="col">Udemy / Coursera courses</th><th scope="col">University certificate</th><th scope="col">Free open-source (Microsoft, Hugging Face)</th><th scope="col">YouTube</th></tr></thead>
@@ -579,7 +578,7 @@ export default function MasteryPage() {
         <tr><th scope="row">Human support</th><td>30 days supervised support in the DSP group, weekend live debug sessions</td><td>Q&amp;A board</td><td>Cohort TA</td><td>Community forum</td><td>None</td></tr>
         <tr><th scope="row">Certificates</th><td>DSP verifiable certificate + 3 Anthropic badges</td><td>Platform certificate</td><td>University credential</td><td>Varies — Hugging Face issues a certificate</td><td>None</td></tr>
         <tr><th scope="row">Pay from Pakistan</th><td>Bank transfer, JazzCash, Easypaisa</td><td>Card</td><td>Card, USD</td><td>Free</td><td>Free</td></tr>
-        <tr><th scope="row">Price</th><td>$100 once</td><td>Typically $15–$200</td><td>Paid, USD</td><td>Free</td><td>Free</td></tr>
+        <tr><th scope="row">Price</th><td>{mastery.priceDisplay} once</td><td>Typically $15–$200</td><td>Paid, USD</td><td>Free</td><td>Free</td></tr>
       </tbody>
     </table>
   </div>
@@ -591,8 +590,8 @@ export default function MasteryPage() {
 <section id="urdu"><div className="wrap">
   <div className="eyebrow">Pakistan · Urdu</div>
   <h2>Can I learn to build AI agents from Pakistan, in Urdu?</h2>
-  <p className="answer">Yes. As far as we know this is the only AI agent course for beginners taught in an Urdu–English mix, priced at $100, and payable by bank transfer, JazzCash or Easypaisa. Lectures were recorded in DSP&apos;s live cohorts, taught from Islamabad; templates and slides are in English so your work is client-ready anywhere. DSP has taught students in the UK, UAE, USA, Canada and Pakistan this way.</p>
-  <p className="urdu" lang="ur" dir="rtl">یہ کورس ان لوگوں کے لیے ہے جو روز AI استعمال کرتے ہیں مگر خود AI ایجنٹ بنانا نہیں جانتے۔ سولہ ماڈیولز، اردو اور انگریزی میں لیکچرز، ایک مکمل AI ایمپلائی جو آپ خالی فولڈر سے لائیو URL تک خود بناتے ہیں — اور پھر اپنا ایجنٹ۔ فیس صرف $100، لائف ٹائم رسائی، ایک سال سپورٹ۔</p>
+  <p className="answer">Yes. As far as we know this is the only AI agent course for beginners taught in an Urdu–English mix, priced at {mastery.priceDisplay}, and payable by bank transfer, JazzCash or Easypaisa. Lectures were recorded in DSP&apos;s live cohorts, taught from Islamabad; templates and slides are in English so your work is client-ready anywhere. DSP has taught students in the UK, UAE, USA, Canada and Pakistan this way.</p>
+  <p className="urdu" lang="ur" dir="rtl">یہ کورس ان لوگوں کے لیے ہے جو روز AI استعمال کرتے ہیں مگر خود AI ایجنٹ بنانا نہیں جانتے۔ سولہ ماڈیولز، اردو اور انگریزی میں لیکچرز، ایک مکمل AI ایمپلائی جو آپ خالی فولڈر سے لائیو URL تک خود بناتے ہیں — اور پھر اپنا ایجنٹ۔ فیس صرف 30,000 روپے، لائف ٹائم رسائی، ایک سال سپورٹ۔</p>
   <p className="md" style={{marginTop:'18px',color:'var(--muted)',maxWidth:'780px'}}>Pay in PKR at the bank details on the enrol page, upload the screenshot, and your sign-in link arrives once it is verified — usually within a few hours. Study at 6 am in Dubai or midnight in Manchester; nothing is live-only. How the Urdu–English teaching works, module by module: <Link className="il" href="/ai-agent-course-in-urdu">AI Agent Course in Urdu</Link>. Joining from the Gulf, the UK or North America: <Link className="il" href="/ai-course-for-overseas-pakistanis">the guide for overseas Pakistanis</Link>.</p>
 </div></section>
 
@@ -618,7 +617,7 @@ export default function MasteryPage() {
     <details><summary>I have never coded. Can I really do this?</summary><p>Yes. That is the audience this was built for. You describe what you want and Claude Code writes the code. Your job is to plan, direct, test and ship — which is what the program teaches. If you can write a clear WhatsApp message, you can write a Job Description.</p></details>
     <details><summary>How much time does it take?</summary><p>About an hour a day for 30 days, or four sessions a week for eight weeks. Each module is one to three lectures plus a build. Lifetime access means you can go slower — the only thing that doesn&apos;t work is stopping.</p></details>
     <details><summary>Windows or Mac?</summary><p>Both. Setup guides for each are in Module 3, including the fixes for the common Windows issues we&apos;ve solved across {entity.studentsEnrolled} students.</p></details>
-    <details><summary>Is $100 really all I pay?</summary><p>$100 covers the entire program, lifetime. You will need a Claude account to build with during the modules — Module 3 walks you through setup and the free-tier route, and paid Claude plans start at $20/month if you choose to upgrade. GitHub and Vercel are free for what this program uses. No other purchase is required to finish.</p></details>
+    <details><summary>Is PKR 30,000 really all I pay?</summary><p>PKR 30,000 covers the entire program, lifetime. You will need a Claude account to build with during the modules — Module 3 walks you through setup and the free-tier route, and paid Claude plans start at $20/month if you choose to upgrade. GitHub and Vercel are free for what this program uses. No other purchase is required to finish.</p></details>
     <details><summary>What does &quot;one month of supervised support&quot; mean?</summary><p>For your first 30 days you have a personal supervisor, and you&apos;re in the DSP group where questions are answered within one working day. On top of that there&apos;s a live session every weekend — bring your build, we debug your errors on the call, and every session is recorded.</p></details>
     <details><summary>What if I get stuck at midnight?</summary><p>Post the error in the DSP group — questions are answered within one working day — and bring the build to the weekend live session, where we debug it with you on the call. Every lesson also ships with its slides and the Resource Vault prompts, so you can retry the step with the exact prompt the lecture used.</p></details>
     <details><summary>Is it in Urdu or English?</summary><p>Lectures are taught in an Urdu–English mix, the way DSP teaches live. All templates, slides and downloads are in English.</p></details>
@@ -639,11 +638,11 @@ export default function MasteryPage() {
 <section className="final" id="checkout"><div className="wrap">
   <div className="eyebrow" style={{justifyContent:'center'}}>Start today</div>
   <h2>Module 1, Lesson 1 is waiting.</h2>
-  <p className="lead">One hundred dollars, once. Lifetime access. A month of supervised support. A live agent with your name on it at the end.</p>
+  <p className="lead">{mastery.priceDisplay}, once. Lifetime access. A month of supervised support. A live agent with your name on it at the end.</p>
   {/* Primary IS WhatsApp here, so the old "Ask a question" WhatsApp ghost is
       gone — its job moved into the final prefill (question-friendly). */}
   <div className="cta-row" style={{justifyContent:'center'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.final)} event="whatsapp_click" params={{ location: 'final' }}>Enrol now — $100 one-time</TrackedLink>
+    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.final)} event="whatsapp_click" params={{ location: 'final' }}>Enrol now — {mastery.priceDisplay} one-time</TrackedLink>
     <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'final' }}>Pay directly</TrackedLink>
   </div>
   <address style={{marginTop:'20px',fontFamily:'var(--mono)',fontSize:'12px',color:'var(--muted)',fontStyle:'normal'}}>digitalservicesprogram.com · {site.whatsappDisplay} · {site.addressLine}</address>
@@ -657,7 +656,7 @@ export default function MasteryPage() {
 </div></footer>
 
 <div className="sticky" id="sticky"><div className="wrap">
-  <div className="l"><b>DSP AI Agent Mastery</b> <span>· $100 one-time · Module 1 money-back guarantee</span></div>
+  <div className="l"><b>DSP AI Agent Mastery</b> <span>· {mastery.priceDisplay} one-time · Module 1 money-back guarantee</span></div>
   <div className="nav-cta">
     <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'sticky' }}>Pay directly</TrackedLink>
     <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.sticky)} event="whatsapp_click" params={{ location: 'sticky' }}>Enrol now</TrackedLink>

@@ -45,7 +45,7 @@ const ROWS: Row[] = [
   {
     name: 'DSP AI Agent Mastery',
     by: 'Digital Services Program, Islamabad',
-    price: `${mastery.priceDisplay} one-time (${mastery.pkr.price}), lifetime access`,
+    price: `${mastery.priceDisplay} one-time, lifetime access`,
     format: `Self-paced recorded lectures (${mastery.modules} modules, ${mastery.lectureHours} hours) + ${mastery.supportText} and a live debugging session every weekend`,
     language: 'Urdu and English',
     build: 'One AI Employee from an empty folder to a live URL, using Claude and Claude Code — no coding background required',
@@ -129,7 +129,7 @@ const ROWS: Row[] = [
 const FAQS: Faq[] = [
   {
     q: 'What is the cheapest AI course in Pakistan?',
-    a: 'Free options exist (Codanics\' Python ka Chilla, Panaversity\'s 4-week launchpad, YouTube). Among paid programs the cheapest live course is AI Season at PKR 3,000–4,500 for six weeks; the cheapest lifetime-access course is DSP AI Agent Mastery at PKR 28,000 ($100) one-time.',
+    a: 'Free options exist (Codanics\' Python ka Chilla, Panaversity\'s 4-week launchpad, YouTube). Among paid programs the cheapest live course is AI Season at PKR 3,000–4,500 for six weeks; the cheapest lifetime-access course is DSP AI Agent Mastery at PKR 30,000 one-time.',
   },
   {
     q: 'Which AI course in Pakistan is best for someone who cannot code?',
