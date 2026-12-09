@@ -185,9 +185,9 @@ export default function MasteryPage() {
 </div>
 <div className="wrap proofwrap">
   <ul className="proofbar">
+    <li className="hl"><b>Harvard University</b><span>where Sardar studied agentic AI</span></li>
     <li><b>Since 2002</b><span>24 years teaching in London, the UAE and Pakistan</span></li>
     <li><b>Thousands</b><span>of students taught, in person and online</span></li>
-    <li><b>Harvard</b><span>Sardar studied agentic AI at Harvard University</span></li>
     {proof.map((p) => (<li key={p.id}><b>{p.display}</b><span>{p.metric}</span></li>))}
   </ul>
 </div></header>

@@ -382,3 +382,9 @@
 .page-mastery .proofbar b{font-size:clamp(19px,2vw,24px);overflow-wrap:anywhere}
 .page-mastery .proofbar span{font-size:13px}
 .page-mastery .hero .wrap{align-items:start}
+
+/* Harvard is the highlighted proof (owner, 9 Dec 2026): first in the strip, in the button colour */
+.page-mastery .proofbar{overflow:hidden}
+.page-mastery .proofbar li.hl{background:var(--t-accent)}
+.page-mastery .proofbar li.hl b,.page-mastery .proofbar li.hl span{color:#fff}
+.page-mastery .proofbar li.hl span{font-weight:600}
