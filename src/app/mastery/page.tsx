@@ -110,13 +110,13 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: site.name,
     type: 'website',
-    images: [{ url: '/mastery/og-mastery.jpg', width: 1200, height: 675, alt: 'My AI Employees Make Money For Me — join DSP AI Agent Mastery' }],
+    images: [{ url: '/mastery/og-mastery-ai-brain.jpg', width: 1200, height: 675, alt: 'Build your AI Brain and put 12 AI Employees to work — DSP AI Agent Mastery' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: ['/mastery/og-mastery.jpg'],
+    images: ['/mastery/og-mastery-ai-brain.jpg'],
   },
 }
 
