@@ -8,8 +8,10 @@
 // a number that has not been verified with them. To add a card: get consent,
 // upload the video to Bunny, and append an entry.
 export type StudentBuild = {
-  /** Bunny video GUID — the card embeds /api/video/<guid>. */
-  guid: string
+  /** Bunny video GUID — the card embeds /api/video/<guid>. Omit it when the
+   *  recording is not on Bunny: the card then shows as text only, never as a
+   *  dead player (two story videos were found deleted from Bunny on 9 Dec 2026). */
+  guid?: string
   name: string
   where: string
   /** What they built or earned, in a few words (card label). */
@@ -21,10 +23,10 @@ export type StudentBuild = {
 }
 
 export const STUDENT_BUILDS: readonly StudentBuild[] = [
-  { guid: '7e642dff-ebb7-48a5-9da5-e94190716a56', name: 'Mohsin', where: 'United Kingdom',
+  { name: 'Mohsin', where: 'United Kingdom',
     built: 'First website + AI agent, deployed live',
     line: 'A finance professional with no software background. He built his first website and AI agent in the program and deployed it live.' },
-  { guid: '2c5ac1cf-9643-4265-9c0a-72af532a84a9', name: 'DSP student', where: 'Pakistan',
+  { name: 'DSP student', where: 'Pakistan',
     built: 'PKR 60,000 of paid AI work',
     line: 'Earned PKR 60,000 from AI work before he had even finished the training.' },
   { guid: 'e50847ea-7fa4-4e26-ae72-1273fec6ae33', name: 'DSP student', where: 'Agentic Master Class',

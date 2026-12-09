@@ -53,8 +53,6 @@ export function signedEmbedUrl(
 const PUBLIC_EMBED_GUIDS = new Set(
   [
     welcomeVideoId?.status === 'ready' ? welcomeVideoId.guid : null,
-    '7e642dff-ebb7-48a5-9da5-e94190716a56', // student story — Mohsin, UK
-    '2c5ac1cf-9643-4265-9c0a-72af532a84a9', // student story — Pakistan
     'e50847ea-7fa4-4e26-ae72-1273fec6ae33', // student story — Agentic Master Class
     '629c74ef-9842-4102-bd70-50c6b9a17137', // Anthropic badges — Mirza Talha Hussain
   ].filter((g): g is string => Boolean(g))
