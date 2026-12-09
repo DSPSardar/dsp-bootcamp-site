@@ -54,6 +54,8 @@ const PUBLIC_EMBED_GUIDS = new Set(
   [
     welcomeVideoId?.status === 'ready' ? welcomeVideoId.guid : null,
     'e50847ea-7fa4-4e26-ae72-1273fec6ae33', // student story — Agentic Master Class
+    'a8ec0ab2-8217-45aa-a9b6-aa6814fe98d3', // student story — website and dashboard for his company
+    'd888c480-e5d3-4164-b8f9-532ad2169f4d', // student story — EdTech professional, agentic AI
     '629c74ef-9842-4102-bd70-50c6b9a17137', // Anthropic badges — Mirza Talha Hussain
   ].filter((g): g is string => Boolean(g))
 )
