@@ -18,7 +18,7 @@ export const SEO_DESCRIPTION =
  *  visible on the page: the at-a-glance table, the #build section, the tools
  *  row and the "Who is this for" answer. */
 export const COURSE_DESCRIPTION =
-  `A comprehensive, self-paced AI agent training program for beginners taught in an Urdu and English mix. Across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction, students build, secure, and deploy a production-ready, multi-tenant café ordering AI Employee to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
+  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 12 AI Employees, then across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
 
 /** Absolute canonical URL of the landing page. */
 export const CANONICAL = `${site.url}${mastery.url}`
@@ -30,6 +30,11 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-10 · owner spec: hero leads with the result, proof strip
+ *                 reordered (400+ certificates added), "What you get" block
+ *                 added, card payment and dollar amounts removed, the old
+ *                 21-certificate proof video and wall taken down, badge
+ *                 count corrected to the course data
  *    2026-12-07 · public welcome video replaced: 00-W07 "Build your AI
  *                 Brain" (was 00-W06), new poster and #welcome copy
  *    2026-12-05 · public welcome video replaced: 00-W06 "Meet your 12 AI
@@ -65,7 +70,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-09T19:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-10T12:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).

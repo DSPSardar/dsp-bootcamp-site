@@ -38,7 +38,6 @@ export default function EnrolPage() {
             </div>
           </div>
           <p className="muted" style={{ marginTop: 10 }}>Paying from JazzCash? Send to the JazzCash account above. Easypaisa works with the IBAN via &quot;bank transfer&quot; in the app.</p>
-          <p className="muted" style={{ marginTop: 14 }}>Outside Pakistan and want to pay by card? Email info@digitalservicesprogram.com — card checkout is coming shortly.</p>
         </div>
 
         <div className="panel">
