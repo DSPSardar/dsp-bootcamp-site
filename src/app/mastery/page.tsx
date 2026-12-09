@@ -167,7 +167,7 @@ export default function MasteryPage() {
       <a className="btn btn-ghost" href="#included">See what is included</a>
     </div>
     <p className="paynote"><TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'hero' }}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink></p>
-    <p className="byline">Written by <Link href="/sardar-ghaffar">Sardar Ghaffar</Link> · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
+    <p className="byline">Written by <Link href="/sardar-ghaffar">Sardar Ghaffar</Link> · Studied agentic AI at Harvard University · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
   </div>
   <div className="hero-video" id="welcome">
     {welcomeSrc && (
@@ -187,8 +187,8 @@ export default function MasteryPage() {
   <ul className="proofbar">
     <li><b>Since 2002</b><span>24 years teaching in London, the UAE and Pakistan</span></li>
     <li><b>Thousands</b><span>of students taught, in person and online</span></li>
+    <li><b>Harvard</b><span>Sardar studied agentic AI at Harvard University</span></li>
     {proof.map((p) => (<li key={p.id}><b>{p.display}</b><span>{p.metric}</span></li>))}
-    <li><b>Module 1</b><span>money-back guarantee</span></li>
   </ul>
 </div></header>
 
@@ -361,13 +361,13 @@ export default function MasteryPage() {
     <div>
       <div className="eyebrow">Your instructor</div>
       <h2>Who teaches this AI agent course?</h2>
-      <p className="answer">Sardar Ghaffar, founder of Digital Services Program: 24 years teaching IT in London, the UAE and Pakistan, now running the agency that builds <Link className="il" href="/ai-employees">the AI Employees DSP builds</Link> for clients. He is a Google-verified AI Agentic Trainer and an Anthropic (Claude)-verified educator, and he recorded every lecture in this course himself.</p>
+      <p className="answer">Sardar Ghaffar, founder of Digital Services Program: 24 years teaching IT in London, the UAE and Pakistan, now running the agency that builds <Link className="il" href="/ai-employees">the AI Employees DSP builds</Link> for clients. He is a Google-verified AI Agentic Trainer and an Anthropic (Claude)-verified educator, and he recorded every lecture in this course himself. He studied agentic AI at Harvard University.</p>
       <h3><Link href="/sardar-ghaffar">Sardar Ghaffar</Link></h3>
       <p className="lead">I was in IT before most of my students had email. Twenty-four years of teaching — in London, the UAE and Pakistan — and the last few spent on one thing: showing people who aren&apos;t programmers how to build AI agents that work and earn.</p>
       <p className="lead" style={{marginTop:'14px'}}>Everything in this program is what I use with real clients. The templates are the ones my team uses. The AI Employee you build is a simplified version of the multi-tenant agents DSP builds for businesses. I&apos;ve watched thousands of students go from &quot;what is an agent?&quot; to a live URL. This is the path they took, cleaned up.</p>
       <p className="md" style={{marginTop:'14px',color:'var(--muted)'}}>Read more <Link className="il" href="/sardar-ghaffar">about Sardar Ghaffar</Link>, including the public verification links for each credential. He also teaches the <Link className="il" href="/channelops#course">ChannelOps course</Link> for people who run a YouTube channel.</p>
       <div className="creds">
-        <span>Founder, Digital Services Program</span><a href="/sardar-ghaffar">Google-verified AI Agentic Trainer</a><a href="/sardar-ghaffar">Anthropic (Claude)-verified educator</a><span>24 years in IT</span>
+        <span>Founder, Digital Services Program</span><span>Agentic AI · Harvard University</span><a href="/sardar-ghaffar">Google-verified AI Agentic Trainer</a><a href="/sardar-ghaffar">Anthropic (Claude)-verified educator</a><span>24 years in IT</span>
       </div>
     </div>
   </div>
