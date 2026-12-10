@@ -14,22 +14,22 @@
 .dsp-site .page-guide .guide-body p{margin:.8rem 0}
 .dsp-site .page-guide .guide-body ul,.dsp-site .page-guide .guide-body ol{padding-left:1.3rem;margin:.6rem 0 1rem}
 .dsp-site .page-guide .guide-body li{margin:.35rem 0}
-.dsp-site .page-guide .guide-body strong{color:var(--navy)}
+.dsp-site .page-guide .guide-body strong{color:var(--fg)}
 .dsp-site .page-guide .guide-body a{color:var(--teal-deep)}
 
 .dsp-site .page-guide .kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);margin:0 0 .5rem}
 .dsp-site .page-guide .answer{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--radius);padding:1.2rem 1.5rem;margin:0 0 1.6rem}
-.dsp-site .page-guide .answer p:last-child{margin:0;color:var(--navy);font-size:1.08rem}
+.dsp-site .page-guide .answer p:last-child{margin:0;color:var(--fg);font-size:1.08rem}
 
 .dsp-site .page-guide .table-scroll{margin:1rem 0 1.4rem}
 .dsp-site .page-guide table{min-width:720px;font-size:.92rem}
 .dsp-site .page-guide th,.dsp-site .page-guide td{padding:.75rem .9rem;vertical-align:top}
 .dsp-site .page-guide thead th:nth-child(3){color:#fff}
-.dsp-site .page-guide tbody tr.is-dsp td{background:#F3FAFB}
+.dsp-site .page-guide tbody tr.is-dsp td{background:rgba(217,123,82,.1)}
 .dsp-site .page-guide .note{font-size:.85rem;color:var(--navy-soft)}
 
 .dsp-site .page-guide .guide-faq details{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.7rem;padding:.9rem 1.2rem}
-.dsp-site .page-guide .guide-faq summary{font-weight:600;cursor:pointer;color:var(--navy)}
+.dsp-site .page-guide .guide-faq summary{font-weight:600;cursor:pointer;color:var(--fg)}
 .dsp-site .page-guide .guide-faq details p{margin:.6rem 0 0}
 
 .dsp-site .page-guide .guide-urdu{margin-top:2.4rem;background:var(--navy);border-radius:var(--radius);padding:1.4rem 1.7rem}
@@ -53,12 +53,12 @@
 /* Fill-in templates (the 7-Part JD) and ladders drawn in text. */
 .dsp-site .page-guide pre{background:#0F1B33;color:#E6EDF7;font-family:var(--mono);font-size:.84rem;line-height:1.6;border-radius:var(--radius);padding:1.1rem 1.3rem;margin:1rem 0 1.4rem;overflow-x:auto;white-space:pre;tab-size:2}
 .dsp-site .page-guide pre b{color:var(--gold);font-weight:700}
-.dsp-site .page-guide code{font-family:var(--mono);font-size:.9em;background:#EEF2F8;padding:.1em .35em;border-radius:4px;color:var(--navy)}
+.dsp-site .page-guide code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.08);padding:.1em .35em;border-radius:4px;color:var(--fg)}
 
 /* Term / definition lists (the 4 parts, the 5 rungs, the 5 questions). */
 .dsp-site .page-guide dl{margin:.8rem 0 1.4rem;display:grid;gap:.75rem}
 .dsp-site .page-guide dl > div{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.2rem}
-.dsp-site .page-guide dt{font-weight:700;color:var(--navy);margin:0 0 .3rem}
+.dsp-site .page-guide dt{font-weight:700;color:var(--fg);margin:0 0 .3rem}
 .dsp-site .page-guide dt .n{font-family:var(--mono);font-size:.74rem;color:var(--teal-deep);letter-spacing:.08em;margin-right:.6rem}
 .dsp-site .page-guide dd{margin:0;color:var(--navy-soft);line-height:1.6}
 

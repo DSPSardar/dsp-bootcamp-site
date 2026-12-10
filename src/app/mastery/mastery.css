@@ -2,7 +2,7 @@
 /* --navy2 re-pointed at the shared token (same value); the rest of this
    shell's dark-navy palette — and its gold accent — stays local until the
    separate, revertable accent-swap commit (owner constraint 2). */
-.page-mastery{--ink:#0A1730; --navy:#0E2A47; --navy2:var(--t-navy); --panel:#132B52;
+.page-mastery{--ink:var(--t-bg); --navy:#0E2A47; --navy2:var(--t-navy); --panel:#132B52;
   /* ACCENT SWAP (own revertable commit — owner constraint 2): gold →
      terracotta. Variable names kept to avoid churn: --gold is now the
      terracotta TEXT tint for this dark shell (#D97B52 — 5.86:1 on ink,
@@ -17,7 +17,7 @@
   --mono:var(--font-mono),ui-monospace,monospace;
   --max:1160px; --r:14px;}
 .page-mastery *{box-sizing:border-box;margin:0;padding:0}
-.page-mastery{font-family:var(--body);background:var(--ink);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.page-mastery{font-family:var(--body);background:transparent;color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .page-mastery a{color:inherit;text-decoration:none}
 .page-mastery img{max-width:100%;display:block}
 .page-mastery .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -46,7 +46,7 @@
 .page-mastery .nav-cta{display:flex;align-items:center;gap:14px}
 @media(max-width:420px){.page-mastery .nav .nav-cta .paylink{display:none}}
 .page-mastery /* NAV */
-.nav{position:sticky;top:0;z-index:50;background:rgba(10,23,48,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,31,54,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .page-mastery .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .page-mastery .logo{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em}
 .page-mastery .logo span{color:var(--gold)}
@@ -58,7 +58,7 @@
 .page-mastery .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 78% 20%,rgba(217,123,82,.22),transparent 60%),radial-gradient(600px 400px at 10% 90%,rgba(217,123,82,.10),transparent 60%);pointer-events:none}
 .page-mastery .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
 @media(max-width:900px){.page-mastery .hero .wrap{grid-template-columns:1fr}}
-.page-mastery .hero h1 em{font-style:normal;color:var(--gold)}
+.page-mastery .hero h1 em{font-style:normal;color:var(--t-accent)}
 .page-mastery .hero .lead{margin:22px 0 32px}
 .page-mastery .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .page-mastery .price-tag{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:6px}

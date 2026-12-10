@@ -47,7 +47,7 @@
 .app .md td,.app .md th{border:1px solid var(--line);padding:8px}
 
 /* ---- Ustad, the AI tutor ------------------------------------------------ */
-.app .ust-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:9px;padding:13px 20px;border-radius:99px;border:1px solid rgba(212,175,55,.55);background:linear-gradient(135deg,#132b52,#0a1730);color:var(--gold2);font:600 14px/1 var(--sans,inherit);cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.app .ust-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:9px;padding:13px 20px;border-radius:99px;border:1px solid rgba(217,123,82,.55);background:linear-gradient(135deg,#132b52,#0b1f36);color:var(--gold2);font:600 14px/1 var(--sans,inherit);cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 .app .ust-fab:hover{border-color:var(--gold);transform:translateY(-1px)}
 .app .ust-fab-dot{width:8px;height:8px;border-radius:99px;background:#33d69f;box-shadow:0 0 0 4px rgba(51,214,159,.16)}
 .app .ust{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}

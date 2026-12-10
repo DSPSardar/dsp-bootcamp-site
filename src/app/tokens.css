@@ -37,6 +37,21 @@
   --t-success:#2F7A5A;
   --t-live:#3DBE8B;          /* status dots on dark only (decorative) */
 
+  /* V4 (10 Dec 2026, owner instruction): ONE background on every page —
+     the homepage hero's navy — painted once by body::before (globals.css).
+     Shell roots and bands are transparent or a thin tint over it.
+     --t-accent-text is the terracotta for SMALL text on that navy
+     (#D97B52, 4.8:1); large headline accents use --t-accent itself, the
+     exact "Talk to Zara" button colour, by the same instruction. */
+  --t-bg:#0B1F36;
+  --t-bg-top:#0E2A47;
+  --t-bg-image:
+    radial-gradient(900px 520px at 90% -10%, rgba(176,82,47,.18), transparent 62%),
+    linear-gradient(180deg,var(--t-bg-top) 0%,var(--t-bg) 100%);
+  --t-surface:rgba(255,255,255,.05);   /* cards on the navy */
+  --t-surface-2:#15355A;               /* raised tiles, table heads */
+  --t-accent-text:#D97B52;
+
   /* type scale (px reference: 64/48/32/24/18/16/14) */
   --t-fs-1:4rem;
   --t-fs-2:3rem;

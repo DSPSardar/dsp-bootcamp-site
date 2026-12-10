@@ -241,7 +241,7 @@ export default function AboutPage() {
             <div className="card dark" style={{ background: 'rgba(255,255,255,.05)', borderColor: 'var(--line-dark)', display: 'flex', gap: '1.1rem' }}>
               <span
                 aria-hidden="true"
-                style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--gold)', color: 'var(--navy-deep)', display: 'grid', placeItems: 'center', fontFamily: 'var(--disp)', fontWeight: 800, fontSize: '1.2rem', flexShrink: 0 }}
+                style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--accent)', color: '#fff', display: 'grid', placeItems: 'center', fontFamily: 'var(--disp)', fontWeight: 800, fontSize: '1.2rem', flexShrink: 0 }}
               >
                 SG
               </span>
@@ -254,7 +254,7 @@ export default function AboutPage() {
             <div className="card dark" style={{ background: 'rgba(255,255,255,.05)', borderColor: 'var(--line-dark)', display: 'flex', gap: '1.1rem' }}>
               <span
                 aria-hidden="true"
-                style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--gold)', color: 'var(--navy-deep)', display: 'grid', placeItems: 'center', fontFamily: 'var(--disp)', fontWeight: 800, fontSize: '1.2rem', flexShrink: 0 }}
+                style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--accent)', color: '#fff', display: 'grid', placeItems: 'center', fontFamily: 'var(--disp)', fontWeight: 800, fontSize: '1.2rem', flexShrink: 0 }}
               >
                 SK
               </span>

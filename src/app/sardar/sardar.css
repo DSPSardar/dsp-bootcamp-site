@@ -18,6 +18,8 @@
   --look-x:0; --look-y:0;}
 :is(.page-sardar,.sardar-launcher) *{box-sizing:border-box;margin:0;padding:0}
 :is(.page-sardar,.sardar-launcher){font-family:var(--body);background:var(--ink);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px}
+/* V4: the page itself sits on the one site background; the launcher panel keeps its own. */
+.page-sardar{background:transparent}
 :is(.page-sardar,.sardar-launcher) a{color:inherit;text-decoration:none}
 :is(.page-sardar,.sardar-launcher) .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
 @media(min-width:720px){:is(.page-sardar,.sardar-launcher) .wrap{padding:0 24px}}

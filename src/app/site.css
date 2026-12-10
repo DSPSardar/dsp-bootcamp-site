@@ -12,30 +12,39 @@
    @import. --serif carries Instrument Serif for h1/h2 only; --disp is
    the UI display sans, same face as body. */
 .dsp-site{
-  --navy:var(--t-navy);
-  --navy-deep:var(--t-navy-deep);
-  --navy-soft:var(--t-navy-soft);
-  --ink:var(--t-ink);
+  /* V4 (10 Dec 2026, owner instruction): the whole shell sits on the one
+     navy site background (body::before, globals.css). The old light-theme
+     names are kept and re-pointed so no page CSS needs rewriting:
+     --navy / --ink are SURFACES only now (text uses --fg), --paper and
+     --white are the navy and a thin card tint, --navy-soft / --muted /
+     --line are their on-dark equivalents. The header alone keeps the
+     light values (see .site-header below). */
+  --fg:#fff;
+  --navy:var(--t-surface-2);
+  --navy-deep:var(--t-bg-top);
+  --navy-soft:#C9D6EC;
+  --ink:rgba(0,0,0,.24);
   --ink-2:var(--t-ink-2);
-  --paper:var(--t-paper);
-  --paper-2:var(--t-paper-2);
-  --white:var(--t-white);
+  --paper:var(--t-bg-top);
+  --paper-2:rgba(255,255,255,.035);
+  --white:var(--t-surface);
   /* Legacy names, re-pointed: anything that was teal is now navy, anything
      that was gold is now the warm accent tint (dark surfaces) or the
      accent-deep (light surfaces). */
-  --teal:var(--t-navy);
-  --teal-deep:var(--t-navy-soft);
-  --gold:var(--t-accent-tint);
-  --gold-dark:var(--t-accent-deep);
+  --teal:var(--t-accent-text);
+  --teal-deep:#DDE6F5;
+  --gold:var(--t-accent-text);
+  --gold-dark:var(--t-accent-text);
   --accent:var(--t-accent);
   --accent-deep:var(--t-accent-deep);
-  --accent-tint:var(--t-accent-tint);
-  --muted:var(--t-muted);
+  --accent-tint:var(--t-accent-text);
+  --accent-text:var(--t-accent-text);
+  --muted:var(--t-muted-dark);
   --muted-dark:var(--t-muted-dark);
   --muted-2:#6B7280;         /* the old muted, decorative/large use only */
-  --line:var(--t-line);
+  --line:var(--t-line-dark);
   --line-dark:var(--t-line-dark);
-  --ok:var(--t-success);
+  --ok:var(--t-live);
   --live:var(--t-live);
   --radius:var(--t-radius);
   --radius-sm:var(--t-radius-sm);
@@ -50,9 +59,9 @@
 @media (prefers-reduced-motion: reduce){
   .dsp-site *,.dsp-site *::before,.dsp-site *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
-.dsp-site{font-family:var(--body);color:var(--navy);background:var(--paper);line-height:var(--t-leading-body);font-size:18px;-webkit-font-smoothing:antialiased}
+.dsp-site{font-family:var(--body);color:var(--fg);background:transparent;line-height:var(--t-leading-body);font-size:18px;-webkit-font-smoothing:antialiased}
 .dsp-site img{max-width:100%;display:block}
-.dsp-site a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
+.dsp-site a{color:var(--fg);text-decoration-thickness:1px;text-underline-offset:3px}
 .dsp-site :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .dsp-site .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.75rem 1.25rem;z-index:200;border-radius:0 0 8px 0}
 .dsp-site .skip:focus{left:0}
@@ -80,36 +89,39 @@
    name so no TSX changes; `.btn-primary` is the same button. */
 .dsp-site .btn.btn-gold,.dsp-site .btn.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(176,82,47,.55)}
 .dsp-site .btn.btn-gold:hover,.dsp-site .btn.btn-primary:hover{background:var(--accent-deep)}
-.dsp-site .btn.btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
-.dsp-site .btn.btn-ghost:hover{background:var(--navy);color:#fff}
+.dsp-site .btn.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.dsp-site .btn.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 .dsp-site .btn.btn-ghost-light{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
 .dsp-site .btn.btn-ghost-light:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.dsp-site .btn.btn-dark{background:var(--navy);color:#fff}
-.dsp-site .btn-dark:hover{background:var(--ink)}
+/* V4: every filled button is the Talk-to-Zara terracotta */
+.dsp-site .btn.btn-dark{background:var(--accent);color:#fff}
+.dsp-site .btn-dark:hover{background:var(--accent-deep)}
 .dsp-site .btn-sm{padding:.55rem 1.05rem;font-size:.9rem;min-height:40px}
 .dsp-site .btn.btn-disabled{background:rgba(255,255,255,.1);color:var(--muted-dark);border-color:rgba(255,255,255,.25);cursor:default;box-shadow:none}
 .dsp-site .btn-disabled:hover{transform:none}
-.dsp-site .arrow-link{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:1px;transition:border-color var(--dur)}
+.dsp-site .arrow-link{font-weight:600;color:var(--fg);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:1px;transition:border-color var(--dur)}
 .dsp-site .arrow-link:hover{border-color:var(--accent)}
 
 /* ---------- header ---------- */
+/* The header keeps the light bar: restore the light values for its subtree. */
+.dsp-site .site-header{--fg:var(--t-navy);--navy:var(--t-navy);--navy-soft:var(--t-navy-soft);--line:var(--t-line);--paper:var(--t-paper);--muted:var(--t-muted);--accent-tint:var(--t-accent-tint);color:var(--t-navy)}
 .dsp-site .site-header{position:sticky;top:0;z-index:100;background:rgba(250,248,245,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .dsp-site .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
-.dsp-site .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--navy);font-family:var(--disp);font-weight:700;font-size:1rem;white-space:nowrap;letter-spacing:-.01em}
+.dsp-site .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--fg);font-family:var(--disp);font-weight:700;font-size:1rem;white-space:nowrap;letter-spacing:-.01em}
 .dsp-site .brand-mark{width:32px;height:32px;border-radius:8px;background:var(--navy);color:var(--accent-tint);display:grid;place-items:center;font-size:1rem;font-weight:800;flex:none}
 .dsp-site .nav-links{display:flex;gap:1.15rem;align-items:center;list-style:none}
 .dsp-site .nav-links a{text-decoration:none;color:var(--navy-soft);font-weight:500;font-size:.9rem;white-space:nowrap;padding:.35rem 0;border-bottom:1.5px solid transparent;transition:color var(--dur),border-color var(--dur)}
-.dsp-site .nav-links a:hover,.dsp-site .nav-links a[aria-current="true"]{color:var(--navy);border-color:var(--accent)}
+.dsp-site .nav-links a:hover,.dsp-site .nav-links a[aria-current="true"]{color:var(--fg);border-color:var(--accent)}
 .dsp-site .nav-links .nav-cta-item{display:none}
-.dsp-site .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;color:var(--navy);cursor:pointer;min-height:40px}
+.dsp-site .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;color:var(--fg);cursor:pointer;min-height:40px}
 
 /* ---------- dark hero (navy) ---------- */
-.dsp-site .hero-dark{background:
-  radial-gradient(900px 520px at 90% -10%, rgba(176,82,47,.18), transparent 62%),
-  linear-gradient(180deg,var(--navy-deep) 0%,#0B1F36 100%);
+/* V4: the navy + glow is the site background now, so the hero is clear. */
+.dsp-site .hero-dark{background:transparent;
   color:#fff;padding:96px 0 80px;position:relative;overflow:hidden}
 .dsp-site .hero-dark h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:400;margin:1rem 0 1.1rem;letter-spacing:-.02em}
-.dsp-site .hero-dark h1 em{font-style:italic;color:var(--accent-tint)}
+/* large headline accent = the exact button terracotta (owner instruction) */
+.dsp-site .hero-dark h1 em{font-style:italic;color:var(--accent)}
 .dsp-site .hero-dark .sub{color:#C9D6EC;font-size:1.13rem;max-width:38rem}
 .dsp-site .hero-dark .eyebrow{color:var(--muted-dark)}
 .dsp-site .hero-dark .eyebrow::before{background:var(--accent-bright)}
@@ -123,7 +135,7 @@
 
 /* ---------- generic cards & grids ---------- */
 .dsp-site .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
-.dsp-site a.card:hover,.dsp-site .card.hover:hover{border-color:#CFC9BF;box-shadow:0 14px 32px -18px rgba(14,17,22,.25);transform:translateY(-2px)}
+.dsp-site a.card:hover,.dsp-site .card.hover:hover{border-color:rgba(255,255,255,.3);box-shadow:0 14px 32px -18px rgba(14,17,22,.25);transform:translateY(-2px)}
 .dsp-site .card.dark{background:var(--ink-2);color:#fff;border-color:var(--line-dark)}
 .dsp-site .card.dark p{color:#C9D6EC}
 .dsp-site .card .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
@@ -141,7 +153,7 @@
 .dsp-site .card.dark .check-list .ic{color:var(--accent-tint)}
 
 /* dark band section */
-.dsp-site .band-dark{background:var(--navy-deep);color:#fff}
+.dsp-site .band-dark{background:rgba(0,0,0,.16);color:#fff}
 .dsp-site .band-dark h2,.dsp-site .band-dark h3{color:#fff}
 .dsp-site .band-dark .sec-head p,.dsp-site .band-dark p{color:#C9D6EC}
 .dsp-site .band-dark .eyebrow{color:var(--muted-dark)}
@@ -149,7 +161,7 @@
 .dsp-site .band-dark > .wrap > .check-list li,.dsp-site .band-dark .split .check-list li{color:#DDE6F5}
 .dsp-site .band-dark > .wrap > .check-list .ic,.dsp-site .band-dark .split .check-list .ic{color:var(--accent-tint)}
 .dsp-site .band-dark a{color:#C9D6EC}
-.dsp-site .band-dark .card:not(.dark){color:var(--navy)}
+.dsp-site .band-dark .card:not(.dark){color:var(--fg)}
 .dsp-site .band-dark .card:not(.dark) p{color:var(--navy-soft)}
 /* ink band — the darkest surface, for product/engine sections */
 .dsp-site .band-ink{background:var(--ink);color:#fff}
@@ -184,7 +196,7 @@
 .dsp-site .curric-row .wk{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
 .dsp-site .curric-row h3{font-size:1.12rem}
 .dsp-site .curric-row p{color:var(--navy-soft);font-size:.96rem;margin-top:.3rem}
-.dsp-site .curric-row .outcome{font-family:var(--mono);font-size:.8rem;color:var(--accent-deep);margin-top:.5rem}
+.dsp-site .curric-row .outcome{font-family:var(--mono);font-size:.8rem;color:var(--accent-text);margin-top:.5rem}
 
 /* USD tier cards */
 .dsp-site .tier{position:relative;display:flex;flex-direction:column}
@@ -197,7 +209,7 @@
 .dsp-site .tier .setup-line{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:.03em}
 
 /* forms */
-.dsp-site form{background:var(--white);color:var(--navy);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;display:grid;gap:1.1rem}
+.dsp-site form{background:var(--white);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;display:grid;gap:1.1rem}
 .dsp-site label{font-weight:600;font-size:.92rem;display:block;margin-bottom:.35rem}
 /* Radios and checkboxes are controls, not text fields: size them explicitly
    and never let a flex row stretch or shrink them. */
@@ -205,13 +217,13 @@
   width:1.05rem;height:1.05rem;flex:0 0 auto;margin:0;padding:0;
   accent-color:var(--accent);cursor:pointer;border-radius:0
 }
-.dsp-site input:not([type=radio]):not([type=checkbox]),.dsp-site select,.dsp-site textarea{width:100%;font-family:var(--body);font-size:1rem;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--navy);min-height:48px}
+.dsp-site input:not([type=radio]):not([type=checkbox]),.dsp-site select,.dsp-site textarea{width:100%;font-family:var(--body);font-size:1rem;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--fg);min-height:48px}
 .dsp-site textarea{min-height:120px;resize:vertical}
-.dsp-site input:focus,.dsp-site select:focus,.dsp-site textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(23,32,74,.14)}
+.dsp-site input:focus,.dsp-site select:focus,.dsp-site textarea:focus{border-color:var(--accent-text);outline:none;box-shadow:0 0 0 3px rgba(217,123,82,.22)}
 .dsp-site .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 .dsp-site .form-note{font-size:.83rem;color:var(--navy-soft)}
-.dsp-site .form-ok{background:rgba(47,122,90,.1);border:1px solid rgba(47,122,90,.4);color:#1E6B45;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:.95rem}
-.dsp-site .form-err{background:rgba(176,82,47,.08);border:1px solid rgba(176,82,47,.4);color:#8C3A28;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:.95rem}
+.dsp-site .form-ok{background:rgba(47,122,90,.1);border:1px solid rgba(47,122,90,.4);color:#8FE3BE;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:.95rem}
+.dsp-site .form-err{background:rgba(176,82,47,.08);border:1px solid rgba(176,82,47,.4);color:#F0B49A;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:.95rem}
 
 /* audio/demo placeholder (restaurant-ai) */
 .dsp-site .demo-player{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:var(--radius);padding:1.6rem;font-family:var(--mono);color:#B9CBEA;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
@@ -243,7 +255,7 @@
    ================================================================ */
 
 /* "talk to one right now" band — deep navy with the live accent */
-.dsp-site .band-teal{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff}
+.dsp-site .band-teal{background:rgba(0,0,0,.16);color:#fff}
 .dsp-site .band-teal h2{color:#fff}
 .dsp-site .band-teal p{color:#C9D6EC}
 .dsp-site .band-teal .eyebrow{color:var(--muted-dark)}
@@ -256,7 +268,7 @@
 .dsp-site .emp-card .role{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
 .dsp-site .emp-card blockquote{border-left:3px solid var(--accent);padding-left:.9rem;font-size:.95rem;color:var(--navy-soft);font-style:italic;flex:1}
 .dsp-site .emp-card .best-for{font-size:.88rem;color:var(--navy-soft);margin-top:.9rem}
-.dsp-site .emp-card .best-for strong{color:var(--navy)}
+.dsp-site .emp-card .best-for strong{color:var(--fg)}
 .dsp-site .emp-card .btn{margin-top:1.1rem}
 
 /* employee profile hero */
@@ -269,7 +281,7 @@
 }
 
 /* product proof bar (animated counters) */
-.dsp-site .proof{background:var(--navy-deep);color:#fff;padding:56px 0}
+.dsp-site .proof{background:rgba(0,0,0,.16);color:#fff;padding:56px 0}
 .dsp-site .proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
 .dsp-site .proof strong{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(2rem,4.5vw,3rem);color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .dsp-site .proof span{font-size:.9rem;color:#C9D6EC}
@@ -277,7 +289,7 @@
 
 /* condensed process strip (hub page) */
 .dsp-site .process-strip{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;font-family:var(--disp);font-weight:600;font-size:1.05rem}
-.dsp-site .process-strip .arrow{color:var(--accent);font-weight:800}
+.dsp-site .process-strip .arrow{color:var(--accent-text);font-weight:800}
 .dsp-site .process-strip .step{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.7rem 1.4rem}
 .dsp-site .process-strip .step small{display:block;font-family:var(--mono);font-weight:400;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 
@@ -286,7 +298,7 @@
 .dsp-site .faq-list details{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.4rem}
 .dsp-site .faq-list summary{font-family:var(--disp);font-weight:600;font-size:1.02rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .dsp-site .faq-list summary::-webkit-details-marker{display:none}
-.dsp-site .faq-list summary::after{content:"+";font-family:var(--disp);font-weight:700;font-size:1.3rem;color:var(--accent);flex:none}
+.dsp-site .faq-list summary::after{content:"+";font-family:var(--disp);font-weight:700;font-size:1.3rem;color:var(--accent-text);flex:none}
 .dsp-site .faq-list details[open] summary::after{content:"–"}
 .dsp-site .faq-list details p{color:var(--navy-soft);font-size:.96rem;margin-top:.7rem}
 
@@ -311,7 +323,7 @@
 .dsp-site .hire-band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
 .dsp-site .hire-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
 .dsp-site .hire-band p{color:var(--navy-soft);font-size:1rem;margin:0}
-.dsp-site .hire-band a{font-weight:600;color:var(--navy);white-space:nowrap}
+.dsp-site .hire-band a{font-weight:600;color:var(--fg);white-space:nowrap}
 
 /* ---------- scroll reveal (progressive enhancement) ----------
    Server HTML is fully visible. RevealObserver (client) sets data-js on
@@ -386,6 +398,6 @@
    own copy of this scoped under .page-guide in guides.css; this one is for
    sections rendered inside SiteShell, where that selector does not apply. */
 .dsp-site .faq-list details{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.7rem;padding:.9rem 1.2rem}
-.dsp-site .faq-list summary{font-weight:600;cursor:pointer;color:var(--navy);line-height:1.45}
+.dsp-site .faq-list summary{font-weight:600;cursor:pointer;color:var(--fg);line-height:1.45}
 .dsp-site .faq-list details p{margin:.6rem 0 0;color:var(--navy-soft)}
 .dsp-site .faq-list details[open] summary{margin-bottom:.1rem}
