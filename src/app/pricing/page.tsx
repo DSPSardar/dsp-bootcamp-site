@@ -302,7 +302,7 @@ export default function PricingPage() {
             <p>
               A part-time receptionist costs more per month than any package here — and covers a
               third of the hours. If your average sale is worth $50, your AI Sales Employee needs{' '}
-              <strong style={{ color: 'var(--navy)' }}>7 recovered sales a month</strong> to pay
+              <strong style={{ color: 'var(--fg)' }}>7 recovered sales a month</strong> to pay
               for itself. Most businesses miss more than that every week in unanswered messages
               alone.
             </p>

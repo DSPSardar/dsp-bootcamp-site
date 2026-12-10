@@ -100,7 +100,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .page-bootcamp .cert-card{border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;background:var(--paper)}
 .page-bootcamp .cert-card.dsp{background:var(--navy);color:#fff;border-color:var(--navy)}
 .page-bootcamp .cert-card.dsp p{color:#C9D6EC}
-.page-bootcamp .cert-card .seal{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;margin-bottom:.9rem}
+.page-bootcamp .cert-card .seal{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--fg);display:grid;place-items:center;margin-bottom:.9rem}
 .page-bootcamp .cert-card h3{font-size:1.02rem;margin-bottom:.35rem}
 .page-bootcamp .cert-card p{font-size:.88rem;color:var(--navy-soft)}
 .page-bootcamp .cert-honesty{margin-top:1.6rem;font-size:.92rem;color:var(--navy-soft);max-width:56rem}
@@ -113,7 +113,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 
 /* ---------- FAQ accordion ---------- */
 .page-bootcamp .faq-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);margin-bottom:.8rem;overflow:hidden}
-.page-bootcamp .faq-q{width:100%;text-align:left;background:none;border:none;font-family:var(--body);font-weight:600;font-size:1.02rem;color:var(--navy);padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer}
+.page-bootcamp .faq-q{width:100%;text-align:left;background:none;border:none;font-family:var(--body);font-weight:600;font-size:1.02rem;color:var(--fg);padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer}
 .page-bootcamp .faq-q .chev{transition:transform .2s ease;color:var(--teal-deep)}
 .page-bootcamp .faq-q[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .page-bootcamp .faq-a{padding:0 1.3rem 1.2rem;color:var(--navy-soft);font-size:.97rem}

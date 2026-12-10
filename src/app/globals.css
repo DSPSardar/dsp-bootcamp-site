@@ -40,15 +40,16 @@
 :root {
   /* --ink re-pointed at the shared token (tokens.css); the rest of this
      dark shell's palette is intentionally its own. */
-  --ink: var(--t-ink);
-  --ink-1: #0F1528;
-  --panel: #141B33;
-  --panel-2: #1A2240;
+  --ink: var(--t-bg);
+  --ink-1: var(--t-bg-top);
+  --panel: #132B52;
+  --panel-2: #1A3560;
   --text: #E9EDF8;
   --muted: #969FBB;
   --line: rgba(255, 255, 255, 0.08);
-  --gold: #FFC34D;
-  --gold-deep: #E5A12C;
+  /* legacy names, re-pointed at the terracotta (V4) */
+  --gold: var(--t-accent-text);
+  --gold-deep: var(--t-accent);
   --accent: var(--t-accent);
   --accent-deep: var(--t-accent-deep);
   --mint: #54E6C0;
@@ -77,10 +78,16 @@ body {
   background-color: var(--ink);
   color: var(--text);
   font-family: var(--font-body), system-ui, sans-serif;
-  background-image:
-    radial-gradient(ellipse 60% 50% at 90% 0%, rgba(255, 195, 77, 0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(84, 230, 192, 0.06) 0%, transparent 60%);
-  background-attachment: fixed;
+}
+/* The one site background (V4). A fixed layer rather than
+   background-attachment:fixed, which iOS Safari ignores. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--t-bg-image);
+  pointer-events: none;
 }
 
 h1, h2 {
@@ -158,8 +165,8 @@ h3, h4, h5, h6 {
   top: -100%;
   left: 0;
   padding: 0.5rem 1rem;
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.875rem;

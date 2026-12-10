@@ -5,12 +5,12 @@
    the company-page styles. */
 .dsp-site .lce{
   /* layout: one reading column (max 860px), brochure hero, 30-card map, then lessons in seven parts */
-  --ground:#0F1B2D;
-  --panel:#16263D;
-  --line:#2C3B52;
+  --ground:transparent;
+  --panel:var(--t-surface);
+  --line:var(--t-line-dark);
   --ink:#F4F1EA;
   --muted:#B9C2D0;
-  --accent:#F2B544;
+  --accent:var(--t-accent-text);
   --latin:var(--font-inter),system-ui,sans-serif;
   color-scheme:dark;
 }

@@ -70,7 +70,7 @@ export default function LazyEmbed({ src, title, caption, poster, load = 'visible
             ...IFRAME_STYLE,
             display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '10px',
             background: 'radial-gradient(ellipse at center, rgba(255,255,255,.06), transparent 70%)',
-            color: 'var(--paper, #fff)', cursor: 'pointer', font: 'inherit',
+            color: '#fff', cursor: 'pointer', font: 'inherit',
           }}
         >
           {poster && (
@@ -99,7 +99,7 @@ export default function LazyEmbed({ src, title, caption, poster, load = 'visible
       <button
         type="button"
         onClick={() => setReady(true)}
-        style={{ display: 'block', width: '100%', marginTop: 16, background: 'none', border: 0, color: 'var(--paper, #fff)', font: 'inherit', fontSize: 'clamp(18px, 2.4vw, 24px)', fontWeight: 700, textAlign: 'center', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 6 }}
+        style={{ display: 'block', width: '100%', marginTop: 16, background: 'none', border: 0, color: '#fff', font: 'inherit', fontSize: 'clamp(18px, 2.4vw, 24px)', fontWeight: 700, textAlign: 'center', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 6 }}
       >
         {caption}
       </button>

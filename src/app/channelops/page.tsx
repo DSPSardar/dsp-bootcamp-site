@@ -113,7 +113,7 @@ export default function ChannelOpsPage() {
           <div style={{ minWidth: 0 }}>
             <div
               className="card"
-              style={{ fontFamily: 'var(--mono)', fontSize: '.82rem', lineHeight: 2, borderColor: 'rgba(212,175,55,.45)', color: 'var(--navy)', overflow: 'hidden' }}
+              style={{ fontFamily: 'var(--mono)', fontSize: '.82rem', lineHeight: 2, borderColor: 'rgba(217,123,82,.5)', color: 'var(--fg)', overflow: 'hidden' }}
               role="img"
               aria-label="Sample channel audit report listing common problems: videos in no playlist, near-empty descriptions, titles truncating on mobile, wrong language declared, videos with no tags"
             >
@@ -149,7 +149,7 @@ export default function ChannelOpsPage() {
             <h2>Learn it, or have it done.</h2>
           </div>
           <div className="grid-2">
-            <div className="card" style={{ borderColor: 'rgba(212,175,55,.55)' }}>
+            <div className="card" style={{ borderColor: 'rgba(217,123,82,.55)' }}>
               <p className="kicker" style={{ color: 'var(--gold-dark)' }}>For builders</p>
               <h3>The ChannelOps Course</h3>
               <p>
@@ -166,7 +166,7 @@ export default function ChannelOpsPage() {
                 See the course →
               </TrackedLink>
             </div>
-            <div className="card" style={{ borderColor: 'rgba(2,128,144,.55)' }}>
+            <div className="card" style={{ borderColor: 'rgba(217,123,82,.55)' }}>
               <p className="kicker">For businesses</p>
               <h3>ChannelOps as a service</h3>
               <p>
