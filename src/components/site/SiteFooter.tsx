@@ -7,7 +7,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <p className="foot-brand"><span className="brand-mark" aria-hidden="true">D</span> Digital Services Program</p>
+            <p className="foot-brand"><img className="brand-mark" src="/logo.svg" alt="" width={32} height={32} /> Digital Services Program</p>
             <p>{site.tagline}</p>
             <address style={{ marginTop: '.9rem', fontStyle: 'normal' }}>{site.addressLine}<br />
               <a href={`mailto:${site.email}`}>{site.email}</a><br />

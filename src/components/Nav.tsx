@@ -267,7 +267,8 @@ function LogoMark() {
   return (
     <div style={{ width: 32, height: 32, flexShrink: 0 }}>
       <Image
-        src="/logo.webp"
+        src="/logo.svg"
+        unoptimized
         alt="DSP logo"
         width={32}
         height={32}

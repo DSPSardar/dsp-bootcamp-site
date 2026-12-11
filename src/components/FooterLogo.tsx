@@ -5,7 +5,8 @@ export default function FooterLogo() {
   return (
     <div style={{ width: 28, height: 28, flexShrink: 0, position: 'relative' }}>
       <Image
-        src="/logo.webp"
+        src="/logo.svg"
+        unoptimized
         alt=""
         width={28}
         height={28}
