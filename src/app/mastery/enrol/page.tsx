@@ -6,8 +6,8 @@ import '../mastery.css'
 // Fonts cascade from the root layout's next/font trio — no local loads.
 // Text from WEBSITE-CONTENT.md section 6 (AI Branding System launch, 11 Dec
 // 2026). The form, its fields, the submit target and every payment detail
-// are unchanged. The draft line "Your supervisor contacts you to start your
-// 30 days." is left out until the owner confirms it.
+// are unchanged. "Your supervisor contacts you to start your 30 days." was
+// confirmed by the owner on 11 Dec 2026.
 export const metadata: Metadata = {
   title: { absolute: 'Enrol: DSP AI Agent Mastery' },
   description: 'Pay in PKR by bank transfer, JazzCash or Easypaisa and get your dashboard access.',
@@ -52,7 +52,7 @@ export default function EnrolPage() {
 
         <div className="panel">
           <h2>What happens next</h2>
-          <p className="md">You get an email with a sign-in link. Click it and you&apos;re in the dashboard: your AI Brain download, 16 modules, the Resource Vault, and your progress saved as you go. The link works on any device; if it expires, request a new one from the sign-in page.</p>
+          <p className="md">You get an email with a sign-in link. Click it and you&apos;re in the dashboard: your AI Brain download, 16 modules, the Resource Vault, and your progress saved as you go. Your supervisor contacts you to start your 30 days. The link works on any device; if it expires, request a new one from the sign-in page.</p>
           <p className="md" style={{ marginTop: 12 }}>Try Module 1 first. Not for you? Full refund if you ask before starting Module 2.</p>
         </div>
       </div></section>
