@@ -35,7 +35,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <main><div className="wrap grid">
         <nav className="side">
           <div className="ph">New</div>
-          <a href="/app/ai-brain" className="mod"><span className="id">NEW</span><span className="t">AI Brain + 12 Employees</span><span className="c">→</span></a>
+          <a href="/app/ai-brain" className="mod"><span className="id">NEW</span><span className="t">AI Brain + 16 AI Employees</span><span className="c">→</span></a>
           {phases.map((p) => (
             <div key={p.id}>
               <div className="ph">Phase {p.id} · {p.name}</div>

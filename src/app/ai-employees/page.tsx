@@ -1,15 +1,16 @@
-// src/app/ai-employees/page.tsx — the 12 AI Employees and the AI Brain.
+// src/app/ai-employees/page.tsx — the 16 AI Employees and the AI Brain.
 //
 // Repositioned 9 Dec 2026 by owner instruction: this page is no longer the
 // hub for hired WhatsApp and phone agents. It presents ONE thing — the AI
-// Brain with its 12 AI Employees — at ONE price, the Mastery fee in rupees
-// (`mastery.priceDisplay`). No WhatsApp-agent packages and no USD figures
-// belong on this page. It wears the /mastery visual shell (dark navy, white,
+// Brain with its AI Employees. Since the AI Branding System launch (11 Dec
+// 2026, WEBSITE-CONTENT.md section 4) there is NO price on this page: every
+// main button reads "Get all 16" and goes to /mastery, where the price
+// lives; "Talk to Zara" is the second button. No USD figures belong here. It wears the /mastery visual shell (dark navy, white,
 // one terracotta accent): ../mastery/mastery.css is imported read-only, and
 // page-only rules live in ./ai-employees.css under .page-aiemp.
 //
 // Every job line, "needs" line and example request below is taken from the
-// employee files inside the AI Brain folder students download
+// employee files inside the AI Brain students download
 // (src/content/mastery/downloads/DSP-AI-Brain.zip). The team names and the
 // employee names come from src/content/mastery/ai-brain.json, the same file
 // the student dashboard reads, so the two can never list different teams.
@@ -25,15 +26,16 @@ import TrackedLink from '@/components/site/TrackedLink'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import MasteryClient from '@/app/mastery/MasteryClient'
 import { COURSE_ID } from '@/app/mastery/schema'
-import { distribution, founder, mastery, site, waLink } from '@/config/site'
+import { agency, distribution, founder, mastery, site } from '@/config/site'
 import { PAGE_LAST_MODIFIED } from './seo'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import './ai-employees.css'
 
-const TITLE = '12 AI Employees and Your Own AI Brain | DSP'
+// Search title and description: WEBSITE-CONTENT.md section 7.
+const TITLE = '16 AI Employees for Marketing, SEO and Sales, DSP'
 const DESCRIPTION =
-  'Twelve ready AI Employees that get clients, do your marketing and run the work, all working from one AI Brain that holds your business. Taught in Urdu and English by Sardar Ghaffar. No coding.'
+  'Meet the 16 AI Employees: content, posters, video, SEO and AI search, outreach, proposals, support and websites.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -45,14 +47,16 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/mastery/og-mastery-ai-brain.jpg', width: 1200, height: 675, alt: 'Build your AI Brain and put 12 AI Employees to work' }],
+    // The AI Brain share image (/mastery/og-mastery-ai-brain.jpg) says 12;
+    // the site card stands in until a 16-employee version exists.
+    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/mastery/og-mastery-ai-brain.jpg'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-card.png'] },
 }
 
 // What each employee does, what it needs and how you ask it — keyed by the
 // employee name in ai-brain.json. Wording follows the employee's own file in
-// the AI Brain folder. A name with no entry here stops the build (see TEAMS).
+// the AI Brain. A name with no entry here stops the build (see TEAMS).
 const DETAIL: Record<string, { job: string; needs: string; say: string }> = {
   'Outreach Expert': {
     job: 'Finds businesses that fit your ideal customer and drafts a personal first message for each one.',
@@ -94,6 +98,26 @@ const DETAIL: Record<string, { job: string; needs: string; say: string }> = {
     needs: 'Your ads report',
     say: 'Ads Reviewer, here is my report for the last 14 days. What should I change?',
   },
+  'SEO & AI Search Specialist': {
+    job: 'Gets your business found on Google, on Google Maps, and inside AI answers from ChatGPT, Gemini and Perplexity.',
+    needs: 'Web search',
+    say: 'SEO Specialist, audit my website and give me a 30-day plan.',
+  },
+  'Brand Designer': {
+    job: 'Designs your logo and brand look, and keeps your brand rules in one place so everything looks like one brand.',
+    needs: 'Nothing extra',
+    say: 'Brand Designer, design 3 logo concepts for my business.',
+  },
+  'Poster Designer': {
+    job: 'Designs clean, on-brand posters and social graphics that make the right person act.',
+    needs: 'Nothing extra',
+    say: 'Poster Designer, make a Facebook poster for this message.',
+  },
+  'Video Editor': {
+    job: 'Turns your raw recordings into clean videos and short clips, with captions, titles and thumbnail text.',
+    needs: 'Your recording or its transcript',
+    say: 'Video Editor, turn this recording into one clean video and five short clips.',
+  },
   'Personal Assistant': {
     job: 'Plans your day, sorts your inbox, prepares you for meetings and keeps your task list.',
     needs: 'Email and calendar, or paste them in',
@@ -118,7 +142,7 @@ const DETAIL: Record<string, { job: string; needs: string; say: string }> = {
 
 const TEAM_INTRO: Record<string, string> = {
   'Get clients': 'Find the right businesses, study the competition, send the proposal and never forget a lead.',
-  Marketing: 'Content in your voice, a posting plan from your own numbers, YouTube and ads that are checked, not guessed.',
+  Marketing: 'Content in your voice, a posting plan from your own numbers, search, brand, posters and video, all checked, not guessed.',
   'Run the business': 'Your day, your inbox, your customers, your website and your slides.',
 }
 
@@ -134,31 +158,40 @@ const TEAMS = brain.teams.map((t) => ({
   }),
 }))
 const EMPLOYEES = TEAMS.flatMap((t) => t.members)
-// Running number 01–12 across the three teams.
+// Running number 01–16 across the three teams.
 const NUM = new Map(EMPLOYEES.map((e, i) => [e.name, String(i + 1).padStart(2, '0')]))
 // The count is derived, never typed: the page cannot claim a number the
-// folder does not contain.
+// AI Brain does not contain.
 const COUNT = EMPLOYEES.length
 
 // The direct answer. First body text on the page, and reused verbatim as the
 // WebPage description — one string, never reworded per surface.
 const ANSWER =
-  `The ${COUNT} AI Employees are ready-made AI workers that come inside your AI Brain: four to get clients, four for marketing and four to run the business. The AI Brain is one folder that holds who you are, how you work and your business details. You add it to Claude once, say an employee’s name and give the task, and it works as someone who already knows your business. They are included in ${mastery.name}, taught in Urdu and English by Sardar Ghaffar.`
+  `The ${COUNT} AI Employees are ready-made AI workers that come inside your AI Brain: four to get clients, eight for marketing and brand, and four to run the business. The AI Brain holds who you are, how you work and your business details. You add it to Claude once, say an employee’s name and give the task, and it works as someone who already knows your business. They are included in ${mastery.name}, taught in Urdu and English by Sardar Ghaffar.`
 
-const WA_MSG = {
-  nav: 'Hi DSP, I want the AI Brain and 12 AI Employees.',
-  hero: 'Hi DSP, I want my AI Brain and 12 AI Employees.',
-  team: 'Hi DSP, I want to put the 12 AI Employees to work in my business.',
-  offer: "Hi DSP, I'm ready to enrol and get my AI Brain with 12 AI Employees.",
-  final: 'Hi DSP, I have a question about the AI Brain and the 12 AI Employees.',
-  sticky: 'Hi DSP, I want the AI Brain and 12 AI Employees.',
+// "Talk to Zara": the same label, colour and WhatsApp line as the header.
+const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
+
+function MainButton({ location, small = false }: { location: string; small?: boolean }) {
+  return (
+    <TrackedLink className={`btn btn-gold${small ? ' btn-sm' : ''}`} href="/mastery" event="academy_cta_click" params={{ cta: `aiemp_${location}` }}>
+      Get all {COUNT}
+    </TrackedLink>
+  )
+}
+function ZaraButton({ location }: { location: string }) {
+  return (
+    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={ZARA_HREF} event="whatsapp_cta_click" params={{ cta: `aiemp_${location}_zara` }}>
+      Talk to Zara
+    </TrackedLink>
+  )
 }
 
-const breadcrumbLd = breadcrumbLd_build([{ name: '12 AI Employees', path: '/ai-employees' }])
+const breadcrumbLd = breadcrumbLd_build([{ name: `${COUNT} AI Employees`, path: '/ai-employees' }])
 
 // WebPage node. `about` points at the Course node /mastery already publishes,
 // by @id, so this page describes that product instead of declaring a second
-// one. The 12 employees are an ItemList — names and job lines, no prices.
+// one. The employees are an ItemList — names and job lines, no prices.
 const webPageLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -187,11 +220,11 @@ const webPageLd = {
 const faqs = [
   {
     q: `What are the ${COUNT} AI Employees?`,
-    a: `Twelve ready-made AI workers in three teams. Get clients: Outreach Expert, Competitor Analyst, Proposal Writer and Follow-up Manager. Marketing: Content Creator, Social Growth Strategist, YouTube Growth Strategist and Ads Reviewer. Run the business: Personal Assistant, Customer Support, Website Builder and Presentation Designer. Each one is a single file in your AI Brain.`,
+    a: `Sixteen ready-made AI workers in three teams. Get clients: Outreach Expert, Competitor Analyst, Proposal Writer and Follow-up Manager. Marketing: Content Creator, Social Growth Strategist, YouTube Growth Strategist, Ads Reviewer, SEO & AI Search Specialist, Brand Designer, Poster Designer and Video Editor. Run the business: Personal Assistant, Customer Support, Website Builder and Presentation Designer. Each one is a single file in your AI Brain.`,
   },
   {
     q: 'What is the AI Brain?',
-    a: 'One folder that holds who you are, how you work and your business details. You add it to Claude once, and every chat starts where the last one stopped. All 12 AI Employees arrive inside the same folder, so there is nothing to install one by one.',
+    a: `It holds who you are, how you work and your business details. You add it to Claude once, and every chat starts where the last one stopped. All ${COUNT} AI Employees arrive inside your AI Brain, so there is nothing to install one by one.`,
   },
   {
     q: 'How do I give an AI Employee a task?',
@@ -199,11 +232,7 @@ const faqs = [
   },
   {
     q: 'Do I need to know coding?',
-    a: 'No. You download one folder, add it to Claude and paste one prompt. Claude then interviews you and fills in your details for you. The install video shows every click.',
-  },
-  {
-    q: 'How much does it cost?',
-    a: `${mastery.priceDisplay}, one time, with lifetime access. That is the fee for ${mastery.shortName}, and the AI Brain with all ${COUNT} AI Employees is included in it at no extra charge, together with the ${mastery.modules} modules, a supervisor for your first 30 days and WhatsApp debugging with Sardar Ghaffar.`,
+    a: 'No. You download your AI Brain, add it to Claude and paste one prompt. Claude then interviews you and fills in your details for you. The install video shows every click.',
   },
   {
     q: 'Will an AI Employee send messages or spend money without asking me?',
@@ -215,7 +244,7 @@ const faqs = [
   },
   {
     q: 'Can I add my own AI Employees?',
-    a: 'Yes. The folder includes an employee template. You copy it, write the job in one line, and you have a new employee that reads the same AI Brain as the other twelve.',
+    a: 'Yes. Your AI Brain includes an employee template. You copy it, write the job in one line, and you have a new employee that reads the same AI Brain as the other sixteen.',
   },
   {
     q: 'Does it work in Urdu?',
@@ -223,7 +252,7 @@ const faqs = [
   },
   {
     q: 'Is my business information safe?',
-    a: 'The AI Brain is a folder on your own computer, and it belongs to you. One rule we teach from day one: never save passwords, card numbers or ID numbers in it.',
+    a: 'The AI Brain stays on your own computer, and it belongs to you. One rule we teach from day one: never save passwords, card numbers or ID numbers in it.',
   },
   {
     q: 'Can I get a refund?',
@@ -235,7 +264,6 @@ const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export default function AiEmployeesPage() {
-  const enrolHref = mastery.checkoutUrl ?? '/mastery/enrol'
   const welcomeSrc = bunnyConfigured ? welcomeEmbedPath : null
   // DSP's own published figures (config `distribution`), never typed here.
   const proof = distribution.filter((d) => ['attention', 'revenue'].includes(d.id))
@@ -254,10 +282,7 @@ export default function AiEmployeesPage() {
   <div className="navlinks">
     <a href="#team">The {COUNT}</a><a href="#brain">AI Brain</a><a href="#how">How it works</a><a href="#support">Support</a><a href="#included">What you get</a><a href="#faq">FAQ</a>
   </div>
-  <div className="nav-cta">
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'aiemp_nav' }}>Pay directly</TrackedLink>
-    <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.nav)} event="whatsapp_click" params={{ location: 'aiemp_nav' }}>Enrol now</TrackedLink>
-  </div>
+  <div className="nav-cta"><MainButton location="nav" small /></div>
 </div></nav>
 
 {/* 1 · HERO */}
@@ -265,8 +290,8 @@ export default function AiEmployeesPage() {
   <div>
     <div className="eyebrow">Urdu + English · No coding · Lifetime access</div>
     <h1>Hire <em>{COUNT} AI Employees</em>. One <em>AI Brain</em> runs them all.</h1>
-    <p className="hero-ur" lang="ur" dir="rtl">اپنا AI Brain بنائیں اور 12 AI ایمپلائیز سے کام لیں۔ اردو میں، بغیر کوڈنگ کے۔</p>
-    <p className="lead">Twelve AI Employees that get clients, do your marketing and run the work. They all read one AI Brain that holds your business, so you never explain yourself twice. You say the name and give the task.</p>
+    <p className="hero-ur" lang="ur" dir="rtl">اپنا AI Brain بنائیں اور 16 AI ایمپلائیز سے کام لیں۔ اردو میں، بغیر کوڈنگ کے۔</p>
+    <p className="lead">Sixteen AI Employees that get clients, do your marketing and run the work. They all read one AI Brain that holds your business, so you never explain yourself twice. You say the name and give the task.</p>
     <ul className="pillars">
       <li><b>1</b><span>AI Brain</span></li>
       <li><b>{COUNT}</b><span>AI Employees</span></li>
@@ -274,26 +299,26 @@ export default function AiEmployeesPage() {
       <li><b>30</b><span>Days with a supervisor</span></li>
     </ul>
     <div className="cta-row">
-      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.hero)} event="whatsapp_click" params={{ location: 'aiemp_hero' }}>Get my {COUNT} AI Employees</TrackedLink>
+      <MainButton location="hero" />
       <a className="btn btn-ghost" href="#team">Meet all {COUNT}</a>
     </div>
-    <p className="paynote"><TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'aiemp_hero' }}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink></p>
     <p className="byline">Built and taught by <Link href={founder.path}>{founder.name}</Link> · Studied agentic AI at Harvard University · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {fmtDate(PAGE_LAST_MODIFIED)}</p>
   </div>
   <div className="hero-video" id="welcome">
     {welcomeSrc ? (
       <LazyEmbed
         src={welcomeSrc}
-        title={`Build your AI Brain and ${COUNT} AI Employees with DSP AI Agent Mastery`}
+        title="Build your AI Brain and AI Employees with DSP AI Agent Mastery"
         caption="Watch Sardar show the AI Brain and the AI Employees, live"
         poster={mastery.welcomePoster ?? undefined}
         load="click"
         style={{borderRadius:'20px',border:'1px solid var(--line)'}}
       />
     ) : (
-      <Image src="/mastery/welcome-poster-ai-brain.jpg" alt={`The AI Brain and ${COUNT} AI Employees`} width={1280} height={720} sizes="(max-width: 900px) 100vw, 520px" style={{width:'100%',height:'auto',borderRadius:'20px',border:'1px solid var(--line)'}} />
+      <Image src="/mastery/welcome-poster-ai-brain.jpg" alt="The AI Brain and the AI Employees" width={1280} height={720} sizes="(max-width: 900px) 100vw, 520px" style={{width:'100%',height:'auto',borderRadius:'20px',border:'1px solid var(--line)'}} />
     )}
-    <p className="hero-video-note">Sixteen minutes with Sardar: the AI Brain and the {COUNT} AI Employees, shown live.</p>
+    {/* No count here: the recorded video was made with the earlier pack. */}
+    <p className="hero-video-note">Sixteen minutes with Sardar: the AI Brain and the AI Employees, shown live.</p>
   </div>
 </div>
 <div className="wrap proofwrap">
@@ -317,7 +342,7 @@ export default function AiEmployeesPage() {
   </div>
 </div></section>
 
-{/* 2 · THE 12, TEAM BY TEAM */}
+{/* 2 · ALL 16, TEAM BY TEAM */}
 <section id="team"><div className="wrap">
   <div className="eyebrow">The team · all {COUNT}</div>
   <h2>What does each of the {COUNT} AI Employees do?</h2>
@@ -345,8 +370,8 @@ export default function AiEmployeesPage() {
     </div>
   ))}
   <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.team)} event="whatsapp_click" params={{ location: 'aiemp_team' }}>Put all {COUNT} to work</TrackedLink>
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'aiemp_team' }}>Pay directly</TrackedLink>
+    <MainButton location="team" />
+    <ZaraButton location="team" />
   </div>
 </div></section>
 
@@ -354,12 +379,12 @@ export default function AiEmployeesPage() {
 <section id="brain"><div className="wrap">
   <div className="eyebrow">The AI Brain</div>
   <h2>What is the AI Brain, and why do the employees need it?</h2>
-  <p className="answer">Every new chat with ChatGPT, Claude, Grok or Gemini starts from zero, so you explain your business again and again. The AI Brain fixes that. It is one folder that holds your context, your employees, your projects and your skills. You add it to Claude once, and every chat starts where the last one stopped.</p>
+  <p className="answer">Every new chat with ChatGPT, Claude, Grok or Gemini starts from zero, so you explain your business again and again. The AI Brain fixes that. It holds your context, your employees, your projects and your skills. You add it to Claude once, and every chat starts where the last one stopped.</p>
   <div className="stars">
     <div className="star star-brain">
-      <span className="star-tag">One folder · one download</span>
+      <span className="star-tag">One AI Brain · one download</span>
       <h3>One <em>AI Brain</em>. <em>{COUNT} AI Employees</em> inside it.</h3>
-      <p>Nothing to install one by one. The whole team arrives with the folder, ready the day you install it.</p>
+      <p>Nothing to install one by one. The whole team arrives with your AI Brain, ready the day you install it.</p>
       <div className="teams four">
         <div className="team"><b>Context</b><p>Who you are, how you like things done, and your business. Claude fills these in for you.</p></div>
         <div className="team"><b>Employees</b><p>One file per AI Employee, plus a template to make more.</p></div>
@@ -376,9 +401,9 @@ export default function AiEmployeesPage() {
   <div className="demo">
     <div>
       <h2>How do I start using my {COUNT} AI Employees?</h2>
-      <p className="answer">Three steps, shown live in one install video. Download the AI Brain folder from your student dashboard, add it to Claude and paste one prompt, then call an employee by name and give it a task.</p>
+      <p className="answer">Three steps, shown live in one install video. Download your AI Brain from your student dashboard, add it to Claude and paste one prompt, then call an employee by name and give it a task.</p>
       <ul className="milestones">
-        <li><span className="mnum">Step 1</span><div><b>Download your AI Brain</b><span>One folder from your dashboard. All {COUNT} AI Employees come inside it.</span></div></li>
+        <li><span className="mnum">Step 1</span><div><b>Download your AI Brain</b><span>One download from your dashboard. All {COUNT} AI Employees come inside it.</span></div></li>
         <li><span className="mnum">Step 2</span><div><b>Add it to Claude</b><span>Paste one prompt. Claude interviews you, one question at a time, and fills in your business details.</span></div></li>
         <li><span className="mnum">Step 3</span><div><b>Give the task</b><span>Say the employee&apos;s name and what you need. It answers as someone who already knows your business.</span></div></li>
       </ul>
@@ -401,7 +426,7 @@ export default function AiEmployeesPage() {
   <div className="samesys-box">
     <div className="eyebrow">Not a classroom exercise</div>
     <h2>You get the system we run DSP on.</h2>
-    <p className="answer">The AI Brain and the {COUNT} AI Employees are the same setup Sardar Ghaffar uses every day to run Digital Services Program. You install the same folder, the same employees and the same way of working, and DSP students are already using it in their own work.</p>
+    <p className="answer">The AI Brain and the {COUNT} AI Employees are the same setup Sardar Ghaffar uses every day to run Digital Services Program. You install the same AI Brain, the same employees and the same way of working, and DSP students are already using it in their own work.</p>
     <ul className="samesys-points">
       <li><b>Proven</b><span>It runs a real company every day, not a demo.</span></li>
       <li><b>Current</b><span>Built in December 2026 on Claude&apos;s newest features.</span></li>
@@ -441,12 +466,11 @@ export default function AiEmployeesPage() {
   </div>
 </div></section>
 
-{/* 8 · WHAT YOU GET, ONE PRICE */}
+{/* 8 · WHAT YOU GET — a plain list, no price on this page (WEBSITE-CONTENT 4.5).
+    id="pricing" stays only as MasteryClient's hook for hiding the sticky bar. */}
 <section id="included"><div className="wrap">
-  <div className="eyebrow">What you get</div>
-  <h2>What do I get for {mastery.priceDisplay}?</h2>
-  <p className="lead" style={{marginBottom:'28px'}}>One price. Everything below is included.</p>
-  <div className="stack" id="pricing">
+  <h2>What you get</h2>
+  <div className="stack" id="pricing" style={{ gridTemplateColumns: '1fr' }}>
     <ul>
       <li className="hi"><span>AI Brain + {COUNT} AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
       <li className="hi"><span>Three AI Brain lessons: build it, install it live, meet your {COUNT} employees</span><span>{brain.lessons.length} lessons</span></li>
@@ -457,15 +481,12 @@ export default function AiEmployeesPage() {
       <li><span>DSP Master certificate with a verifiable URL, plus three Claude Academy badges</span><span>on completion</span></li>
       <li><span>Lifetime access and every future update to the AI Brain</span><span>lifetime</span></li>
     </ul>
-    <aside className="pricebox">
-      <div className="big">{mastery.priceDisplay}<small>one-time</small></div>
-      <p>Lifetime access. AI Brain + {COUNT} AI Employees, the {mastery.modules} modules, a 30-day supervisor and WhatsApp debugging included. No subscription.</p>
-      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.offer)} event="whatsapp_click" params={{ location: 'aiemp_offer' }}>Enrol now — {mastery.priceDisplay}</TrackedLink>
-      <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'aiemp_offer' }} style={{marginTop:'10px'}}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink>
-      <div className="guarantee">Money-back guarantee on Module 1. If it isn&apos;t for you, ask before you start Module 2 and we refund in full.</div>
-      <p className="paynote" style={{textAlign:'center'}}><Link className="paylink" href="/mastery">See the full {mastery.modules}-module program</Link></p>
-    </aside>
   </div>
+  <div className="cta-row" style={{justifyContent:'center',marginTop:'32px'}}>
+    <MainButton location="offer" />
+    <ZaraButton location="offer" />
+  </div>
+  <p className="paynote" style={{textAlign:'center'}}>See the full {mastery.modules}-module program and the price on the Mastery page.</p>
 </div></section>
 
 {/* 9 · WHO BUILT IT */}
@@ -502,18 +523,15 @@ export default function AiEmployeesPage() {
   <h2>One AI Brain. {COUNT} AI Employees. Yours for life.</h2>
   <p className="lead">Install it once and put your whole team to work, in Urdu or English, with a supervisor beside you for the first 30 days.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.final)} event="whatsapp_click" params={{ location: 'aiemp_final' }}>Enrol now — {mastery.priceDisplay} one-time</TrackedLink>
-    <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'aiemp_final' }}>Pay directly</TrackedLink>
+    <MainButton location="final" />
+    <ZaraButton location="final" />
   </div>
   <address style={{marginTop:'20px',fontFamily:'var(--mono)',fontSize:'12px',color:'var(--muted)',fontStyle:'normal'}}>digitalservicesprogram.com · {site.whatsappDisplay} · {site.addressLine}</address>
 </div></section>
 
 <div className="sticky" id="sticky"><div className="wrap">
-  <div className="l"><b>AI Brain + {COUNT} AI Employees</b> <span>· {mastery.priceDisplay} one-time · Module 1 money-back guarantee</span></div>
-  <div className="nav-cta">
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'aiemp_sticky' }}>Pay directly</TrackedLink>
-    <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.sticky)} event="whatsapp_click" params={{ location: 'aiemp_sticky' }}>Enrol now</TrackedLink>
-  </div>
+  <div className="l"><b>AI Brain + {COUNT} AI Employees</b> <span>· Module 1 money-back guarantee</span></div>
+  <div className="nav-cta"><MainButton location="sticky" small /></div>
 </div></div>
       <MasteryClient />
     </div>

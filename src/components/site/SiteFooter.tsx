@@ -8,7 +8,7 @@ export default function SiteFooter() {
         <div className="foot-grid">
           <div>
             <p className="foot-brand"><img className="brand-mark" src="/logo.svg" alt="" width={32} height={32} /> Digital Services Program</p>
-            <p>{site.tagline}</p>
+            <p>{site.footerTagline}</p>
             <address style={{ marginTop: '.9rem', fontStyle: 'normal' }}>{site.addressLine}<br />
               <a href={`mailto:${site.email}`}>{site.email}</a><br />
               <a href={`tel:+${site.whatsappNumber}`}>{site.whatsappDisplay}</a> (call &amp; WhatsApp)</address>
@@ -16,6 +16,8 @@ export default function SiteFooter() {
           <div>
             <h3>AI Employees</h3>
             <ul>
+              <li><Link prefetch={false} href="/ai-brain">AI Branding System</Link></li>
+              <li><Link prefetch={false} href="/ai-employees">16 AI Employees</Link></li>
               <li><Link prefetch={false} href="/ai-employees">AI Employees</Link></li>
               <li><a href={agency.hubUrl} rel="noopener">{agency.hubName} ↗</a></li>
               <li><Link prefetch={false} href="/pricing">Pricing</Link></li>

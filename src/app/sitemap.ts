@@ -24,6 +24,7 @@ import { PAGE_LAST_MODIFIED as SARDAR_LAST_MODIFIED } from '@/app/sardar/seo'
 import { SARDAR_ENABLED } from '@/components/sardar/config'
 import { PAGE_LAST_MODIFIED as AGENTS_LAST_MODIFIED } from '@/app/agents/seo'
 import { PAGE_LAST_MODIFIED as AI_EMPLOYEES_LAST_MODIFIED } from '@/app/ai-employees/seo'
+import { PAGE_LAST_MODIFIED as AI_BRAIN_LAST_MODIFIED } from '@/app/ai-brain/seo'
 import { PAGE_LAST_MODIFIED as ABOUT_LAST_MODIFIED } from '@/app/about/seo'
 import { PAGE_LAST_MODIFIED as PRICING_LAST_MODIFIED } from '@/app/pricing/seo'
 
@@ -35,7 +36,7 @@ const SITE = 'https://www.digitalservicesprogram.com'
 // for clients to /agents — the commercial page had no link from the
 // homepage body at all. Before that, 2026-09-18: the fundamentals reading
 // block (§13) added eight blog links to a page that previously linked none.
-const HOME_UPDATED = '2026-10-15'
+const HOME_UPDATED = '2026-12-11'
 // `/blog` moved 2026-09-18 with the consolidation: the index lists 12 posts
 // instead of 43, six of them with rewritten excerpts. `/` does not move —
 // its reading block links the eight pillars, and all eight survived.
@@ -53,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/academy/bootcamp`, lastModified: new Date('2026-08-30'), changeFrequency: 'monthly', priority: 0.5 },
     // Real content-change date (see src/app/ai-employees/seo.ts): the same
     // constant the page's WebPage node reports as dateModified.
+    { url: `${SITE}/ai-brain`, lastModified: new Date(AI_BRAIN_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.95 },
     { url: `${SITE}/ai-employees`, lastModified: new Date(AI_EMPLOYEES_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.95 },
     ...agency.employees.map((e) => ({
       url: `${SITE}/ai-employees/${e.id}`,

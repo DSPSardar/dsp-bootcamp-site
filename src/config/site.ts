@@ -23,6 +23,9 @@ export const site = {
   shortName: 'DSP',
   url: 'https://www.digitalservicesprogram.com',
   tagline: 'We build AI agents for the world. We train the world to build them.',
+  /** The line under the logo in both footers (AI Branding System launch, 11 Dec 2026).
+   *  `tagline` above stays as is: /about, /llms.txt and the Organization schema read it. */
+  footerTagline: 'An AI Brain with 16 AI Employees for your brand, and the course that teaches you to build AI agents.',
   email: 'info@digitalservicesprogram.com',
   /** Locked: +92 342 0580864 everywhere */
   whatsappNumber: '923420580864',

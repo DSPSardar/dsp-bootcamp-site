@@ -10,8 +10,17 @@ import { entity } from '@/config/site'
 export type Faq = { q: string; a: string }
 
 export const MASTERY_FAQS: readonly Faq[] = [
-  { q: 'What is the AI Brain, and what are the 12 AI Employees?',
-    a: 'The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. Twelve AI Employees come with it: four to get clients, four for marketing and four to run the business. You say the name and give the task. It is included in the fee.' },
+  { q: 'What is the AI Brain, and what are the 16 AI Employees?',
+    a: 'The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. Sixteen AI Employees come with it: four to get clients, eight for marketing and brand, and four to run the business. You say the name and give the task. It is included in the fee.' },
+  // ── Added 11 Dec 2026 (AI Branding System launch, WEBSITE-CONTENT.md 5.7) ──
+  { q: 'What is the difference between the AI Branding System and the course?',
+    a: 'The system is your AI Brain and 16 AI Employees, ready to work for your brand. The course is 16 modules that teach you to build AI agents yourself, from zero to live. You get both.' },
+  { q: 'Do I need to finish the course before the system works?',
+    a: 'No. The system is set up in the first 30 days with your supervisor. The course runs alongside, at your own pace.' },
+  { q: 'Can I use it for clients?',
+    a: 'Yes. Module 15 and the agency starter kit show you how to sell the same services to businesses.' },
+  { q: 'Will it get me sales or followers?',
+    a: "It does the work and shows you the numbers. No one can honestly guarantee sales, followers or rankings, and we don't." },
   { q: 'I have never coded. Can I really do this?',
     a: 'Yes. That is the audience this was built for. You describe what you want and Claude Code writes the code. Your job is to plan, direct, test and ship — which is what the program teaches. If you can write a clear WhatsApp message, you can write a Job Description.' },
   { q: 'How much time does it take?',

@@ -1,5 +1,7 @@
+import Link from 'next/link'
 import brain from '@/content/mastery/ai-brain.json'
 import { requireStudent } from '@/lib/mastery/auth'
+import { aiBrainUnlocked, brainLessonAlwaysOpen } from '@/lib/mastery/access'
 import BunnyPlayer from '@/components/mastery/BunnyPlayer'
 
 type BrainLesson = { id: string; title: string; blurb: string; thumb: string; bunny?: { guid: string; status: string; aspect?: number } | null }
@@ -14,14 +16,20 @@ and fill in my Context files. Ask in the language I answer in.`
 const RECALL_PROMPT = `Read my AI Brain. Tell me in five lines who I am, what my business sells,
 who my customers are, and how I like you to write.`
 
-/** AI Brain: a standalone section of the student dashboard. It is NOT a course module on purpose —
+/** AI Brain: a standalone section of the student dashboard. Lock (owner, 11 Dec 2026): the first
+ *  and last lessons are open to every student; the other lessons and the download unlock after
+ *  Module 1 (admins always). A locked lesson never renders its player, so its video is never
+ *  signed, and /api/mastery/ai-brain refuses the download on the server.
+ *  It is NOT a course module on purpose —
  *  it sits outside course.json so it never touches progress, unlocking, the capstone gate or the
  *  certificate count. To put a video in a box: upload it to the Bunny library and set that lesson's
  *  `bunny` in src/content/mastery/ai-brain.json to { "guid": "...", "status": "ready" }. */
 export default async function AiBrainPage({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
-  await requireStudent()
+  const { sb, user } = await requireStudent()
   const { v } = await searchParams
-  const current = lessons.find((l) => l.id === v && isReady(l)) ?? lessons.find(isReady) ?? null
+  const unlocked = await aiBrainUnlocked(sb, user)
+  const canWatch = (l: BrainLesson) => isReady(l) && (unlocked || brainLessonAlwaysOpen(lessons.indexOf(l), lessons.length))
+  const current = lessons.find((l) => l.id === v && canWatch(l)) ?? lessons.find(canWatch) ?? null
   const { pack, teams } = brain
 
   return (
@@ -30,14 +38,19 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
         <div className="eyebrow">New · included with your course</div>
         <h1>Your AI Brain and {pack.employees} AI Employees</h1>
         <p className="md" style={{ marginTop: 8 }}>
-          One folder that holds who you are, how you work and your whole AI team. Add it to Claude once, and every
-          chat starts where the last one stopped. All {pack.employees} employees arrive with the folder, so there is
-          nothing to install one by one.
+          Your AI Brain holds who you are, how you work and your whole AI team. Add it to Claude once, and every
+          chat starts where the last one stopped. All {pack.employees} AI Employees arrive inside your AI Brain, so
+          there is nothing to install one by one.
         </p>
         <div style={{ display: 'flex', gap: 12, marginTop: 18, flexWrap: 'wrap', alignItems: 'center' }}>
-          <a className="btn btn-gold" href="/api/mastery/ai-brain" download>⬇ Download the AI Brain folder (ZIP)</a>
-          <span className="muted">{pack.file} · {pack.files} files · version {pack.version}</span>
+          {unlocked ? (
+            <a className="btn btn-gold" href="/api/mastery/ai-brain" download>⬇ Download the AI Brain (ZIP)</a>
+          ) : (
+            <span className="btn btn-ghost" aria-disabled="true" style={{ opacity: 0.5, cursor: 'not-allowed' }}>🔒 Download the AI Brain (ZIP)</span>
+          )}
+          <span className="muted">{unlocked ? `${pack.file} · ${pack.files} files · version ${pack.version}` : 'Unlocks after Module 1'}</span>
         </div>
+        {!unlocked && <p className="note">Complete the three core lessons of Module 1 and the full AI Brain with all {pack.employees} AI Employees opens here, with every lesson below. <Link href="/app/m/M01">Open Module 1 →</Link></p>}
       </div>
 
       <div className="panel" id="lessons">
@@ -50,13 +63,14 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
         )}
         <div className="brain-grid">
           {lessons.map((l, i) => {
-            const ready = isReady(l)
+            const locked = !unlocked && !brainLessonAlwaysOpen(i, lessons.length)
+            const ready = isReady(l) && !locked
             const card = (
               <>
                 <div className="brain-thumb">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={l.thumb} alt={`Lesson ${i + 1}: ${l.title}`} width={1280} height={720} loading="lazy" />
-                  <span className={`brain-tag ${ready ? 'ready' : ''}`}>{ready ? '▶ Watch' : 'Video coming soon'}</span>
+                  <span className={`brain-tag ${ready ? 'ready' : ''}`}>{locked ? '🔒 Unlocks after Module 1' : ready ? '▶ Watch' : 'Video coming soon'}</span>
                 </div>
                 <div className="k">Lesson {i + 1} of {lessons.length}</div>
                 <div className="n">{l.title}</div>
@@ -65,7 +79,7 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
             )
             return ready
               ? <a className={`brain-card ${current?.id === l.id ? 'on' : ''}`} key={l.id} href={`/app/ai-brain?v=${l.id}#lessons`}>{card}</a>
-              : <div className="brain-card" key={l.id}>{card}</div>
+              : <div className="brain-card" key={l.id} style={locked ? { opacity: 0.55 } : undefined}>{card}</div>
           })}
         </div>
       </div>
@@ -86,12 +100,12 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
       </div>
 
       <div className="panel">
-        <h2>What is inside the folder</h2>
+        <h2>What is inside your AI Brain</h2>
         <div className="brain-cols">
-          <div><div className="k">Context</div><p className="muted">Who you are, how you like things done, and your business. Claude fills these in for you.</p></div>
+          <div><div className="k">Context</div><p className="muted">Who you are, how you like things done, your business and your brand. Claude fills these in for you.</p></div>
           <div><div className="k">Employees</div><p className="muted">One file per AI employee. Say the name, give the task.</p></div>
           <div><div className="k">Projects</div><p className="muted">A brief and a handoff note per project, so work continues where it stopped.</p></div>
-          <div><div className="k">Skills</div><p className="muted">Setup, weekly maintenance and project handoff, run by name.</p></div>
+          <div><div className="k">Skills</div><p className="muted">Setup, weekly maintenance, project handoff and the agency starter, run by name.</p></div>
         </div>
       </div>
 

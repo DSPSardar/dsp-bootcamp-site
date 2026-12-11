@@ -18,8 +18,13 @@
 //                answer-first definition. Visible copy changed, so the date
 //                moves with it (the PR-#26 rule)
 //   2026-12-09 · repositioned by owner instruction: the page now presents the
-//                AI Brain with its 12 AI Employees at the one Mastery price in
+//                AI Brain with its AI Employees (12 then) at the one Mastery price in
 //                rupees, on the /mastery visual shell. The hired WhatsApp and
 //                phone agents, the USD packages and the Service node left the
 //                page; title, description, answer, FAQ and schema all changed
-export const PAGE_LAST_MODIFIED = '2026-12-09T18:30:00+05:00'
+//   2026-12-11 · AI Branding System launch (WEBSITE-CONTENT.md section 4):
+//                16 AI Employees, no price anywhere on the page (price box,
+//                pay links and the cost FAQ removed), every main button is
+//                "Get all 16" → /mastery, "folder" wording replaced by
+//                "AI Brain", new title and description
+export const PAGE_LAST_MODIFIED = '2026-12-11T18:00:00+05:00'

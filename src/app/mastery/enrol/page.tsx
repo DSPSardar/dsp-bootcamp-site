@@ -4,8 +4,12 @@ import EnrolForm from './EnrolForm'
 import '../mastery.css'
 
 // Fonts cascade from the root layout's next/font trio — no local loads.
+// Text from WEBSITE-CONTENT.md section 6 (AI Branding System launch, 11 Dec
+// 2026). The form, its fields, the submit target and every payment detail
+// are unchanged. The draft line "Your supervisor contacts you to start your
+// 30 days." is left out until the owner confirms it.
 export const metadata: Metadata = {
-  title: 'Enrol — DSP AI Agent Mastery',
+  title: { absolute: 'Enrol: DSP AI Agent Mastery' },
   description: 'Pay in PKR by bank transfer, JazzCash or Easypaisa and get your dashboard access.',
   alternates: { canonical: '/mastery/enrol' },
   // Transactional page showing payment/bank details — keep out of search.
@@ -20,7 +24,7 @@ export default function EnrolPage() {
         <a className="muted" href="/mastery">← Back to the program</a>
         <div className="eyebrow" style={{ marginTop: 18 }}>Enrol · pay in PKR</div>
         <h1 style={{ fontSize: 'clamp(30px,4vw,46px)' }}>Two steps and you&apos;re in.</h1>
-        <p className="lead">Lifetime access, one month of supervised support, and a certificate at the end. {p.price} one-time.</p>
+        <p className="lead">Your AI Brain with 16 AI Employees, 16 modules, a supervisor for 30 days and lifetime access. {p.price} one-time.</p>
 
         <div className="panel" style={{ marginTop: 32 }}>
           <h2>Step 1 — Send {p.price}</h2>
@@ -48,7 +52,8 @@ export default function EnrolPage() {
 
         <div className="panel">
           <h2>What happens next</h2>
-          <p className="md">You get an email with a sign-in link. Click it and you&apos;re in the dashboard — 16 modules, the Resource Vault, and your progress saved as you go. The link works on any device; if it expires, request a new one from the sign-in page.</p>
+          <p className="md">You get an email with a sign-in link. Click it and you&apos;re in the dashboard: your AI Brain download, 16 modules, the Resource Vault, and your progress saved as you go. The link works on any device; if it expires, request a new one from the sign-in page.</p>
+          <p className="md" style={{ marginTop: 12 }}>Try Module 1 first. Not for you? Full refund if you ask before starting Module 2.</p>
         </div>
       </div></section>
     </div>

@@ -5,20 +5,19 @@
 // page file, and ./schema.ts must not import the page (circular).
 import { site, mastery } from '@/config/site'
 
-// Title and description lead with the query people actually type ("AI agent
-// course for beginners") and state the language of instruction. The title ends
-// in "| DSP" — page.tsx sets it with `absolute` so the root layout's
-// '%s | DSP' template does not double the suffix.
-export const SEO_TITLE = 'AI Agent Course for Beginners in Urdu & English | DSP'
+// Title and description: WEBSITE-CONTENT.md section 7 (AI Branding System
+// launch, 11 Dec 2026). page.tsx sets the title with `absolute`, so the root
+// layout's '%s | DSP' template does not add a second suffix.
+export const SEO_TITLE = 'AI Agent Course in Urdu + AI Branding System, DSP'
 export const SEO_DESCRIPTION =
-  'Build your AI Brain and 12 AI Employees, then build and deploy an AI agent: 16 self-paced modules in Urdu and English, with a 30-day supervisor. No coding.'
+  'Build AI agents from zero to live in 16 modules, and get the AI Brain with 16 AI Employees. 30 days with a supervisor.'
 
 /** The Course node's description — longer than the meta description, for
  *  the JSON-LD Course and /llms.txt (GEO pass 2026-09-06). Every clause is
  *  visible on the page: the at-a-glance table, the #build section, the tools
  *  row and the "Who is this for" answer. */
 export const COURSE_DESCRIPTION =
-  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 12 AI Employees, then across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
+  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 16 AI Employees, then across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
 
 /** Absolute canonical URL of the landing page. */
 export const CANONICAL = `${site.url}${mastery.url}`
@@ -30,6 +29,12 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-11 · AI Branding System launch (WEBSITE-CONTENT.md section 5):
+ *                 hero names the AI Branding System, 16 AI Employees
+ *                 throughout, "What you get" in two parts plus credentials,
+ *                 the DSP-vs-a-normal-course table above the live one, four
+ *                 new FAQs, every main button "Enrol now" → /mastery/enrol
+ *                 with "Talk to Zara" second, new title and description
  *    2026-12-10 · owner spec: hero leads with the result, proof strip
  *                 reordered (400+ certificates added), "What you get" block
  *                 added, card payment and dollar amounts removed, the old
@@ -70,7 +75,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-10T12:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-11T18:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { hasFullAccess } from '@/lib/mastery/course'
+import { hasFullAccess, unlockState } from '@/lib/mastery/course'
 import { isAdminUser } from '@/lib/mastery/auth'
 
 /** Rule (Sardar, 4 Nov 2026): once a student has been enrolled this many days, every module
@@ -19,4 +19,21 @@ export async function unlockAllFor(sb: SupabaseClient, user: { id: string; email
   if (hasFullAccess(user.email) || (await isAdminUser(user.email))) return true
   const { data } = await sb.from('mastery_profiles').select('enrolled_at, created_at').eq('id', user.id).maybeSingle()
   return enrolledLongEnough(data?.enrolled_at, data?.created_at)
+}
+
+/** AI Branding System rule (owner, 11 Dec 2026): the full AI Brain download, with all
+ *  16 AI Employees, and every AI Brain lesson except the first and the last unlock once
+ *  the student has completed Module 1 (its core lessons). Admins are always unlocked.
+ *  Deliberately NOT switched off by the 10-day rule or FULL_ACCESS_EMAILS: those open
+ *  course modules, this gate is about having started the course. The download route
+ *  checks it on the server, so a hidden button is never the only lock. */
+export const AI_BRAIN_UNLOCK_MODULE = 'M01'
+
+/** The first and the last AI Brain lessons are open to every enrolled student. */
+export const brainLessonAlwaysOpen = (index: number, count: number) => index === 0 || index === count - 1
+
+export async function aiBrainUnlocked(sb: SupabaseClient, user: { id: string; email?: string | null }) {
+  if (await isAdminUser(user.email)) return true
+  const { data: rows } = await sb.from('mastery_progress').select('lesson_file').eq('user_id', user.id)
+  return unlockState(new Set((rows ?? []).map((r) => r.lesson_file as string)))[AI_BRAIN_UNLOCK_MODULE].complete
 }

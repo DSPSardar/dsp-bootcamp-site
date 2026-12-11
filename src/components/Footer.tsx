@@ -1,7 +1,7 @@
 // src/components/Footer.tsx
 import Link from 'next/link'
 import FooterLogo from './FooterLogo'
-import { footerGuides, pillars } from '@/config/site'
+import { footerGuides, pillars, site } from '@/config/site'
 
 export default function Footer() {
   return (
@@ -38,6 +38,19 @@ export default function Footer() {
           </span>
         </div>
 
+        {/* Footer tagline — the same line SiteFooter shows (site.ts `footerTagline`). */}
+        <p
+          style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: '0.875rem',
+            color: 'var(--muted)',
+            width: '100%',
+            margin: 0,
+          }}
+        >
+          {site.footerTagline}
+        </p>
+
         {/* Links */}
         <nav
           aria-label="Footer navigation"
@@ -46,6 +59,8 @@ export default function Footer() {
           {/* /agents and /channelops left the header at the Phase 2 nav
               rebuild (blueprint §2) — they stay reachable from here. */}
           {[
+            { label: 'AI Branding System', href: '/ai-brain' },
+            { label: '16 AI Employees', href: '/ai-employees' },
             { label: 'AI Employees', href: '/ai-employees' },
             { label: 'Pricing', href: '/pricing' },
             { label: 'AI Mastery', href: '/mastery' },
