@@ -5,19 +5,19 @@
 // page file, and ./schema.ts must not import the page (circular).
 import { site, mastery } from '@/config/site'
 
-// Title and description: WEBSITE-CONTENT.md section 7 (AI Branding System
+// Title and description: WEBSITE-CONTENT.md section 6 (AI Branding System
 // launch, 11 Dec 2026). page.tsx sets the title with `absolute`, so the root
 // layout's '%s | DSP' template does not add a second suffix.
 export const SEO_TITLE = 'AI Agent Course in Urdu + AI Branding System, DSP'
 export const SEO_DESCRIPTION =
-  'Build AI agents from zero to live in 16 modules, and get the AI Brain with 16 AI Employees. 30 days with a supervisor.'
+  'Build AI agents from zero to live in 16 modules, and get the AI Brain with 18 AI Employees. 30 days with a supervisor.'
 
 /** The Course node's description — longer than the meta description, for
  *  the JSON-LD Course and /llms.txt (GEO pass 2026-09-06). Every clause is
  *  visible on the page: the at-a-glance table, the #build section, the tools
  *  row and the "Who is this for" answer. */
 export const COURSE_DESCRIPTION =
-  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 16 AI Employees, then across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
+  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 18 AI Employees, then across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
 
 /** Absolute canonical URL of the landing page. */
 export const CANONICAL = `${site.url}${mastery.url}`
@@ -29,6 +29,12 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-11 · 18 AI Employees and the 15 branding steps (WEBSITE-CONTENT.md
+ *                 section 4): new hero label and line, the six-item proof
+ *                 strip, Part 1 of "What you get", "Your first 30 days",
+ *                 "DSP Mastery vs a typical AI course", the price block and
+ *                 the new refund rule (during Module 1, before the AI Brain
+ *                 download), nine content FAQs
  *    2026-12-11 · AI Branding System launch (WEBSITE-CONTENT.md section 5):
  *                 hero names the AI Branding System, 16 AI Employees
  *                 throughout, "What you get" in two parts plus credentials,
@@ -75,7 +81,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-11T18:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-11T21:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).

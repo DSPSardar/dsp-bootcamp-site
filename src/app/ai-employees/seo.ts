@@ -27,4 +27,9 @@
 //                pay links and the cost FAQ removed), every main button is
 //                "Get all 16" → /mastery, "folder" wording replaced by
 //                "AI Brain", new title and description
-export const PAGE_LAST_MODIFIED = '2026-12-11T18:00:00+05:00'
+//   2026-12-11 · 18 AI Employees (Brand Strategist, PR & Reputation Manager
+//                added): new hero, one card per employee with an example
+//                request, "Why they work together", the WhatsApp agents
+//                pointer to /pricing, new final action, title and
+//                description (WEBSITE-CONTENT.md sections 3 and 6)
+export const PAGE_LAST_MODIFIED = '2026-12-11T21:00:00+05:00'

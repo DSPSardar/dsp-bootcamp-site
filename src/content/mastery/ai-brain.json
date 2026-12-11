@@ -2,10 +2,10 @@
   "title": "AI Brain and AI Employees",
   "pack": {
     "file": "DSP-AI-Brain.zip",
-    "version": "1.1",
+    "version": "1.2",
     "updated": "2026-12-11",
-    "files": 37,
-    "employees": 16
+    "files": 41,
+    "employees": 18
   },
   "lessons": [
     {
@@ -59,14 +59,16 @@
       ]
     },
     {
-      "name": "Marketing",
+      "name": "Marketing and brand",
       "employees": [
+        "Brand Strategist",
+        "Brand Designer",
         "Content Creator",
         "Social Growth Strategist",
         "YouTube Growth Strategist",
         "Ads Reviewer",
         "SEO & AI Search Specialist",
-        "Brand Designer",
+        "PR & Reputation Manager",
         "Poster Designer",
         "Video Editor"
       ]

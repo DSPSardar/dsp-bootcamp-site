@@ -16,8 +16,7 @@ export default function SiteFooter() {
           <div>
             <h3>AI Employees</h3>
             <ul>
-              <li><Link prefetch={false} href="/ai-brain">AI Branding System</Link></li>
-              <li><Link prefetch={false} href="/ai-employees">16 AI Employees</Link></li>
+              <li><Link prefetch={false} href="/ai-brain">AI Brain</Link></li>
               <li><Link prefetch={false} href="/ai-employees">AI Employees</Link></li>
               <li><a href={agency.hubUrl} rel="noopener">{agency.hubName} ↗</a></li>
               <li><Link prefetch={false} href="/pricing">Pricing</Link></li>
@@ -80,7 +79,7 @@ export default function SiteFooter() {
           </ul>
         </nav>
         <div className="foot-legal">
-          <span>© 2026 Digital Services Program · SECP-registered company</span>
+          <span>© 2026 Digital Services Program (Private) Limited · SECP-registered · Training is online</span>
           <span>DSP builds AI Employees for business — and teaches you how to build them.</span>
         </div>
       </div>

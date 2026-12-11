@@ -36,3 +36,22 @@
 
 /* Comparison: three columns, so it needs less room than Mastery's six */
 .page-aiemp .cmp{min-width:620px}
+
+/* /ai-brain stage tables (#steps, 30 days): a table on desktop, stacked cards
+   on a phone. Shell colours only. */
+.page-aiemp .stagetable .stage-n{font-family:var(--mono);color:var(--gold2);width:48px}
+.page-aiemp .stagetable tbody th{color:var(--cream);white-space:normal}
+.page-aiemp .emps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){
+  .page-aiemp .emps.two{grid-template-columns:minmax(0,1fr)}
+  .page-aiemp .stagetable thead{position:absolute;left:-9999px}
+  .page-aiemp .stagetable,.page-aiemp .stagetable tbody,.page-aiemp .stagetable tr,.page-aiemp .stagetable th,.page-aiemp .stagetable td{display:block;width:100%}
+  .page-aiemp .stagetable tr{padding:16px 18px;border-bottom:1px solid var(--line)}
+  .page-aiemp .stagetable tr:last-child{border-bottom:0}
+  .page-aiemp .stagetable th,.page-aiemp .stagetable td{padding:3px 0;border:0}
+  .page-aiemp .stagetable tbody th{font-size:17px}
+  .page-aiemp .stagetable .stage-n{width:auto}
+  .page-aiemp .stagetable .stage-n::before{content:"Step "}
+  .page-aiemp .stagetable td[data-label]{margin-top:8px}
+  .page-aiemp .stagetable td[data-label]::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal2);margin-bottom:2px}
+}

@@ -1,16 +1,20 @@
 import type { Metadata } from 'next'
-import { mastery } from '@/config/site'
+import { mastery, site, agency } from '@/config/site'
+import brain from '@/content/mastery/ai-brain.json'
 import EnrolForm from './EnrolForm'
 import '../mastery.css'
 
 // Fonts cascade from the root layout's next/font trio — no local loads.
-// Text from WEBSITE-CONTENT.md section 6 (AI Branding System launch, 11 Dec
-// 2026). The form, its fields, the submit target and every payment detail
-// are unchanged. "Your supervisor contacts you to start your 30 days." was
-// confirmed by the owner on 11 Dec 2026.
+// Text from WEBSITE-CONTENT.md section 5 (heading, summary box, the lines
+// under the form) and section 6 (title, description), 11 Dec 2026: 18 AI
+// Employees. The form, its fields, the submit target and every payment detail
+// are unchanged.
+const N = brain.pack.employees
+const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
+
 export const metadata: Metadata = {
-  title: { absolute: 'Enrol: DSP AI Agent Mastery' },
-  description: 'Pay in PKR by bank transfer, JazzCash or Easypaisa and get your dashboard access.',
+  title: { absolute: 'Enrol in DSP AI Agent Mastery' },
+  description: 'Enrol in DSP AI Agent Mastery: AI Brain with 18 AI Employees, 16 modules, 30 days with a supervisor.',
   alternates: { canonical: '/mastery/enrol' },
   // Transactional page showing payment/bank details — keep out of search.
   robots: { index: false, follow: false },
@@ -23,8 +27,19 @@ export default function EnrolPage() {
       <section style={{ paddingTop: '56px' }}><div className="wrap" style={{ maxWidth: 900 }}>
         <a className="muted" href="/mastery">← Back to the program</a>
         <div className="eyebrow" style={{ marginTop: 18 }}>Enrol · pay in PKR</div>
-        <h1 style={{ fontSize: 'clamp(30px,4vw,46px)' }}>Two steps and you&apos;re in.</h1>
-        <p className="lead">Your AI Brain with 16 AI Employees, 16 modules, a supervisor for 30 days and lifetime access. {p.price} one-time.</p>
+        <h1 style={{ fontSize: 'clamp(30px,4vw,46px)' }}>Enrol in DSP AI Agent Mastery</h1>
+
+        <div className="panel" style={{ marginTop: 24 }}>
+          <p className="md"><b>You get:</b></p>
+          <ul className="getlist">
+            <li>Your AI Brain and {N} AI Employees (unlocks after Module 1)</li>
+            <li>{mastery.modules} modules, from zero to a live AI agent</li>
+            <li>30 days with a supervisor, and Sardar on WhatsApp</li>
+            <li>Lifetime access and your certificates</li>
+          </ul>
+          <p className="md" style={{ marginTop: 12 }}><b>{p.price}, one time.</b></p>
+          <p className="md">Refund during Module 1, before you download the AI Brain.</p>
+        </div>
 
         <div className="panel" style={{ marginTop: 32 }}>
           <h2>Step 1 — Send {p.price}</h2>
@@ -52,8 +67,8 @@ export default function EnrolPage() {
 
         <div className="panel">
           <h2>What happens next</h2>
-          <p className="md">You get an email with a sign-in link. Click it and you&apos;re in the dashboard: your AI Brain download, 16 modules, the Resource Vault, and your progress saved as you go. Your supervisor contacts you to start your 30 days. The link works on any device; if it expires, request a new one from the sign-in page.</p>
-          <p className="md" style={{ marginTop: 12 }}>Try Module 1 first. Not for you? Full refund if you ask before starting Module 2.</p>
+          <p className="md">After you submit, our team confirms your payment and sends your login. Start Module 1 straight away.</p>
+          <p className="md" style={{ marginTop: 12 }}>Questions? WhatsApp <a href={ZARA_HREF} target="_blank" rel="noopener">{site.whatsappDisplay}</a> or <a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
       </div></section>
     </div>

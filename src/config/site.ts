@@ -25,7 +25,7 @@ export const site = {
   tagline: 'We build AI agents for the world. We train the world to build them.',
   /** The line under the logo in both footers (AI Branding System launch, 11 Dec 2026).
    *  `tagline` above stays as is: /about, /llms.txt and the Organization schema read it. */
-  footerTagline: 'An AI Brain with 16 AI Employees for your brand, and the course that teaches you to build AI agents.',
+  footerTagline: 'An AI company. We teach non-coders to build AI agents, and we build WhatsApp AI Employees for businesses.',
   email: 'info@digitalservicesprogram.com',
   /** Locked: +92 342 0580864 everywhere */
   whatsappNumber: '923420580864',
@@ -92,7 +92,7 @@ export const mastery = {
   /** The refund rule, as Sardar set it on 13 Oct 2026. The seven-day window
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */
-  refundPolicy: 'Refund available during Module 1 only (request before starting Module 2).',
+  refundPolicy: 'Full refund if you ask during Module 1, before you download the AI Brain.',
   /** Dodo Payments hosted checkout — null until the account is live; CTAs fall back to WhatsApp */
   checkoutUrl: null as string | null,
   /** Free Module 1 lead-magnet page — null until built */

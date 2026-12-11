@@ -4,8 +4,8 @@ import { NextResponse } from 'next/server'
 import { requireStudent, isAdminUser } from '@/lib/mastery/auth'
 import { aiBrainUnlocked } from '@/lib/mastery/access'
 
-/** Download of the DSP AI Brain (16 AI Employees). Active students who have completed
- *  Module 1, and admins. The page hides the button too, but this route is the real lock.
+/** Download of the DSP AI Brain (18 AI Employees). Active students who have completed
+ *  every lesson of Module 1, and admins. The page hides the button too, but this route is the real lock.
  *  The ZIP lives in the repo (it is ~32 KB of Markdown), so there is no bucket to keep in sync:
  *  replace src/content/mastery/downloads/DSP-AI-Brain.zip and bump `pack` in ai-brain.json. */
 export async function GET() {

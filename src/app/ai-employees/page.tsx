@@ -1,19 +1,17 @@
-// src/app/ai-employees/page.tsx — the 16 AI Employees and the AI Brain.
+// src/app/ai-employees/page.tsx — the 18 AI Employees and the AI Brain.
 //
-// Repositioned 9 Dec 2026 by owner instruction: this page is no longer the
-// hub for hired WhatsApp and phone agents. It presents ONE thing — the AI
-// Brain with its AI Employees. Since the AI Branding System launch (11 Dec
-// 2026, WEBSITE-CONTENT.md section 4) there is NO price on this page: every
-// main button reads "Get all 16" and goes to /mastery, where the price
-// lives; "Talk to Zara" is the second button. No USD figures belong here. It wears the /mastery visual shell (dark navy, white,
-// one terracotta accent): ../mastery/mastery.css is imported read-only, and
-// page-only rules live in ./ai-employees.css under .page-aiemp.
+// Repositioned 9 Dec 2026 by owner instruction: this page presents ONE thing,
+// the AI Brain with its AI Employees. Since the AI Branding System launch
+// there is NO price on this page: every main button reads "Get all 18" and
+// goes to /mastery, where the price lives. It wears the /mastery visual shell
+// (dark navy, white, one terracotta accent): ../mastery/mastery.css is
+// imported read-only, and page-only rules live in ./ai-employees.css.
 //
-// Every job line, "needs" line and example request below is taken from the
-// employee files inside the AI Brain students download
-// (src/content/mastery/downloads/DSP-AI-Brain.zip). The team names and the
-// employee names come from src/content/mastery/ai-brain.json, the same file
-// the student dashboard reads, so the two can never list different teams.
+// Copy: WEBSITE-CONTENT.md section 3 (hero, cards, "Why they work together",
+// the WhatsApp agents pointer, final action). Each card's job line is the
+// exact line from section 2; each example request is from section 3. The team
+// names and employee names come from src/content/mastery/ai-brain.json, the
+// same file the student dashboard reads.
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -32,10 +30,10 @@ import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import './ai-employees.css'
 
-// Search title and description: WEBSITE-CONTENT.md section 7.
-const TITLE = '16 AI Employees for Marketing, SEO and Sales, DSP'
+// Search title and description: WEBSITE-CONTENT.md section 6.
+const TITLE = '18 AI Employees for Branding, Marketing and Sales'
 const DESCRIPTION =
-  'Meet the 16 AI Employees: content, posters, video, SEO and AI search, outreach, proposals, support and websites.'
+  'Meet the 18 AI Employees: brand strategy, design, content, video, SEO and AI search, PR, outreach, proposals and support.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -48,107 +46,41 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     // The AI Brain share image (/mastery/og-mastery-ai-brain.jpg) says 12;
-    // the site card stands in until a 16-employee version exists.
+    // the site card stands in until an 18-employee version exists.
     images: [{ url: '/og-card.png', width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-card.png'] },
 }
 
-// What each employee does, what it needs and how you ask it — keyed by the
-// employee name in ai-brain.json. Wording follows the employee's own file in
-// the AI Brain. A name with no entry here stops the build (see TEAMS).
-const DETAIL: Record<string, { job: string; needs: string; say: string }> = {
-  'Outreach Expert': {
-    job: 'Finds businesses that fit your ideal customer and drafts a personal first message for each one.',
-    needs: 'Web search',
-    say: 'Outreach Expert, find 10 clinics in Lahore and draft a first message for each.',
-  },
-  'Competitor Analyst': {
-    job: 'Studies your competitors’ offers, prices and marketing, and shows the gap you can win.',
-    needs: 'Web search',
-    say: 'Competitor Analyst, study my top 5 competitors and tell me where I can beat them.',
-  },
-  'Proposal Writer': {
-    job: 'Turns your notes from a client conversation into a clear proposal with scope, timeline and price.',
-    needs: 'Nothing extra',
-    say: 'Proposal Writer, here are my call notes. Make a proposal.',
-  },
-  'Follow-up Manager': {
-    job: 'Keeps track of every lead and drafts the next message so nobody is forgotten.',
-    needs: 'A lead list',
-    say: 'Follow-up Manager, who do I need to follow up with today?',
-  },
-  'Content Creator': {
-    job: 'Writes posts, video scripts, captions and emails in your voice.',
-    needs: 'Nothing extra',
-    say: 'Content Creator, write 5 posts for this week.',
-  },
-  'Social Growth Strategist': {
-    job: 'Decides what to post, where and when, based on what your numbers show is working.',
-    needs: 'Your page numbers',
-    say: 'Social Growth Strategist, here are last month’s numbers. What should I do next month?',
-  },
-  'YouTube Growth Strategist': {
-    job: 'Plans videos people search for, and writes the titles, descriptions and thumbnail ideas that get them clicked.',
-    needs: 'Your channel link',
-    say: 'YouTube Growth Strategist, plan my next 8 videos.',
-  },
-  'Ads Reviewer': {
-    job: 'Reads your ad results and tells you what to stop, what to keep and what to test next.',
-    needs: 'Your ads report',
-    say: 'Ads Reviewer, here is my report for the last 14 days. What should I change?',
-  },
-  'SEO & AI Search Specialist': {
-    job: 'Gets your business found on Google, on Google Maps, and inside AI answers from ChatGPT, Gemini and Perplexity.',
-    needs: 'Web search',
-    say: 'SEO Specialist, audit my website and give me a 30-day plan.',
-  },
-  'Brand Designer': {
-    job: 'Designs your logo and brand look, and keeps your brand rules in one place so everything looks like one brand.',
-    needs: 'Nothing extra',
-    say: 'Brand Designer, design 3 logo concepts for my business.',
-  },
-  'Poster Designer': {
-    job: 'Designs clean, on-brand posters and social graphics that make the right person act.',
-    needs: 'Nothing extra',
-    say: 'Poster Designer, make a Facebook poster for this message.',
-  },
-  'Video Editor': {
-    job: 'Turns your raw recordings into clean videos and short clips, with captions, titles and thumbnail text.',
-    needs: 'Your recording or its transcript',
-    say: 'Video Editor, turn this recording into one clean video and five short clips.',
-  },
-  'Personal Assistant': {
-    job: 'Plans your day, sorts your inbox, prepares you for meetings and keeps your task list.',
-    needs: 'Email and calendar, or paste them in',
-    say: 'Personal Assistant, plan my day.',
-  },
-  'Customer Support': {
-    job: 'Drafts clear, polite replies to customer questions and complaints, using your real policies.',
-    needs: 'Your FAQs and policies',
-    say: 'Customer Support, reply to this message.',
-  },
-  'Website Builder': {
-    job: 'Plans a website that brings enquiries, writes every page, and builds it with you step by step.',
-    needs: 'Nothing extra to plan and write',
-    say: 'Website Builder, plan a website for my business.',
-  },
-  'Presentation Designer': {
-    job: 'Turns your notes into a clear slide deck with one idea per slide.',
-    needs: 'Nothing extra',
-    say: 'Presentation Designer, make a 10-slide deck from these notes.',
-  },
+// Each employee's job line (WEBSITE-CONTENT.md 2, "The 18 AI Employees") and
+// one example request (WEBSITE-CONTENT.md 3, "The team"), keyed by the name in
+// ai-brain.json. A name with no entry here stops the build (see TEAMS).
+const DETAIL: Record<string, { job: string; say: string }> = {
+  'Outreach Expert': { job: 'finds the right prospects and drafts the first message.', say: 'Find 20 restaurants in my city and draft a first message.' },
+  'Competitor Analyst': { job: 'studies your competitors and shows the gap you can win.', say: 'Study my top three competitors and show me the gap.' },
+  'Proposal Writer': { job: 'turns a call into a clear proposal with a price.', say: 'Turn my call notes into a proposal with a price.' },
+  'Follow-up Manager': { job: 'tracks every lead and drafts the next message, so nobody is forgotten.', say: "Who haven't I replied to this week?" },
+  'Brand Strategist': { job: 'sets your mission, values, positioning, story and names, and checks every quarter that the brand still matches.', say: 'Write my mission, values and positioning.' },
+  'Content Creator': { job: 'posts, scripts, captions and emails in your voice.', say: "Write this week's five posts in my voice." },
+  'Social Growth Strategist': { job: 'what to post, when, and why.', say: 'What should I post this month, and when?' },
+  'YouTube Growth Strategist': { job: 'video ideas, titles, descriptions and thumbnails.', say: 'Give me a title and thumbnail idea for this video.' },
+  'Ads Reviewer': { job: 'reads your ad results and says what to stop, keep and test.', say: 'Read my ad results and tell me what to stop.' },
+  'SEO & AI Search Specialist': { job: 'helps you get found on Google, Google Maps, and in answers from ChatGPT, Gemini and Perplexity.', say: 'How do I show up when people ask ChatGPT about my service?' },
+  'PR & Reputation Manager': { job: 'replies to reviews, writes press releases, tracks what people say about you, and drafts crisis replies.', say: "Reply to this week's Google reviews." },
+  'Brand Designer': { job: 'your logo, colours and brand rules, kept in one place.', say: 'Set my colours, fonts and logo rules.' },
+  'Poster Designer': { job: 'clean, on-brand posters and social graphics.', say: 'Make a clean poster for my new offer.' },
+  'Video Editor': { job: 'turns raw recordings into clean videos and short clips.', say: 'Cut this recording into three short clips.' },
+  'Personal Assistant': { job: 'plans your day and prepares you for meetings.', say: 'Plan my day and prepare me for my 3 pm meeting.' },
+  'Customer Support': { job: 'drafts replies to questions and complaints.', say: 'Draft a reply to this complaint.' },
+  'Website Builder': { job: 'plans, writes and builds your website, page by page.', say: 'Plan and write my website, page by page.' },
+  'Presentation Designer': { job: 'turns notes into a clear slide deck.', say: 'Turn these notes into a 10-slide deck.' },
 }
-
-const TEAM_INTRO: Record<string, string> = {
-  'Get clients': 'Find the right businesses, study the competition, send the proposal and never forget a lead.',
-  Marketing: 'Content in your voice, a posting plan from your own numbers, search, brand, posters and video, all checked, not guessed.',
-  'Run the business': 'Your day, your inbox, your customers, your website and your slides.',
-}
+// The job lines are written to follow the name ("Outreach Expert: finds…").
+// On a card the line stands alone, so its first letter is capitalised.
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
 const TEAMS = brain.teams.map((t) => ({
   name: t.name,
-  intro: TEAM_INTRO[t.name] ?? '',
   members: t.employees.map((name) => {
     const d = DETAIL[name]
     // Never ship a card with no job line: a renamed or added employee in
@@ -158,7 +90,7 @@ const TEAMS = brain.teams.map((t) => ({
   }),
 }))
 const EMPLOYEES = TEAMS.flatMap((t) => t.members)
-// Running number 01–16 across the three teams.
+// Running number 01–18 across the three teams.
 const NUM = new Map(EMPLOYEES.map((e, i) => [e.name, String(i + 1).padStart(2, '0')]))
 // The count is derived, never typed: the page cannot claim a number the
 // AI Brain does not contain.
@@ -167,7 +99,7 @@ const COUNT = EMPLOYEES.length
 // The direct answer. First body text on the page, and reused verbatim as the
 // WebPage description — one string, never reworded per surface.
 const ANSWER =
-  `The ${COUNT} AI Employees are ready-made AI workers that come inside your AI Brain: four to get clients, eight for marketing and brand, and four to run the business. The AI Brain holds who you are, how you work and your business details. You add it to Claude once, say an employee’s name and give the task, and it works as someone who already knows your business. They are included in ${mastery.name}, taught in Urdu and English by Sardar Ghaffar.`
+  `The ${COUNT} AI Employees are ready-made AI workers that come inside your AI Brain: ${TEAMS.map((t) => `${t.members.length} ${t.name === 'Get clients' ? 'to get clients' : t.name === 'Run the business' ? 'to run the business' : `for ${t.name.toLowerCase()}`}`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. The AI Brain holds who you are, how you work and your business details. You add it to Claude once, say an employee’s name and give the task, and it works as someone who already knows your business. They are included in ${mastery.name}, taught in Urdu and English by Sardar Ghaffar.`
 
 // "Talk to Zara": the same label, colour and WhatsApp line as the header.
 const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
@@ -211,7 +143,7 @@ const webPageLd = {
       '@type': 'ListItem',
       position: i + 1,
       name: e.name,
-      description: e.job,
+      description: cap(e.job),
     })),
   },
 }
@@ -220,7 +152,7 @@ const webPageLd = {
 const faqs = [
   {
     q: `What are the ${COUNT} AI Employees?`,
-    a: `Sixteen ready-made AI workers in three teams. Get clients: Outreach Expert, Competitor Analyst, Proposal Writer and Follow-up Manager. Marketing: Content Creator, Social Growth Strategist, YouTube Growth Strategist, Ads Reviewer, SEO & AI Search Specialist, Brand Designer, Poster Designer and Video Editor. Run the business: Personal Assistant, Customer Support, Website Builder and Presentation Designer. Each one is a single file in your AI Brain.`,
+    a: `${COUNT} ready-made AI workers in three teams. ${TEAMS.map((t) => `${t.name}: ${t.members.map((m) => m.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`).join(' ')} Each one is a single file in your AI Brain.`,
   },
   {
     q: 'What is the AI Brain?',
@@ -244,7 +176,7 @@ const faqs = [
   },
   {
     q: 'Can I add my own AI Employees?',
-    a: 'Yes. Your AI Brain includes an employee template. You copy it, write the job in one line, and you have a new employee that reads the same AI Brain as the other sixteen.',
+    a: `Yes. Your AI Brain includes an employee template. You copy it, write the job in one line, and you have a new employee that reads the same AI Brain as the other ${COUNT}.`,
   },
   {
     q: 'Does it work in Urdu?',
@@ -280,7 +212,7 @@ export default function AiEmployeesPage() {
 <nav className="nav" aria-label="On this page"><div className="wrap">
   <a className="logo" href="#top">DSP <span>·</span> {COUNT} AI Employees</a>
   <div className="navlinks">
-    <a href="#team">The {COUNT}</a><a href="#brain">AI Brain</a><a href="#how">How it works</a><a href="#support">Support</a><a href="#included">What you get</a><a href="#faq">FAQ</a>
+    <a href="#team">The {COUNT}</a><a href="#together">Why together</a><a href="#brain">AI Brain</a><a href="#how">How it works</a><a href="#support">Support</a><a href="#included">What you get</a><a href="#faq">FAQ</a>
   </div>
   <div className="nav-cta"><MainButton location="nav" small /></div>
 </div></nav>
@@ -288,10 +220,9 @@ export default function AiEmployeesPage() {
 {/* 1 · HERO */}
 <header className="hero page-first"><div className="wrap">
   <div>
-    <div className="eyebrow">Urdu + English · No coding · Lifetime access</div>
-    <h1>Hire <em>{COUNT} AI Employees</em>. One <em>AI Brain</em> runs them all.</h1>
-    <p className="hero-ur" lang="ur" dir="rtl">اپنا AI Brain بنائیں اور 16 AI ایمپلائیز سے کام لیں۔ اردو میں، بغیر کوڈنگ کے۔</p>
-    <p className="lead">Sixteen AI Employees that get clients, do your marketing and run the work. They all read one AI Brain that holds your business, so you never explain yourself twice. You say the name and give the task.</p>
+    <div className="eyebrow">YOUR AI TEAM</div>
+    <h1><em>{COUNT} AI Employees</em>. One <em>AI Brain</em>. Ready to work for your brand.</h1>
+    <p className="lead">Each one does one job well, reads your AI Brain first, and asks for your yes before anything goes out.</p>
     <ul className="pillars">
       <li><b>1</b><span>AI Brain</span></li>
       <li><b>{COUNT}</b><span>AI Employees</span></li>
@@ -300,7 +231,6 @@ export default function AiEmployeesPage() {
     </ul>
     <div className="cta-row">
       <MainButton location="hero" />
-      <a className="btn btn-ghost" href="#team">Meet all {COUNT}</a>
     </div>
     <p className="byline">Built and taught by <Link href={founder.path}>{founder.name}</Link> · Studied agentic AI at Harvard University · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {fmtDate(PAGE_LAST_MODIFIED)}</p>
   </div>
@@ -342,17 +272,15 @@ export default function AiEmployeesPage() {
   </div>
 </div></section>
 
-{/* 2 · ALL 16, TEAM BY TEAM */}
+{/* THE TEAM (WEBSITE-CONTENT.md 3): one card per employee — name, team,
+    one-line job, one example request */}
 <section id="team"><div className="wrap">
-  <div className="eyebrow">The team · all {COUNT}</div>
-  <h2>What does each of the {COUNT} AI Employees do?</h2>
-  <p className="answer">Each employee has one job, written in one file. It reads your business details from the AI Brain before it starts, shows you a draft, and waits for your yes before anything is sent, posted or spent. Here is every one of them, with the exact words you say to put it to work.</p>
+  <h2>The team</h2>
   {TEAMS.map((t, ti) => (
     <div className="teamblock" key={t.name}>
       <div className="teamhead">
         <span className="star-tag">Team {ti + 1} of {TEAMS.length}</span>
         <h3>{t.name}</h3>
-        <p>{t.intro}</p>
       </div>
       <div className="emps">
         {t.members.map((e) => (
@@ -361,21 +289,31 @@ export default function AiEmployeesPage() {
               <span className="emp-num" aria-hidden="true">{NUM.get(e.name)}</span>
               <h4>{e.name}</h4>
             </div>
-            <p className="emp-job">{e.job}</p>
-            <p className="emp-say"><b>You say</b>&ldquo;{e.say}&rdquo;</p>
-            <p className="emp-needs"><b>Needs</b>{e.needs}</p>
+            <p className="emp-job">{cap(e.job)}</p>
+            <p className="emp-say"><b>Example request</b>&ldquo;{e.say}&rdquo;</p>
           </article>
         ))}
       </div>
     </div>
   ))}
-  <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
-    <MainButton location="team" />
-    <ZaraButton location="team" />
+</div></section>
+
+{/* WHY THEY WORK TOGETHER */}
+<section id="together" className="tight"><div className="wrap">
+  <div className="samesys-box">
+    <h2>Why they work together</h2>
+    <p className="answer">All {COUNT} read the same AI Brain, so they all know your business, your voice and your brand. A post, a poster and a proposal made on different days still sound like one company.</p>
   </div>
 </div></section>
 
-{/* 3 · THE AI BRAIN */}
+{/* THE WHATSAPP AGENTS ARE A DIFFERENT SERVICE */}
+<section className="tight"><div className="wrap">
+  <h2>Want an AI Employee that talks to your customers on WhatsApp?</h2>
+  <p className="answer">That is a different service. Zara, Adam, Maya and Emma are done-for-you WhatsApp agents for businesses.</p>
+  <p style={{ marginTop: '16px' }}><Link className="paylink" href="/pricing">See WhatsApp AI Employees →</Link></p>
+</div></section>
+
+{/* THE AI BRAIN (kept from the live page) */}
 <section id="brain"><div className="wrap">
   <div className="eyebrow">The AI Brain</div>
   <h2>What is the AI Brain, and why do the employees need it?</h2>
@@ -518,13 +456,12 @@ export default function AiEmployeesPage() {
   </div>
 </div></section>
 
-{/* 11 · FINAL CTA */}
+{/* FINAL ACTION (WEBSITE-CONTENT.md 3) */}
 <section className="final"><div className="wrap">
-  <h2>One AI Brain. {COUNT} AI Employees. Yours for life.</h2>
-  <p className="lead">Install it once and put your whole team to work, in Urdu or English, with a supervisor beside you for the first 30 days.</p>
+  <h2>Hire all {COUNT} for your brand.</h2>
+  <p className="lead">They come with DSP AI Agent Mastery, set up in 30 days with a supervisor.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>
     <MainButton location="final" />
-    <ZaraButton location="final" />
   </div>
   <address style={{marginTop:'20px',fontFamily:'var(--mono)',fontSize:'12px',color:'var(--muted)',fontStyle:'normal'}}>digitalservicesprogram.com · {site.whatsappDisplay} · {site.addressLine}</address>
 </div></section>

@@ -336,7 +336,7 @@
 @media(max-width:800px){.page-mastery .stars,.page-mastery .teams{grid-template-columns:minmax(0,1fr)}.page-mastery .star{padding:22px}}
 .page-mastery .stars-top{margin-top:32px;margin-bottom:0}
 
-/* HERO v2 (9 Dec 2026; 16 AI Employees since 11 Dec) — the AI Brain is the page's one promise */
+/* HERO v2 (9 Dec 2026; 18 AI Employees since 11 Dec) — the AI Brain is the page's one promise */
 .page-mastery .hero h1{font-size:clamp(38px,5.4vw,68px)}
 .page-mastery .hero h1 em{color:var(--gold2)}
 .page-mastery .hero-ur{direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',var(--body);font-size:clamp(19px,2.2vw,24px);line-height:2;color:var(--gold2);margin-top:14px}

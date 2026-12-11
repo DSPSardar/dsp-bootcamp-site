@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase/server'
 import { modules, phases, unlockState, hasFullAccess } from '@/lib/mastery/course'
-import { enrolledLongEnough } from '@/lib/mastery/access'
+import { enrolledLongEnough, aiBrainModuleDone } from '@/lib/mastery/access'
+import brain from '@/content/mastery/ai-brain.json'
 import '../mastery/mastery.css'
 import './app.css'
 
@@ -25,6 +26,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const state = unlockState(done, isAdmin || hasFullAccess(user.email) || enrolledLongEnough(profile?.enrolled_at, profile?.created_at))
   const totalCore = modules.reduce((n, m) => n + state[m.id].total, 0)
   const doneCore = modules.reduce((n, m) => n + state[m.id].doneCount, 0)
+  // AI Brain card: greyed with a lock until every Module 1 lesson is done (admins always open).
+  // The download route enforces the same rule on the server.
+  const brainOpen = isAdmin || aiBrainModuleDone(done)
 
   return (
     <div className={fonts}>
@@ -35,7 +39,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <main><div className="wrap grid">
         <nav className="side">
           <div className="ph">New</div>
-          <a href="/app/ai-brain" className="mod"><span className="id">NEW</span><span className="t">AI Brain + 16 AI Employees</span><span className="c">→</span></a>
+          {brainOpen
+            ? <a href="/app/ai-brain" className="mod"><span className="id">NEW</span><span className="t">AI Brain + {brain.pack.employees} AI Employees</span><span className="c">→</span></a>
+            : <a href="/app/ai-brain" className="mod locked" aria-disabled="true"><span className="id">🔒</span><span className="t">AI Brain + {brain.pack.employees} AI Employees<br /><small>Unlocks after Module 1</small></span><span className="c" /></a>}
           {phases.map((p) => (
             <div key={p.id}>
               <div className="ph">Phase {p.id} · {p.name}</div>
