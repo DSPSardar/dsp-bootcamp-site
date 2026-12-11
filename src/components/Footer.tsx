@@ -59,8 +59,7 @@ export default function Footer() {
           {/* /agents and /channelops left the header at the Phase 2 nav
               rebuild (blueprint §2) — they stay reachable from here. */}
           {[
-            { label: 'AI Branding System', href: '/ai-brain' },
-            { label: '16 AI Employees', href: '/ai-employees' },
+            { label: 'AI Brain', href: '/ai-brain' },
             { label: 'AI Employees', href: '/ai-employees' },
             { label: 'Pricing', href: '/pricing' },
             { label: 'AI Mastery', href: '/mastery' },

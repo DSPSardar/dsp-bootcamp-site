@@ -8,7 +8,7 @@ type BrainLesson = { id: string; title: string; blurb: string; thumb: string; bu
 const lessons = brain.lessons as BrainLesson[]
 const isReady = (l: BrainLesson) => l.bunny?.status === 'ready'
 
-const SETUP_PROMPT = `This folder is my AI Brain. Read README.md and AGENTS.md.
+const SETUP_PROMPT = `This is my AI Brain. Read README.md and AGENTS.md.
 Then do a read test and a write test and tell me the result.
 After that, run the brain-setup skill: interview me one question at a time
 and fill in my Context files. Ask in the language I answer in.`
@@ -50,7 +50,7 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
           )}
           <span className="muted">{unlocked ? `${pack.file} · ${pack.files} files · version ${pack.version}` : 'Unlocks after Module 1'}</span>
         </div>
-        {!unlocked && <p className="note">Complete the three core lessons of Module 1 and the full AI Brain with all {pack.employees} AI Employees opens here, with every lesson below. <Link href="/app/m/M01">Open Module 1 →</Link></p>}
+        {!unlocked && <p className="note">Complete every lesson of Module 1 and the full AI Brain with all {pack.employees} AI Employees opens here, with every lesson below. <Link href="/app/m/M01">Open Module 1 →</Link></p>}
       </div>
 
       <div className="panel" id="lessons">
@@ -88,15 +88,15 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
         <h2>Install it in three steps</h2>
         <div className="md">
           <ol>
-            <li><b>Save the folder.</b> Download the ZIP above, unzip it, and put the DSP-AI-Brain folder somewhere easy to find, such as Documents.</li>
-            <li><b>Add it to Claude.</b> In the Claude desktop app, add the folder to your chat and allow Claude to edit it.</li>
-            <li><b>Paste this prompt.</b> Claude tests the folder, then interviews you and fills in your context files.</li>
+            <li><b>Save your AI Brain.</b> Download the ZIP above, unzip it, and put DSP-AI-Brain somewhere easy to find, such as Documents.</li>
+            <li><b>Add it to Claude.</b> In the Claude desktop app, add DSP-AI-Brain to your chat and allow Claude to edit it.</li>
+            <li><b>Paste this prompt.</b> Claude tests your AI Brain, then interviews you and fills in your context files.</li>
           </ol>
           <pre><code>{SETUP_PROMPT}</code></pre>
-          <p><b>Then prove it works.</b> Open a new chat, add the folder again, and paste this. If Claude answers correctly, your brain is working.</p>
+          <p><b>Then prove it works.</b> Open a new chat, add your AI Brain again, and paste this. If Claude answers correctly, your brain is working.</p>
           <pre><code>{RECALL_PROMPT}</code></pre>
         </div>
-        <p className="note">All nine prompts are inside the folder, in START-HERE-PROMPTS.md. Never save passwords, card numbers or ID numbers in the brain.</p>
+        <p className="note">All the prompts are inside your AI Brain, in START-HERE-PROMPTS.md. Never save passwords, card numbers or ID numbers in the brain.</p>
       </div>
 
       <div className="panel">
@@ -105,7 +105,7 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
           <div><div className="k">Context</div><p className="muted">Who you are, how you like things done, your business and your brand. Claude fills these in for you.</p></div>
           <div><div className="k">Employees</div><p className="muted">One file per AI employee. Say the name, give the task.</p></div>
           <div><div className="k">Projects</div><p className="muted">A brief and a handoff note per project, so work continues where it stopped.</p></div>
-          <div><div className="k">Skills</div><p className="muted">Setup, weekly maintenance, project handoff and the agency starter, run by name.</p></div>
+          <div><div className="k">Skills</div><p className="muted">Setup, weekly maintenance, project handoff, the agency starter, corporate collateral and employer branding, run by name.</p></div>
         </div>
       </div>
 

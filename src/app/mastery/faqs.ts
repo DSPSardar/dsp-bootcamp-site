@@ -10,17 +10,27 @@ import { entity } from '@/config/site'
 export type Faq = { q: string; a: string }
 
 export const MASTERY_FAQS: readonly Faq[] = [
-  { q: 'What is the AI Brain, and what are the 16 AI Employees?',
-    a: 'The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. Sixteen AI Employees come with it: four to get clients, eight for marketing and brand, and four to run the business. You say the name and give the task. It is included in the fee.' },
-  // ── Added 11 Dec 2026 (AI Branding System launch, WEBSITE-CONTENT.md 5.7) ──
+  // ── AI Branding System, 18 AI Employees (WEBSITE-CONTENT.md 4, Mastery FAQs) ──
+  { q: 'What does the AI Branding System cover?',
+    a: 'All 15 steps a branding agency delivers, from mission and logo to company profile, website, AI search, PR and reviews. Then 3 employees help turn the brand into clients. See /ai-brain#steps.' },
   { q: 'What is the difference between the AI Branding System and the course?',
-    a: 'The system is your AI Brain and 16 AI Employees, ready to work for your brand. The course is 16 modules that teach you to build AI agents yourself, from zero to live. You get both.' },
-  { q: 'Do I need to finish the course before the system works?',
-    a: 'No. The system is set up in the first 30 days with your supervisor. The course runs alongside, at your own pace.' },
+    a: 'The system is your AI Brain and 18 AI Employees, ready to work for your brand. The course is 16 modules that teach you to build AI agents yourself, from zero to live. You get both.' },
+  { q: 'When do I get the AI Brain?',
+    a: 'As soon as you finish Module 1. Then your supervisor sets it up with you over 30 days. The rest of the course runs alongside, at your own pace.' },
+  { q: 'Do I need coding?',
+    a: 'No. The course is built for non-coders and taught in Urdu.' },
+  { q: 'Can I get a refund?',
+    a: 'Yes, during Module 1, before you download the AI Brain.' },
   { q: 'Can I use it for clients?',
     a: 'Yes. Module 15 and the agency starter kit show you how to sell the same services to businesses.' },
   { q: 'Will it get me sales or followers?',
     a: "It does the work and shows you the numbers. No one can honestly guarantee sales, followers or rankings, and we don't." },
+  { q: 'How long do I have access?',
+    a: 'Lifetime access to the modules. The supervisor is with you for the first 30 days.' },
+  { q: 'I live outside Pakistan. Can I join?',
+    a: 'Yes. Training is online, and most DSP students are overseas.' },
+  { q: 'What is the AI Brain, and what are the 18 AI Employees?',
+    a: 'The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. 18 AI Employees come with it: four to get clients, ten for marketing and brand, and four to run the business. You say the name and give the task. It is included in the fee.' },
   { q: 'I have never coded. Can I really do this?',
     a: 'Yes. That is the audience this was built for. You describe what you want and Claude Code writes the code. Your job is to plan, direct, test and ship — which is what the program teaches. If you can write a clear WhatsApp message, you can write a Job Description.' },
   { q: 'How much time does it take?',
@@ -39,8 +49,6 @@ export const MASTERY_FAQS: readonly Faq[] = [
     a: 'Yes — bank transfer, JazzCash or Easypaisa. Go to the enrol page, send the payment, upload the screenshot with your email, and we send your sign-in link once it\'s verified — usually within a few hours.' },
   { q: 'Do I get a recognised certificate?',
     a: 'Two kinds. The DSP Master certificate has a public verification page showing the live agent you built — that is proof of work, not attendance. Separately, Module 3 walks you through Claude Academy, the free training run by Anthropic — the US company that builds Claude — so you finish holding three of their course completion badges with your name on them — Claude 101, Claude Code 101 and Introduction to Claude Cowork. Those are issued by Anthropic, not by DSP. Neither is a university accreditation; what employers and clients actually check is the working agent behind the link.' },
-  { q: 'Refunds?',
-    a: 'Watch Module 1. If the course isn\'t for you, ask for a refund before you start Module 2 and we refund in full. Once you go past Module 1 (including opening Modules 15–16), the fee is non-refundable.' },
   // ── Added Sept 2026 (Tier A spec §8): the fan-out sub-queries ──
   { q: 'Is this the right AI agent course for beginners, or should I start with Python?',
     a: 'You don\'t need Python. Module 4 (Vibe Coding) teaches you to direct Claude Code: you plan a feature, describe it, read and test the code it writes, commit, and move to the next one. You learn to read code long before you ever write it by hand — and most students never need to.' },

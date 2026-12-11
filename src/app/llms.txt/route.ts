@@ -18,6 +18,7 @@
 // footer already prints, the agency's named use cases from /agents, and the
 // 16 module titles from curriculum.ts (the same list the Course schema
 // mirrors) so a model can answer "what does the course cover" verbatim.
+import brain from '@/content/mastery/ai-brain.json'
 import { agency, cofounder, distribution, entity, founder, liveGuides, mastery, site, socials } from '@/config/site'
 import { COURSE_DESCRIPTION } from '@/app/mastery/seo'
 import { MASTERY_CURRICULUM } from '@/app/mastery/curriculum'
@@ -37,8 +38,8 @@ export function GET() {
     '## Key pages',
     `- [Home](${site.url}): what DSP builds and teaches`,
     `- [About](${u('/about')}): what Digital Services Program is, what it is not (no government programme, not DSPy or a demand-side platform), who runs it`,
-    `- [AI Branding System](${u('/ai-brain')}): one AI Brain with 16 AI Employees, set up for your brand in 30 days with a supervisor, included in DSP AI Agent Mastery`,
-    `- [16 AI Employees](${u('/ai-employees')}): the AI Brain and the 16 AI Employees that come inside it — what each one does and how to give it a task`,
+    `- [AI Branding System](${u('/ai-brain')}): one AI Brain with ${brain.pack.employees} AI Employees, set up for your brand in 30 days with a supervisor, included in DSP AI Agent Mastery`,
+    `- [${brain.pack.employees} AI Employees](${u('/ai-employees')}): the AI Brain and the ${brain.pack.employees} AI Employees that come inside it — what each one does and how to give it a task`,
     `- [DSP Agents](${u('/agents')}): the build service — custom production AI agents and automation`,
     `- [Pricing](${u('/pricing')}): what an AI Employee costs, published in full`,
     `- [DSP AI Agent Mastery](${u(mastery.url)}): the course that teaches people to build them (the retired /academy URL redirects here)`,
@@ -70,8 +71,8 @@ export function GET() {
       ? ['## Guides', ...liveGuides.map((g) => `- [${g.title}](${u(g.path)})`), '']
       : []),
     '## Agency & product',
-    `- [AI Branding System](${u('/ai-brain')}): the AI Brain with 16 AI Employees, included in DSP AI Agent Mastery`,
-    `- [16 AI Employees](${u('/ai-employees')}): the AI Brain with 16 ready AI Employees, included in DSP AI Agent Mastery`,
+    `- [AI Branding System](${u('/ai-brain')}): the AI Brain with ${brain.pack.employees} AI Employees, included in DSP AI Agent Mastery`,
+    `- [${brain.pack.employees} AI Employees](${u('/ai-employees')}): the AI Brain with ${brain.pack.employees} ready AI Employees, included in DSP AI Agent Mastery`,
     `- [${agency.hubName}](${agency.hubUrl}): ${agency.hubProduct} — the AI sales platform every DSP AI Employee runs on, and the system DSP runs its own admissions on. Modules: ${agency.hubModules.join(', ')}.`,
     `- [Pricing](${u('/pricing')})`,
     `- [Case studies](${u('/agents/case-studies')})`,

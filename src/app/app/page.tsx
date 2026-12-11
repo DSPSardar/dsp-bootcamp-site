@@ -3,6 +3,7 @@ import { modules, unlockState, badges, courseMeta } from '@/lib/mastery/course'
 import { unlockAllFor, aiBrainUnlocked } from '@/lib/mastery/access'
 import { autoCompleteWatched } from '@/lib/mastery/progress'
 import StartHere from './StartHere'
+import brain from '@/content/mastery/ai-brain.json'
 
 export default async function Dashboard() {
   const { sb, user } = await requireStudent()
@@ -31,8 +32,8 @@ export default async function Dashboard() {
           still opens: its first and last lessons are for every student. */}
       <div className="panel" style={brainOpen ? undefined : { opacity: 0.7 }}>
         <div className="eyebrow">{brainOpen ? 'New · included with your course' : '🔒 Unlocks after Module 1'}</div>
-        <h2 style={{ margin: '6px 0 8px' }}>Your AI Brain and 16 AI Employees</h2>
-        <p className="md">Your AI Brain makes Claude remember you and your business, with 16 ready AI Employees inside. Download it, add it to Claude, and paste one prompt.</p>
+        <h2 style={{ margin: '6px 0 8px' }}>Your AI Brain and {brain.pack.employees} AI Employees</h2>
+        <p className="md">Your AI Brain makes Claude remember you and your business, with {brain.pack.employees} ready AI Employees inside. Download it, add it to Claude, and paste one prompt.</p>
         {!brainOpen && <p className="muted" style={{ marginTop: 8 }}>Unlocks after Module 1. The first and last AI Brain lessons are open now.</p>}
         <a className="btn btn-ghost" style={{ marginTop: 14 }} href="/app/ai-brain">Open the AI Brain →</a>
       </div>
