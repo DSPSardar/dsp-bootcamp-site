@@ -190,21 +190,19 @@ export default function MasteryPage() {
 {/* 1. HERO (no price up here — owner, 10 Dec 2026). Copy: WEBSITE-CONTENT.md 4 */}
 <header className="hero page-first"><div className="wrap">
   <div>
-    <div className="eyebrow">DSP AI AGENT MASTERY · ZERO TO MASTER</div>
-    <h1>Your own <em>AI Branding System</em>, and the skill to build AI agents from zero to live.</h1>
-    <p className="lead">An AI Brain with {N} AI Employees, working for your brand in 30 days. Plus {mastery.modules} modules that take you from beginner to a live AI agent, and on to selling it. No coding. Taught in Urdu.</p>
-    <p className="lead"><em>Lessons nahi, system.</em></p>
-    <ul className="pillars">
-      <li><b>1</b><span>AI Brain</span></li>
-      <li><b>{N}</b><span>AI Employees</span></li>
-      <li><b>16</b><span>Modules</span></li>
-      <li><b>30</b><span>Days with a supervisor</span></li>
-    </ul>
+    <div className="eyebrow">DSP AI AGENT MASTERY · NO CODING · TAUGHT IN URDU</div>
+    <h1><em>AI Branding System.</em> Learn to build it, or download it <span style={{whiteSpace:'nowrap'}}>ready-made.</span></h1>
+    <p className="lead hero-promise">30 minutes today to set up your AI Brain. Tomorrow, {N} AI Employees start working for your brand. <em>Lessons nahi, system.</em></p>
+    <ol className="promise-steps">
+      <li><b>Today · 30 min</b><span>Sardar sets up your AI Brain with you. No coding needed.</span></li>
+      <li><b>Tomorrow</b><span>{N} AI Employees start the work for your brand.</span></li>
+      <li><b>30 days</b><span>A supervisor by your side, plus {mastery.modules} modules to build and sell agents yourself.</span></li>
+    </ol>
     <div className="cta-row">
       <EnrolButton location="hero" />
       <ZaraButton location="hero" />
     </div>
-    <p className="byline">Written by <Link href="/sardar-ghaffar">Sardar Ghaffar</Link> · Studied agentic AI at Harvard University · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
+    <p className="byline">Your teacher: <Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of DSP. Sardar studied agentic AI at Harvard University (as a student), is a Google-verified AI Agentic Trainer and an Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
   </div>
   <div className="hero-video" id="welcome">
     {welcomeSrc && (
@@ -222,13 +220,15 @@ export default function MasteryPage() {
   </div>
 </div>
 <div className="wrap proofwrap">
+  <p className="proof-title">Who teaches you: <b>Sardar Ghaffar</b>, and what his students have done</p>
   <ul className="proofbar">
-    {/* Order set by the owner, 10 Dec 2026. No Facebook follower count here. */}
-    <li><b>Since 2002</b><span>Teaching and consulting</span></li>
-    <li className="hl"><b>Harvard University</b><span>Agentic AI course</span></li>
-    <li><b>Google and Claude</b><span>verified AI trainer</span></li>
-    <li><b>{mastery.certifiedStudentsDisplay}</b><span>DSP students certified by Anthropic and DSP</span></li>
-    <li><b>{revenueWords}</b><span>in course sales, sold with two AI sales agents</span></li>
+    {/* Order set by the owner, 10 Dec 2026. No Facebook follower count here.
+        Each item names who it is about, so no one reads Harvard as the teacher. */}
+    <li><b>Since 2002</b><span>Sardar has taught and consulted for 24 years</span></li>
+    <li className="hl"><b>Studied at Harvard</b><span>Sardar completed an agentic AI course at Harvard University</span></li>
+    <li><b>Google and Claude</b><span>Sardar is a verified AI trainer with both</span></li>
+    <li><b>{mastery.certifiedStudentsDisplay}</b><span>Sardar&apos;s DSP students certified by Anthropic and DSP</span></li>
+    <li><b>{revenueWords}</b><span>in DSP course sales, sold by two AI sales agents</span></li>
     {attention && <li><b>{attention.display}</b><span>{attention.metric}</span></li>}
   </ul>
 </div></header>
