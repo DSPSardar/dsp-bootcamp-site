@@ -208,9 +208,9 @@ const welcomeVideo: JsonLd | null =
     ? {
         '@type': 'VideoObject',
         '@id': WELCOME_VIDEO_ID,
-        name: 'Build your AI Brain and 12 AI employees with DSP AI Agent Mastery',
+        name: 'Build your AI Brain and AI Employees with DSP AI Agent Mastery',
         description:
-          'A sixteen-minute walkthrough by Sardar Ghaffar of the AI Brain taught in DSP AI Agent Mastery: why AI chats start from zero, the context, skills, project details and instructions a brain holds, and the 12 AI agents built on it for getting clients, marketing and running a business.',
+          'A sixteen-minute walkthrough by Sardar Ghaffar of the AI Brain taught in DSP AI Agent Mastery: why AI chats start from zero, the context, skills, project details and instructions a brain holds, and the AI agents built on it for getting clients, marketing and running a business.',
         thumbnailUrl: `${site.url}${mastery.welcomePoster}`,
         uploadDate: welcomeVideoId.uploaded_at,
         ...(welcomeVideoId.length_sec ? { duration: isoDuration(welcomeVideoId.length_sec) } : {}),

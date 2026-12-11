@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import AskSardarCard from '@/components/sardar/AskSardarCard'
 import Image from 'next/image'
 import Link from 'next/link'
-import { site, waLink, mastery, entity, distribution } from '@/config/site'
+import { site, mastery, entity, distribution, agency } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { badges } from '@/lib/mastery/course'
 import { getPostBySlug } from '@/lib/posts'
@@ -17,21 +17,56 @@ import '@/app/site.css'
 import SiteHeader from '@/components/site/SiteHeader'
 import './mastery.css'
 
-// WhatsApp-first conversion (owner ruling 2026-08-30): every primary CTA on
-// this page opens WhatsApp so the owner talks to each buyer before payment.
-// The prefill differs per CTA location — that, plus the whatsapp_click
-// location param, is how conversions are attributed. The self-serve payment
-// path (/mastery/enrol) stays reachable as the "Pay directly" secondary next
-// to every primary; it keeps firing begin_enrol.
-const WA_MSG = {
-  nav: 'Hi DSP, I want to enrol in AI Agent Mastery.',
-  hero: 'Hi DSP, I want to join AI Agent Mastery.',
-  build: 'Hi DSP, I want to build my own AI Employee — tell me about Mastery.',
-  certs: 'Hi DSP, I want to enrol in AI Agent Mastery and earn the certificates.',
-  offer: "Hi DSP, I'm ready to enrol in AI Agent Mastery.",
-  final: 'Hi DSP, I have a question before enrolling in Mastery.',
-  sticky: 'Hi DSP, I want to enrol in AI Agent Mastery.',
+// Buttons (AI Branding System launch, 11 Dec 2026, WEBSITE-CONTENT.md
+// section 5): every main button reads "Enrol now" and goes to /mastery/enrol
+// (begin_enrol), and "Talk to Zara" is the second button — the same label,
+// terracotta colour and WhatsApp number as the site header, so a buyer can
+// still talk before paying. This replaces the WhatsApp-first "Enrol now"
+// buttons and the separate "Pay directly" links (owner ruling 2026-08-30).
+const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
+const ENROL_HREF = mastery.checkoutUrl ?? '/mastery/enrol'
+
+function EnrolButton({ location, small = false, children = 'Enrol now' }: { location: string; small?: boolean; children?: React.ReactNode }) {
+  return (
+    <TrackedLink className={`btn btn-gold${small ? ' btn-sm' : ''}`} href={ENROL_HREF} event="begin_enrol" params={{ cta: 'enrol_now', location }}>{children}</TrackedLink>
+  )
 }
+function ZaraButton({ location }: { location: string }) {
+  return (
+    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={ZARA_HREF} event="whatsapp_cta_click" params={{ cta: `mastery_${location}_zara` }}>Talk to Zara</TrackedLink>
+  )
+}
+
+// 5.2 · Part 2 of "What you get": the 16 modules in one line each (draft copy,
+// WEBSITE-CONTENT.md). The full outcomes live in the #curriculum accordion.
+const PHASES: { name: string; mods: [number, string, string][] }[] = [
+  { name: 'Phase 0. Foundations', mods: [
+    [1, 'AI Foundations', 'what AI agents are, what they can\'t do, and choosing your first agent idea.'],
+    [2, 'Prompting and Context Engineering', 'writing instructions that make AI do the job right.'],
+    [3, 'Claude, ChatGPT and Gemini', 'setting up your tools and your first working Claude Project.'],
+  ] },
+  { name: 'Phase 1. Building', mods: [
+    [4, 'Vibe Coding', 'building software by describing it to Claude Code.'],
+    [5, 'Websites', 'shipping a real multi-page website with forms.'],
+    [6, 'Git and GitHub', 'saving, versioning and recovering your work.'],
+  ] },
+  { name: 'Phase 2. Agents', mods: [
+    [7, 'AI Agents', 'your first agent that completes a multi-step task.'],
+    [8, 'APIs', 'connecting your agent to the Claude API and outside services, safely.'],
+    [9, 'RAG and Memory', 'giving your agent knowledge and memory.'],
+    [10, 'MCP', 'connecting your agent to tools like Sheets, Calendar and Gmail.'],
+  ] },
+  { name: 'Phase 3. Production', mods: [
+    [11, 'Testing and Observability', 'testing properly and reading logs.'],
+    [12, 'Security', 'protecting keys, blocking prompt injection, limiting what an agent can spend and do.'],
+    [13, 'Deployment', 'putting your agent live on a public web address.'],
+  ] },
+  { name: 'Phase 4. Business', mods: [
+    [14, 'Multi-Agent and Business Automation', 'one agent serving many clients.'],
+    [15, 'Selling AI Solutions', 'finding clients, pricing, proposals and getting paid.'],
+    [16, 'AI Search Dominance Engine', 'getting pages cited by Google and AI assistants, and selling SEO retainers.'],
+  ] },
+]
 
 // "Free lessons before you enrol" — six existing blog posts that preview a
 // module each. Slugs are the blog's frozen URLs; titles come from posts.json
@@ -111,18 +146,19 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: site.name,
     type: 'website',
-    images: [{ url: '/mastery/og-mastery-ai-brain.jpg', width: 1200, height: 675, alt: 'Build your AI Brain and put 12 AI Employees to work — DSP AI Agent Mastery' }],
+    // og-mastery-ai-brain.jpg says "12 AI Employees"; the site card stands in
+    // until a 16-employee version exists.
+    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: ['/mastery/og-mastery-ai-brain.jpg'],
+    images: ['/og-card.png'],
   },
 }
 
 export default function MasteryPage() {
-  const enrolHref = mastery.checkoutUrl ?? '/mastery/enrol'
   const welcomeSrc = welcomeEmbedPath
   // Real student stories. A card plays its video only when the recording is
   // on Bunny; otherwise it is a text card. Video cards are listed first.
@@ -145,44 +181,41 @@ export default function MasteryPage() {
   <div className="navlinks">
     <a href="#employees">AI Brain</a><a href="#curriculum">16 modules</a><a href="#support">Support</a><a href="#certificates">Certificates</a><a href="#included">What&apos;s included</a><a href="#faq">FAQ</a>
   </div>
-  <div className="nav-cta">
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'nav' }}>Pay directly</TrackedLink>
-    <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.nav)} event="whatsapp_click" params={{ location: 'nav' }}>Enrol now</TrackedLink>
-  </div>
+  <div className="nav-cta"><EnrolButton location="nav" small /></div>
 </div></nav>
 
-{/* 1. HERO (no price up here — owner, 10 Dec 2026) — the one promise: AI Brain + 12 AI Employees + 16 modules + a supervisor + Sardar on WhatsApp */}
+{/* 1. HERO (no price up here — owner, 10 Dec 2026). Copy: WEBSITE-CONTENT.md 5.1 */}
 <header className="hero page-first"><div className="wrap">
   <div>
     <div className="eyebrow">Urdu + English · No coding · Lifetime access</div>
-    <h1>Your own <em>AI Brain</em> and <em>12 AI Employees</em>, working in 30 days. No coding.</h1>
-    <p className="hero-ur" lang="ur" dir="rtl">اپنا AI Brain بنائیں اور 12 AI ایمپلائیز سے کام لیں۔ اردو میں، بغیر کوڈنگ کے۔</p>
-    <p className="lead">One AI Brain that holds your business, and 12 AI Employees that get clients, do your marketing and run the work. The 16 modules are how you get there: Sardar Ghaffar takes you from zero to building, deploying and selling your own AI agents.</p>
+    <h1>Your own <em>AI Branding System</em>, and the skill to build AI agents from zero to live.</h1>
+    <p className="hero-ur" lang="ur" dir="rtl">اپنا AI Brain بنائیں اور 16 AI ایمپلائیز سے کام لیں۔ اردو میں، بغیر کوڈنگ کے۔</p>
+    <p className="lead">AI Brain with 16 AI Employees, working for your brand in 30 days. Plus 16 modules that take you from beginner to a live AI agent, and on to selling it. No coding.</p>
     <ul className="pillars">
       <li><b>1</b><span>AI Brain</span></li>
-      <li><b>12</b><span>AI Employees</span></li>
+      <li><b>16</b><span>AI Employees</span></li>
       <li><b>16</b><span>Modules</span></li>
       <li><b>30</b><span>Days with a supervisor</span></li>
     </ul>
     <div className="cta-row">
-      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.hero)} event="whatsapp_click" params={{ location: 'hero' }}>Enrol on WhatsApp</TrackedLink>
-      <a className="btn btn-ghost" href="#included">See what is included</a>
+      <EnrolButton location="hero" />
+      <ZaraButton location="hero" />
     </div>
-    <p className="paynote"><TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'hero' }}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink></p>
     <p className="byline">Written by <Link href="/sardar-ghaffar">Sardar Ghaffar</Link> · Studied agentic AI at Harvard University · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
   </div>
   <div className="hero-video" id="welcome">
     {welcomeSrc && (
       <LazyEmbed
         src={welcomeSrc}
-        title="Build your AI Brain and 12 AI employees with DSP AI Agent Mastery"
+        title="Build your AI Brain and AI Employees with DSP AI Agent Mastery"
         caption="Click here to watch the video to change your life today"
         poster={mastery.welcomePoster ?? undefined}
         load="click"
         style={{borderRadius:'20px',border:'1px solid var(--line)'}}
       />
     )}
-    <p className="hero-video-note">Sixteen minutes with Sardar: the AI Brain and the 12 AI Employees, shown live.</p>
+    {/* No count: the recorded video was made with the earlier pack. */}
+    <p className="hero-video-note">Sixteen minutes with Sardar: the AI Brain and the AI Employees, shown live.</p>
   </div>
 </div>
 <div className="wrap proofwrap">
@@ -202,7 +235,7 @@ export default function MasteryPage() {
   <div className="samesys-box">
     <div className="eyebrow">Not a classroom exercise</div>
     <h2>You get the system we run DSP on.</h2>
-    <p className="answer">The AI Brain and the 12 AI Employees in this course are the same setup Sardar Ghaffar uses every day to run Digital Services Program. You install the same AI Brain, the same employees and the same way of working, and DSP students are already using it in their own work.</p>
+    <p className="answer">The AI Brain and the 16 AI Employees in this course are the same setup Sardar Ghaffar uses every day to run Digital Services Program. You install the same AI Brain, the same employees and the same way of working, and DSP students are already using it in their own work.</p>
     <ul className="samesys-points">
       <li><b>Proven</b><span>It runs a real company every day, not a demo.</span></li>
       <li><b>Current</b><span>Built in December 2026 on Claude&apos;s newest features.</span></li>
@@ -211,20 +244,20 @@ export default function MasteryPage() {
   </div>
 </div></section>
 
-{/* 2. AI BRAIN + 12 AI EMPLOYEES — what they are, then the three headline inclusions */}
+{/* 2. AI BRAIN + 16 AI EMPLOYEES — what they are, then the three headline inclusions */}
 <section id="employees"><div className="wrap">
   <div className="eyebrow">Included · no extra fee</div>
-  <h2>What is the AI Brain, and what do the 12 AI Employees do?</h2>
-  <p className="answer">The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once, and every chat starts where the last one stopped. Twelve AI Employees arrive with it: four to get clients, four for marketing and four to run the business. You say the name and give the task.</p>
-  <p className="lead" style={{marginBottom:'32px'}}>Sardar explains why every new chat with ChatGPT, Claude, Grok or Gemini starts from zero, and how one AI Brain fixes it: a single place that holds your context, skills, project details and instructions. Then the 12 AI agents you build on top of it, step by step, for getting clients, marketing and running the business. Recorded by Sardar himself, not a marketing team.</p>
+  <h2>What is the AI Brain, and what do the 16 AI Employees do?</h2>
+  <p className="answer">The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once, and every chat starts where the last one stopped. Sixteen AI Employees arrive with it: four to get clients, eight for marketing and brand, and four to run the business. You say the name and give the task.</p>
+  <p className="lead" style={{marginBottom:'32px'}}>Sardar explains why every new chat with ChatGPT, Claude, Grok or Gemini starts from zero, and how one AI Brain fixes it: a single place that holds your context, skills, project details and instructions. Then the 16 AI agents you build on top of it, step by step, for getting clients, marketing and running the business. Recorded by Sardar himself, not a marketing team.</p>
   <div className="stars">
     <div className="star star-brain">
       <span className="star-tag">Included &middot; no extra fee</span>
-      <h3>Your own <em>AI Brain</em> + <em>12 AI Employees</em></h3>
-      <p>One download, one install video. Twelve ready-made AI employees that work from your own business details, ready the day you install them.</p>
+      <h3>Your own <em>AI Brain</em> + <em>16 AI Employees</em></h3>
+      <p>One download, one install video. Sixteen ready-made AI employees that work from your own business details, ready the day you install them.</p>
       <div className="teams">
         <div className="team"><b>Get clients</b><ul><li>Outreach Expert</li><li>Competitor Analyst</li><li>Proposal Writer</li><li>Follow-up Manager</li></ul></div>
-        <div className="team"><b>Marketing</b><ul><li>Content Creator</li><li>Social Growth Strategist</li><li>YouTube Growth Strategist</li><li>Ads Reviewer</li></ul></div>
+        <div className="team"><b>Marketing</b><ul><li>Content Creator</li><li>Social Growth Strategist</li><li>YouTube Growth Strategist</li><li>Ads Reviewer</li><li>SEO &amp; AI Search Specialist</li><li>Brand Designer</li><li>Poster Designer</li><li>Video Editor</li></ul></div>
         <div className="team"><b>Run the business</b><ul><li>Personal Assistant</li><li>Customer Support</li><li>Website Builder</li><li>Presentation Designer</li></ul></div>
       </div>
     </div>
@@ -249,7 +282,7 @@ export default function MasteryPage() {
       <h2>How do I start using my AI Employees?</h2>
       <p className="answer">Three steps, shown live in one install video. Download your AI Brain from your student dashboard, add it to Claude and paste one prompt, then call an employee by name and give it a task. Each employee works from the business details you saved in your Brain, so you do not explain yourself again in every chat.</p>
       <ul className="milestones">
-        <li><span className="mnum">Step 1</span><div><b>Download your AI Brain</b><span>One download from your dashboard. All 12 AI Employees come inside it.</span></div></li>
+        <li><span className="mnum">Step 1</span><div><b>Download your AI Brain</b><span>One download from your dashboard. All 16 AI Employees come inside it.</span></div></li>
         <li><span className="mnum">Step 2</span><div><b>Add it to Claude</b><span>Paste one prompt and fill in your own business details. The install video shows every click.</span></div></li>
         <li><span className="mnum">Step 3</span><div><b>Give the task</b><span>Say the employee&apos;s name and what you need. It answers as someone who already knows your business.</span></div></li>
       </ul>
@@ -266,8 +299,8 @@ export default function MasteryPage() {
     </div>
   </div>
   <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.build)} event="whatsapp_click" params={{ location: 'build' }}>Get my AI Brain</TrackedLink>
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'build' }}>Pay directly</TrackedLink>
+    <EnrolButton location="build" />
+    <ZaraButton location="build" />
   </div>
 </div></section>
 
@@ -287,7 +320,7 @@ export default function MasteryPage() {
 <section id="what"><div className="wrap">
   <div className="eyebrow">In one paragraph</div>
   <h2>What is this AI agent course, in one paragraph?</h2>
-  <p className="answer">DSP AI Agent Mastery is a self-paced AI agent course for complete beginners. You install your own AI Brain with 12 AI Employees, then across 16 modules you build a working AI agent from zero to a live URL using Claude Code and learn to sell agents like it to real businesses. Lectures are in Urdu and English, with a supervisor for your first 30 days. {mastery.priceDisplay} one-time, lifetime access.</p>
+  <p className="answer">DSP AI Agent Mastery is a self-paced AI agent course for complete beginners. You install your own AI Brain with 16 AI Employees, then across 16 modules you build a working AI agent from zero to a live URL using Claude Code and learn to sell agents like it to real businesses. Lectures are in Urdu and English, with a supervisor for your first 30 days. {mastery.priceDisplay} one-time, lifetime access.</p>
   <div className="tscroll" style={{maxWidth:'780px'}}>
     <table className="glance">
       <caption style={{position:'absolute',left:'-9999px'}}>DSP AI Agent Mastery at a glance</caption>
@@ -295,7 +328,7 @@ export default function MasteryPage() {
         <tr><th scope="row">Level</th><td>Complete beginner — no coding</td></tr>
         <tr><th scope="row">Format</th><td>Self-paced video, 30+ hours, 16 modules</td></tr>
         <tr><th scope="row">Language</th><td>Urdu–English lectures, English materials</td></tr>
-        <tr><th scope="row">AI Brain</th><td>Your own AI Brain + 12 AI Employees, one download</td></tr>
+        <tr><th scope="row">AI Brain</th><td>Your own AI Brain + 16 AI Employees, one download</td></tr>
         <tr><th scope="row">Project</th><td>One guided AI agent build → live URL, plus your own capstone</td></tr>
         <tr><th scope="row">Support</th><td>30-day supervisor · WhatsApp debugging with Sardar · live weekend session</td></tr>
         <tr><th scope="row">Certificates</th><td>DSP Master certificate (verifiable URL) + 3 Claude Academy badges from Anthropic</td></tr>
@@ -305,18 +338,34 @@ export default function MasteryPage() {
   </div>
 </div></section>
 
-{/* WHAT YOU GET — the offer in seven lines, above the curriculum (owner, 10 Dec 2026) */}
+{/* WHAT YOU GET, IN TWO PARTS (WEBSITE-CONTENT.md 5.2) + CREDENTIALS (5.3).
+    Part 2 is a one-line list on purpose: the #curriculum accordion below is
+    the one the schema test mirrors, so it is not repeated as <details>. */}
 <section id="what-you-get"><div className="wrap">
   <div className="eyebrow">What you get</div>
-  <h2>What you get</h2>
+  <h2>What you get, in two parts</h2>
+  <h3 style={{marginTop:'24px'}}>Part 1. The AI Branding System, ready to use</h3>
   <ul className="getlist">
-    <li>Your own AI Brain and 12 AI Employees, the same system DSP runs on</li>
-    <li>16 modules, from zero to building AI agents, no coding</li>
-    <li>A supervisor with you on every step for 30 days</li>
+    <li>Your AI Brain and 16 AI Employees, the same system DSP runs on</li>
+    <li>A supervisor with you at every step for 30 days</li>
     <li>Sardar Ghaffar himself on WhatsApp to debug your project</li>
-    <li>4 credentials: 3 Claude Academy badges issued by Anthropic (Claude 101, Claude Code 101, Introduction to Claude Cowork) and the DSP Master certificate</li>
-    <li>Resource Vault and Client Acquisition Kit</li>
-    <li>Try Module 1 first. Not for you? Full refund before you start Module 2.</li>
+    <li>Agency starter kit: packages, client onboarding and monthly report</li>
+  </ul>
+  <h3 style={{marginTop:'36px'}}>Part 2. The 16-module course: build AI agents, from zero to live</h3>
+  {PHASES.map((ph) => (
+    <div key={ph.name} style={{marginTop:'18px'}}>
+      <div className="eyebrow">{ph.name}</div>
+      <ol className="getlist" start={ph.mods[0][0]}>
+        {ph.mods.map(([n, t, line]) => (<li key={n}><b>{t}:</b> {line}</li>))}
+      </ol>
+    </div>
+  ))}
+  <p className="lead" style={{marginTop:'18px'}}>Capstone: your own agent for a real use case, reviewed by the DSP team.</p>
+  <h3 style={{marginTop:'36px'}}>Credentials</h3>
+  <ul className="getlist">
+    <li>DSP Master certificate</li>
+    <li>3 Claude Academy badges issued by Anthropic: Claude 101, Claude Code 101, Introduction to Claude Cowork</li>
+    <li>{mastery.certifiedStudentsDisplay} DSP students have already earned certificates from Anthropic and DSP</li>
   </ul>
 </div></section>
 
@@ -429,8 +478,8 @@ export default function MasteryPage() {
 
   <p className="lead" style={{maxWidth:'780px',margin:'0 auto 8px',textAlign:'center'}}>{mastery.certifiedStudentsDisplay} DSP students have earned certificates from Anthropic and DSP.</p>
   <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.certs)} event="whatsapp_click" params={{ location: 'certificates' }}>Enrol now</TrackedLink>
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'certificates' }}>Pay directly</TrackedLink>
+    <EnrolButton location="certificates" />
+    <ZaraButton location="certificates" />
   </div>
 </div></section>
 
@@ -482,7 +531,7 @@ export default function MasteryPage() {
   <p className="lead" style={{marginBottom:'28px'}}>Everything you need, nothing you&apos;ll never open.</p>
   <div className="stack" id="pricing">
     <ul>
-      <li className="hi"><span>AI Brain + 12 AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
+      <li className="hi"><span>AI Brain + 16 AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
       <li><span>30+ hours of lectures, cut and chaptered, across 16 modules</span><span>~30 hrs</span></li>
       <li><span>Guided agent build — 8 parts, from zero to a live URL</span><span>1 project</span></li>
       <li><span>Original capstone, reviewed by the DSP team</span><span>1 project</span></li>
@@ -499,9 +548,9 @@ export default function MasteryPage() {
     </ul>
     <aside className="pricebox">
       <div className="big">{mastery.priceDisplay}<small>one-time</small></div>
-      <p>One-time fee. Lifetime access. AI Brain + 12 AI Employees, a 30-day supervisor and WhatsApp debugging included. No subscription, no upsell required to finish.</p>
-      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.offer)} event="whatsapp_click" params={{ location: 'offer' }}>Enrol now — {mastery.priceDisplay}</TrackedLink>
-      <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'offer' }} style={{marginTop:'10px'}}>Pay directly — bank transfer · JazzCash · Easypaisa</TrackedLink>
+      <p>One-time fee. Lifetime access. AI Brain + 16 AI Employees, a 30-day supervisor and WhatsApp debugging included. No subscription, no upsell required to finish.</p>
+      <EnrolButton location="offer" />
+      <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={ZARA_HREF} event="whatsapp_cta_click" params={{ cta: 'mastery_offer_zara' }} style={{marginTop:'10px'}}>Talk to Zara</TrackedLink>
       <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 16-minute video first</a></p>
       <div className="guarantee">Money-back guarantee on Module 1. If it isn&apos;t for you, ask before you start Module 2 and we refund in full.</div>
       <div className="pay">Bank transfer · JazzCash · Easypaisa</div>
@@ -515,12 +564,26 @@ export default function MasteryPage() {
 <section id="compare"><div className="wrap">
   <div className="eyebrow">Compared</div>
   <h2>How does this compare to other AI agent courses for beginners?</h2>
-  <p className="answer">There are excellent free and university options, and for some people they are the better choice. Here is where each fits: Mastery is the one built for non-coders, that gives you an AI Brain with 12 AI Employees, that ends in one deployed project, that teaches you to sell it, and that you can pay for from Pakistan in Urdu-taught lectures for {mastery.priceDisplay} once.</p>
+  <p className="answer">There are excellent free and university options, and for some people they are the better choice. Here is where each fits: Mastery is the one built for non-coders, that gives you an AI Brain with 16 AI Employees, that ends in one deployed project, that teaches you to sell it, and that you can pay for from Pakistan in Urdu-taught lectures for {mastery.priceDisplay} once.</p>
+  <h3 style={{marginTop:'8px'}}>DSP vs a normal AI course</h3>
+  <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable comparison: a normal AI course and DSP Mastery" style={{marginBottom:'36px'}}>
+    <table className="cmp">
+      <thead><tr><th scope="col"><span style={{position:'absolute',left:'-9999px'}}>What you compare</span></th><th scope="col">A normal AI course</th><th scope="col">DSP Mastery</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What you leave with</th><td>Lessons and notes</td><td>A working AI Branding System plus a live AI agent</td></tr>
+        <tr><th scope="row">Coding</th><td>Python first</td><td>No coding needed</td></tr>
+        <tr><th scope="row">Time</th><td>4 to 12 months</td><td>System working in 30 days</td></tr>
+        <tr><th scope="row">Help</th><td>Group chat, if any</td><td>A supervisor for 30 days and Sardar on WhatsApp</td></tr>
+        <tr><th scope="row">Selling</th><td>Not covered</td><td>Modules 15 and 16, plus the agency starter kit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Against the other options a beginner finds</h3>
   <div className="tscroll">
     <table className="cmp">
       <thead><tr><th scope="col"></th><th scope="col">DSP AI Agent Mastery</th><th scope="col">Udemy / Coursera courses</th><th scope="col">University certificate</th><th scope="col">Free open-source (Microsoft, Hugging Face)</th><th scope="col">YouTube</th></tr></thead>
       <tbody>
-        <tr><th scope="row">AI Brain + 12 ready AI Employees</th><td>Yes — included</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><th scope="row">AI Brain + 16 ready AI Employees</th><td>Yes — included</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
         <tr><th scope="row">Built for non-coders</th><td>Yes — Claude Code writes the code</td><td>Mixed</td><td>Usually assumes Python</td><td>Developer-first</td><td>Mixed</td></tr>
         <tr><th scope="row">One complete project to a live URL</th><td>Yes — a guided agent build, multi-tenant</td><td>Rarely</td><td>Sometimes</td><td>Notebooks, not deployed</td><td>No</td></tr>
         <tr><th scope="row">Teaches selling agents to clients</th><td>Yes — Phase 4 plus the Client Acquisition Kit</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
@@ -540,7 +603,7 @@ export default function MasteryPage() {
   <div className="eyebrow">Pakistan · Urdu</div>
   <h2>Can I learn to build AI agents from Pakistan, in Urdu?</h2>
   <p className="answer">Yes. As far as we know this is the only AI agent course for beginners taught in an Urdu–English mix, priced at {mastery.priceDisplay}, and payable by bank transfer, JazzCash or Easypaisa. Lectures were recorded in DSP&apos;s live cohorts, taught from Islamabad; templates and slides are in English so your work is client-ready anywhere. DSP has taught students in the UK, UAE, USA, Canada and Pakistan this way.</p>
-  <p className="urdu" lang="ur" dir="rtl">یہ کورس ان لوگوں کے لیے ہے جو روز AI استعمال کرتے ہیں مگر خود AI ایجنٹ بنانا نہیں جانتے۔ آپ کو اپنا AI Brain اور 12 AI ایمپلائیز ملتے ہیں، سولہ ماڈیولز اردو اور انگریزی میں، اور پہلے 30 دن ایک سپروائزر ہر قدم پر آپ کے ساتھ ہوتا ہے۔ کہیں پھنس جائیں تو سردار غفار واٹس ایپ پر آپ کے پروجیکٹ کی ڈیبگنگ میں مدد کرتے ہیں۔ فیس صرف 30,000 روپے، لائف ٹائم رسائی۔</p>
+  <p className="urdu" lang="ur" dir="rtl">یہ کورس ان لوگوں کے لیے ہے جو روز AI استعمال کرتے ہیں مگر خود AI ایجنٹ بنانا نہیں جانتے۔ آپ کو اپنا AI Brain اور 16 AI ایمپلائیز ملتے ہیں، سولہ ماڈیولز اردو اور انگریزی میں، اور پہلے 30 دن ایک سپروائزر ہر قدم پر آپ کے ساتھ ہوتا ہے۔ کہیں پھنس جائیں تو سردار غفار واٹس ایپ پر آپ کے پروجیکٹ کی ڈیبگنگ میں مدد کرتے ہیں۔ فیس صرف 30,000 روپے، لائف ٹائم رسائی۔</p>
   <p className="md" style={{marginTop:'18px',color:'var(--muted)',maxWidth:'780px'}}>Pay in PKR at the bank details on the enrol page, upload the screenshot, and your sign-in link arrives once it is verified — usually within a few hours. Study at 6 am in Dubai or midnight in Manchester; nothing is live-only. How the Urdu–English teaching works, module by module: <Link className="il" href="/ai-agent-course-in-urdu">AI Agent Course in Urdu</Link>. Joining from the Gulf, the UK or North America: <Link className="il" href="/ai-course-for-overseas-pakistanis">the guide for overseas Pakistanis</Link>.</p>
 </div></section>
 
@@ -561,7 +624,11 @@ export default function MasteryPage() {
   <h2>AI agent course FAQ</h2>
   <p className="lead" style={{marginBottom:'28px'}}>Before you ask.</p>
   <div className="faq" style={{maxWidth:'820px'}}>
-    <details><summary>What is the AI Brain, and what are the 12 AI Employees?</summary><p>The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. Twelve AI Employees come with it: four to get clients, four for marketing and four to run the business. You say the name and give the task. It is included in the fee.</p></details>
+    <details><summary>What is the AI Brain, and what are the 16 AI Employees?</summary><p>The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once and every chat starts where the last one stopped. Sixteen AI Employees come with it: four to get clients, eight for marketing and brand, and four to run the business. You say the name and give the task. It is included in the fee.</p></details>
+    <details><summary>What is the difference between the AI Branding System and the course?</summary><p>The system is your AI Brain and 16 AI Employees, ready to work for your brand. The course is 16 modules that teach you to build AI agents yourself, from zero to live. You get both.</p></details>
+    <details><summary>Do I need to finish the course before the system works?</summary><p>No. The system is set up in the first 30 days with your supervisor. The course runs alongside, at your own pace.</p></details>
+    <details><summary>Can I use it for clients?</summary><p>Yes. Module 15 and the agency starter kit show you how to sell the same services to businesses.</p></details>
+    <details><summary>Will it get me sales or followers?</summary><p>It does the work and shows you the numbers. No one can honestly guarantee sales, followers or rankings, and we don&apos;t.</p></details>
     <details><summary>I have never coded. Can I really do this?</summary><p>Yes. That is the audience this was built for. You describe what you want and Claude Code writes the code. Your job is to plan, direct, test and ship — which is what the program teaches. If you can write a clear WhatsApp message, you can write a Job Description.</p></details>
     <details><summary>How much time does it take?</summary><p>About an hour a day for 30 days, or four sessions a week for eight weeks. Each module is one to three lectures plus a build. Lifetime access means you can go slower — the only thing that doesn&apos;t work is stopping.</p></details>
     <details><summary>Windows or Mac?</summary><p>Both. Setup guides for each are in Module 3, including the fixes for the common Windows issues we&apos;ve solved across {entity.studentsEnrolled} students.</p></details>
@@ -585,12 +652,10 @@ export default function MasteryPage() {
 <section className="final" id="checkout"><div className="wrap">
   <div className="eyebrow" style={{justifyContent:'center'}}>Start today</div>
   <h2>Your AI Brain is waiting.</h2>
-  <p className="lead">{mastery.priceDisplay}, once. Your AI Brain, 12 AI Employees, 16 modules, a supervisor for 30 days and Sardar on WhatsApp when you are stuck.</p>
-  {/* Primary IS WhatsApp here, so the old "Ask a question" WhatsApp ghost is
-      gone — its job moved into the final prefill (question-friendly). */}
+  <p className="lead">{mastery.priceDisplay}, once. Your AI Brain, 16 AI Employees, 16 modules, a supervisor for 30 days and Sardar on WhatsApp when you are stuck.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={waLink(WA_MSG.final)} event="whatsapp_click" params={{ location: 'final' }}>Enrol now — {mastery.priceDisplay} one-time</TrackedLink>
-    <TrackedLink className="btn btn-ghost" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'final' }}>Pay directly</TrackedLink>
+    <EnrolButton location="final" />
+    <ZaraButton location="final" />
   </div>
   <address style={{marginTop:'20px',fontFamily:'var(--mono)',fontSize:'12px',color:'var(--muted)',fontStyle:'normal'}}>digitalservicesprogram.com · {site.whatsappDisplay} · {site.addressLine}</address>
 </div></section>
@@ -604,10 +669,7 @@ export default function MasteryPage() {
 
 <div className="sticky" id="sticky"><div className="wrap">
   <div className="l"><b>DSP AI Agent Mastery</b> <span>· {mastery.priceDisplay} one-time · Module 1 money-back guarantee</span></div>
-  <div className="nav-cta">
-    <TrackedLink className="paylink" href={enrolHref} event="begin_enrol" params={{ cta: 'pay_direct', location: 'sticky' }}>Pay directly</TrackedLink>
-    <TrackedLink className="btn btn-gold btn-sm" target="_blank" rel="noopener" href={waLink(WA_MSG.sticky)} event="whatsapp_click" params={{ location: 'sticky' }}>Enrol now</TrackedLink>
-  </div>
+  <div className="nav-cta"><EnrolButton location="sticky" small /></div>
 </div></div>
 
 <div id="free" hidden></div>
