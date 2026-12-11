@@ -397,7 +397,7 @@ export function HomeFooter() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <p className="foot-brand"><span className="brand-mark" aria-hidden="true">D</span> Digital Services Program</p>
+            <p className="foot-brand"><img className="brand-mark" src="/logo.svg" alt="" width={32} height={32} /> Digital Services Program</p>
             <p>AI agents training for Pakistan — taught in English and Urdu by a real instructor.</p>
             <address style={{ marginTop: '.9rem', fontStyle: 'normal' }}>{site.addressLine}<br />
               <a href="mailto:info@digitalservicesprogram.com">info@digitalservicesprogram.com</a><br />

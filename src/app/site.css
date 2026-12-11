@@ -109,6 +109,7 @@
 .dsp-site .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
 .dsp-site .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--fg);font-family:var(--disp);font-weight:700;font-size:1rem;white-space:nowrap;letter-spacing:-.01em}
 .dsp-site .brand-mark{width:32px;height:32px;border-radius:8px;background:var(--navy);color:var(--accent-tint);display:grid;place-items:center;font-size:1rem;font-weight:800;flex:none}
+.dsp-site img.brand-mark{background:none;border-radius:0;display:block}
 .dsp-site .nav-links{display:flex;gap:1.15rem;align-items:center;list-style:none}
 .dsp-site .nav-links a{text-decoration:none;color:var(--navy-soft);font-weight:500;font-size:.9rem;white-space:nowrap;padding:.35rem 0;border-bottom:1.5px solid transparent;transition:color var(--dur),border-color var(--dur)}
 .dsp-site .nav-links a:hover,.dsp-site .nav-links a[aria-current="true"]{color:var(--fg);border-color:var(--accent)}

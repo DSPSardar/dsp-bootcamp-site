@@ -32,9 +32,9 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="wrap nav">
         {/* No aria-label: the visible wordmark is the accessible name, so they
-            can't mismatch (the "D" mark is decorative and hidden). */}
+            can't mismatch (the logo mark is decorative, alt=""). */}
         <Link prefetch={false} className="brand" href="/">
-          <span className="brand-mark" aria-hidden="true">D</span> Digital Services Program
+          <img className="brand-mark" src="/logo.svg" alt="" width={32} height={32} /> Digital Services Program
         </Link>
         <button
           className="menu-btn"
