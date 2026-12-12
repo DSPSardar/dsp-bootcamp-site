@@ -20,6 +20,7 @@ import { faqPageLd } from '@/lib/schema'
 import { agency, distribution, founder, mastery, pillars, site } from '@/config/site'
 import brain from '@/content/mastery/ai-brain.json'
 import './home.css'
+import { ogImage } from '@/lib/og'
 
 // Search title and description: WEBSITE-CONTENT.md section 6.
 const SEO_TITLE = 'AI Brain + 18 AI Employees for Your Brand, DSP'
@@ -35,13 +36,13 @@ export const metadata: Metadata = {
     url: '/',
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage(SEO_TITLE, '/')],
   },
   twitter: {
     card: 'summary_large_image',
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: ['/og-card.png'],
+    images: [ogImage(SEO_TITLE, '/').url],
   },
 }
 

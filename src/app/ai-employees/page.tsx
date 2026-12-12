@@ -29,6 +29,7 @@ import { PAGE_LAST_MODIFIED } from './seo'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import './ai-employees.css'
+import { ogImage } from '@/lib/og'
 
 // Search title and description: WEBSITE-CONTENT.md section 6.
 const TITLE = '18 AI Employees for Branding, Marketing and Sales'
@@ -45,11 +46,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: TITLE,
     description: DESCRIPTION,
-    // The AI Brain share image (/mastery/og-mastery-ai-brain.jpg) says 12;
-    // the site card stands in until an 18-employee version exists.
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    // Per-page share card drawn by /og (src/lib/og.ts); the old AI Brain
+    // image (/mastery/og-mastery-ai-brain.jpg) says 12 and stays unused.
+    images: [ogImage(TITLE, '/ai-employees')],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-card.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [ogImage(TITLE, '/ai-employees').url] },
 }
 
 // Each employee's job line (WEBSITE-CONTENT.md 2, "The 18 AI Employees") and

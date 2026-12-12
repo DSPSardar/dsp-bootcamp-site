@@ -10,6 +10,7 @@ import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
 import { founder, mastery, site } from '@/config/site'
 import type { Faq } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/best-ai-courses-in-pakistan'
 const TITLE = 'Best AI Courses in Pakistan (2026): An Honest Comparison of 9 Programs'
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: SEO_TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: SEO_TITLE, description: DESCRIPTION, images: [ogImage(SEO_TITLE, PATH)] },
 }
 
 const ANSWER =

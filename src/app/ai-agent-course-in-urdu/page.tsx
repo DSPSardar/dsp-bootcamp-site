@@ -14,6 +14,7 @@ import Guide from '@/components/guides/Guide'
 import { MASTERY_CURRICULUM } from '@/app/mastery/curriculum'
 import { founder, mastery, socials, waLink } from '@/config/site'
 import type { Faq } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/ai-agent-course-in-urdu'
 const TITLE = 'AI Agents Course in Urdu: Learn Online from Anywhere'
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: SEO_TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: SEO_TITLE, description: DESCRIPTION, images: [ogImage(SEO_TITLE, PATH)] },
 }
 
 const ANSWER =

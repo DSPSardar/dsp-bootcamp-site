@@ -8,6 +8,7 @@ import SiteShell from '@/components/site/SiteShell'
 import TrackedLink from '@/components/site/TrackedLink'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { channelops, waLink } from '@/config/site'
+import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: { absolute: 'ChannelOps by DSP — AI Agents That Fix Your YouTube Channel' },
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
     title: 'ChannelOps by DSP — your YouTube channel, fixed by AI agents',
     description:
       'Audit, SEO, thumbnails, transcripts, publishing — five agents, one human in charge. Learn it, or have it done.',
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage('ChannelOps by DSP — your YouTube channel, fixed by AI agents', '/channelops')],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ChannelOps by DSP — your YouTube channel, fixed by AI agents',
     description:
       'Audit, SEO, thumbnails, transcripts, publishing — five agents, one human in charge. Learn it, or have it done.',
-    images: ['/og-card.png'],
+    images: [ogImage('ChannelOps by DSP — your YouTube channel, fixed by AI agents', '/channelops').url],
   },
 }
 

@@ -24,6 +24,7 @@ import { PAGE_LAST_MODIFIED, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import '@/app/ai-employees/ai-employees.css'
+import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage(SEO_TITLE, '/ai-brain')],
   },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: ['/og-card.png'] },
+  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: [ogImage(SEO_TITLE, '/ai-brain').url] },
 }
 
 const N = brain.pack.employees

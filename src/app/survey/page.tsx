@@ -16,6 +16,7 @@ import { founder, site } from '@/config/site'
 import { ORGANIZATION_ID, SCHEMA_CONTEXT, breadcrumbLd } from '@/lib/schema'
 import SurveyForm from './SurveyForm'
 import '@/app/guides.css'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/survey'
 const TITLE = 'Pakistan AI Skills Survey 2026'
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} — take the survey | DSP` },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'website', url: PATH, title: TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'website', url: PATH, title: TITLE, description: DESCRIPTION, images: [ogImage(TITLE, PATH)] },
 }
 
 export default function SurveyPage() {

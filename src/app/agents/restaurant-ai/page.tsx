@@ -5,6 +5,7 @@ import SiteShell from '@/components/site/SiteShell'
 import TrackedLink from '@/components/site/TrackedLink'
 import { CheckIcon } from '@/components/home/icons'
 import { restaurantAgent, site, waLink } from '@/config/site'
+import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: { absolute: 'Restaurant AI Phone Answering — Never Miss Another Order | DSP Agents' },
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Never Miss Another Order — AI Phone Ordering for Restaurants | DSP',
     description:
       'Your busiest hour is when the phone rings most. Our AI answers every call, takes every order. Live in days, not months.',
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage('Never Miss Another Order — AI Phone Ordering for Restaurants | DSP', '/agents/restaurant-ai')],
   },
 }
 

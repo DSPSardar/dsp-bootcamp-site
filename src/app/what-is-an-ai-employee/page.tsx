@@ -13,6 +13,7 @@ import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
 import { agency, founder, mastery, site } from '@/config/site'
 import type { Faq, JsonLd } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/what-is-an-ai-employee'
 const TITLE = 'What Is an AI Employee? Definition, the 4 Parts, and 5 Real Examples'
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [ogImage(TITLE, PATH)] },
 }
 
 /** The 40-word definition — the sentence an answer engine lifts. Rendered

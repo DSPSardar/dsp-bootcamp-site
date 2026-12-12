@@ -14,6 +14,7 @@ import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
 import { founder, mastery, site } from '@/config/site'
 import type { Faq, JsonLd } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/ai-course-for-overseas-pakistanis'
 const TITLE = 'AI Course for Overseas Pakistanis: Build AI Agents in Urdu from the UAE, Saudi Arabia, the UK or the US'
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [ogImage(TITLE, PATH)] },
 }
 
 const ANSWER =

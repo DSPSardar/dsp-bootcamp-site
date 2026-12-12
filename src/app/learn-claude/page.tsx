@@ -16,6 +16,7 @@ import type { Metadata } from 'next'
 import SiteShell from '@/components/site/SiteShell'
 import { COURSE_HTML } from './content'
 import './learn-claude.css'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/learn-claude'
 const URDU_PATH = '/learn-claude-urdu'
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     title: SEO_TITLE,
     description: DESCRIPTION,
     modifiedTime: UPDATED,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage(SEO_TITLE, PATH)],
   },
 }
 

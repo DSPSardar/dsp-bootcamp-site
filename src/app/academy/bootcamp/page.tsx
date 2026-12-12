@@ -11,6 +11,7 @@ import '@/app/site.css'
 import '@/app/bootcamp.css'
 import SiteHeader from '@/components/site/SiteHeader'
 import HomeFaq from '@/components/home/HomeFaq'
+import { ogImage } from '@/lib/og'
 import {
   Hero,
   FactStrip,
@@ -38,12 +39,7 @@ export const metadata: Metadata = {
     description:
       'What the Agentic Lab was and what it taught. DSP now teaches this material as the self-paced DSP AI Agent Mastery program.',
     images: [
-      {
-        url: '/og-card.png',
-        width: 1200,
-        height: 630,
-        alt: 'The DSP Agentic Lab — our live 7-day AI agents bootcamp',
-      },
+      ogImage('The DSP Agentic Lab — Our Live 7-Day AI Agents Bootcamp', '/academy/bootcamp'),
     ],
   },
   twitter: {
@@ -51,7 +47,7 @@ export const metadata: Metadata = {
     title: 'The DSP Agentic Lab — Our Live 7-Day AI Agents Bootcamp',
     description:
       'What the Agentic Lab was and what it taught. Now a self-paced program: DSP AI Agent Mastery.',
-    images: ['/og-card.png'],
+    images: [ogImage('The DSP Agentic Lab — Our Live 7-Day AI Agents Bootcamp', '/academy/bootcamp').url],
   },
 }
 

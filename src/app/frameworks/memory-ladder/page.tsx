@@ -12,6 +12,7 @@ import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
 import { founder, mastery, site } from '@/config/site'
 import type { Faq, JsonLd } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/frameworks/memory-ladder'
 const TITLE = 'The Memory Ladder: Which Kind of Memory an AI Agent Needs, and When'
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [ogImage(TITLE, PATH)] },
 }
 
 const DEFINITION =
