@@ -13,6 +13,7 @@ import Guide from '@/components/guides/Guide'
 import { MASTERY_CAPSTONE, MASTERY_CURRICULUM, MASTERY_PHASES } from '@/app/mastery/curriculum'
 import { founder, mastery, site } from '@/config/site'
 import type { Faq, JsonLd } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/mastery/curriculum'
 const TITLE = `DSP AI Agent Mastery Curriculum: All ${mastery.modules} Modules, What You Learn and What You Build`
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: TITLE, description: DESCRIPTION, images: [ogImage(TITLE, PATH)] },
 }
 
 const COURSE_ID = `${site.url}${mastery.url}#course`

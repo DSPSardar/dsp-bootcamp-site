@@ -18,6 +18,7 @@ import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
 import { entity, founder, mastery, site } from '@/config/site'
 import type { Faq, JsonLd } from '@/lib/schema'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/claude-code-course-pakistan'
 const TITLE = 'Claude Code Course in Pakistan: Who Teaches It, and How to Earn Anthropic’s Own Certificates'
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: SEO_TITLE, description: DESCRIPTION, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: SEO_TITLE, description: DESCRIPTION, images: [ogImage(SEO_TITLE, PATH)] },
 }
 
 const ANSWER =

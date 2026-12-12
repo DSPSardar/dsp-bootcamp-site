@@ -25,6 +25,7 @@ import SiteShell from '@/components/site/SiteShell'
 import Mentions from '@/components/site/Mentions'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { bootcamp, cofounder, entity, founder, site, waLink } from '@/config/site'
+import { ogImage } from '@/lib/og'
 
 // The direct answer. Not written here: it IS the canonical Organization
 // description from src/config/site.ts, so the sentence a reader sees at the
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     url: '/about',
     title: 'About Digital Services Program (DSP) | AI Employee Company, Islamabad',
     description: ANSWER,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage('About Digital Services Program (DSP) | AI Employee Company, Islamabad', '/about')],
   },
 }
 

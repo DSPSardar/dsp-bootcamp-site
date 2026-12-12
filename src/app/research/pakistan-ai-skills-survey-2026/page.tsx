@@ -17,6 +17,7 @@ import { founder, mastery, site } from '@/config/site'
 import { ORGANIZATION_ID, PERSON_ID } from '@/lib/schema'
 import type { Faq, JsonLd } from '@/lib/schema'
 import { RESULTS, answered, optionOrder, pct, questionText } from '@/content/survey-results'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/research/pakistan-ai-skills-survey-2026'
 const TITLE = 'Pakistan AI Skills Survey 2026: What Learners Actually Told Us'
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   description:
     'Original survey data on what stops people in Pakistan and the Urdu-speaking diaspora from learning AI: the barriers, the budgets, the languages and what they have built. Free to quote with attribution.',
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: TITLE, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: TITLE, images: [ogImage(TITLE, PATH)] },
 }
 
 const FAQS: ReadonlyArray<Faq> = [

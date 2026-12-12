@@ -21,6 +21,7 @@ import SiteShell from '@/components/site/SiteShell'
 import TrackedLink from '@/components/site/TrackedLink'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { agency, site, waLink } from '@/config/site'
+import { ogImage } from '@/lib/og'
 
 // The two numbers the query actually asks for, read off agency.pricing.tiers
 // rather than typed — so a tier change moves the answer, the meta
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     url: '/pricing',
     title: TITLE,
     description: ANSWER,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage(TITLE, '/pricing')],
   },
 }
 

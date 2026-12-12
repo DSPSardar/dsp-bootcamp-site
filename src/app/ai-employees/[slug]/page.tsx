@@ -16,6 +16,7 @@ import PlatformSection from '@/components/site/PlatformSection'
 import FinalCta from '@/components/site/FinalCta'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { agency, site, waLink } from '@/config/site'
+import { ogImage } from '@/lib/og'
 
 type Employee = (typeof agency.employees)[number]
 
@@ -43,7 +44,7 @@ export async function generateMetadata({
       url: `/ai-employees/${emp.id}`,
       title: emp.metaTitle,
       description: emp.metaDescription,
-      images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+      images: [ogImage(emp.metaTitle, `/ai-employees/${emp.id}`)],
     },
   }
 }

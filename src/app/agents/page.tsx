@@ -24,6 +24,7 @@ import TrackedLink from '@/components/site/TrackedLink'
 import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
 import { site, entity, waLink } from '@/config/site'
 import { PAGE_LAST_MODIFIED } from './seo'
+import { ogImage } from '@/lib/og'
 
 // Title and description lead with the words a buyer types, not the words a
 // student types: "AI automation agency", "AI agent development company", the
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     title: 'AI Automation Agency in Islamabad — DSP Agents',
     description:
       'Production AI agents built and deployed for real businesses: WhatsApp and phone receptionists, booking agents, multi-agent systems. Islamabad, Pakistan — working worldwide.',
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage('AI Automation Agency in Islamabad — DSP Agents', '/agents')],
   },
 }
 

@@ -17,6 +17,7 @@ import { Noto_Nastaliq_Urdu } from 'next/font/google'
 import SiteShell from '@/components/site/SiteShell'
 import { COURSE_HTML } from './content'
 import './learn-claude-urdu.css'
+import { ogImage } from '@/lib/og'
 
 const PATH = '/learn-claude-urdu'
 // The English edition of the same course (added 2026-11-20).
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     title: SEO_TITLE,
     description: DESCRIPTION,
     modifiedTime: UPDATED,
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage('Claude seekhein.', PATH, 'Urdu mein, 30 din, roz ek qadam. Coding ki zaroorat nahi.')],
   },
 }
 

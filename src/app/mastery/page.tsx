@@ -17,6 +17,7 @@ import brain from '@/content/mastery/ai-brain.json'
 import '@/app/site.css'
 import SiteHeader from '@/components/site/SiteHeader'
 import './mastery.css'
+import { ogImage } from '@/lib/og'
 
 // Buttons (AI Branding System launch, 11 Dec 2026, WEBSITE-CONTENT.md
 // section 5): every main button reads "Enrol now" and goes to /mastery/enrol
@@ -149,15 +150,15 @@ export const metadata: Metadata = {
     url: CANONICAL,
     siteName: site.name,
     type: 'website',
-    // og-mastery-ai-brain.jpg says "12 AI Employees"; the site card stands in
-    // until an 18-employee version exists.
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    // Per-page share card drawn by /og (src/lib/og.ts); og-mastery-ai-brain.jpg
+    // says "12 AI Employees" and stays unused.
+    images: [ogImage(SEO_TITLE, '/mastery')],
   },
   twitter: {
     card: 'summary_large_image',
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: ['/og-card.png'],
+    images: [ogImage(SEO_TITLE, '/mastery').url],
   },
 }
 

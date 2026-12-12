@@ -5,6 +5,7 @@ import SiteShell from '@/components/site/SiteShell'
 import TrackedLink from '@/components/site/TrackedLink'
 import { WhatsAppIcon } from '@/components/home/icons'
 import { waLink } from '@/config/site'
+import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
   title: { absolute: 'Case Studies — AI Agent Deployments | DSP Agents' },
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     url: '/agents/case-studies',
     title: 'DSP Agents case studies — Problem → Architecture → Result',
     description: 'Real agent systems in production: RankPilot 7-agent SEO and restaurant phone AI.',
-    images: [{ url: '/og-card.png', width: 1200, height: 630 }],
+    images: [ogImage('DSP Agents case studies — Problem → Architecture → Result', '/agents/case-studies')],
   },
 }
 

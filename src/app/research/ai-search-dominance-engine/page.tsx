@@ -19,6 +19,7 @@ import { founder, site } from '@/config/site'
 import { ORGANIZATION_ID, PERSON_ID } from '@/lib/schema'
 import type { Faq, JsonLd } from '@/lib/schema'
 import { FULL_WAVES, LATEST_WAVE, PEAK_WAVE, RADAR, SERIES_WEEKS } from '@/content/radar-results'
+import { ogImage } from '@/lib/og'
 
 const UPDATED = '2026-10-19'
 const PATH = '/research/ai-search-dominance-engine'
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   description:
     `${SERIES_WEEKS} weeks of longitudinal AI-search visibility data for one small company: ${RADAR.prompts.length} fixed prompts, ${RADAR.waves.length} dated waves of which ${FULL_WAVES.length} are scored runs, the rubric, the limits and every recorded #1 result so you can re-check it. Free to quote with attribution.`,
   alternates: { canonical: PATH },
-  openGraph: { type: 'article', url: PATH, title: TITLE, images: [{ url: '/og-card.png', width: 1200, height: 630 }] },
+  openGraph: { type: 'article', url: PATH, title: TITLE, images: [ogImage(TITLE, PATH)] },
 }
 
 const FAQS: ReadonlyArray<Faq> = [
