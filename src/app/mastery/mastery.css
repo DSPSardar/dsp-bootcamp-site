@@ -437,3 +437,7 @@
 .page-mastery .hero-roman{direction:ltr;text-align:left;margin-top:16px;font-size:17px;font-style:italic;color:var(--gold2)}
 .page-mastery .hero-cta-top{margin:24px 0 6px}
 @media(max-width:620px){.page-mastery .hero-two-grid{grid-template-columns:1fr;gap:16px}}
+/* Hero, owner wording 13 Dec 2026: the Roman Urdu line leads, then the headline and one line under it. */
+.page-mastery .hero .hero-roman-top{margin:0 0 18px;font-size:clamp(18px,2vw,22px)}
+.page-mastery .hero .hero-sub{margin:20px 0 0}
+.page-mastery .hero h1 .h1-tail{display:inline-block;font-size:.6em;line-height:1.2;margin-top:.25em}
