@@ -9,6 +9,7 @@
 // Owner rulings that still stand: no price and no enrol wording on this page
 // (the price lives only on /mastery and /mastery/enrol). Every number is read
 // from src/config/site.ts or ai-brain.json, where each one names its source.
+import { TwoPaths } from '@/components/site/OneSystem'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -148,6 +149,7 @@ export default function HomePage() {
               agents, from zero to live.
             </p>
             <p className="sub" style={{ marginTop: '.8rem' }}><em>Lessons nahi, system. Pehla module dekhein, phir aapki AI team kaam shuru karti hai.</em></p>
+            <TwoPaths theme="dark" />
             <div className="hero-ctas">
               <MainButton cta="home_hero_main" />
               <ZaraButton cta="home_hero_zara" />

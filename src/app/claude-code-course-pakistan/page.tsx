@@ -181,6 +181,7 @@ const badgeListLd: JsonLd = {
 export default function ClaudeCodeCoursePakistanPage() {
   return (
     <Guide
+      system
       path={PATH}
       course
       title={TITLE}

@@ -1,0 +1,34 @@
+/* One person · AI Brain · AI Employees: shared blocks (13 Dec 2026).
+   Self-contained so they sit on the site shell, the guide shell and the
+   Mastery shell alike. White, navy and the accent only. */
+:is(.dsp-site,.page-mastery,.page-guide) .osb-two{margin:0;padding:1.7rem 0 1.5rem}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block .osb-two{padding-bottom:0}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-title{font-family:var(--font-mono),ui-monospace,monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .8rem}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-grid>div{border-top:1px solid;padding-top:.85rem}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-pk{font-family:var(--font-mono),ui-monospace,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-two .osb-h{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.15;margin:.45rem 0 .55rem;max-width:none}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-two .osb-p{font-size:.95rem;line-height:1.5;margin:0;max-width:none}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-dark .osb-title,:is(.dsp-site,.page-mastery,.page-guide) .osb-dark .osb-pk{color:#E08D66}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-dark .osb-h{color:#fff}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-dark .osb-p{color:rgba(245,241,230,.8)}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-dark .osb-grid>div{border-color:rgba(255,255,255,.16)}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-light .osb-title,:is(.dsp-site,.page-mastery,.page-guide) .osb-light .osb-pk{color:#b0522f}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-light .osb-h{color:#17204a}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-light .osb-p{color:#3a4370}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-light .osb-grid>div{border-color:#e5e1da}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block{background:#fff;border:1px solid #e5e1da;border-radius:12px;padding:1.6rem;margin:2rem 0}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block .osb-head{font-family:var(--font-serif),Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;color:#17204a;margin:0 0 .6rem}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block .osb-lead{color:#3a4370;font-size:1.02rem;line-height:1.6;margin:0}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block .osb-list{list-style:none;padding:0;margin:1.2rem 0 1.3rem;display:grid;gap:.45rem}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block .osb-list li{padding-left:1.4rem;position:relative;color:#17204a;font-weight:500;margin:0}
+:is(.dsp-site,.page-mastery,.page-guide) .osb-block .osb-list li::before{content:"";position:absolute;left:0;top:.45em;width:.6rem;height:.35rem;border-left:2px solid #b0522f;border-bottom:2px solid #b0522f;transform:rotate(-45deg)}
+:is(.dsp-site,.page-mastery,.page-guide) .emp-daily{display:inline-block;align-self:flex-start;width:fit-content;margin:6px 0 0;font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#E08D66;border:1px solid #E08D66;border-radius:999px;padding:2px 8px}
+@media(max-width:620px){:is(.dsp-site,.page-mastery,.page-guide) .osb-grid{grid-template-columns:1fr;gap:1rem}}
+
+/* The guide shell colours every paragraph for its dark body; the card is white, so it sets its own. */
+.page-guide .osb-block .osb-head{color:#17204a!important;font-size:clamp(1.7rem,3vw,2.3rem)!important;margin:0 0 .6rem!important}
+.page-guide .osb-block .osb-lead,.page-guide .osb-block .osb-p{color:#3a4370!important}
+.page-guide .osb-block .osb-h{color:#17204a!important}
+.page-guide .osb-block .osb-title{color:#b0522f!important}
+.page-guide .osb-block .osb-list li{color:#17204a!important}

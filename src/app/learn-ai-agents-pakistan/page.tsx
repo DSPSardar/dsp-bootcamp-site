@@ -176,6 +176,7 @@ const howToLd: JsonLd = {
 export default function LearnAiAgentsPakistanPage() {
   return (
     <Guide
+      system
       path={PATH}
       course
       title={TITLE}

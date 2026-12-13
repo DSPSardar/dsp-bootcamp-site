@@ -10,6 +10,7 @@
 // The Urdu block is real content (lang="ur", dir="rtl") for the audience the
 // Urdu queries come from — never decoration. Facts about DSP come from
 // src/config/site.ts; the guide's own content is the page's responsibility.
+import { OneSystemBlock } from '@/components/site/OneSystem'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import SiteShell from '@/components/site/SiteShell'
@@ -61,11 +62,14 @@ export type GuideProps = {
    *  workload, credentials, syllabus) as a standalone entity on THIS page
    *  instead of only referencing it by @id on another URL. */
   course?: boolean
+  /** Optional: show the "one person, an AI Brain, N AI Employees" card under
+   *  the short answer. Set on guides that sell or describe Mastery. */
+  system?: boolean
 }
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
-export default function Guide({ path, title, crumb, eyebrow, answer, published, updated, description, children, faqs, urdu, related = [], parents = [], extraLd = [], about, course = false }: GuideProps) {
+export default function Guide({ path, title, crumb, eyebrow, answer, published, updated, description, children, faqs, urdu, related = [], parents = [], extraLd = [], about, course = false, system = false }: GuideProps) {
   const url = `${site.url}${path}`
   const articleLd = {
     '@context': SCHEMA_CONTEXT,
@@ -115,6 +119,8 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
               <p className="kicker">Short answer</p>
               <p>{answer}</p>
             </div>
+
+            {system && <OneSystemBlock />}
 
             {children}
 

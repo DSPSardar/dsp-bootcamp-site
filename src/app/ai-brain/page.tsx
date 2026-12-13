@@ -10,6 +10,7 @@
 // desktop, stacked cards on a phone (.stagetable in ai-employees.css).
 // The employee count comes from src/content/mastery/ai-brain.json (the pack
 // students download), and every DSP figure from src/config/site.ts.
+import { TwoPaths, WorkingDay } from '@/components/site/OneSystem'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import brain from '@/content/mastery/ai-brain.json'
@@ -236,6 +237,7 @@ export default function AiBrainPage() {
     <h1>One <em>AI Brain</em>. <em>{N} AI Employees</em>. Your brand, run by AI.</h1>
     <p className="lead">The same system DSP runs on, set up for your brand or business in 30 days, with a supervisor beside you at every step.</p>
     <p className="lead"><em>Aapka business, aapki awaaz, aapki AI team.</em></p>
+    <TwoPaths theme="dark" />
     <ul className="pillars">
       <li><b>1</b><span>AI Brain</span></li>
       <li><b>{N}</b><span>AI Employees</span></li>
@@ -366,6 +368,8 @@ export default function AiBrainPage() {
 </div></section>
 
 {/* HOW IT IS SET UP */}
+<WorkingDay />
+
 <section id="setup"><div className="wrap">
   <h2>How it is set up: 30 days with a supervisor</h2>
   <p className="answer">First, watch Module 1. Your AI Brain unlocks when it is done, and the 30 days begin.</p>
