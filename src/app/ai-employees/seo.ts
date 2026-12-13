@@ -32,4 +32,4 @@
 //                request, "Why they work together", the WhatsApp agents
 //                pointer to /pricing, new final action, title and
 //                description (WEBSITE-CONTENT.md sections 3 and 6)
-export const PAGE_LAST_MODIFIED = '2026-12-11T21:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-14T01:35:00+05:00'
