@@ -94,6 +94,7 @@ const URDU = [
 export default function AiAgentCourseInUrduPage() {
   return (
     <Guide
+      system
       path={PATH}
       course
       title={TITLE}

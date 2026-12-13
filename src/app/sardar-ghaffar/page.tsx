@@ -13,6 +13,7 @@
 // visible elsewhere on the site — nothing is claimed that a visitor cannot
 // verify. The Urdu paragraph is real content for the Urdu-speaking audience
 // (lang="ur"), not decoration.
+import { OneSystemBlock } from '@/components/site/OneSystem'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -183,6 +184,12 @@ export default function SardarGhaffarPage() {
       </section>
 
       {/* ============ FRAMEWORKS ============ */}
+      <section>
+        <div className="wrap">
+          <OneSystemBlock />
+        </div>
+      </section>
+
       <section id="frameworks">
         <div className="wrap">
           <div className="sec-head">

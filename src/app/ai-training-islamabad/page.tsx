@@ -299,6 +299,7 @@ const URDU = [
 export default function AiTrainingIslamabadPage() {
   return (
     <Guide
+      system
       path={PATH}
       title={TITLE}
       crumb="AI Training in Islamabad"

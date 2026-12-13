@@ -162,6 +162,7 @@ const URDU = [
 export default function BestAiCoursesInPakistanPage() {
   return (
     <Guide
+      system
       path={PATH}
       title={TITLE}
       crumb="Best AI Courses in Pakistan"

@@ -12,6 +12,7 @@
 // exact line from section 2; each example request is from section 3. The team
 // names and employee names come from src/content/mastery/ai-brain.json, the
 // same file the student dashboard reads.
+import { DAILY_EMPLOYEES, TwoPaths, WorkingDay } from '@/components/site/OneSystem'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -224,6 +225,7 @@ export default function AiEmployeesPage() {
     <div className="eyebrow">YOUR AI TEAM</div>
     <h1><em>{COUNT} AI Employees</em>. One <em>AI Brain</em>. Ready to work for your brand.</h1>
     <p className="lead">Each one does one job well, reads your AI Brain first, and asks for your yes before anything goes out.</p>
+    <TwoPaths theme="dark" />
     <ul className="pillars">
       <li><b>1</b><span>AI Brain</span></li>
       <li><b>{COUNT}</b><span>AI Employees</span></li>
@@ -289,6 +291,7 @@ export default function AiEmployeesPage() {
             <div className="emp-top">
               <span className="emp-num" aria-hidden="true">{NUM.get(e.name)}</span>
               <h4>{e.name}</h4>
+              {DAILY_EMPLOYEES.has(e.name) && <span className="emp-daily">Daily</span>}
             </div>
             <p className="emp-job">{cap(e.job)}</p>
             <p className="emp-say"><b>Example request</b>&ldquo;{e.say}&rdquo;</p>
@@ -361,6 +364,8 @@ export default function AiEmployeesPage() {
 </div></section>
 
 {/* 5 · SAME SYSTEM */}
+<WorkingDay />
+
 <section id="same-system" className="tight"><div className="wrap">
   <div className="samesys-box">
     <div className="eyebrow">Not a classroom exercise</div>

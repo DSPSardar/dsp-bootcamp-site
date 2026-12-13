@@ -91,6 +91,7 @@ const itemListLd: JsonLd = {
 export default function MasteryCurriculumPage() {
   return (
     <Guide
+      system
       path={PATH}
       title={TITLE}
       crumb="Curriculum"

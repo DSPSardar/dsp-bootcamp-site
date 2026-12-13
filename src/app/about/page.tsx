@@ -16,6 +16,7 @@
 // one. The FAQ answers the two collisions nothing on the site answered: the
 // government "digital services programme" and the DSP acronym (DSPy /
 // demand-side platform / digital signal processing).
+import { OneSystemBlock } from '@/components/site/OneSystem'
 import type { Metadata } from 'next'
 import { COFOUNDER_ID, ORGANIZATION_ID, PERSON_ID, SCHEMA_CONTEXT, breadcrumbLd, faqPageLd, ref } from '@/lib/schema'
 import { PAGE_LAST_MODIFIED } from './seo'
@@ -231,6 +232,12 @@ export default function AboutPage() {
       </section>
 
       {/* ============ TRAINERS ============ */}
+      <section>
+        <div className="wrap">
+          <OneSystemBlock />
+        </div>
+      </section>
+
       <section className="band-dark">
         <div className="wrap">
           <div className="sec-head">
