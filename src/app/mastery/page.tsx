@@ -29,6 +29,9 @@ const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumbe
 const ENROL_HREF = mastery.checkoutUrl ?? '/mastery/enrol'
 // The employee count comes from the AI Brain pack students download.
 const N = brain.pack.employees
+// The employees a student uses every day (owner-approved list, 13 Dec 2026).
+// Names must match ai-brain.json exactly; they are marked in the team list.
+const DAILY = new Set(['Outreach Expert', 'Proposal Writer', 'Follow-up Manager', 'Content Creator', 'Poster Designer', 'Video Editor', 'SEO & AI Search Specialist', 'Personal Assistant', 'Customer Support'])
 
 function EnrolButton({ location, small = false, children = 'Enrol now' }: { location: string; small?: boolean; children?: React.ReactNode }) {
   return (
@@ -192,10 +195,11 @@ export default function MasteryPage() {
 <header className="hero page-first"><div className="wrap">
   <div>
     <div className="eyebrow">DSP AI AGENT MASTERY · NO CODING · TAUGHT IN URDU</div>
-    <h1><em>AI Branding System.</em> Learn to build it, or download it <span style={{whiteSpace:'nowrap'}}>ready-made.</span></h1>
-    <p className="lead hero-promise">30 minutes today to set up your AI Brain. Tomorrow, {N} AI Employees start working for your brand. <em>Lessons nahi, system.</em></p>
+    <h1>One person.<br />An AI Brain.<br /><em>{N} AI Employees.</em></h1>
+    <p className="hero-paths"><b>Run a full marketing company on your own.</b><b>Or be the one person companies hire to run their AI team.</b></p>
+    <p className="lead hero-promise">The AI Branding System: learn to build it, or download it ready-made. 30 minutes today to set up your AI Brain. Tomorrow, {N} AI Employees start working for your brand. <em>Lessons nahi, system.</em></p>
     <ol className="promise-steps">
-      <li><b>Today · 30 min</b><span>Sardar sets up your AI Brain with you. No coding needed.</span></li>
+      <li><b>Today · 30 min</b><span>Sardar walks you through setting up your AI Brain in one install video. No coding needed.</span></li>
       <li><b>Tomorrow</b><span>{N} AI Employees start the work for your brand.</span></li>
       <li><b>30 days</b><span>A supervisor by your side, plus {mastery.modules} modules to build and sell agents yourself.</span></li>
     </ol>
@@ -210,7 +214,7 @@ export default function MasteryPage() {
       <LazyEmbed
         src={welcomeSrc}
         title="Build your AI Brain and AI Employees with DSP AI Agent Mastery"
-        caption="Click here to watch the video to change your life today"
+        caption="Watch it working: the AI Brain and the AI Employees, live"
         poster={mastery.welcomePoster ?? undefined}
         load="click"
         style={{borderRadius:'20px',border:'1px solid var(--line)'}}
@@ -248,9 +252,36 @@ export default function MasteryPage() {
   </div>
 </div></section>
 
+{/* STUDENT BUILDS — real students on camera; cards come from ./students.ts */}
+<section id="students"><div className="wrap">
+  <div className="eyebrow">Students</div>
+  <h2>What have students actually built with this course?</h2>
+  <p className="answer">Real builds by real students, in their own words. One needed a website for his company and had been quoted a lot of money by developers in Pakistan and India; he followed the lessons and now builds the website and dashboard himself. A professional with twelve years in EdTech took the course to upgrade her skills in agentic AI and recommends it. Another student came for practical skills in AI agents, automation and prompt engineering, and says the training changed how she works.</p>
+  <p className="lead" style={{marginBottom:'36px'}}>{entity.studentsEnrolled} paying students have enrolled through DSP Agent Hub so far. These stories are from the live cohorts this program was recorded in, and more are added as students give permission to name them.</p>
+  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))',gap:'28px'}}>
+    {stories.map((v) => (
+      <div className="card" key={v.built} style={{padding:'18px'}}>
+        {v.src && <LazyEmbed
+          src={v.src}
+          title={`${v.name} — DSP student story`}
+          portrait={Boolean(v.portrait)}
+          style={{
+            maxWidth:v.portrait?'300px':undefined,
+            margin:v.portrait?'0 auto':undefined,
+            borderRadius:'12px',
+          }}
+        />}
+        <p className="built"><b>{v.built}</b>{v.line}</p>
+        <div className="by">{v.name} · {v.where}</div>
+      </div>
+    ))}
+  </div>
+  <p className="muted" style={{marginTop:'22px'}}>Results depend on the work you put in. These are individual students, not a promise of income.</p>
+</div></section>
+
 {/* 2. AI BRAIN + 18 AI EMPLOYEES — what they are, then the three headline inclusions */}
 <section id="employees"><div className="wrap">
-  <div className="eyebrow">Included · no extra fee</div>
+  <div className="eyebrow">AI Brain + {N} AI Employees</div>
   <h2>What is the AI Brain, and what do the {N} AI Employees do?</h2>
   <p className="answer">The AI Brain is one place that holds who you are, how you work and your business details. You add it to Claude once, and every chat starts where the last one stopped. {N} AI Employees arrive with it: four to get clients, ten for marketing and brand, and four to run the business. You say the name and give the task.</p>
   <p className="lead" style={{marginBottom:'32px'}}>Sardar explains why every new chat with ChatGPT, Claude, Grok or Gemini starts from zero, and how one AI Brain fixes it: a single place that holds your context, skills, project details and instructions. Then the AI agents you build on top of it, step by step, for getting clients, marketing and running the business. Recorded by Sardar himself, not a marketing team.</p>
@@ -261,9 +292,10 @@ export default function MasteryPage() {
       <p>One download, one install video. {N} ready-made AI employees that work from your own business details, ready the day you install them.</p>
       <div className="teams">
         {brain.teams.map((t) => (
-          <div className="team" key={t.name}><b>{t.name}</b><ul>{t.employees.map((e) => <li key={e}>{e}</li>)}</ul></div>
+          <div className="team" key={t.name}><b>{t.name}</b><ul>{t.employees.map((e) => <li key={e} className={DAILY.has(e) ? 'daily' : undefined}>{e}</li>)}</ul></div>
         ))}
       </div>
+      <p className="daily-note">Marked &ldquo;daily&rdquo;: the {DAILY.size} you will use every day.</p>
     </div>
     <div className="star star-sup">
       <span className="star-tag">30 days</span>
@@ -305,6 +337,21 @@ export default function MasteryPage() {
   <div className="cta-row" style={{justifyContent:'center',marginTop:'40px'}}>
     <EnrolButton location="build" />
     <ZaraButton location="build" />
+  </div>
+</div></section>
+
+{/* A WORKING DAY: six steps, from the one-person system deck (13 Dec 2026) */}
+<section id="working-day"><div className="wrap">
+  <div className="eyebrow">One working day</div>
+  <h2>What does a working day with {N} AI Employees look like?</h2>
+  <p className="answer">Six steps. You ask your Personal Assistant for one page to start the day. Competitor Analyst and the SEO specialist research your market. Content Creator, Poster Designer and Video Editor draft the day&apos;s posts. You check and approve. Outreach Expert, Proposal Writer and Follow-up Manager work your leads. What worked goes back into your AI Brain.</p>
+  <div className="grid3">
+    <div className="card"><div className="k">01 · Morning</div><h3>One page to start</h3><p>Personal Assistant: what worked, what is booked, what is next.</p></div>
+    <div className="card"><div className="k">02 · Research</div><h3>Know the market</h3><p>Competitor Analyst and SEO &amp; AI Search Specialist find what people are asking for.</p></div>
+    <div className="card"><div className="k">03 · Create</div><h3>Make the content</h3><p>Content Creator, Poster Designer and Video Editor draft the day&apos;s posts, posters and videos.</p></div>
+    <div className="card"><div className="k">04 · You</div><h3>Check and approve</h3><p>You read it, fix it and decide. Nothing goes out without you.</p></div>
+    <div className="card"><div className="k">05 · Sell</div><h3>Reach out and follow up</h3><p>Outreach Expert, Proposal Writer and Follow-up Manager work the leads.</p></div>
+    <div className="card"><div className="k">06 · Learn</div><h3>Feed it back</h3><p>What brought calls and sales goes into your AI Brain for next week.</p></div>
   </div>
 </div></section>
 
@@ -508,32 +555,6 @@ export default function MasteryPage() {
   </div>
 </div></section>
 
-{/* STUDENT BUILDS — real students on camera; cards come from ./students.ts */}
-<section id="students"><div className="wrap">
-  <div className="eyebrow">Students</div>
-  <h2>What have students actually built with this course?</h2>
-  <p className="answer">Real builds by real students, in their own words. One needed a website for his company and had been quoted a lot of money by developers in Pakistan and India; he followed the lessons and now builds the website and dashboard himself. A professional with twelve years in EdTech took the course to upgrade her skills in agentic AI and recommends it. Another student came for practical skills in AI agents, automation and prompt engineering, and says the training changed how she works.</p>
-  <p className="lead" style={{marginBottom:'36px'}}>{entity.studentsEnrolled} paying students have enrolled through DSP Agent Hub so far. These stories are from the live cohorts this program was recorded in, and more are added as students give permission to name them.</p>
-  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))',gap:'28px'}}>
-    {stories.map((v) => (
-      <div className="card" key={v.built} style={{padding:'18px'}}>
-        {v.src && <LazyEmbed
-          src={v.src}
-          title={`${v.name} — DSP student story`}
-          portrait={Boolean(v.portrait)}
-          style={{
-            maxWidth:v.portrait?'300px':undefined,
-            margin:v.portrait?'0 auto':undefined,
-            borderRadius:'12px',
-          }}
-        />}
-        <p className="built"><b>{v.built}</b>{v.line}</p>
-        <div className="by">{v.name} · {v.where}</div>
-      </div>
-    ))}
-  </div>
-  <p className="muted" style={{marginTop:'22px'}}>Results depend on the work you put in. These are individual students, not a promise of income.</p>
-</div></section>
 
 <section><div className="wrap">
   <div className="eyebrow">Who this is for</div>
