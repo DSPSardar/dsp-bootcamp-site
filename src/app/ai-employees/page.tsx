@@ -248,7 +248,7 @@ export default function AiEmployeesPage() {
         style={{borderRadius:'20px',border:'1px solid var(--line)'}}
       />
     ) : (
-      <Image src="/mastery/welcome-poster-ai-brain.jpg" alt="The AI Brain and the AI Employees" width={1280} height={720} sizes="(max-width: 900px) 100vw, 520px" style={{width:'100%',height:'auto',borderRadius:'20px',border:'1px solid var(--line)'}} />
+      <Image src="/mastery/welcome-poster-ai-brain-18.jpg" alt="The AI Brain and the AI Employees" width={1280} height={720} sizes="(max-width: 900px) 100vw, 520px" style={{width:'100%',height:'auto',borderRadius:'20px',border:'1px solid var(--line)'}} />
     )}
     {/* No count here: the recorded video was made with the earlier pack. */}
     <p className="hero-video-note">Twenty minutes with Sardar: the AI Brain and the AI Employees, shown live.</p>
