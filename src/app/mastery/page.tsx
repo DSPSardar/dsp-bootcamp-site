@@ -196,17 +196,24 @@ export default function MasteryPage() {
   <div>
     <div className="eyebrow">DSP AI AGENT MASTERY · NO CODING · TAUGHT IN URDU</div>
     <h1>One person.<br />An AI Brain.<br /><em>{N} AI Employees.</em></h1>
-    <p className="hero-paths"><b>Run a full marketing company on your own.</b><b>Or be the one person companies hire to run their AI team.</b></p>
+    <div className="hero-two">
+      <p className="hero-two-title">Two ways it pays · Same system. Two paths.</p>
+      <div className="hero-two-grid">
+        <div><span className="pk">Path 1</span><h2>Run a full marketing company on your own.</h2><p>Take clients, deliver the work of a team and keep the costs of one person.</p></div>
+        <div><span className="pk">Path 2</span><h2>Bring the skills top companies pay the most for.</h2><p>Walk into a job as the person who can run a team of AI Employees.</p></div>
+      </div>
+      <p className="hero-roman">Apna kaam shuru karein, ya behtar job hasil karein. System wohi hai.</p>
+    </div>
+    <div className="cta-row hero-cta-top">
+      <EnrolButton location="hero" />
+      <ZaraButton location="hero" />
+    </div>
     <p className="lead hero-promise">The AI Branding System: learn to build it, or download it ready-made. 30 minutes today to set up your AI Brain. Tomorrow, {N} AI Employees start working for your brand. <em>Lessons nahi, system.</em></p>
     <ol className="promise-steps">
       <li><b>Today · 30 min</b><span>Sardar walks you through setting up your AI Brain in one install video. No coding needed.</span></li>
       <li><b>Tomorrow</b><span>{N} AI Employees start the work for your brand.</span></li>
       <li><b>30 days</b><span>A supervisor by your side, plus {mastery.modules} modules to build and sell agents yourself.</span></li>
     </ol>
-    <div className="cta-row">
-      <EnrolButton location="hero" />
-      <ZaraButton location="hero" />
-    </div>
     <p className="byline">Your teacher: <Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of DSP. Sardar studied agentic AI at Harvard University (as a student), is a Google-verified AI Agentic Trainer and an Anthropic-verified educator · Last updated {PAGE_UPDATED_DISPLAY}</p>
   </div>
   <div className="hero-video" id="welcome">

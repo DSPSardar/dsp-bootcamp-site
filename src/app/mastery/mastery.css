@@ -426,3 +426,14 @@
 .page-mastery .team li.daily{border-color:var(--gold2)}
 .page-mastery .team li.daily::after{content:" \00b7  daily";font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
 .page-mastery .daily-note{margin-top:14px;font-size:14px;color:var(--gold2)}
+/* Hero: the two paths, in the slide's own words, on the page's own colours (13 Dec 2026). */
+.page-mastery .hero-two{margin:26px 0 0}
+.page-mastery .hero-two-title{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+.page-mastery .hero-two-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.page-mastery .hero-two-grid > div{border-top:1px solid var(--line);padding-top:14px}
+.page-mastery .hero-two .pk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.page-mastery .hero-two h2{font-size:clamp(22px,2.3vw,28px);line-height:1.15;color:#fff;margin:8px 0 10px}
+.page-mastery .hero-two-grid p{font-size:15px;line-height:1.5;color:rgba(245,241,230,.8)}
+.page-mastery .hero-roman{direction:ltr;text-align:left;margin-top:16px;font-size:17px;font-style:italic;color:var(--gold2)}
+.page-mastery .hero-cta-top{margin:24px 0 6px}
+@media(max-width:620px){.page-mastery .hero-two-grid{grid-template-columns:1fr;gap:16px}}
