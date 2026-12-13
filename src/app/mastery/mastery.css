@@ -419,3 +419,10 @@
 .page-mastery .proof-title{margin-top:56px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .page-mastery .proof-title b{color:var(--cream);font-weight:600}
 .page-mastery .proof-title + .proofbar{margin-top:14px}
+/* Hero two-paths line, daily marks and note (13 Dec 2026). White and the accent only. */
+.page-mastery .hero-paths{display:flex;flex-direction:column;gap:6px;margin:18px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.35;color:#fff}
+.page-mastery .hero-paths b{font-weight:600}
+.page-mastery .hero-paths b + b{color:var(--gold2)}
+.page-mastery .team li.daily{border-color:var(--gold2)}
+.page-mastery .team li.daily::after{content:" \00b7  daily";font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.page-mastery .daily-note{margin-top:14px;font-size:14px;color:var(--gold2)}
