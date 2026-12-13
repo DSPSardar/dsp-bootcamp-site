@@ -10,15 +10,15 @@
   "lessons": [
     {
       "id": "L01",
-      "title": "Build Your AI Brain",
-      "blurb": "What the AI Brain is, what is inside it, and what Claude now does for you.",
+      "title": "AI Brain with 18 AI Employees",
+      "blurb": "The full walkthrough: what you get, how to download and install your AI Brain, and the AI Employees at work.",
       "thumb": "/mastery/ai-brain/L01.jpg",
       "bunny": {
-        "guid": "b7a21df0-6700-4b6b-a8b4-c9700d0bcc12",
+        "guid": "38d9d6de-222c-4f6d-830d-f485b6b6fe2f",
         "status": "ready",
         "aspect": 1.7778,
-        "length_sec": 735,
-        "uploaded_at": "2026-12-05"
+        "length_sec": 1173,
+        "uploaded_at": "2026-12-14"
       }
     },
     {

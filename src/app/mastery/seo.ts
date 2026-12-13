@@ -46,6 +46,8 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *                 added, card payment and dollar amounts removed, the old
  *                 21-certificate proof video and wall taken down, badge
  *                 count corrected to the course data
+ *    2026-12-14 · public welcome video replaced: 00-W08 "AI Brain with
+ *                 18 AI Employees" (was 00-W07), video length in copy
  *    2026-12-07 · public welcome video replaced: 00-W07 "Build your AI
  *                 Brain" (was 00-W06), new poster and #welcome copy
  *    2026-12-05 · public welcome video replaced: 00-W06 "Meet your 12 AI
@@ -81,7 +83,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-13T21:45:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-14T01:35:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).
