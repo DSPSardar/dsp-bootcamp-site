@@ -194,15 +194,15 @@ export default function MasteryPage() {
 {/* 1. HERO (no price up here — owner, 10 Dec 2026). Copy: WEBSITE-CONTENT.md 4 */}
 <header className="hero page-first"><div className="wrap">
   <div>
-    <div className="eyebrow">DSP AI AGENT MASTERY · NO CODING · TAUGHT IN URDU</div>
-    <h1>One person.<br />An AI Brain.<br /><em>{N} AI Employees.</em></h1>
+    <p className="hero-roman hero-roman-top">Apna kaam shuru karein, ya behtar job hasil karein. Yehi future hai.</p>
+    <h1><em>{N} AI Employees.</em><br />One AI Brain.<br /><span className="h1-tail">Ready to work for your brand.</span></h1>
+    <p className="lead hero-sub">Each one does one job well, reads your AI Brain first, and asks for your yes before anything goes out.</p>
     <div className="hero-two">
       <p className="hero-two-title">Two ways it pays · Same system. Two paths.</p>
       <div className="hero-two-grid">
         <div><span className="pk">Path 1</span><h2>Run a full marketing company on your own.</h2><p>Take clients, deliver the work of a team and keep the costs of one person.</p></div>
         <div><span className="pk">Path 2</span><h2>Bring the skills top companies pay the most for.</h2><p>Walk into a job as the person who can run a team of AI Employees.</p></div>
       </div>
-      <p className="hero-roman">Apna kaam shuru karein, ya behtar job hasil karein. System wohi hai.</p>
     </div>
     <div className="cta-row hero-cta-top">
       <EnrolButton location="hero" />
