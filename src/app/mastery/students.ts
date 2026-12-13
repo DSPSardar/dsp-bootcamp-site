@@ -23,6 +23,12 @@ export type StudentBuild = {
 }
 
 export const STUDENT_BUILDS: readonly StudentBuild[] = [
+  // Added 13 Dec 2026 (owner instruction: show it first). Taha's own edited
+  // video, sent to Sardar on WhatsApp. He gives his name, company and both
+  // client builds on camera; every claim below is said or shown in the video.
+  { guid: 'fe8541cb-ba74-43c2-b2b0-7cd7b2d139e3', name: 'Taha', where: 'Founder and CEO, MC Square',
+    built: 'Booking systems and AI portals for real clients',
+    line: 'Taha runs MC Square, a startup that builds websites, AI portals and booking systems. He shows a live booking system with a dashboard for ATW Tour & Travels and a factory portal for Hawk Batteries. He says Sir Ghaffar of DSP gave him the right direction at the right time, AI, and that the rest is hard work and learning.', portrait: true },
   // Added 9 Dec 2026 (owner instruction): recorded by the student and sent to
   // Sardar on WhatsApp. He gives no name or city on camera, so none is shown.
   { guid: 'a8ec0ab2-8217-45aa-a9b6-aa6814fe98d3', name: 'DSP student', where: 'Built it for his own company',
