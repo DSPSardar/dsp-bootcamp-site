@@ -31,10 +31,14 @@ export type StudioJob = {
     kind: 'image' | 'video' | 'document'
     /** What the visitor is looking at; doubles as the image's alt text. */
     caption: string
-    /** Image under /public, or the page or document link. */
-    src?: string
-    width?: number
-    height?: number
+    /** The result itself, or a still of the video. A file under /public/studio. */
+    image?: { src: string; width: number; height: number }
+    /** kind 'video': its Bunny GUID, also allow-listed like a recording's. */
+    guid?: string
+    /** kind 'document': the full text, when the result is words (a script). */
+    text?: string
+    /** Public link to the original, e.g. the page that was built. */
+    href?: string
   }
   recording?: StudioRecording
 }

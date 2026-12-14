@@ -1,49 +1,85 @@
+'use client'
 // src/app/studio/BrainMap.tsx: the AI Brain in the centre and the 18 AI
-// Employees on three rings, one ring per team. SVG draws the rings and lines;
-// the stations are real links to the entries in the list below the map, so
-// the drawing works without JavaScript. Shown from 1000px up (studio.css);
-// smaller screens use the list alone.
-import { NUM, TEAMS } from '@/data/brandingSystem'
+// Employees on three rings. SVG draws the rings and lines; the stations are
+// real buttons. Clicking or focusing one opens its panel; Escape, the close
+// button or a click elsewhere closes it. Shown from 1000px up (studio.css);
+// smaller screens, and browsers without JavaScript, use the list instead.
+import { useEffect, useRef, useState } from 'react'
+import StationDetail from './StationDetail'
+import type { Station } from './stations'
 
-const W = 1112
-const H = 740
-// Ring radii and station angles, in TEAMS order. The angles are chosen so no
-// two stations touch at 1000px.
-const RINGS: { rx: number; ry: number; angles: number[] }[] = [
-  { rx: 210, ry: 130, angles: [-90, 0, 90, 180] },
-  { rx: 370, ry: 280, angles: [-90, -54, -18, 18, 54, 90, 126, 162, 198, 234] },
-  { rx: 480, ry: 345, angles: [-35, 35, 145, 215] },
-]
-const STATIONS = TEAMS.flatMap((team, ring) => {
-  const { rx, ry, angles } = RINGS[ring]
-  if (angles.length !== team.people.length) throw new Error(`BrainMap ring ${ring + 1} does not match the ${team.name} team`)
-  return team.people.map(([name], i) => {
-    const a = (angles[i] * Math.PI) / 180
-    // Rounded, so the server and the browser print the same numbers.
-    return { name, ring, x: Math.round(rx * Math.cos(a)), y: Math.round(ry * Math.sin(a)) }
-  })
-})
+type Props = { stations: Station[]; rings: { rx: number; ry: number }[]; width: number; height: number }
 
-export const stationId = (name: string) => `station-${NUM.get(name)}`
+export default function BrainMap({ stations, rings, width: W, height: H }: Props) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  const map = useRef<HTMLDivElement>(null)
+  // Set while focus goes back to a station after closing, so that focus does
+  // not open the panel again.
+  const returning = useRef(false)
 
-export default function BrainMap() {
+  const close = (id: string) => {
+    setOpenId(null)
+    returning.current = true
+    document.getElementById(`map-${id}`)?.focus({ preventScroll: true })
+    returning.current = false
+  }
+
+  useEffect(() => {
+    if (!openId) return
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('.studio-panel, .studio-map button')) setOpenId(null)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [openId])
+
   return (
-    <div className="studio-map">
+    <div
+      className="studio-map"
+      ref={map}
+      onKeyDown={(e) => { if (e.key === 'Escape' && openId) close(openId) }}
+      onBlur={(e) => {
+        // Tabbing out of the map closes the panel; a click on empty space is handled above.
+        if (e.relatedTarget && !map.current?.contains(e.relatedTarget as Node)) setOpenId(null)
+      }}
+    >
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-        {RINGS.map((r) => (
+        {rings.map((r) => (
           <ellipse key={r.rx} cx={W / 2} cy={H / 2} rx={r.rx} ry={r.ry} />
         ))}
-        {STATIONS.map((s) => (
-          <line key={s.name} className={`ring-${s.ring + 1}`} x1={W / 2} y1={H / 2} x2={W / 2 + s.x} y2={H / 2 + s.y} />
+        {stations.map((s) => (
+          <line key={s.id} className={`ring-${s.ring + 1}${s.id === openId ? ' on' : ''}`} x1={W / 2} y1={H / 2} x2={W / 2 + s.x} y2={H / 2 + s.y} />
         ))}
       </svg>
       <div className="studio-core">AI Brain</div>
       <ul>
-        {STATIONS.map((s) => (
-          <li key={s.name} style={{ left: `${((W / 2 + s.x) / W) * 100}%`, top: `${((H / 2 + s.y) / H) * 100}%` }}>
-            <a className={`ring-${s.ring + 1}`} href={`#${stationId(s.name)}`}>{s.name}</a>
-          </li>
-        ))}
+        {stations.map((s) => {
+          const open = s.id === openId
+          return (
+            <li key={s.id}>
+              <button
+                type="button"
+                id={`map-${s.id}`}
+                className={`ring-${s.ring + 1}`}
+                style={{ left: `${((W / 2 + s.x) / W) * 100}%`, top: `${((H / 2 + s.y) / H) * 100}%` }}
+                aria-expanded={open}
+                onClick={() => setOpenId(s.id)}
+                onFocus={() => { if (!returning.current) setOpenId(s.id) }}
+              >
+                {s.name}
+              </button>
+              {open && (
+                // On the side away from its station, so the station and its line stay visible.
+                <div className={`studio-panel ${s.x >= 0 ? 'left' : 'right'}`} role="group" aria-label={s.name}>
+                  <p className="studio-panel-team">{s.team}</p>
+                  <h3>{s.name}</h3>
+                  <StationDetail station={s} onNavigate={() => setOpenId(null)} />
+                  <button type="button" className="studio-x" aria-label={`Close ${s.name}`} onClick={() => close(s.id)}>×</button>
+                </div>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

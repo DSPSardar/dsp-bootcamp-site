@@ -28,13 +28,31 @@
 /* Real jobs */
 .page-studio .studio-jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .page-studio .studio-jobs .card{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.page-studio .job-result{display:grid;place-items:center;aspect-ratio:4/3;padding:20px;background:var(--t-surface-2);border-bottom:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
-.page-studio .job-result img{width:100%;height:100%;object-fit:contain}
+.page-studio .job-result{position:relative;display:grid;place-items:center;aspect-ratio:4/3;padding:20px;background:var(--t-surface-2);border-bottom:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
+.page-studio .job-result img{position:absolute;inset:0;width:100%;height:100%;padding:16px;object-fit:contain}
 .page-studio .job-text{padding:24px}
 .page-studio .job-text dl{margin-top:16px;display:grid;gap:16px}
 .page-studio .job-text dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
 .page-studio .job-text dd{font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
 .page-studio .job-text q{display:block;padding:14px 16px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.08)}
+
+/* The button covers the whole picture; only its label shows. */
+.page-studio .job-result button{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;border:0;background:none;cursor:pointer}
+.page-studio .job-result button:focus-visible{outline-offset:-4px}
+.page-studio .job-result button span{padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;font:600 13px var(--body)}
+.page-studio .job-sheet{position:absolute;inset:20px 20px 0;overflow:hidden;white-space:pre-line;text-align:left;font-size:13.5px;line-height:1.6;color:var(--cream);mask-image:linear-gradient(#000 55%,transparent)}
+.page-studio .job-watch{margin-top:20px;padding:10px 0;border:0;background:none;color:var(--gold2);font:600 15px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* A result, opened large */
+.page-studio .studio-dialog{margin:auto;width:min(1088px,96vw);max-width:none;max-height:94dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--navy);color:var(--cream)}
+.page-studio .studio-dialog::backdrop{background:rgba(4,12,24,.8)}
+html:has(.studio-dialog[open]){overflow:hidden}
+.page-studio .studio-dialog-in{display:grid;gap:16px;justify-items:center;padding:16px 20px 24px}
+.page-studio .studio-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}
+.page-studio .studio-dialog-head h3{font-size:18px}
+.page-studio .studio-dialog img{width:auto;max-width:100%;height:auto;max-height:76dvh;object-fit:contain}
+.page-studio .studio-player{width:min(100%,calc(76dvh*16/9));aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.page-studio .job-sheet-full{width:100%;max-width:720px;white-space:pre-line;font-size:16.5px;line-height:1.7}
 
 /* The map (desktop) */
 .page-studio .studio-map{display:none}
@@ -46,12 +64,11 @@
 .page-studio .studio-map line{stroke:var(--gold2);stroke-width:1.25;opacity:.35;vector-effect:non-scaling-stroke}
 .page-studio .studio-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--navy);font-family:var(--display);font-weight:800;font-size:21px;box-shadow:0 0 0 10px rgba(255,255,255,.07)}
 .page-studio .studio-map ul{list-style:none}
-.page-studio .studio-map li{position:absolute;transform:translate(-50%,-50%)}
-.page-studio .studio-map a{display:grid;place-items:center;width:144px;min-height:54px;padding:8px 10px;border-radius:12px;border:1px solid transparent;text-align:center;font-size:14px;font-weight:600;line-height:1.25;transition:border-color .15s}
-.page-studio .studio-map a.ring-1,.page-studio .key-1{background:var(--t-accent);color:#fff}
-.page-studio .studio-map a.ring-2,.page-studio .key-2{background:var(--t-surface-2);color:#fff;border-color:rgba(255,255,255,.22)}
-.page-studio .studio-map a.ring-3,.page-studio .key-3{background:var(--navy);color:var(--gold2);border-color:var(--gold2)}
-.page-studio .studio-map a:hover{border-color:#fff}
+.page-studio .studio-map li>button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:pointer;font-family:var(--body);width:144px;min-height:54px;padding:8px 10px;border-radius:12px;border:1px solid transparent;text-align:center;font-size:14px;font-weight:600;line-height:1.25;transition:border-color .15s}
+.page-studio .studio-map li>button.ring-1,.page-studio .key-1{background:var(--t-accent);color:#fff}
+.page-studio .studio-map li>button.ring-2,.page-studio .key-2{background:var(--t-surface-2);color:#fff;border-color:rgba(255,255,255,.22)}
+.page-studio .studio-map li>button.ring-3,.page-studio .key-3{background:var(--navy);color:var(--gold2);border-color:var(--gold2)}
+.page-studio .studio-map li>button:hover{border-color:#fff}
 @media(prefers-reduced-motion:no-preference){
   .page-studio .studio-map line{animation:studio-pulse 6s ease-in-out infinite}
   .page-studio .studio-map line.ring-2{animation-delay:-2s}
@@ -59,7 +76,22 @@
 }
 @keyframes studio-pulse{0%,100%{opacity:.2}50%{opacity:.6}}
 
-/* The 18 as a list: the whole map on a phone, the detail under it on desktop */
+.page-studio .studio-map li>button[aria-expanded=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.page-studio .studio-map line.on{stroke:#fff;stroke-width:2;opacity:1;animation:none}
+.page-studio .studio-panel{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:320px;padding:24px;border:1px solid var(--gold2);border-radius:18px;background:var(--navy);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.page-studio .studio-panel.left{left:0}
+.page-studio .studio-panel.right{right:0}
+.page-studio .studio-panel-team{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.page-studio .studio-panel h3{padding-right:36px;margin-bottom:10px}
+.page-studio .studio-panel p:not(.studio-panel-team){font-size:15px;line-height:1.55;color:var(--muted);margin-bottom:10px}
+.page-studio .studio-panel b{color:var(--cream);font-weight:600}
+.page-studio .studio-panel a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.page-studio .studio-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--cream);font-size:26px;line-height:1;cursor:pointer}
+.page-studio .studio-x:hover{background:rgba(255,255,255,.12)}
+.page-studio .studio-panel .studio-x{position:absolute;top:10px;right:10px}
+
+/* The 18 as a list: the whole map on a phone. On desktop the map's panels say
+   the same, so only the team names stay, as the key to the colours. */
 .page-studio .studio-teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start;margin-bottom:24px}
 .page-studio .studio-teams h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .page-studio .team-key{flex:none;width:16px;height:16px;border-radius:5px;border:1px solid transparent}
@@ -76,6 +108,11 @@
 .page-studio .studio-teams details b{color:var(--cream);font-weight:600}
 .page-studio .studio-teams details a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 
+@media(min-width:1000px) and (scripting:enabled){
+  .page-studio .studio-teams details{display:none}
+  .page-studio .studio-teams{display:flex;justify-content:center;gap:36px}
+  .page-studio .studio-teams h3{font-size:16px;margin:0}
+}
 .page-studio .studio-agents{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
 .page-studio .studio-agents .answer{margin:8px 0 18px;font-size:16.5px}
 .page-studio .studio-agents ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
