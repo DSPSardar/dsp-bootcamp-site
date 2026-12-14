@@ -2521,7 +2521,7 @@
       "status": "Located",
       "chapters": [],
       "kind": "welcome",
-      "note": "Public /mastery sales video since 14 Dec 2026 (replaced 00-W07). Also AI Brain Lesson 1 (ai-brain.json L01). Sardar's 14 Dec walkthrough, edited cut (camera top-left, desktop removed). ASOS screens published as recorded, no blur, on Sardar's instruction.",
+      "note": "Was the public /mastery sales video 14 Dec 2026 (replaced by 00-W09 the same day). Still AI Brain Lesson 1 (ai-brain.json L01); Bunny video kept. Sardar's 14 Dec walkthrough, edited cut (camera top-left, desktop removed). ASOS screens published as recorded, no blur, on Sardar's instruction.",
       "bunny": {
         "guid": "38d9d6de-222c-4f6d-830d-f485b6b6fe2f",
         "status": "ready",
@@ -2532,6 +2532,28 @@
         "aspect": 1.7778
       },
       "master": "00-W08_AI-Brain-with-18-AI-Employees_v0.mp4"
+    },
+    {
+      "file": "00-W09_One-Person-18-AI-Employees.mp4",
+      "folder": "00-Welcome",
+      "title": "AI Brain with 18 AI Employees: one person runs the business",
+      "youtube_id": null,
+      "minutes": 6,
+      "source": "LOCAL",
+      "status": "Located",
+      "chapters": [],
+      "kind": "welcome",
+      "note": "Public /mastery and /ai-employees sales video since 14 Dec 2026 (replaced 00-W08). Avatar presenter in Sardar's cloned voice, Roman Urdu captions, lip-synced hook and ending. 00-W08 stays AI Brain Lesson 1.",
+      "master": "00-W09_One-Person-18-AI-Employees_v0.mp4",
+      "bunny": {
+        "guid": "60f0b1bc-99ed-451d-a1bf-abb87902f07e",
+        "status": "ready",
+        "version": 0,
+        "uploaded_at": "2026-12-14T08:30:43.454Z",
+        "length_sec": 331,
+        "thumbnail": "thumbnail.jpg",
+        "aspect": 1.7778
+      }
     }
   ],
   "vault": [
