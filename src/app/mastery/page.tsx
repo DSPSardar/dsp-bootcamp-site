@@ -227,8 +227,8 @@ export default function MasteryPage() {
         style={{borderRadius:'20px',border:'1px solid var(--line)'}}
       />
     )}
-    {/* No count: the recorded video was made with the earlier pack. */}
-    <p className="hero-video-note">Twenty minutes with Sardar: the AI Brain and the AI Employees, shown live.</p>
+    {/* The video (00-W09) names 18 AI Employees, matching the pack. */}
+    <p className="hero-video-note">Five minutes: the AI Brain, the 18 AI Employees, and how one person runs a business with them.</p>
   </div>
 </div>
 <div className="wrap proofwrap">
@@ -604,7 +604,7 @@ export default function MasteryPage() {
       <p>Lifetime access. AI Brain with {N} AI Employees, {mastery.modules} modules, 30 days with a supervisor, and your certificates.</p>
       <EnrolButton location="offer" />
       <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={ZARA_HREF} event="whatsapp_cta_click" params={{ cta: 'mastery_offer_zara' }} style={{marginTop:'10px'}}>Talk to Zara</TrackedLink>
-      <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 20-minute video first</a></p>
+      <p className="paynote" style={{textAlign:'center'}}><a className="paylink" href="#welcome">Watch the 5-minute video first</a></p>
       <div className="guarantee">Watch Module 1 first. Not for you? Full refund if you ask during Module 1, before you download the AI Brain.</div>
       <div className="pay">Bank transfer · JazzCash · Easypaisa</div>
       <p className="paynote" style={{textAlign:'center'}}>Questions? WhatsApp <a className="paylink" href={ZARA_HREF} target="_blank" rel="noopener">{site.whatsappDisplay}</a></p>
