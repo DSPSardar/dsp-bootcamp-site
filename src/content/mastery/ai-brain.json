@@ -9,6 +9,19 @@
   },
   "lessons": [
     {
+      "id": "L00",
+      "title": "One Person, 18 AI Employees",
+      "blurb": "Five minutes: what the AI Brain is, what each AI Employee does, and how one person runs a business with them.",
+      "thumb": "/mastery/ai-brain/L00.jpg",
+      "bunny": {
+        "guid": "60f0b1bc-99ed-451d-a1bf-abb87902f07e",
+        "status": "ready",
+        "aspect": 1.7778,
+        "length_sec": 331,
+        "uploaded_at": "2026-12-14"
+      }
+    },
+    {
       "id": "L01",
       "title": "AI Brain with 18 AI Employees",
       "blurb": "The full walkthrough: what you get, how to download and install your AI Brain, and the AI Employees at work.",
