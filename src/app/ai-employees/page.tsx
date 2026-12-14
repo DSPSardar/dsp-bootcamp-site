@@ -417,7 +417,7 @@ export default function AiEmployeesPage() {
   <div className="stack" id="pricing" style={{ gridTemplateColumns: '1fr' }}>
     <ul>
       <li className="hi"><span>AI Brain + {COUNT} AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
-      <li className="hi"><span>Three AI Brain lessons: build it, install it live, meet your {COUNT} employees</span><span>{brain.lessons.length} lessons</span></li>
+      <li className="hi"><span>AI Brain lessons: a five-minute overview, the full walkthrough, install it live, meet your {COUNT} employees</span><span>{brain.lessons.length} lessons</span></li>
       <li><span>{mastery.shortName}: {mastery.lectureHours} hours of lectures across {mastery.modules} modules</span><span>{mastery.modules} modules</span></li>
       <li className="hi"><span>One month of supervised support &mdash; a personal supervisor on every step</span><span>30 days</span></li>
       <li className="hi"><span>WhatsApp debugging &mdash; send your error, Sardar helps you fix your project</span><span>WhatsApp</span></li>
