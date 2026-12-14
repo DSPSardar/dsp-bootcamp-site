@@ -7,9 +7,10 @@
 // src/data/brandingSystem.ts; jobs from src/data/studioJobs.ts; every DSP
 // figure from src/config/site.ts.
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import brain from '@/content/mastery/ai-brain.json'
-import { CLIENT_ROWS, NUM, STAGES, TEAMS, readsLine } from '@/data/brandingSystem'
+import { CLIENT_ROWS, STAGES, TEAMS, readsLine } from '@/data/brandingSystem'
 import { STUDIO_JOBS } from '@/data/studioJobs'
 import { STUDENT_BUILDS } from '@/app/mastery/students'
 import { agency, site } from '@/config/site'
@@ -20,10 +21,12 @@ import ProofCounters from '@/components/site/ProofCounters'
 import SiteFooter from '@/components/site/SiteFooter'
 import SiteHeader from '@/components/site/SiteHeader'
 import TrackedLink from '@/components/site/TrackedLink'
+import BrainMap, { stationId } from './BrainMap'
 import { SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import '@/app/ai-employees/ai-employees.css'
+import './studio.css'
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -113,49 +116,57 @@ export default function StudioPage() {
       const team = TEAMS.find((t) => t.people.some(([name]) => name === job.employee))
       return (
         <article className="card" key={job.id} id={`job-${job.id}`}>
-          <h3>{job.employee}</h3>
-          <dl>
-            <dt>The request</dt><dd><q>{job.request}</q></dd>
-            <dt>Who did it</dt><dd>{job.employee}, {team?.name} team</dd>
-            <dt>What it read from the AI Brain</dt><dd>{job.read}</dd>
-            <dt>The result</dt><dd>{job.result.caption}</dd>
-          </dl>
+          <div className="job-result">
+            {job.result.src && job.result.kind === 'image'
+              ? <Image src={job.result.src} alt={job.result.caption} width={job.result.width} height={job.result.height} sizes="(max-width: 999px) 100vw, 360px" />
+              : job.result.caption}
+          </div>
+          <div className="job-text">
+            <h3>{job.employee}</h3>
+            <dl>
+              <div><dt>The request</dt><dd><q>{job.request}</q></dd></div>
+              <div><dt>Who did it</dt><dd>{job.employee}, {team?.name} team</dd></div>
+              <div><dt>What it read from the AI Brain</dt><dd>{job.read}</dd></div>
+              <div><dt>The result</dt><dd>{job.result.caption}</dd></div>
+            </dl>
+          </div>
         </article>
       )
     })}
   </div>
 </div></section>
 
-{/* 4 · THE AI BRAIN MAP (as text here; the drawing is layered over this list) */}
+{/* 4 · THE AI BRAIN MAP (drawing on desktop; the list is the map on a phone) */}
 <section id="map"><div className="wrap">
   <div className="eyebrow">The AI Brain map</div>
   <h2>One AI Brain in the centre. {N} AI Employees around it.</h2>
   <p className="answer">Every AI Employee reads your AI Brain before it starts, so the work always fits your business.</p>
-  {TEAMS.map((t) => (
-    <div className="teamblock" key={t.name}>
-      <h3>{t.name} · {t.people.length}</h3>
-      <ul className="studio-stations">
+  <BrainMap />
+  <div className="studio-teams">
+    {TEAMS.map((t, ti) => (
+      <div key={t.name}>
+        <h3><span className={`team-key key-${ti + 1}`} aria-hidden="true" />{t.name} · {t.people.length}</h3>
         {t.people.map(([name, role]) => {
           const job = STUDIO_JOBS.find((j) => j.employee === name)
           return (
-            <li key={name}>
-              <h4><span aria-hidden="true">{NUM.get(name)} </span>{name}</h4>
+            <details key={name} id={stationId(name)}>
+              <summary>{name}</summary>
               <p>{cap(role)}</p>
               <p><b>Reads from the AI Brain:</b> {readsLine(name)}</p>
               {job && <p><a href={`#job-${job.id}`}>See a real job by the {name}</a></p>}
-            </li>
+            </details>
           )
         })}
-      </ul>
-    </div>
-  ))}
+      </div>
+    ))}
+  </div>
   <p><Link prefetch={false} className="paylink" href="/ai-employees">Meet all {N} AI Employees →</Link></p>
-  <div className="teamblock">
+  <div className="studio-agents">
     <h3>WhatsApp AI Employees on {agency.hubName}</h3>
     <p className="answer">These {agency.employees.length} are separate from the {N} above. They talk to customers on WhatsApp and phone.</p>
-    <ul className="studio-hub">
+    <ul>
       {agency.employees.map((e) => (
-        <li key={e.id}><Link prefetch={false} href={`/ai-employees/${e.id}`}>{e.name}</Link> <span>{e.role}</span></li>
+        <li key={e.id}><Link prefetch={false} href={`/ai-employees/${e.id}`}><b>{e.name}</b> <span>{e.role}</span></Link></li>
       ))}
     </ul>
   </div>
@@ -177,7 +188,7 @@ export default function StudioPage() {
       </div>
     ))}
   </div>
-  <p className="answer">Then {CLIENT_ROWS.length} AI Employees turn the brand into clients.</p>
+  <p className="studio-then">Then {CLIENT_ROWS.length} AI Employees turn the brand into clients.</p>
 </div></section>
 
 {/* 6 · TRY IT YOURSELF: the one thing on this page called live */}
