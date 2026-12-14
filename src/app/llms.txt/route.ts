@@ -40,6 +40,7 @@ export function GET() {
     `- [About](${u('/about')}): what Digital Services Program is, what it is not (no government programme, not DSPy or a demand-side platform), who runs it`,
     `- [AI Branding System](${u('/ai-brain')}): one AI Brain with ${brain.pack.employees} AI Employees, set up for your brand in 30 days with a supervisor, included in DSP AI Agent Mastery`,
     `- [${brain.pack.employees} AI Employees](${u('/ai-employees')}): the AI Brain and the ${brain.pack.employees} AI Employees that come inside it — what each one does and how to give it a task`,
+    `- [The AI Brain at work](${u('/studio')}): real jobs done by DSP's own AI Employees, with the request, who did it and the result; a map of the AI Brain and its ${brain.pack.employees} AI Employees`,
     `- [DSP Agents](${u('/agents')}): the build service — custom production AI agents and automation`,
     `- [Pricing](${u('/pricing')}): what an AI Employee costs, published in full`,
     `- [DSP AI Agent Mastery](${u(mastery.url)}): the course that teaches people to build them (the retired /academy URL redirects here)`,

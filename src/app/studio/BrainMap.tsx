@@ -5,6 +5,7 @@
 // button or a click elsewhere closes it. Shown from 1000px up (studio.css);
 // smaller screens, and browsers without JavaScript, use the list instead.
 import { useEffect, useRef, useState } from 'react'
+import { track } from '@/lib/track'
 import StationDetail from './StationDetail'
 import type { Station } from './stations'
 
@@ -16,6 +17,13 @@ export default function BrainMap({ stations, rings, width: W, height: H }: Props
   // Set while focus goes back to a station after closing, so that focus does
   // not open the panel again.
   const returning = useRef(false)
+
+  // Click and focus both land here; the event is sent once per opening.
+  const show = (s: Station) => {
+    if (s.id === openId) return
+    setOpenId(s.id)
+    track('studio_station_open', { station: s.name, source: 'map' })
+  }
 
   const close = (id: string) => {
     setOpenId(null)
@@ -63,8 +71,8 @@ export default function BrainMap({ stations, rings, width: W, height: H }: Props
                 className={`ring-${s.ring + 1}`}
                 style={{ left: `${((W / 2 + s.x) / W) * 100}%`, top: `${((H / 2 + s.y) / H) * 100}%` }}
                 aria-expanded={open}
-                onClick={() => setOpenId(s.id)}
-                onFocus={() => { if (!returning.current) setOpenId(s.id) }}
+                onClick={() => show(s)}
+                onFocus={() => { if (!returning.current) show(s) }}
               >
                 {s.name}
               </button>

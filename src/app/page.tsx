@@ -192,6 +192,7 @@ export default function HomePage() {
             </p>
           </div>
           <p><Link prefetch={false} className="arrow-link" href="/ai-brain">How the AI Brain works →</Link></p>
+          <p><Link prefetch={false} className="arrow-link" href="/studio">Watch the AI Brain work →</Link></p>
         </div>
       </section>
 

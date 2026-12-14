@@ -345,6 +345,7 @@ export default function MasteryPage() {
     <EnrolButton location="build" />
     <ZaraButton location="build" />
   </div>
+  <p className="paynote" style={{textAlign:'center'}}><Link className="paylink" href="/studio">See real jobs the AI Employees have done</Link></p>
 </div></section>
 
 {/* A WORKING DAY: six steps, from the one-person system deck (13 Dec 2026) */}

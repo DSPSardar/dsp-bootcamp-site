@@ -5,6 +5,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { StudioJob } from '@/data/studioJobs'
+import { track } from '@/lib/track'
 
 type Job = StudioJob & { team: string }
 type Open = { job: Job; view: 'result' | 'recording' }
@@ -18,6 +19,13 @@ export default function JobGrid({ jobs, videos }: { jobs: Job[]; videos: boolean
   const [open, setOpen] = useState<Open | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { if (open) dialog.current?.showModal() }, [open])
+
+  const show = (job: Job, view: Open['view']) => {
+    setOpen({ job, view })
+    track('studio_job_open', { job: job.id, view })
+    // Opening a video here is its play button: the player starts in the window.
+    if (view === 'recording' || job.result.kind === 'video') track('studio_video_play', { video: `${job.id}_${view}` })
+  }
 
   const canOpen = ({ result: r }: Job) => Boolean(r.text || (r.kind === 'video' ? videos && r.guid : r.image))
 
@@ -37,7 +45,7 @@ export default function JobGrid({ jobs, videos }: { jobs: Job[]; videos: boolean
               <div className="job-result">
                 {face}
                 {canOpen(job) && (
-                  <button type="button" aria-label={`${openLabel}: ${result.caption}`} onClick={() => setOpen({ job, view: 'result' })}>
+                  <button type="button" aria-label={`${openLabel}: ${result.caption}`} onClick={() => show(job, 'result')}>
                     <span>{openLabel}</span>
                   </button>
                 )}
@@ -51,7 +59,7 @@ export default function JobGrid({ jobs, videos }: { jobs: Job[]; videos: boolean
                   <div><dt>The result</dt><dd>{result.caption}</dd></div>
                 </dl>
                 {videos && job.recording && (
-                  <button type="button" className="job-watch" onClick={() => setOpen({ job, view: 'recording' })}>Watch it being made</button>
+                  <button type="button" className="job-watch" onClick={() => show(job, 'recording')}>Watch it being made</button>
                 )}
               </div>
             </article>

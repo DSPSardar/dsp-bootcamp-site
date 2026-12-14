@@ -14,17 +14,18 @@ import { STUDIO_JOBS } from '@/data/studioJobs'
 import { STUDENT_BUILDS } from '@/app/mastery/students'
 import { agency, site } from '@/config/site'
 import { bunnyConfigured } from '@/lib/mastery/bunny'
-import { ogImage } from '@/lib/og'
+import { breadcrumbLd } from '@/lib/schema'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import ProofCounters from '@/components/site/ProofCounters'
 import SiteFooter from '@/components/site/SiteFooter'
 import SiteHeader from '@/components/site/SiteHeader'
-import TrackedLink from '@/components/site/TrackedLink'
 import BrainMap from './BrainMap'
 import JobGrid from './JobGrid'
-import StationDetail from './StationDetail'
 import { MAP_H, MAP_W, RINGS, STATIONS } from './stations'
-import { SEO_DESCRIPTION, SEO_TITLE } from './seo'
+import StationItem from './StationItem'
+import { BrainButton, PlayTracker, ZaraButton } from './StudioLinks'
+import { studioSchema } from './schema'
+import { OG_IMAGE, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import '@/app/ai-employees/ai-employees.css'
@@ -40,9 +41,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: [ogImage(SEO_TITLE, '/studio')],
+    images: [OG_IMAGE],
   },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: [ogImage(SEO_TITLE, '/studio').url] },
+  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: [OG_IMAGE.url] },
 }
 
 const N = brain.pack.employees
@@ -51,21 +52,6 @@ const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumbe
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-
-function ZaraButton({ location }: { location: string }) {
-  return (
-    <TrackedLink className="btn btn-gold" target="_blank" rel="noopener" href={ZARA_HREF} event="whatsapp_cta_click" params={{ cta: `studio_${location}_zara` }}>
-      Talk to Zara
-    </TrackedLink>
-  )
-}
-function BrainButton({ location, main = false, children = 'Get the AI Brain' }: { location: string; main?: boolean; children?: React.ReactNode }) {
-  return (
-    <TrackedLink className={`btn ${main ? 'btn-gold' : 'btn-ghost'}`} href="/mastery" event="academy_cta_click" params={{ cta: `studio_${location}` }}>
-      {children}
-    </TrackedLink>
-  )
-}
 
 export default function StudioPage() {
   // The first job with a screen recording leads the page. No recording, no player.
@@ -80,6 +66,8 @@ export default function StudioPage() {
     <>
     <div className="dsp-site mastery-sitebar"><SiteHeader /></div>
     <main className="page-mastery page-aiemp page-studio" id="top">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'The AI Brain at work', path: '/studio' }])) }} />
 
 {/* 1 · HERO */}
 <header className="hero page-first"><div className="wrap">
@@ -88,13 +76,15 @@ export default function StudioPage() {
     <h1>Watch the <em>AI Brain</em> work.</h1>
     <p className="lead">One AI Brain, {N} AI Employees, real jobs.</p>
     <div className="cta-row">
-      <ZaraButton location="hero" />
+      <ZaraButton href={ZARA_HREF} location="hero" />
       <BrainButton location="hero" />
     </div>
   </div>
   {lead && (
     <div className="hero-video">
-      <LazyEmbed src={`/api/video/${lead.guid}`} title={lead.title} poster={lead.poster} load="click" />
+      <PlayTracker video="hero">
+        <LazyEmbed src={`/api/video/${lead.guid}`} title={lead.title} poster={lead.poster} load="click" />
+      </PlayTracker>
     </div>
   )}
 </div></header>
@@ -131,10 +121,7 @@ export default function StudioPage() {
       <div key={t.name}>
         <h3><span className={`team-key key-${ti + 1}`} aria-hidden="true" />{t.name} · {t.people.length}</h3>
         {STATIONS.filter((st) => st.ring === ti).map((st) => (
-          <details key={st.id} id={st.id}>
-            <summary>{st.name}</summary>
-            <StationDetail station={st} />
-          </details>
+          <StationItem key={st.id} station={st} />
         ))}
       </div>
     ))}
@@ -175,7 +162,7 @@ export default function StudioPage() {
   <div className="samesys-box">
     <h2>Don&apos;t take the page&apos;s word for it. Ask Zara.</h2>
     <p className="answer">Zara is live on WhatsApp now. Ask her anything about the AI Brain.</p>
-    <div className="cta-row"><ZaraButton location="try" /></div>
+    <div className="cta-row"><ZaraButton href={ZARA_HREF} location="try" /></div>
   </div>
 </div></section>
 
@@ -187,7 +174,9 @@ export default function StudioPage() {
     {stories.map((s) => (
       <article className="card" key={s.guid}>
         {bunnyConfigured && (
-          <LazyEmbed src={`/api/video/${s.guid}`} title={`${s.name}, DSP student story`} portrait={Boolean(s.portrait)} load="click" />
+          <PlayTracker video="student_story">
+            <LazyEmbed src={`/api/video/${s.guid}`} title={`${s.name}, DSP student story`} portrait={Boolean(s.portrait)} load="click" />
+          </PlayTracker>
         )}
         <p className="built"><b>{s.built}</b>{s.line}</p>
         <div className="by">{s.name} · {s.where}</div>
