@@ -673,7 +673,9 @@ export const cofounder = {
  *  /what-is-an-ai-employee and each other — not from every footer. */
 export const guides = [
   { path: '/best-ai-courses-in-pakistan', title: 'Best AI Courses in Pakistan (2026)', updated: '2026-10-13', live: true, footer: true },
-  { path: '/ai-agent-course-in-urdu', title: 'AI Agents Course in Urdu — Online Worldwide', updated: '2026-10-15', live: true, footer: true },
+  { path: '/ai-agent-course-in-urdu', title: 'AI Agents Course in Urdu — Online Worldwide', updated: '2026-12-16', live: true, footer: true },
+  // added 2026-12-16: the broad "AI course in Urdu" query (free start + AI Brain / 18 AI Employees).
+  { path: '/ai-course-in-urdu', title: 'AI Course in Urdu for Beginners', updated: '2026-12-16', live: true, footer: true },
   { path: '/ai-training-islamabad', title: 'AI Training in Islamabad', updated: '2026-10-13', live: true, footer: true },
   { path: '/learn-ai-agents-pakistan', title: 'How to Learn AI Agents in Pakistan', updated: '2026-10-13', live: true, footer: true },
   { path: '/mastery/curriculum', title: 'Mastery Curriculum: All 16 Modules', updated: '2026-10-13', live: true, footer: true },
