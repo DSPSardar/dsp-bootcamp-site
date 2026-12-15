@@ -22,7 +22,7 @@ const SEO_TITLE = 'AI Agents Course in Urdu | Online AI Course | DSP'
 const DESCRIPTION =
   'Online AI course in Urdu and English: build AI agents without prior coding. Self-paced lessons for learners worldwide. See curriculum, fees and support.'
 const PUBLISHED = '2026-09-06'
-const UPDATED = '2026-10-15'
+const UPDATED = '2026-12-16'
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -117,7 +117,7 @@ export default function AiAgentCourseInUrduPage() {
         Study from your own country, at your own pace. The recorded lessons teach you to build AI agents, with spoken explanations in Urdu and tools, prompts and learning materials in English. You do not need to travel to Islamabad or attend a classroom.
       </p>
       <p>
-        The course begins with AI foundations and moves into a guided café ordering AI Employee, followed by your own capstone agent. If you want to build a working agent without prior coding experience, check the <Link href="/mastery/curriculum">module-by-module curriculum</Link> and the <Link href={`${mastery.url}#students`}>student project stories</Link> before choosing it.
+        The fee also includes the <Link href="/ai-brain">AI Branding System</Link>: one AI Brain and 18 AI Employees, ready to work for your brand from day one. The course itself begins with AI foundations and moves into a guided café ordering AI Employee, followed by your own capstone agent. If you want to build a working agent without prior coding experience, check the <Link href="/mastery/curriculum">module-by-module curriculum</Link> and the <Link href={`${mastery.url}#students`}>student project stories</Link> before choosing it.
       </p>
 
       <h2>Preview the Urdu teaching style before choosing it</h2>
