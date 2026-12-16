@@ -75,5 +75,5 @@ export const badges = [
  *  schema once a real thumbnail exists — see src/lib/schema.ts). */
 export type WelcomeBunny = { guid: string; status: string; uploaded_at?: string; length_sec?: number }
 
-/** Bunny GUID of the public welcome video (00-W09 "AI Brain with 18 AI Employees: one person runs the business", since 14 Dec 2026; was 00-W08 "AI Brain with 18 AI Employees" (14 Dec), 00-W07 "Build your AI Brain", 00-W06 "Meet your 12 AI employees", 00-W05 "Rs. 8 million with Claude", 00-W03, before that 00-W01) — used on the landing page and the free page. */
-export const welcomeVideoId = (course.welcome as { file: string; bunny?: WelcomeBunny }[]).find((l) => l.file.startsWith('00-W09'))?.bunny
+/** Bunny GUID of the public welcome video (00-W10 "AI Brain, 18 AI Employees and the four-part course walkthrough", since 16 Dec 2026; was 00-W09 "AI Brain with 18 AI Employees: one person runs the business", since 14 Dec 2026; was 00-W08 "AI Brain with 18 AI Employees" (14 Dec), 00-W07 "Build your AI Brain", 00-W06 "Meet your 12 AI employees", 00-W05 "Rs. 8 million with Claude", 00-W03, before that 00-W01) — used on the landing page and the free page. */
+export const welcomeVideoId = (course.welcome as { file: string; bunny?: WelcomeBunny }[]).find((l) => l.file.startsWith('00-W10'))?.bunny

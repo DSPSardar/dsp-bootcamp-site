@@ -251,7 +251,7 @@ export default function AiEmployeesPage() {
       <Image src="/mastery/welcome-poster-one-person-18.jpg" alt="The AI Brain and the AI Employees" width={1280} height={720} sizes="(max-width: 900px) 100vw, 520px" style={{width:'100%',height:'auto',borderRadius:'20px',border:'1px solid var(--line)'}} />
     )}
     {/* The video (00-W09) names 18 AI Employees, matching the pack. */}
-    <p className="hero-video-note">Five minutes: the AI Brain, the 18 AI Employees, and how one person runs a business with them.</p>
+    <p className="hero-video-note">Nine minutes: your AI Brain, the 18 AI Employees, and a tour of the four-part course inside the student dashboard.</p>
   </div>
 </div>
 <div className="wrap proofwrap">
@@ -417,7 +417,7 @@ export default function AiEmployeesPage() {
   <div className="stack" id="pricing" style={{ gridTemplateColumns: '1fr' }}>
     <ul>
       <li className="hi"><span>AI Brain + {COUNT} AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
-      <li className="hi"><span>AI Brain lessons: a five-minute overview, the full walkthrough, install it live, meet your {COUNT} employees</span><span>{brain.lessons.length} lessons</span></li>
+      <li className="hi"><span>AI Brain lessons: the nine-minute walkthrough, build your AI Brain, install it live, meet your {COUNT} employees</span><span>{brain.lessons.length} lessons</span></li>
       <li><span>{mastery.shortName}: {mastery.lectureHours} hours of lectures across {mastery.modules} modules</span><span>{mastery.modules} modules</span></li>
       <li className="hi"><span>One month of supervised support &mdash; a personal supervisor on every step</span><span>30 days</span></li>
       <li className="hi"><span>WhatsApp debugging &mdash; send your error, Sardar helps you fix your project</span><span>WhatsApp</span></li>

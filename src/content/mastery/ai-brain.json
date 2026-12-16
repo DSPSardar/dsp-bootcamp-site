@@ -10,15 +10,16 @@
   "lessons": [
     {
       "id": "L00",
-      "title": "One Person, 18 AI Employees",
-      "blurb": "Five minutes: what the AI Brain is, what each AI Employee does, and how one person runs a business with them.",
+      "title": "Your AI Brain, 18 AI Employees and the course",
+      "blurb": "Nine minutes with Sardar: what the AI Brain is, what the 18 AI Employees do, and a tour of the four-part course inside your dashboard.",
       "thumb": "/mastery/ai-brain/L00.jpg",
       "bunny": {
-        "guid": "60f0b1bc-99ed-451d-a1bf-abb87902f07e",
+        "guid": "e86a0a14-0aa4-4ac7-8cd2-45fadd632b14",
         "status": "ready",
         "aspect": 1.7778,
-        "length_sec": 331,
-        "uploaded_at": "2026-12-14"
+        "length_sec": 541,
+        "uploaded_at": "2026-12-16",
+        "previous_guid": "60f0b1bc-99ed-451d-a1bf-abb87902f07e"
       }
     },
     {
