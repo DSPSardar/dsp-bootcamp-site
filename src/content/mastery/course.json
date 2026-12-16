@@ -2771,6 +2771,22 @@
         "thumbnail": "thumbnail.jpg",
         "aspect": 1.7778
       }
+    },
+    {
+      "file": "00-W10_AI-Mastery-Walkthrough-Dec-2026.mp4",
+      "title": "Your AI Brain, 18 AI Employees and the four-part course — walkthrough (16 Dec 2026)",
+      "minutes": 9,
+      "source": "ZOOM",
+      "status": "Recorded 16 Dec 2026, edited",
+      "bunny": {
+        "guid": "e86a0a14-0aa4-4ac7-8cd2-45fadd632b14",
+        "status": "ready",
+        "version": 0,
+        "uploaded_at": "2026-12-16T11:00:08.060Z",
+        "length_sec": 541,
+        "thumbnail": "thumbnail.jpg"
+      },
+      "master": "00-W10_AI-Mastery-Walkthrough-Dec-2026.mp4"
     }
   ],
   "vault": [

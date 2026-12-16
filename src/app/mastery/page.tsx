@@ -228,7 +228,7 @@ export default function MasteryPage() {
       />
     )}
     {/* The video (00-W09) names 18 AI Employees, matching the pack. */}
-    <p className="hero-video-note">Five minutes: the AI Brain, the 18 AI Employees, and how one person runs a business with them.</p>
+    <p className="hero-video-note">Nine minutes: your AI Brain, the 18 AI Employees, and a tour of the four-part course inside the student dashboard.</p>
   </div>
 </div>
 <div className="wrap proofwrap">

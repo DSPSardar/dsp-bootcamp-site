@@ -208,9 +208,9 @@ const welcomeVideo: JsonLd | null =
     ? {
         '@type': 'VideoObject',
         '@id': WELCOME_VIDEO_ID,
-        name: 'Build your AI Brain and AI Employees with DSP AI Agent Mastery',
+        name: 'Your AI Brain, 18 AI Employees and the four-part course: DSP AI Agent Mastery walkthrough',
         description:
-          'A five-minute video on the AI Brain and its 18 AI Employees in DSP AI Agent Mastery: why AI chats start from zero, what the AI Brain holds, what each AI Employee does, and how one person runs a business with them, in Sardar Ghaffar\'s voice with Roman Urdu captions.',
+          'A nine-minute walkthrough by Sardar Ghaffar: your AI Brain, the 18 AI Employees, and a tour of the four-part DSP AI Agent Mastery course inside the student dashboard, in Urdu and English.',
         thumbnailUrl: `${site.url}${mastery.welcomePoster}`,
         uploadDate: welcomeVideoId.uploaded_at,
         ...(welcomeVideoId.length_sec ? { duration: isoDuration(welcomeVideoId.length_sec) } : {}),
