@@ -43,25 +43,24 @@
       "badge_after": null,
       "lessons": [
         {
-          "file": "M01-S04_Generative-to-Agentic_Op7L1HDSMTQ.mp4",
+          "file": "M01-L05_Master-AI-Agentic-Class.mp4",
           "folder": "Phase-0-Zero/M01-AI-Foundations",
-          "youtube_id": "Op7L1HDSMTQ",
-          "minutes": 6,
-          "source": "DOWNLOAD",
-          "status": "To download",
+          "minutes": 39,
+          "source": "ZOOM",
+          "status": "Recorded 14 Dec 2026",
           "chapters": [],
-          "master": "M01-S04_Generative-to-Agentic_Op7L1HDSMTQ.mp4",
-          "kind": "supplement",
-          "order": "S04",
+          "master": "M01-L05_Master-AI-Agentic-Class.mp4",
+          "kind": "core",
+          "order": "L05",
+          "title": "Lecture 1 — Master AI Agentic Class: your AI Brain and AI Employees",
           "bunny": {
-            "guid": "32b6db6b-428f-413d-9376-8f418c57bb1b",
+            "guid": "3b319684-bc49-4d39-8849-67fef1c9c4dc",
             "status": "ready",
             "version": 0,
-            "uploaded_at": "2026-08-27T00:34:43.562Z",
-            "length_sec": 361,
-            "aspect": 1.7778
-          },
-          "title": "Short — From Generative AI to Agentic AI"
+            "uploaded_at": "2026-12-16T09:17:36.451Z",
+            "length_sec": 2334,
+            "thumbnail": "thumbnail.jpg"
+          }
         },
         {
           "file": "M01-L01_AI-and-AI-Agents-Day1_MlNJeyjKHxQ.mp4",
@@ -83,7 +82,7 @@
             "length_sec": 2363,
             "aspect": 1.7778
           },
-          "title": "Lecture 1 — AI and AI Agents: The Big Picture"
+          "title": "Lecture 2 — AI and AI Agents: The Big Picture"
         }
       ],
       "build_project": "Pick Your Agent — 5 ideas through the Idea Filter, one chosen",
@@ -290,6 +289,29 @@
             "aspect": 1.7778
           },
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M01-S04_Generative-to-Agentic_Op7L1HDSMTQ.mp4",
+          "folder": "Phase-0-Zero/M01-AI-Foundations",
+          "youtube_id": "Op7L1HDSMTQ",
+          "minutes": 6,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "M01-S04_Generative-to-Agentic_Op7L1HDSMTQ.mp4",
+          "kind": "supplement",
+          "order": "S04",
+          "bunny": {
+            "guid": "32b6db6b-428f-413d-9376-8f418c57bb1b",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-08-27T00:34:43.562Z",
+            "length_sec": 361,
+            "aspect": 1.7778
+          },
+          "title": "Short — From Generative AI to Agentic AI",
+          "archived_reason": "replaced by Sardar's own 14 Dec 2026 Master AI Agentic Class recording — students want him on camera, not an AI-generated short",
           "archived_on": "2026-12-16"
         }
       ]
