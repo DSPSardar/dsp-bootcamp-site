@@ -1,6 +1,6 @@
 {
   "course": "DSP AI Agent Mastery — Zero to Master",
-  "version": "0.9.0",
+  "version": "2.0.0",
   "price_usd": 100,
   "access": "lifetime",
   "support": "One month of supervised support: a personal supervisor for 30 days, the DSP WhatsApp group and the live weekend debugging session",
@@ -8,33 +8,33 @@
   "project": "AI Employee (café ordering agent)",
   "phases": [
     {
-      "id": "0",
-      "name": "Zero — Foundations"
-    },
-    {
       "id": "1",
-      "name": "Builder"
+      "name": "Part 1 — Build your AI Brain"
     },
     {
       "id": "2",
-      "name": "Agent Engineer"
+      "name": "Part 2 — Hire your 18 AI Employees"
     },
     {
       "id": "3",
-      "name": "Production"
+      "name": "Part 3 — Presence in AI"
     },
     {
       "id": "4",
-      "name": "Seller"
+      "name": "Part 4 — Get paid"
+    },
+    {
+      "id": "W",
+      "name": "Builder Workshop (optional)"
     }
   ],
   "modules": [
     {
       "id": "M01",
-      "title": "AI Foundations",
-      "phase": "0",
-      "phase_name": "Zero — Foundations",
-      "outcome": "Explain what an LLM and an agent are, what each can't do, and pick one idea worth building using the Agent Idea Filter.",
+      "title": "AI Foundations for your AI Brain",
+      "phase": "1",
+      "phase_name": "Part 1 — Build your AI Brain",
+      "outcome": "Understand what an LLM and an AI Employee are, what each can't do, and why one AI Brain matters more than any single tool.",
       "downloads": [
         "Agent Idea Filter worksheet",
         "DSP AI Glossary",
@@ -42,27 +42,6 @@
       ],
       "badge_after": null,
       "lessons": [
-        {
-          "file": "M01-S01_What-is-AI_QSVpTTR8znM.mp4",
-          "folder": "Phase-0-Zero/M01-AI-Foundations",
-          "youtube_id": "QSVpTTR8znM",
-          "minutes": 2,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "M01-S01_What-is-AI_QSVpTTR8znM.mp4",
-          "kind": "supplement",
-          "order": "S01",
-          "bunny": {
-            "guid": "8431a5a1-078c-46cb-97f4-ab8ccc882402",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-08-27T00:33:51.602Z",
-            "length_sec": 130,
-            "aspect": 1.7778
-          },
-          "title": "Short — What is Artificial Intelligence?"
-        },
         {
           "file": "M01-S04_Generative-to-Agentic_Op7L1HDSMTQ.mp4",
           "folder": "Phase-0-Zero/M01-AI-Foundations",
@@ -105,52 +84,6 @@
             "aspect": 1.7778
           },
           "title": "Lecture 1 — AI and AI Agents: The Big Picture"
-        },
-        {
-          "file": "M01-L03_Evolution-of-AI.mp4",
-          "folder": "Phase-0-Zero/M01-AI-Foundations",
-          "youtube_id": null,
-          "minutes": 10,
-          "source": "CUT",
-          "status": "Cut from M01-L02_Next-Level-of-AI-Fundamentals-Agents-Autonomy_SvFSmcKbx3M.mp4",
-          "chapters": [],
-          "master": "M01-L03_Evolution-of-AI.mp4",
-          "kind": "core",
-          "order": "L03",
-          "title": "Lecture 2 — The Evolution of AI: Traditional AI to Agentic AI",
-          "cut_from": "M01-L02_Next-Level-of-AI-Fundamentals-Agents-Autonomy_SvFSmcKbx3M.mp4",
-          "bunny": {
-            "guid": "dd87f137-f561-4d8b-b436-1a38dedbc513",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-11-03T22:03:04.888Z",
-            "length_sec": 588,
-            "thumbnail": "thumbnail.jpg",
-            "aspect": 1.7778
-          }
-        },
-        {
-          "file": "M01-L04_Pick-Your-Agent-Idea-Filter-Live.mp4",
-          "folder": "Phase-0-Zero/M01-AI-Foundations",
-          "youtube_id": null,
-          "minutes": 8,
-          "source": "CUT",
-          "status": "Cut from M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
-          "chapters": [],
-          "master": "M01-L04_Pick-Your-Agent-Idea-Filter-Live.mp4",
-          "kind": "core",
-          "order": "L04",
-          "title": "Lecture 3 — Pick Your Agent: the Idea Filter, live",
-          "cut_from": "M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
-          "bunny": {
-            "guid": "cf3fb1c4-ce78-4349-81a8-9518245282ca",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-11-03T22:11:33.604Z",
-            "length_sec": 459,
-            "thumbnail": "thumbnail.jpg",
-            "aspect": 1.7778
-          }
         }
       ],
       "build_project": "Pick Your Agent — 5 ideas through the Idea Filter, one chosen",
@@ -285,15 +218,88 @@
           "title": "Lecture 2 — The Next Level of AI: Fundamentals, Agents, Autonomy",
           "archived_reason": "superseded by the 10-min cut M01-L03 (Evolution of AI, 05:43–15:31); the rest of this 47-min recording re-teaches the same deck as L01",
           "archived_on": "2026-11-04"
+        },
+        {
+          "file": "M01-S01_What-is-AI_QSVpTTR8znM.mp4",
+          "folder": "Phase-0-Zero/M01-AI-Foundations",
+          "youtube_id": "QSVpTTR8znM",
+          "minutes": 2,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "M01-S01_What-is-AI_QSVpTTR8znM.mp4",
+          "kind": "supplement",
+          "order": "S01",
+          "bunny": {
+            "guid": "8431a5a1-078c-46cb-97f4-ab8ccc882402",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-08-27T00:33:51.602Z",
+            "length_sec": 130,
+            "aspect": 1.7778
+          },
+          "title": "Short — What is Artificial Intelligence?",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M01-L03_Evolution-of-AI.mp4",
+          "folder": "Phase-0-Zero/M01-AI-Foundations",
+          "youtube_id": null,
+          "minutes": 10,
+          "source": "CUT",
+          "status": "Cut from M01-L02_Next-Level-of-AI-Fundamentals-Agents-Autonomy_SvFSmcKbx3M.mp4",
+          "chapters": [],
+          "master": "M01-L03_Evolution-of-AI.mp4",
+          "kind": "core",
+          "order": "L03",
+          "title": "Lecture 2 — The Evolution of AI: Traditional AI to Agentic AI",
+          "cut_from": "M01-L02_Next-Level-of-AI-Fundamentals-Agents-Autonomy_SvFSmcKbx3M.mp4",
+          "bunny": {
+            "guid": "dd87f137-f561-4d8b-b436-1a38dedbc513",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-11-03T22:03:04.888Z",
+            "length_sec": 588,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
+          },
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M01-L04_Pick-Your-Agent-Idea-Filter-Live.mp4",
+          "folder": "Phase-0-Zero/M01-AI-Foundations",
+          "youtube_id": null,
+          "minutes": 8,
+          "source": "CUT",
+          "status": "Cut from M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
+          "chapters": [],
+          "master": "M01-L04_Pick-Your-Agent-Idea-Filter-Live.mp4",
+          "kind": "core",
+          "order": "L04",
+          "title": "Lecture 3 — Pick Your Agent: the Idea Filter, live",
+          "cut_from": "M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
+          "bunny": {
+            "guid": "cf3fb1c4-ce78-4349-81a8-9518245282ca",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-11-03T22:11:33.604Z",
+            "length_sec": 459,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
+          },
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         }
       ]
     },
     {
       "id": "M02",
-      "title": "Prompting & Context Engineering",
-      "phase": "0",
-      "phase_name": "Zero — Foundations",
-      "outcome": "Write a production-grade Job Description using the 7-Part JD and explain why context decides whether an agent works.",
+      "title": "Feeding the Brain: Context Engineering",
+      "phase": "1",
+      "phase_name": "Part 1 — Build your AI Brain",
+      "outcome": "Write the Context files your AI Brain runs on and explain why context, not prompts, decides whether an AI Employee works.",
       "downloads": [
         "7-Part JD template",
         "25 starter JDs",
@@ -324,27 +330,6 @@
           "title": "Short — Tokens and Context Windows: Memory and Cost"
         },
         {
-          "file": "M02-S04_What-is-Prompt-and-Prompt-Engineering.mp4",
-          "folder": "M02-Prompting-Context-Engineering",
-          "youtube_id": null,
-          "minutes": 19,
-          "kind": "supplement",
-          "source_note": "recorded 27 Aug 2026 by Sundus Khan, co-founder, DSP",
-          "bunny": {
-            "guid": "50fe5df8-c5e6-468e-bcbe-f09c49321868",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-27T11:30:54.744Z",
-            "length_sec": 1145,
-            "aspect": 1.7778
-          },
-          "master": "M02-S04_What-is-Prompt-and-Prompt-Engineering_v1.mp4",
-          "instructor": "Sundus Khan",
-          "title": "Short — What is a Prompt and Prompt Engineering?",
-          "order": "S04",
-          "status": "ready"
-        },
-        {
           "file": "M02-L01_Prompt-Eng-Not-Enough-Context-Eng_GEpRArti8Uc.mp4",
           "folder": "Phase-0-Zero/M02-Prompting-Context-Engineering",
           "youtube_id": "GEpRArti8Uc",
@@ -364,50 +349,7 @@
             "length_sec": 3283,
             "aspect": 1.7778
           },
-          "title": "Lecture 1 — Prompt Engineering is not Enough: Context Engineering"
-        },
-        {
-          "file": "M02-L02_Context-Engineering-Day3_enQqyln_uoE.mp4",
-          "folder": "Phase-0-Zero/M02-Prompting-Context-Engineering",
-          "youtube_id": "enQqyln_uoE",
-          "minutes": 40,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Context-Engineering-Day-3-Master-AI-Cont_Media_enQqyln_uoE_001_1080p.mp4",
-          "kind": "core",
-          "order": "L02",
-          "bunny": {
-            "guid": "6f6e3056-79b7-4606-9d5c-c7fe972a7695",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:36:58.851437Z",
-            "length_sec": 2418,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — Context Engineering in Practice"
-        },
-        {
-          "file": "M02-L03_4-Ways-AI-Agents-Fail_OWdmU2gYMz8.mp4",
-          "folder": "Phase-0-Zero/M02-Prompting-Context-Engineering",
-          "youtube_id": "OWdmU2gYMz8",
-          "minutes": 37,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M02-L03_4-Ways-AI-Agents-Fail_OWdmU2gYMz8_v1.mp4",
-          "kind": "core",
-          "order": "L03",
-          "bunny": {
-            "guid": "5dd810f7-e344-4fd6-88ca-3dc48c103f7e",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T11:21:17.814Z",
-            "length_sec": 2181,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 3 — 4 Ways AI Agents Fail and How to Fix Them"
+          "title": "Lecture 1 — Feeding the Brain: Context beats Prompts"
         }
       ],
       "build_project": "Write the JD — 7-Part JD v2 with 3 test inputs",
@@ -479,15 +421,85 @@
           "title": "Short — How to Talk to AI",
           "archived_reason": "generic 12-min \"How to Talk to AI\" screen demo of ChatGPT/Codex chat windows, not DSP prompting or context-engineering teaching; S04 + L01-L03 cover the module outcome",
           "archived_on": "2026-11-04"
+        },
+        {
+          "file": "M02-S04_What-is-Prompt-and-Prompt-Engineering.mp4",
+          "folder": "M02-Prompting-Context-Engineering",
+          "youtube_id": null,
+          "minutes": 19,
+          "kind": "supplement",
+          "source_note": "recorded 27 Aug 2026 by Sundus Khan, co-founder, DSP",
+          "bunny": {
+            "guid": "50fe5df8-c5e6-468e-bcbe-f09c49321868",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-27T11:30:54.744Z",
+            "length_sec": 1145,
+            "aspect": 1.7778
+          },
+          "master": "M02-S04_What-is-Prompt-and-Prompt-Engineering_v1.mp4",
+          "instructor": "Sundus Khan",
+          "title": "Short — What is a Prompt and Prompt Engineering?",
+          "order": "S04",
+          "status": "ready",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M02-L02_Context-Engineering-Day3_enQqyln_uoE.mp4",
+          "folder": "Phase-0-Zero/M02-Prompting-Context-Engineering",
+          "youtube_id": "enQqyln_uoE",
+          "minutes": 40,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Context-Engineering-Day-3-Master-AI-Cont_Media_enQqyln_uoE_001_1080p.mp4",
+          "kind": "core",
+          "order": "L02",
+          "bunny": {
+            "guid": "6f6e3056-79b7-4606-9d5c-c7fe972a7695",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:36:58.851437Z",
+            "length_sec": 2418,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — Context Engineering in Practice",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M02-L03_4-Ways-AI-Agents-Fail_OWdmU2gYMz8.mp4",
+          "folder": "Phase-0-Zero/M02-Prompting-Context-Engineering",
+          "youtube_id": "OWdmU2gYMz8",
+          "minutes": 37,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M02-L03_4-Ways-AI-Agents-Fail_OWdmU2gYMz8_v1.mp4",
+          "kind": "core",
+          "order": "L03",
+          "bunny": {
+            "guid": "5dd810f7-e344-4fd6-88ca-3dc48c103f7e",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T11:21:17.814Z",
+            "length_sec": 2181,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 3 — 4 Ways AI Agents Fail and How to Fix Them",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         }
       ]
     },
     {
       "id": "M03",
-      "title": "Claude / ChatGPT / Gemini",
-      "phase": "0",
-      "phase_name": "Zero — Foundations",
-      "outcome": "Set up Claude, Console, Claude Code, GitHub and Vercel; know when to reach for each tool; understand tokens and cost.",
+      "title": "One Brain, any model: Claude, ChatGPT, Gemini",
+      "phase": "1",
+      "phase_name": "Part 1 — Build your AI Brain",
+      "outcome": "Know the models your AI Brain can run on and why the Brain stays the same whichever you pick.",
       "downloads": [
         "Setup checklist (Mac+Windows)",
         "Tool comparison matrix",
@@ -496,58 +508,6 @@
       ],
       "badge_after": null,
       "lessons": [
-        {
-          "file": "M03-S01_Claude-Step-by-Step-Beginner_tU13d4SN0c4.mp4",
-          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
-          "youtube_id": "tU13d4SN0c4",
-          "minutes": 13,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "M03-S01_Claude-Step-by-Step-Beginner_tU13d4SN0c4.mp4",
-          "kind": "supplement",
-          "order": "S01",
-          "bunny": {
-            "guid": "cf948aa1-10ca-417d-8ff4-ea9d116e4251",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-08-27T00:37:57.991Z",
-            "length_sec": 796,
-            "aspect": 1.7778
-          },
-          "title": "Short — Claude Step by Step: Beginner's Guide"
-        },
-        {
-          "file": "M03-S02_From-ChatGPT-to-GPT6-Astra.mp4",
-          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
-          "minutes": 20,
-          "source": "LOCAL",
-          "status": "Uploading",
-          "chapters": [],
-          "master": "M03-S02_From-ChatGPT-to-GPT6-Astra.mp4",
-          "kind": "supplement",
-          "order": "S02",
-          "title": "Short — From ChatGPT to GPT-6 Astra",
-          "previous_bunny": {
-            "guid": "937853cb-5ba9-46d3-839e-265df7e88b51",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-08-27T00:38:11.706Z",
-            "length_sec": 279,
-            "aspect": 1.7778
-          },
-          "previous_file": "M03-S02_Website-with-ChatGPT_2NbT-rZKqvU.mp4",
-          "source_note": "Zoom recording 15 Sep 2026 — replaces the old \"Build a Website with ChatGPT\" short",
-          "bunny": {
-            "guid": "8a544f63-0e34-44b2-90b4-bf5a3d0a33cd",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-15T16:14:37.871Z",
-            "length_sec": 1192,
-            "thumbnail": "thumbnail.jpg",
-            "aspect": 1.7778
-          }
-        },
         {
           "file": "M03-S05_What-is-Claude.mp4",
           "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
@@ -590,29 +550,6 @@
             "version": 0,
             "uploaded_at": "2026-11-14T12:57:51.345Z",
             "length_sec": 1743,
-            "aspect": 1.7778
-          }
-        },
-        {
-          "file": "M03-L04_Google-AI-Studio-and-Gemini.mp4",
-          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
-          "youtube_id": null,
-          "minutes": 20,
-          "source": "CUT",
-          "status": "Cut from M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
-          "chapters": [],
-          "master": "M03-L04_Google-AI-Studio-and-Gemini.mp4",
-          "kind": "core",
-          "order": "L04",
-          "title": "Lecture 2 — Google AI Studio and Gemini",
-          "cut_from": "M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
-          "bunny": {
-            "guid": "1176473f-7dbc-40ba-b4fb-21a29880588b",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-11-03T22:12:06.590Z",
-            "length_sec": 1194,
-            "thumbnail": "thumbnail.jpg",
             "aspect": 1.7778
           }
         }
@@ -772,398 +709,229 @@
           "title": "Lecture 1 — Claude Masterclass: Setup, New Features and Workflows",
           "archived_reason": "Replaced by the 14 Nov 2026 recording (M03-L05) on Sardar's instruction",
           "archived_on": "2026-11-14"
-        }
-      ]
-    },
-    {
-      "id": "M04",
-      "title": "Vibe Coding",
-      "phase": "1",
-      "phase_name": "Builder",
-      "outcome": "Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.",
-      "downloads": [
-        "AI Employee build-prompts PDF",
-        "Claude Code command card",
-        "/context /compact /clear guide",
-        "Setup troubleshooting"
-      ],
-      "badge_after": null,
-      "lessons": [
+        },
         {
-          "file": "M04-S01_What-is-Vibe-Coding_l5AXZP24KrY.mp4",
-          "folder": "Phase-1-Builder/M04-Vibe-Coding",
-          "youtube_id": "l5AXZP24KrY",
-          "minutes": 6,
+          "file": "M03-S01_Claude-Step-by-Step-Beginner_tU13d4SN0c4.mp4",
+          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
+          "youtube_id": "tU13d4SN0c4",
+          "minutes": 13,
           "source": "DOWNLOAD",
           "status": "To download",
           "chapters": [],
-          "master": "M04-S01_What-is-Vibe-Coding_l5AXZP24KrY.mp4",
+          "master": "M03-S01_Claude-Step-by-Step-Beginner_tU13d4SN0c4.mp4",
           "kind": "supplement",
           "order": "S01",
           "bunny": {
-            "guid": "b6da6aff-129a-49a4-91d9-be2bce96a230",
+            "guid": "cf948aa1-10ca-417d-8ff4-ea9d116e4251",
             "status": "ready",
             "version": 0,
-            "uploaded_at": "2026-08-27T00:38:52.201Z",
-            "length_sec": 349,
-            "aspect": 0.9651
+            "uploaded_at": "2026-08-27T00:37:57.991Z",
+            "length_sec": 796,
+            "aspect": 1.7778
           },
-          "title": "Short — What is Vibe Coding?"
+          "title": "Short — Claude Step by Step: Beginner's Guide",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         },
         {
-          "file": "M04-L04_Vibe-Coding-Basics-How-Websites-Work.mp4",
-          "folder": "Phase-1-Builder/M04-Vibe-Coding",
-          "youtube_id": null,
-          "minutes": 16,
-          "source": "CUT",
-          "status": "Cut from M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU.mp4",
+          "file": "M03-S02_From-ChatGPT-to-GPT6-Astra.mp4",
+          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
+          "minutes": 20,
+          "source": "LOCAL",
+          "status": "Uploading",
           "chapters": [],
-          "master": "M04-L04_Vibe-Coding-Basics-How-Websites-Work.mp4",
-          "kind": "core",
-          "order": "L04",
-          "title": "Lecture 1 — Vibe Coding Basics: How Websites Work",
-          "cut_from": "M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU.mp4",
-          "bunny": {
-            "guid": "91d41bed-89cc-449b-8284-31aad73683e0",
+          "master": "M03-S02_From-ChatGPT-to-GPT6-Astra.mp4",
+          "kind": "supplement",
+          "order": "S02",
+          "title": "Short — From ChatGPT to GPT-6 Astra",
+          "previous_bunny": {
+            "guid": "937853cb-5ba9-46d3-839e-265df7e88b51",
             "status": "ready",
             "version": 0,
-            "uploaded_at": "2026-11-03T22:06:00.125Z",
-            "length_sec": 929,
+            "uploaded_at": "2026-08-27T00:38:11.706Z",
+            "length_sec": 279,
+            "aspect": 1.7778
+          },
+          "previous_file": "M03-S02_Website-with-ChatGPT_2NbT-rZKqvU.mp4",
+          "source_note": "Zoom recording 15 Sep 2026 — replaces the old \"Build a Website with ChatGPT\" short",
+          "bunny": {
+            "guid": "8a544f63-0e34-44b2-90b4-bf5a3d0a33cd",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-15T16:14:37.871Z",
+            "length_sec": 1192,
             "thumbnail": "thumbnail.jpg",
             "aspect": 1.7778
-          }
+          },
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         },
         {
-          "file": "M04-L02_Claude-Code-Structuring-Real-Project_QHtJAUbe8fI.mp4",
-          "folder": "Phase-1-Builder/M04-Vibe-Coding",
-          "youtube_id": "QHtJAUbe8fI",
-          "minutes": 55,
-          "source": "LOCAL",
-          "status": "Located",
+          "file": "M03-L04_Google-AI-Studio-and-Gemini.mp4",
+          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
+          "youtube_id": null,
+          "minutes": 20,
+          "source": "CUT",
+          "status": "Cut from M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
           "chapters": [],
-          "master": "M04-L02_Claude-Code-Structuring-Real-Project_QHtJAUbe8fI_v1.mp4",
+          "master": "M03-L04_Google-AI-Studio-and-Gemini.mp4",
           "kind": "core",
-          "order": "L02",
+          "order": "L04",
+          "title": "Lecture 2 — Google AI Studio and Gemini",
+          "cut_from": "M03-L03_Google-AI-Studio-Gemini_63bNPgeoxmA.mp4",
           "bunny": {
-            "guid": "b559d596-4b4b-46f6-8635-1dfeb42b1c78",
+            "guid": "1176473f-7dbc-40ba-b4fb-21a29880588b",
             "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T12:22:37.569Z",
-            "length_sec": 3288,
+            "version": 0,
+            "uploaded_at": "2026-11-03T22:12:06.590Z",
+            "length_sec": 1194,
+            "thumbnail": "thumbnail.jpg",
             "aspect": 1.7778
           },
-          "title": "Lecture 2 — Claude Code Live: Structuring a Real AI Agent Project"
-        }
-      ],
-      "build_project": "AI Employee Part 1: The Skeleton — app running locally on video",
-      "vault_files": [
-        "AI-Employee-Build-Prompts.md",
-        "Claude-Code-Command-Card.md"
-      ],
-      "slides": [
-        {
-          "file": "M04-D01_Claude-Code-Context-Management.pdf",
-          "title": "Claude Code Context Management",
-          "type": "pdf",
-          "bytes": 2202412,
-          "path": "_SLIDES/M04-Vibe-Coding/M04-D01_Claude-Code-Context-Management.pdf"
-        },
-        {
-          "file": "M04-D02_Website-vs-AI-Agent.pdf",
-          "title": "Website vs AI Agent",
-          "type": "pdf",
-          "bytes": 2654126,
-          "path": "_SLIDES/M04-Vibe-Coding/M04-D02_Website-vs-AI-Agent.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M04-slides.zip",
-      "archived": [
-        {
-          "file": "M04-L03_Claude-Masterclass-Pt2-Advanced-Coding_hfLCbgKZ498.mp4",
-          "folder": "Phase-1-Builder/M04-Vibe-Coding",
-          "youtube_id": "hfLCbgKZ498",
-          "minutes": 53,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Claude-AI-Masterclass-Part-2-Advanced-Co_Media_hfLCbgKZ498_001_1080p.mp4",
-          "kind": "core",
-          "order": "L03",
-          "bunny": {
-            "guid": "9e6306d2-065b-4e9b-80e7-0981c9af70b9",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:36:45.649952Z",
-            "length_sec": 3163,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 3 — Claude Masterclass: Advanced Coding and Agent Workflows",
-          "archived_reason": "off-outcome — this is \"Claude AI Masterclass Part 2\" (Claude.ai chat workflows: custom-GPT prompt, Scheduled tasks, one-page site artifact), the sequel to M03-L01, not the Claude Code build loop M04 teaches; L02 carries the module",
-          "archived_on": "2026-11-04"
-        },
-        {
-          "file": "M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU.mp4",
-          "folder": "Phase-1-Builder/M04-Vibe-Coding",
-          "youtube_id": "bwhLEbC5vjU",
-          "minutes": 46,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "bunny": {
-            "guid": "d701009b-0edf-417f-939f-6bb3f719c878",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T11:33:56.751Z",
-            "length_sec": 2742,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — Vibe Coding Step by Step: Website, Chatbot and AI Agents",
-          "archived_reason": "superseded by the 15-min cut M04-L04 (03:00–16:06 website anatomy + 36:25–38:48 vibe-coding workflow); the rest repeats M01's agent definition, M03's claude.ai tour and ASOS demos",
-          "archived_on": "2026-11-04"
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         }
       ]
     },
     {
-      "id": "M05",
-      "title": "Websites",
+      "id": "M09",
+      "title": "How your Brain remembers: RAG & Memory",
       "phase": "1",
-      "phase_name": "Builder",
-      "outcome": "Ship a responsive multi-page website with forms from a one-page spec, no hand-written code.",
+      "phase_name": "Part 1 — Build your AI Brain",
+      "outcome": "Give your AI Brain knowledge and memory using the Memory Ladder; pick the right rung.",
       "downloads": [
-        "Website spec template",
-        "10 landing-page prompts",
-        "Design-polish prompt pack",
-        "Website vs Web App vs Agent PDF"
+        "Memory Ladder diagram",
+        "Knowledge-base formatting guide",
+        "Chunking & retrieval prompts",
+        "The Smart Library PDF"
       ],
       "badge_after": null,
       "lessons": [
         {
-          "file": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": "1oM2aneRSX8",
-          "minutes": 35,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "kind": "core",
-          "order": "L03",
-          "title": "Lecture 1 — Building Real AI Applications with Claude (Day 1)",
-          "bunny": {
-            "guid": "5a51a524-bf40-435f-ab1f-b2e734211e31",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T15:58:02.925Z",
-            "length_sec": 2082,
-            "aspect": 1.7778
-          },
-          "master": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4"
-        },
-        {
-          "file": "M05-L02_First-Frontend-with-Claude-Code-Day2_FMsPKSDfft4.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": "FMsPKSDfft4",
-          "minutes": 31,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Build-Your-First-Frontend-with-Claude-Co_Media_FMsPKSDfft4_001_1080p.mp4",
-          "kind": "core",
-          "order": "L02",
-          "bunny": {
-            "guid": "bdfb6e1b-76be-4376-8f11-29ecb240303b",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:36:24.415949Z",
-            "length_sec": 1829,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — Build Your First Frontend with Claude Code (Day 2)"
-        },
-        {
-          "file": "M05-L01-build-and-publish-websites-live.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": null,
-          "minutes": 41,
-          "source": "LOCAL",
-          "status": "ready",
-          "chapters": [],
-          "master": "M05-L01-build-and-publish-websites-live.mp4",
-          "kind": "core",
-          "order": "L01",
-          "bunny": {
-            "guid": "9f714aa3-1ee8-4e5d-9ba0-e3b7bd405a49",
-            "status": "ready",
-            "version": 4,
-            "uploaded_at": "2026-09-06T14:44:57Z",
-            "length_sec": 2482,
-            "aspect": 1.7778
-          },
-          "source_note": "live class 5 Sep 2026 — build and publish a website end to end (replaces the 24 Aug video, which was the wrong lesson for M05-L01)",
-          "previous_bunny": {
-            "guid": "0ef70693-31e1-4b26-bc03-33740a146d9c",
-            "status": "ready",
-            "version": 3,
-            "uploaded_at": "2026-08-28T08:00:27.013Z",
-            "length_sec": 2742,
-            "aspect": 1.7778
-          },
-          "previous_note": "live class 24 Aug 2026 — complete step-by-step: vibe coding, website, chatbot, AI agents with Claude",
-          "title": "Lecture 3 — Build and Publish a Website Live with Claude Code"
-        },
-        {
-          "file": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": "mD-gzOE94Yg",
-          "minutes": 38,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "kind": "core",
-          "order": "L04",
-          "title": "Lecture 4 — The Golden Rule of Building Websites with Claude Code",
-          "bunny": {
-            "guid": "d0b61dee-39a5-493f-9d78-54a8128ca637",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T15:58:39.685Z",
-            "length_sec": 2305,
-            "aspect": 1.5389
-          },
-          "master": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4"
-        }
-      ],
-      "build_project": "AI Employee Part 2: The Café Website — 4 pages, desktop + mobile",
-      "vault_files": [
-        "Website-Spec-Template.md",
-        "10-Landing-Page-Prompts.md",
-        "Design-Polish-Prompt-Pack.md",
-        "Website-vs-WebApp-vs-Agent.md"
-      ],
-      "slides": [
-        {
-          "file": "M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf",
-          "title": "Build a Website Frontend with Claude Code",
-          "type": "pdf",
-          "bytes": 2172613,
-          "path": "_SLIDES/M05-Websites/M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf"
-        },
-        {
-          "file": "M05-D02_Website-WebApp-and-AI-Agents.pdf",
-          "title": "Website WebApp and AI Agents",
-          "type": "pdf",
-          "bytes": 1732972,
-          "path": "_SLIDES/M05-Websites/M05-D02_Website-WebApp-and-AI-Agents.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M05-slides.zip"
-    },
-    {
-      "id": "M06",
-      "title": "Git & GitHub",
-      "phase": "1",
-      "phase_name": "Builder",
-      "outcome": "Version-control every project: commit, push, branch, recover a mistake, fix permission errors.",
-      "downloads": [
-        "Git command card",
-        "GitHub setup checklist",
-        "403 fix guide",
-        "Git & GitHub Basics PDF"
-      ],
-      "badge_after": "Builder",
-      "lessons": [
-        {
-          "file": "M06-L02_Git-and-GitHub-with-Claude-Code.mp4",
-          "folder": "Phase-1-Builder/M06-Git-GitHub",
-          "youtube_id": null,
-          "minutes": 19,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M06-L02_Git-and-GitHub-with-Claude-Code_v1.mp4",
-          "kind": "core",
-          "order": "L02",
-          "source_note": "cut from the 26 Aug 2026 live class from 19:05",
-          "bunny": {
-            "guid": "2d13fd6f-f243-4e3a-b110-c2934be58220",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-27T06:37:38.244Z",
-            "length_sec": 1160,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — Git and GitHub with Claude Code"
-        },
-        {
-          "file": "M06-S01_Git-GitHub-Basics-Vibe-Coders_wbeQ0EZ4ri4.mp4",
-          "folder": "Phase-1-Builder/M06-Git-GitHub",
-          "youtube_id": "wbeQ0EZ4ri4",
-          "minutes": 7,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "M06-S01_Git-GitHub-Basics-Vibe-Coders_wbeQ0EZ4ri4.mp4",
-          "kind": "supplement",
-          "order": "S01",
-          "bunny": {
-            "guid": "db1781d3-834a-4647-8da5-9a33025c1790",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-08-27T00:39:07.452Z",
-            "length_sec": 440,
-            "aspect": 1.7778
-          },
-          "title": "Short — Git and GitHub Basics for Vibe Coders"
-        },
-        {
-          "file": "M06-L01_Frontend-Push-to-GitHub_uNKWoml_XS8.mp4",
-          "folder": "Phase-1-Builder/M06-Git-GitHub",
-          "youtube_id": "uNKWoml_XS8",
-          "minutes": 46,
+          "file": "M09-S01_How-RAG-Works-short_SkT2s4N8wU0.mp4",
+          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
+          "youtube_id": "SkT2s4N8wU0",
+          "minutes": 17,
           "source": "LOCAL",
           "status": "Located",
           "chapters": [],
-          "master": "M06-L01_Frontend-Push-to-GitHub_uNKWoml_XS8_v1.mp4",
-          "kind": "core",
-          "order": "L01",
+          "master": "M09-S01_How-RAG-Works-short_SkT2s4N8wU0_v1.mp4",
+          "kind": "supplement",
+          "order": "S01",
           "bunny": {
-            "guid": "43c133c5-0a01-4283-9f82-c9059bcfd276",
+            "guid": "a3345174-ca16-4c8c-bbd5-6fa8658c732c",
             "status": "ready",
             "version": 1,
-            "uploaded_at": "2026-08-26T12:24:03.001Z",
-            "length_sec": 2785,
+            "uploaded_at": "2026-08-26T12:26:17.200Z",
+            "length_sec": 1028,
             "aspect": 1.7778
           },
-          "title": "Lecture 2 — Push Your Frontend to GitHub with Claude Code"
+          "title": "Short — How RAG Actually Works"
+        },
+        {
+          "file": "M09-L02_The-Memory-Ladder_oOKyMHilVH4.mp4",
+          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
+          "youtube_id": "oOKyMHilVH4",
+          "minutes": 42,
+          "source": "DOWNLOAD",
+          "status": "Located",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Why-97-of-AI-Agent-Courses-Skip-This-One_Media_oOKyMHilVH4_001_1080p.mp4",
+          "kind": "core",
+          "order": "L02",
+          "source_note": "moved from M15-L01 on 2 Sep 2026 — content is the Memory Ladder, not selling",
+          "bunny": {
+            "guid": "d412ca2e-cd85-4151-9726-1823311dfbfd",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:37:25.919925Z",
+            "length_sec": 2510,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — How your Brain remembers: the Memory Ladder"
         }
       ],
-      "build_project": "AI Employee on GitHub — public repo, 10+ commits, branch + restore",
+      "build_project": "AI Employee Part 5: Knows the Menu, Remembers the Customer",
       "vault_files": [
-        "Git-Command-Card.md",
-        "GitHub-Setup-Checklist.md",
-        "403-Permissions-Fix-Guide.md"
+        "Memory-Ladder-Diagram.md",
+        "Knowledge-Base-Formatting-Guide.md",
+        "Chunking-Retrieval-Prompt-Pack.md",
+        "The-Smart-Library-Overview.md"
       ],
       "slides": [
         {
-          "file": "M06-D01_Git-and-GitHub-Basics-for-Vibe-Coders.pdf",
-          "title": "Git and GitHub Basics for Vibe Coders",
+          "file": "M09-D01_The-Smart-Library-RAG.pdf",
+          "title": "The Smart Library RAG",
           "type": "pdf",
-          "bytes": 2020230,
-          "path": "_SLIDES/M06-Git-GitHub/M06-D01_Git-and-GitHub-Basics-for-Vibe-Coders.pdf"
+          "bytes": 9968788,
+          "path": "_SLIDES/M09-RAG-Memory/M09-D01_The-Smart-Library-RAG.pdf"
+        },
+        {
+          "file": "M09-D02_Tokens-Vectors-and-Embeddings.pdf",
+          "title": "Tokens, Vectors and Embeddings",
+          "type": "pdf",
+          "bytes": 1300144,
+          "path": "_SLIDES/M09-RAG-Memory/M09-D02_Tokens-Vectors-and-Embeddings.pdf"
         }
       ],
-      "slides_zip": "_SLIDES/_ZIP/M06-slides.zip"
+      "slides_zip": "_SLIDES/_ZIP/M09-slides.zip",
+      "archived": [
+        {
+          "file": "M09-L03_Tokens-Vectors-Embeddings.mp4",
+          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
+          "youtube_id": null,
+          "minutes": 18,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M09-L03_Tokens-Vectors-Embeddings_v1.mp4",
+          "kind": "core",
+          "order": "L03",
+          "source_note": "20 Sep 2026 Zoom recording; listed first in M09 because embeddings are the mechanism RAG runs on. File code is L03 so existing L01/L02 progress is kept.",
+          "title": "Lecture 1 — What are Tokens, Vectors and Embeddings",
+          "bunny": {
+            "guid": "3dcbeb07-16c9-47e9-a1af-1aca3e80fbdc",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-09-20T15:45:01.466Z",
+            "length_sec": 1052,
+            "aspect": 1.7778
+          },
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M09-L01_RAG-Explained_CFQgyH1uJVU.mp4",
+          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
+          "youtube_id": "CFQgyH1uJVU",
+          "minutes": 37,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M09-L01_RAG-Explained_CFQgyH1uJVU_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "fe4c3c68-62e0-4a24-bdda-a2d325985103",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T12:18:14.145Z",
+            "length_sec": 2194,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — Give Your AI Agent Perfect Memory: RAG Explained",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        }
+      ]
     },
     {
       "id": "M07",
-      "title": "AI Agents",
+      "title": "Hire your first AI Employee",
       "phase": "2",
-      "phase_name": "Agent Engineer",
-      "outcome": "Build a real agent with Job Description + Tools + Loop that completes a multi-step task; read a 7-layer multi-agent design.",
+      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "outcome": "Build a real AI Employee with a Job Description, tools and a loop that completes a multi-step task and asks for your yes.",
       "downloads": [
         "Agent architecture template",
         "7-layer multi-agent PDF",
@@ -1192,94 +960,7 @@
             "length_sec": 480,
             "aspect": 0.9651
           },
-          "title": "Short — From Idea to Live AI Agent"
-        },
-        {
-          "file": "M07-L01_Chatbot-to-AI-Agent-Evolution_TvGRUNA0b3A.mp4",
-          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
-          "youtube_id": "TvGRUNA0b3A",
-          "minutes": 54,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M07-L01_Chatbot-to-AI-Agent-Evolution_TvGRUNA0b3A_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "bunny": {
-            "guid": "82684a06-eafa-4509-be84-6c5059f3fb4c",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T12:15:06.672Z",
-            "length_sec": 3234,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — From Chatbot to AI Agent: The Complete Evolution"
-        },
-        {
-          "file": "M07-L03_Agents-Master-Pro-Day2__6L90ZqzHRs.mp4",
-          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
-          "youtube_id": "_6L90ZqzHRs",
-          "minutes": 36,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": null,
-          "kind": "core",
-          "order": "L03",
-          "bunny": {
-            "guid": "58e53a51-a002-4dd5-91e3-ac99e6ccadb9",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:37:46.998560+00:00",
-            "length_sec": 2155,
-            "aspect": 1.7778
-          },
-          "title": "Bootcamp Day 2 — AI Agents Master Pro Class"
-        },
-        {
-          "file": "M07-L04_Bootcamp-Day3_1LgZxGCnz_Y.mp4",
-          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
-          "youtube_id": "1LgZxGCnz_Y",
-          "minutes": 61,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_dspbootcamp-3rd-day-class_Media_1LgZxGCnz_Y_001_1080p.mp4",
-          "kind": "core",
-          "order": "L04",
-          "bunny": {
-            "guid": "dd5e9852-ab5f-4a19-b537-892c69c01f1f",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:37:03.279590Z",
-            "length_sec": 3645,
-            "aspect": 1.7778
-          },
-          "title": "Bootcamp Day 3 — Building the Agent Step by Step"
-        },
-        {
-          "file": "M07-L02_Build-First-AI-Agent-Class4_IcDbXP-ohQ4.mp4",
-          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
-          "youtube_id": "IcDbXP-ohQ4",
-          "minutes": 66,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Build-first-Ai-Agent-with-Claude-code-DS_Media_IcDbXP-ohQ4_001_1080p.mp4",
-          "kind": "core",
-          "order": "L02",
-          "bunny": {
-            "guid": "9bbc17c2-87e0-4164-89cc-0216780703b5",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:36:19.364998Z",
-            "length_sec": 3964,
-            "aspect": 1.7778
-          },
-          "title": "Bootcamp Day 4 — Build Your First AI Agent with Claude Code"
+          "title": "Short — From Idea to Live AI Employee"
         },
         {
           "file": "M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU.mp4",
@@ -1300,7 +981,7 @@
             "length_sec": 2934,
             "aspect": 1.7778
           },
-          "title": "Final Build — Build a Real AI Agent: CafeBot Zero to Live"
+          "title": "Lecture 1 — Final Build: an AI Employee from Zero to Live"
         }
       ],
       "build_project": "AI Employee Part 3: The Ordering Agent — full order demo + architecture page",
@@ -1403,15 +1084,110 @@
           "title": "Bootcamp Day 1 — Build AI Agents with Claude (Master Pro Class 1)",
           "archived_reason": "duplicate — Bootcamp Day 1 uses the same \"A Chatbot Answers. An Agent Works.\" slide and the same 5-line starter JD that Day 2 (L03) re-teaches in full before adding the 7-Part JD",
           "archived_on": "2026-11-04"
+        },
+        {
+          "file": "M07-L01_Chatbot-to-AI-Agent-Evolution_TvGRUNA0b3A.mp4",
+          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
+          "youtube_id": "TvGRUNA0b3A",
+          "minutes": 54,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M07-L01_Chatbot-to-AI-Agent-Evolution_TvGRUNA0b3A_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "82684a06-eafa-4509-be84-6c5059f3fb4c",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T12:15:06.672Z",
+            "length_sec": 3234,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — From Chatbot to AI Agent: The Complete Evolution",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M07-L03_Agents-Master-Pro-Day2__6L90ZqzHRs.mp4",
+          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
+          "youtube_id": "_6L90ZqzHRs",
+          "minutes": 36,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": null,
+          "kind": "core",
+          "order": "L03",
+          "bunny": {
+            "guid": "58e53a51-a002-4dd5-91e3-ac99e6ccadb9",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:37:46.998560+00:00",
+            "length_sec": 2155,
+            "aspect": 1.7778
+          },
+          "title": "Bootcamp Day 2 — AI Agents Master Pro Class",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M07-L04_Bootcamp-Day3_1LgZxGCnz_Y.mp4",
+          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
+          "youtube_id": "1LgZxGCnz_Y",
+          "minutes": 61,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_dspbootcamp-3rd-day-class_Media_1LgZxGCnz_Y_001_1080p.mp4",
+          "kind": "core",
+          "order": "L04",
+          "bunny": {
+            "guid": "dd5e9852-ab5f-4a19-b537-892c69c01f1f",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:37:03.279590Z",
+            "length_sec": 3645,
+            "aspect": 1.7778
+          },
+          "title": "Bootcamp Day 3 — Building the Agent Step by Step",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M07-L02_Build-First-AI-Agent-Class4_IcDbXP-ohQ4.mp4",
+          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
+          "youtube_id": "IcDbXP-ohQ4",
+          "minutes": 66,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Build-first-Ai-Agent-with-Claude-code-DS_Media_IcDbXP-ohQ4_001_1080p.mp4",
+          "kind": "core",
+          "order": "L02",
+          "bunny": {
+            "guid": "9bbc17c2-87e0-4164-89cc-0216780703b5",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:36:19.364998Z",
+            "length_sec": 3964,
+            "aspect": 1.7778
+          },
+          "title": "Bootcamp Day 4 — Build Your First AI Agent with Claude Code",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         }
       ]
     },
     {
       "id": "M08",
-      "title": "APIs",
+      "title": "Giving Employees hands: APIs",
       "phase": "2",
-      "phase_name": "Agent Engineer",
-      "outcome": "Connect to the Claude API and one external service; keep keys in .env; handle errors and cost.",
+      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "outcome": "Connect an AI Employee to WhatsApp and one external service; keep keys safe; handle errors and cost.",
       "downloads": [
         "API integration prompt pack",
         "Keys & env checklist",
@@ -1420,27 +1196,6 @@
       ],
       "badge_after": null,
       "lessons": [
-        {
-          "file": "M08-S01_AI-Agents-API_uLrZhhmjxCQ.mp4",
-          "folder": "Phase-2-Agent-Engineer/M08-APIs",
-          "youtube_id": "uLrZhhmjxCQ",
-          "minutes": 6,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "M08-S01_AI-Agents-API_uLrZhhmjxCQ.mp4",
-          "kind": "supplement",
-          "order": "S01",
-          "bunny": {
-            "guid": "fc009872-eb46-4827-acca-1eee62bed6b6",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-08-27T00:40:05.729Z",
-            "length_sec": 376,
-            "aspect": 1.7778
-          },
-          "title": "Short — AI Agents and APIs"
-        },
         {
           "file": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
           "folder": "Phase-2-Agent-Engineer/M08-APIs",
@@ -1451,7 +1206,7 @@
           "chapters": [],
           "kind": "supplement",
           "order": "S03",
-          "title": "Short — Build a WhatsApp AI Agent for Your Business",
+          "title": "Short — Build a WhatsApp AI Employee for Your Business",
           "bunny": {
             "guid": "4c05c287-9c26-4bcb-9cca-1c3954974a92",
             "status": "ready",
@@ -1463,27 +1218,6 @@
           "master": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4"
         },
         {
-          "file": "M08-S04_Voice-Agent-in-15-Minutes_vQoxD-t90rg.mp4",
-          "folder": "Phase-2-Agent-Engineer/M08-APIs",
-          "youtube_id": "vQoxD-t90rg",
-          "minutes": 9,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "kind": "supplement",
-          "order": "S04",
-          "title": "Short — Make a Voice Agent in 15 Minutes (ElevenLabs)",
-          "bunny": {
-            "guid": "f1db2e44-14d9-4822-83f5-608434a59f26",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T16:01:59.469Z",
-            "length_sec": 565,
-            "aspect": 1.7778
-          },
-          "master": "M08-S04_Voice-Agent-in-15-Minutes_vQoxD-t90rg.mp4"
-        },
-        {
           "file": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
           "folder": "Phase-2-Agent-Engineer/M08-APIs",
           "youtube_id": "jVJwoOBkGms",
@@ -1493,7 +1227,7 @@
           "chapters": [],
           "kind": "core",
           "order": "L02",
-          "title": "Lecture 1 — External API Integration: WhatsApp AI Agent with Claude Code",
+          "title": "Lecture 1 — External API Integration: WhatsApp AI Employee with Claude Code",
           "bunny": {
             "guid": "469d34a2-727b-4752-8e97-bd5a5631940f",
             "status": "ready",
@@ -1568,142 +1302,61 @@
           "title": "Lecture 1 — API Keys and .env Files: Handling Secrets the Right Way",
           "archived_reason": "mislabelled — opens on platform.claude.com then teaches a \"What is Generative AI → Future of AI\" deck (M01 content); no API-key or .env teaching found; secrets handling is covered in M07-L05 (Steps 38-39) and M08-L02",
           "archived_on": "2026-11-04"
+        },
+        {
+          "file": "M08-S01_AI-Agents-API_uLrZhhmjxCQ.mp4",
+          "folder": "Phase-2-Agent-Engineer/M08-APIs",
+          "youtube_id": "uLrZhhmjxCQ",
+          "minutes": 6,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "M08-S01_AI-Agents-API_uLrZhhmjxCQ.mp4",
+          "kind": "supplement",
+          "order": "S01",
+          "bunny": {
+            "guid": "fc009872-eb46-4827-acca-1eee62bed6b6",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-08-27T00:40:05.729Z",
+            "length_sec": 376,
+            "aspect": 1.7778
+          },
+          "title": "Short — AI Agents and APIs",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M08-S04_Voice-Agent-in-15-Minutes_vQoxD-t90rg.mp4",
+          "folder": "Phase-2-Agent-Engineer/M08-APIs",
+          "youtube_id": "vQoxD-t90rg",
+          "minutes": 9,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "supplement",
+          "order": "S04",
+          "title": "Short — Make a Voice Agent in 15 Minutes (ElevenLabs)",
+          "bunny": {
+            "guid": "f1db2e44-14d9-4822-83f5-608434a59f26",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T16:01:59.469Z",
+            "length_sec": 565,
+            "aspect": 1.7778
+          },
+          "master": "M08-S04_Voice-Agent-in-15-Minutes_vQoxD-t90rg.mp4",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
         }
       ]
     },
     {
-      "id": "M09",
-      "title": "RAG & Memory",
-      "phase": "2",
-      "phase_name": "Agent Engineer",
-      "outcome": "Give an agent knowledge and memory using the Memory Ladder; pick the right rung.",
-      "downloads": [
-        "Memory Ladder diagram",
-        "Knowledge-base formatting guide",
-        "Chunking & retrieval prompts",
-        "The Smart Library PDF"
-      ],
-      "badge_after": null,
-      "lessons": [
-        {
-          "file": "M09-S01_How-RAG-Works-short_SkT2s4N8wU0.mp4",
-          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
-          "youtube_id": "SkT2s4N8wU0",
-          "minutes": 17,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M09-S01_How-RAG-Works-short_SkT2s4N8wU0_v1.mp4",
-          "kind": "supplement",
-          "order": "S01",
-          "bunny": {
-            "guid": "a3345174-ca16-4c8c-bbd5-6fa8658c732c",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T12:26:17.200Z",
-            "length_sec": 1028,
-            "aspect": 1.7778
-          },
-          "title": "Short — How RAG Actually Works"
-        },
-        {
-          "file": "M09-L03_Tokens-Vectors-Embeddings.mp4",
-          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
-          "youtube_id": null,
-          "minutes": 18,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M09-L03_Tokens-Vectors-Embeddings_v1.mp4",
-          "kind": "core",
-          "order": "L03",
-          "source_note": "20 Sep 2026 Zoom recording; listed first in M09 because embeddings are the mechanism RAG runs on. File code is L03 so existing L01/L02 progress is kept.",
-          "title": "Lecture 1 — What are Tokens, Vectors and Embeddings",
-          "bunny": {
-            "guid": "3dcbeb07-16c9-47e9-a1af-1aca3e80fbdc",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-09-20T15:45:01.466Z",
-            "length_sec": 1052,
-            "aspect": 1.7778
-          }
-        },
-        {
-          "file": "M09-L01_RAG-Explained_CFQgyH1uJVU.mp4",
-          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
-          "youtube_id": "CFQgyH1uJVU",
-          "minutes": 37,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M09-L01_RAG-Explained_CFQgyH1uJVU_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "bunny": {
-            "guid": "fe4c3c68-62e0-4a24-bdda-a2d325985103",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T12:18:14.145Z",
-            "length_sec": 2194,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — Give Your AI Agent Perfect Memory: RAG Explained"
-        },
-        {
-          "file": "M09-L02_The-Memory-Ladder_oOKyMHilVH4.mp4",
-          "folder": "Phase-2-Agent-Engineer/M09-RAG-Memory",
-          "youtube_id": "oOKyMHilVH4",
-          "minutes": 42,
-          "source": "DOWNLOAD",
-          "status": "Located",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Why-97-of-AI-Agent-Courses-Skip-This-One_Media_oOKyMHilVH4_001_1080p.mp4",
-          "kind": "core",
-          "order": "L02",
-          "source_note": "moved from M15-L01 on 2 Sep 2026 — content is the Memory Ladder, not selling",
-          "bunny": {
-            "guid": "d412ca2e-cd85-4151-9726-1823311dfbfd",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:37:25.919925Z",
-            "length_sec": 2510,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 3 — The Memory Ladder"
-        }
-      ],
-      "build_project": "AI Employee Part 5: Knows the Menu, Remembers the Customer",
-      "vault_files": [
-        "Memory-Ladder-Diagram.md",
-        "Knowledge-Base-Formatting-Guide.md",
-        "Chunking-Retrieval-Prompt-Pack.md",
-        "The-Smart-Library-Overview.md"
-      ],
-      "slides": [
-        {
-          "file": "M09-D01_The-Smart-Library-RAG.pdf",
-          "title": "The Smart Library RAG",
-          "type": "pdf",
-          "bytes": 9968788,
-          "path": "_SLIDES/M09-RAG-Memory/M09-D01_The-Smart-Library-RAG.pdf"
-        },
-        {
-          "file": "M09-D02_Tokens-Vectors-and-Embeddings.pdf",
-          "title": "Tokens, Vectors and Embeddings",
-          "type": "pdf",
-          "bytes": 1300144,
-          "path": "_SLIDES/M09-RAG-Memory/M09-D02_Tokens-Vectors-and-Embeddings.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M09-slides.zip"
-    },
-    {
       "id": "M10",
-      "title": "MCP",
+      "title": "Giving Employees hands: MCP",
       "phase": "2",
-      "phase_name": "Agent Engineer",
-      "outcome": "Connect an agent to real tools via the Model Context Protocol and explain what MCP standardises.",
+      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "outcome": "Connect an AI Employee to real tools via MCP and explain what MCP standardises.",
       "downloads": [
         "MCP setup guide",
         "Connector directory",
@@ -1743,7 +1396,7 @@
           "chapters": [],
           "kind": "core",
           "order": "L01",
-          "title": "Lecture 2 — MCP Explained: What It Is and Why It Matters",
+          "title": "Lecture 2 — MCP Explained: giving your Employee hands",
           "bunny": {
             "guid": "55e651f6-0c67-4efa-8f22-cd05803b85b5",
             "status": "ready",
@@ -1771,13 +1424,747 @@
           "path": "_SLIDES/M10-MCP/M10-D01_MCP-Giving-Your-Agent-Hands.pdf"
         }
       ],
-      "slides_zip": "_SLIDES/_ZIP/M10-slides.zip"
+      "slides_zip": "_SLIDES/_ZIP/M10-slides.zip",
+      "archived": []
+    },
+    {
+      "id": "M14",
+      "title": "The AI Team: 18 Employees working together",
+      "phase": "2",
+      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "outcome": "Turn one Employee into a business system: one team, many clients, notifications, and when multi-agent is justified.",
+      "downloads": [
+        "One Agent Many Clients PDF",
+        "Automation blueprints (5 industries)",
+        "Workflow map",
+        "Multi-agent decision checklist"
+      ],
+      "badge_after": null,
+      "lessons": [
+        {
+          "file": "M14-S01_First-Multi-Agent-System_fxfDEBHjpC4.mp4",
+          "folder": "Phase-4-Seller/M14-Multi-Agent-Business-Automation",
+          "youtube_id": "fxfDEBHjpC4",
+          "minutes": 16,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Build-Your-First-Multi-Agent-AI-System-w_Media_fxfDEBHjpC4_001_1080p.mp4",
+          "kind": "supplement",
+          "order": "S01",
+          "bunny": {
+            "guid": "760b1b83-f3c8-41fa-b691-77f5b1cac874",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:36:28.462278Z",
+            "length_sec": 958,
+            "aspect": 1.7778
+          },
+          "title": "Short — Build Your First AI Team"
+        },
+        {
+          "file": "M14-L01_Multi-Agent-Systems-Business-Automation.mp4",
+          "folder": "Phase-4-Seller/M14-Multi-Agent-Business-Automation",
+          "youtube_id": null,
+          "minutes": 42,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M14-L01_Multi-Agent-Systems-Business-Automation_v2.mp4",
+          "kind": "core",
+          "order": "L01",
+          "source_note": "live class 30 Aug 2026",
+          "bunny": {
+            "guid": "a4084558-d668-4fe2-8054-75ce4852fb78",
+            "status": "ready",
+            "version": 2,
+            "uploaded_at": "2026-09-02T17:17:55.230Z",
+            "length_sec": 2522,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — When one Employee is not enough: the AI Team"
+        }
+      ],
+      "build_project": "AI Employee for Two Cafés — multi-tenant + owner notification",
+      "vault_files": [
+        "One-Agent-Many-Clients.md",
+        "Automation-Blueprints-5-Industries.md",
+        "Workflow-Map-Template.md",
+        "Multi-Agent-Decision-Checklist.md"
+      ],
+      "slides": [
+        {
+          "file": "M14-D01_Multi-Agent-Systems-and-Business-Automation.pdf",
+          "title": "Multi Agent Systems and Business Automation",
+          "type": "pdf",
+          "bytes": 3999386,
+          "path": "_SLIDES/M14-Multi-Agent-Business-Automation/M14-D01_Multi-Agent-Systems-and-Business-Automation.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M14-slides.zip",
+      "archived": [
+        {
+          "file": "M14-S02_Agents-Workflows-Tools_Nw6vPE3d3XU.mp4",
+          "folder": "Phase-4-Seller/M14-Multi-Agent-Business-Automation",
+          "youtube_id": "Nw6vPE3d3XU",
+          "minutes": 14,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "M14-S02_Agents-Workflows-Tools_Nw6vPE3d3XU.mp4",
+          "kind": "supplement",
+          "order": "S02",
+          "bunny": {
+            "guid": "a8ccc883-e588-41a2-be77-88042b01ba16",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-08-27T00:42:24.928Z",
+            "length_sec": 821,
+            "aspect": 0.9651
+          },
+          "title": "Short — Agents, Workflows and Tools",
+          "archived_reason": "mislabelled — the video is \"AI Agentic System Class 2 — second batch\", a Google AI Studio doodle-generator build; nothing on agents/workflows/tools or multi-agent; AI Studio is M03-L03",
+          "archived_on": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "Presence in AI",
+      "phase": "3",
+      "phase_name": "Part 3 — Presence in AI",
+      "outcome": "When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.",
+      "downloads": [
+        "Engine pipeline checklist",
+        "SEO retainer proposal"
+      ],
+      "badge_after": "AI Search Dominator",
+      "build_project": "Your first Dominance page — one target query → research → build → deploy → SEO Win Score",
+      "vault_files": [
+        "Engine-Pipeline-Checklist.md",
+        "SEO-Retainer-Proposal.md"
+      ],
+      "slides": [
+        {
+          "file": "M16-D01_The-AI-Search-Dominance-Engine.pdf",
+          "title": "The AI Search Dominance Engine",
+          "type": "pdf",
+          "bytes": 9551637,
+          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D01_The-AI-Search-Dominance-Engine.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M16-slides.zip",
+      "lessons": [
+        {
+          "file": "M16-L01_The-AI-Search-Dominance-Engine.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "youtube_id": null,
+          "minutes": 27,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M16-L01_The-AI-Search-Dominance-Engine_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "source_note": "recorded 7 Sep 2026",
+          "bunny": {
+            "guid": "17dba285-6abe-4e80-b4c7-14fc675b66b6",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-09-07T22:07:35.991Z",
+            "length_sec": 1607,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — The AI Search Dominance Engine"
+        },
+        {
+          "file": "M16-C01_What-Presence-in-AI-Means.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C01",
+          "title": "Coming soon — What Presence in AI means: test your brand live in ChatGPT, Gemini and Perplexity",
+          "coming_soon": true,
+          "status": "To record"
+        },
+        {
+          "file": "M16-C02_Your-Home-Base-AI-Reads.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C02",
+          "title": "Coming soon — Your home base that AI reads: website, FAQs, schema",
+          "coming_soon": true,
+          "status": "To record"
+        },
+        {
+          "file": "M16-C03_Corroboration.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C03",
+          "title": "Coming soon — Corroboration: Google Business Profile, directories, reviews, mentions",
+          "coming_soon": true,
+          "status": "To record"
+        },
+        {
+          "file": "M16-C04_ChatGPT-Business-Hub.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C04",
+          "title": "Coming soon — Register your business in the ChatGPT Business Hub",
+          "coming_soon": true,
+          "status": "To record"
+        },
+        {
+          "file": "M16-C05_The-Presence-Employee.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C05",
+          "title": "Coming soon — The Presence Employee: the AI Employee that runs this every week",
+          "coming_soon": true,
+          "status": "To record"
+        },
+        {
+          "file": "M16-C06_Measuring-Presence.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C06",
+          "title": "Coming soon — Measuring Presence: tracking AI mentions month by month",
+          "coming_soon": true,
+          "status": "To record"
+        }
+      ],
+      "archived": []
+    },
+    {
+      "id": "M05",
+      "title": "Your home base that AI reads: Websites",
+      "phase": "3",
+      "phase_name": "Part 3 — Presence in AI",
+      "outcome": "Ship the website AI reads and cites, from a one-page spec, no hand-written code.",
+      "downloads": [
+        "Website spec template",
+        "10 landing-page prompts",
+        "Design-polish prompt pack",
+        "Website vs Web App vs Agent PDF"
+      ],
+      "badge_after": null,
+      "lessons": [
+        {
+          "file": "M05-L01-build-and-publish-websites-live.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": null,
+          "minutes": 41,
+          "source": "LOCAL",
+          "status": "ready",
+          "chapters": [],
+          "master": "M05-L01-build-and-publish-websites-live.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "9f714aa3-1ee8-4e5d-9ba0-e3b7bd405a49",
+            "status": "ready",
+            "version": 4,
+            "uploaded_at": "2026-09-06T14:44:57Z",
+            "length_sec": 2482,
+            "aspect": 1.7778
+          },
+          "source_note": "live class 5 Sep 2026 — build and publish a website end to end (replaces the 24 Aug video, which was the wrong lesson for M05-L01)",
+          "previous_bunny": {
+            "guid": "0ef70693-31e1-4b26-bc03-33740a146d9c",
+            "status": "ready",
+            "version": 3,
+            "uploaded_at": "2026-08-28T08:00:27.013Z",
+            "length_sec": 2742,
+            "aspect": 1.7778
+          },
+          "previous_note": "live class 24 Aug 2026 — complete step-by-step: vibe coding, website, chatbot, AI agents with Claude",
+          "title": "Lecture 1 — Build and Publish a Website Live with Claude Code"
+        },
+        {
+          "file": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": "mD-gzOE94Yg",
+          "minutes": 38,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "core",
+          "order": "L04",
+          "title": "Lecture 2 — The Golden Rule of Building Websites with Claude Code",
+          "bunny": {
+            "guid": "d0b61dee-39a5-493f-9d78-54a8128ca637",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T15:58:39.685Z",
+            "length_sec": 2305,
+            "aspect": 1.5389
+          },
+          "master": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4"
+        }
+      ],
+      "build_project": "AI Employee Part 2: The Café Website — 4 pages, desktop + mobile",
+      "vault_files": [
+        "Website-Spec-Template.md",
+        "10-Landing-Page-Prompts.md",
+        "Design-Polish-Prompt-Pack.md",
+        "Website-vs-WebApp-vs-Agent.md"
+      ],
+      "slides": [
+        {
+          "file": "M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf",
+          "title": "Build a Website Frontend with Claude Code",
+          "type": "pdf",
+          "bytes": 2172613,
+          "path": "_SLIDES/M05-Websites/M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf"
+        },
+        {
+          "file": "M05-D02_Website-WebApp-and-AI-Agents.pdf",
+          "title": "Website WebApp and AI Agents",
+          "type": "pdf",
+          "bytes": 1732972,
+          "path": "_SLIDES/M05-Websites/M05-D02_Website-WebApp-and-AI-Agents.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M05-slides.zip",
+      "archived": [
+        {
+          "file": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": "1oM2aneRSX8",
+          "minutes": 35,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "core",
+          "order": "L03",
+          "title": "Lecture 1 — Building Real AI Applications with Claude (Day 1)",
+          "bunny": {
+            "guid": "5a51a524-bf40-435f-ab1f-b2e734211e31",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T15:58:02.925Z",
+            "length_sec": 2082,
+            "aspect": 1.7778
+          },
+          "master": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M05-L02_First-Frontend-with-Claude-Code-Day2_FMsPKSDfft4.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": "FMsPKSDfft4",
+          "minutes": 31,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Build-Your-First-Frontend-with-Claude-Co_Media_FMsPKSDfft4_001_1080p.mp4",
+          "kind": "core",
+          "order": "L02",
+          "bunny": {
+            "guid": "bdfb6e1b-76be-4376-8f11-29ecb240303b",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:36:24.415949Z",
+            "length_sec": 1829,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — Build Your First Frontend with Claude Code (Day 2)",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "Get paid: Selling AI Solutions",
+      "phase": "4",
+      "phase_name": "Part 4 — Get paid",
+      "outcome": "Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.",
+      "downloads": [
+        "Client Discovery Sheet",
+        "Proposal template",
+        "Pricing calculator",
+        "SOW/contract",
+        "Outreach pack",
+        "Demo script",
+        "Getting-paid guide"
+      ],
+      "badge_after": "AI Solutions Seller",
+      "lessons": [
+        {
+          "file": "M15-L01_AI-Lead-Generation-Machine.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "youtube_id": null,
+          "minutes": 16,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M15-L01_AI-Lead-Generation-Machine_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "source_note": "recorded 7 Sep 2026",
+          "bunny": {
+            "guid": "7b102fb3-301b-4e34-8f00-e7780476a4f1",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-09-06T22:33:50.876Z",
+            "length_sec": 965,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — The AI Lead Generation Machine"
+        },
+        {
+          "file": "M15-L02_Finding-Clients-Worldwide.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "youtube_id": null,
+          "minutes": 52,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M15-L02_Finding-Clients-Worldwide_v2.mp4",
+          "kind": "core",
+          "order": "L02",
+          "source_note": "live class, 27 Aug 2026",
+          "bunny": {
+            "guid": "3b3c9e6a-faee-4bc0-ba90-d4a9e45f922b",
+            "status": "ready",
+            "version": 2,
+            "uploaded_at": "2026-11-13T13:51:45.921592Z",
+            "length_sec": 3117,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — 10 Ways to Find Clients Worldwide",
+          "previous_bunny": {
+            "guid": "bd24af1d-a235-4027-ae86-bc168d4f5089",
+            "note": "v1 master had a broken index; Bunny encoded only 13:53. Kept, not deleted.",
+            "replaced_at": "2026-11-13"
+          }
+        },
+        {
+          "file": "M15-C01_Presence-in-AI-Retainer.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C01",
+          "title": "Coming soon — The Presence in AI retainer: what to charge, what to deliver monthly",
+          "coming_soon": true,
+          "status": "To record"
+        },
+        {
+          "file": "M15-C02_Job-Interview-with-an-AI-Brain.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C02",
+          "title": "Coming soon — Path two: the job interview with an AI Brain",
+          "coming_soon": true,
+          "status": "To record"
+        }
+      ],
+      "build_project": "Your First Proposal — discovery sheet + proposal + 3 outreach messages",
+      "vault_files": [
+        "Client-Discovery-Sheet.md",
+        "Proposal-Template.md",
+        "Pricing-Calculator.md",
+        "SOW-Contract-Template.md",
+        "Outreach-Message-Pack.md",
+        "Demo-Script.md",
+        "Getting-Paid-Guide.md"
+      ],
+      "slides": [
+        {
+          "file": "M15-D01_Claude-Sales-Operating-System.pdf",
+          "title": "Claude Sales Operating System",
+          "type": "pdf",
+          "bytes": 575740,
+          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D01_Claude-Sales-Operating-System.pdf"
+        },
+        {
+          "file": "M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf",
+          "title": "10 Ways to Find Clients Worldwide",
+          "type": "pdf",
+          "bytes": 2876426,
+          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf"
+        },
+        {
+          "file": "M15-D03_AI-Lead-Generation-Machine.pdf",
+          "title": "AI Lead Generation Machine",
+          "type": "pdf",
+          "bytes": 6756068,
+          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D03_AI-Lead-Generation-Machine.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M15-slides.zip",
+      "archived": []
+    },
+    {
+      "id": "M04",
+      "title": "Workshop: Vibe Coding",
+      "phase": "W",
+      "phase_name": "Builder Workshop (optional)",
+      "outcome": "Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.",
+      "downloads": [
+        "AI Employee build-prompts PDF",
+        "Claude Code command card",
+        "/context /compact /clear guide",
+        "Setup troubleshooting"
+      ],
+      "badge_after": null,
+      "lessons": [
+        {
+          "file": "M04-S01_What-is-Vibe-Coding_l5AXZP24KrY.mp4",
+          "folder": "Phase-1-Builder/M04-Vibe-Coding",
+          "youtube_id": "l5AXZP24KrY",
+          "minutes": 6,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "M04-S01_What-is-Vibe-Coding_l5AXZP24KrY.mp4",
+          "kind": "supplement",
+          "order": "S01",
+          "bunny": {
+            "guid": "b6da6aff-129a-49a4-91d9-be2bce96a230",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-08-27T00:38:52.201Z",
+            "length_sec": 349,
+            "aspect": 0.9651
+          },
+          "title": "Short — What is Vibe Coding?"
+        },
+        {
+          "file": "M04-L02_Claude-Code-Structuring-Real-Project_QHtJAUbe8fI.mp4",
+          "folder": "Phase-1-Builder/M04-Vibe-Coding",
+          "youtube_id": "QHtJAUbe8fI",
+          "minutes": 55,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M04-L02_Claude-Code-Structuring-Real-Project_QHtJAUbe8fI_v1.mp4",
+          "kind": "core",
+          "order": "L02",
+          "bunny": {
+            "guid": "b559d596-4b4b-46f6-8635-1dfeb42b1c78",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T12:22:37.569Z",
+            "length_sec": 3288,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — Claude Code Live: Structuring a Real AI Agent Project"
+        }
+      ],
+      "build_project": "AI Employee Part 1: The Skeleton — app running locally on video",
+      "vault_files": [
+        "AI-Employee-Build-Prompts.md",
+        "Claude-Code-Command-Card.md"
+      ],
+      "slides": [
+        {
+          "file": "M04-D01_Claude-Code-Context-Management.pdf",
+          "title": "Claude Code Context Management",
+          "type": "pdf",
+          "bytes": 2202412,
+          "path": "_SLIDES/M04-Vibe-Coding/M04-D01_Claude-Code-Context-Management.pdf"
+        },
+        {
+          "file": "M04-D02_Website-vs-AI-Agent.pdf",
+          "title": "Website vs AI Agent",
+          "type": "pdf",
+          "bytes": 2654126,
+          "path": "_SLIDES/M04-Vibe-Coding/M04-D02_Website-vs-AI-Agent.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M04-slides.zip",
+      "archived": [
+        {
+          "file": "M04-L03_Claude-Masterclass-Pt2-Advanced-Coding_hfLCbgKZ498.mp4",
+          "folder": "Phase-1-Builder/M04-Vibe-Coding",
+          "youtube_id": "hfLCbgKZ498",
+          "minutes": 53,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Claude-AI-Masterclass-Part-2-Advanced-Co_Media_hfLCbgKZ498_001_1080p.mp4",
+          "kind": "core",
+          "order": "L03",
+          "bunny": {
+            "guid": "9e6306d2-065b-4e9b-80e7-0981c9af70b9",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:36:45.649952Z",
+            "length_sec": 3163,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 3 — Claude Masterclass: Advanced Coding and Agent Workflows",
+          "archived_reason": "off-outcome — this is \"Claude AI Masterclass Part 2\" (Claude.ai chat workflows: custom-GPT prompt, Scheduled tasks, one-page site artifact), the sequel to M03-L01, not the Claude Code build loop M04 teaches; L02 carries the module",
+          "archived_on": "2026-11-04"
+        },
+        {
+          "file": "M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU.mp4",
+          "folder": "Phase-1-Builder/M04-Vibe-Coding",
+          "youtube_id": "bwhLEbC5vjU",
+          "minutes": 46,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "d701009b-0edf-417f-939f-6bb3f719c878",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T11:33:56.751Z",
+            "length_sec": 2742,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — Vibe Coding Step by Step: Website, Chatbot and AI Agents",
+          "archived_reason": "superseded by the 15-min cut M04-L04 (03:00–16:06 website anatomy + 36:25–38:48 vibe-coding workflow); the rest repeats M01's agent definition, M03's claude.ai tour and ASOS demos",
+          "archived_on": "2026-11-04"
+        },
+        {
+          "file": "M04-L04_Vibe-Coding-Basics-How-Websites-Work.mp4",
+          "folder": "Phase-1-Builder/M04-Vibe-Coding",
+          "youtube_id": null,
+          "minutes": 16,
+          "source": "CUT",
+          "status": "Cut from M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU.mp4",
+          "chapters": [],
+          "master": "M04-L04_Vibe-Coding-Basics-How-Websites-Work.mp4",
+          "kind": "core",
+          "order": "L04",
+          "title": "Lecture 1 — Vibe Coding Basics: How Websites Work",
+          "cut_from": "M04-L01_Vibe-Coding-Step-by-Step_bwhLEbC5vjU.mp4",
+          "bunny": {
+            "guid": "91d41bed-89cc-449b-8284-31aad73683e0",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-11-03T22:06:00.125Z",
+            "length_sec": 929,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
+          },
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Workshop: Git & GitHub",
+      "phase": "W",
+      "phase_name": "Builder Workshop (optional)",
+      "outcome": "Version-control every project: commit, push, branch, recover a mistake, fix permission errors.",
+      "downloads": [
+        "Git command card",
+        "GitHub setup checklist",
+        "403 fix guide",
+        "Git & GitHub Basics PDF"
+      ],
+      "badge_after": "Builder",
+      "lessons": [
+        {
+          "file": "M06-L02_Git-and-GitHub-with-Claude-Code.mp4",
+          "folder": "Phase-1-Builder/M06-Git-GitHub",
+          "youtube_id": null,
+          "minutes": 19,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M06-L02_Git-and-GitHub-with-Claude-Code_v1.mp4",
+          "kind": "core",
+          "order": "L02",
+          "source_note": "cut from the 26 Aug 2026 live class from 19:05",
+          "bunny": {
+            "guid": "2d13fd6f-f243-4e3a-b110-c2934be58220",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-27T06:37:38.244Z",
+            "length_sec": 1160,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — Git and GitHub with Claude Code"
+        },
+        {
+          "file": "M06-S01_Git-GitHub-Basics-Vibe-Coders_wbeQ0EZ4ri4.mp4",
+          "folder": "Phase-1-Builder/M06-Git-GitHub",
+          "youtube_id": "wbeQ0EZ4ri4",
+          "minutes": 7,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "M06-S01_Git-GitHub-Basics-Vibe-Coders_wbeQ0EZ4ri4.mp4",
+          "kind": "supplement",
+          "order": "S01",
+          "bunny": {
+            "guid": "db1781d3-834a-4647-8da5-9a33025c1790",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-08-27T00:39:07.452Z",
+            "length_sec": 440,
+            "aspect": 1.7778
+          },
+          "title": "Short — Git and GitHub Basics for Vibe Coders"
+        }
+      ],
+      "build_project": "AI Employee on GitHub — public repo, 10+ commits, branch + restore",
+      "vault_files": [
+        "Git-Command-Card.md",
+        "GitHub-Setup-Checklist.md",
+        "403-Permissions-Fix-Guide.md"
+      ],
+      "slides": [
+        {
+          "file": "M06-D01_Git-and-GitHub-Basics-for-Vibe-Coders.pdf",
+          "title": "Git and GitHub Basics for Vibe Coders",
+          "type": "pdf",
+          "bytes": 2020230,
+          "path": "_SLIDES/M06-Git-GitHub/M06-D01_Git-and-GitHub-Basics-for-Vibe-Coders.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M06-slides.zip",
+      "archived": [
+        {
+          "file": "M06-L01_Frontend-Push-to-GitHub_uNKWoml_XS8.mp4",
+          "folder": "Phase-1-Builder/M06-Git-GitHub",
+          "youtube_id": "uNKWoml_XS8",
+          "minutes": 46,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M06-L01_Frontend-Push-to-GitHub_uNKWoml_XS8_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "43c133c5-0a01-4283-9f82-c9059bcfd276",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T12:24:03.001Z",
+            "length_sec": 2785,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — Push Your Frontend to GitHub with Claude Code",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        }
+      ]
     },
     {
       "id": "M11",
-      "title": "Testing & Observability",
-      "phase": "3",
-      "phase_name": "Production",
+      "title": "Workshop: Testing & Observability",
+      "phase": "W",
+      "phase_name": "Builder Workshop (optional)",
       "outcome": "Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.",
       "downloads": [
         "10-Question Test Sheet",
@@ -1829,49 +2216,6 @@
             "aspect": 1.7778
           },
           "title": "Lecture 1 — How to Test AI Agents Before and After Launch"
-        },
-        {
-          "file": "M11-L02_What-is-Observability_7Os-d68IMq4.mp4",
-          "folder": "Phase-3-Production/M11-Testing-Observability",
-          "youtube_id": "7Os-d68IMq4",
-          "minutes": 30,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Ai-Agents-what-is-observability_Media_7Os-d68IMq4_001_1080p.mp4",
-          "kind": "core",
-          "order": "L02",
-          "bunny": {
-            "guid": "90ce0d5d-3854-4cb2-8d4b-d8231bc83630",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:35:54.140575Z",
-            "length_sec": 1791,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — What is Observability?"
-        },
-        {
-          "file": "M11-L03_Test-Secure-Deploy__0REF_5Ws50.mp4",
-          "folder": "Phase-3-Production/M11-Testing-Observability",
-          "youtube_id": "_0REF_5Ws50",
-          "minutes": 35,
-          "source": "LOCAL",
-          "status": "Located",
-          "chapters": [],
-          "master": "M11-L03_Test-Secure-Deploy_0REF_5Ws50_v1.mp4",
-          "kind": "core",
-          "order": "L03",
-          "bunny": {
-            "guid": "1214d215-92aa-43b7-a2c8-a0579667ff7e",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-08-26T12:28:25.547Z",
-            "length_sec": 2124,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 3 — How to Test, Secure and Deploy AI Agents"
         }
       ],
       "build_project": "Break AI Employee — test sheet, 3 fixes, logging",
@@ -1905,13 +2249,62 @@
           "path": "_SLIDES/M11-Testing-Observability/M11-D03_Shipping-Trusted-AI-Agents.pdf"
         }
       ],
-      "slides_zip": "_SLIDES/_ZIP/M11-slides.zip"
+      "slides_zip": "_SLIDES/_ZIP/M11-slides.zip",
+      "archived": [
+        {
+          "file": "M11-L02_What-is-Observability_7Os-d68IMq4.mp4",
+          "folder": "Phase-3-Production/M11-Testing-Observability",
+          "youtube_id": "7Os-d68IMq4",
+          "minutes": 30,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Ai-Agents-what-is-observability_Media_7Os-d68IMq4_001_1080p.mp4",
+          "kind": "core",
+          "order": "L02",
+          "bunny": {
+            "guid": "90ce0d5d-3854-4cb2-8d4b-d8231bc83630",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:35:54.140575Z",
+            "length_sec": 1791,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — What is Observability?",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M11-L03_Test-Secure-Deploy__0REF_5Ws50.mp4",
+          "folder": "Phase-3-Production/M11-Testing-Observability",
+          "youtube_id": "_0REF_5Ws50",
+          "minutes": 35,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M11-L03_Test-Secure-Deploy_0REF_5Ws50_v1.mp4",
+          "kind": "core",
+          "order": "L03",
+          "bunny": {
+            "guid": "1214d215-92aa-43b7-a2c8-a0579667ff7e",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T12:28:25.547Z",
+            "length_sec": 2124,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 3 — How to Test, Secure and Deploy AI Agents",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        }
+      ]
     },
     {
       "id": "M12",
-      "title": "Security",
-      "phase": "3",
-      "phase_name": "Production",
+      "title": "Workshop: Security",
+      "phase": "W",
+      "phase_name": "Builder Workshop (optional)",
       "outcome": "Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.",
       "downloads": [
         "Security checklist (15)",
@@ -2010,9 +2403,9 @@
     },
     {
       "id": "M13",
-      "title": "Deployment",
-      "phase": "3",
-      "phase_name": "Production",
+      "title": "Workshop: Deployment",
+      "phase": "W",
+      "phase_name": "Builder Workshop (optional)",
       "outcome": "Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.",
       "downloads": [
         "Deploy checklist",
@@ -2114,262 +2507,6 @@
           "title": "Lecture 2 — GitHub to Vercel: Final Deployment",
           "archived_reason": "GitHub→Vercel (old bootcamp cut) superseded by L01 Complete Deployment + L03 full class",
           "archived_on": "2026-09-16"
-        }
-      ]
-    },
-    {
-      "id": "M14",
-      "title": "Multi-Agent & Business Automation",
-      "phase": "4",
-      "phase_name": "Seller",
-      "outcome": "Turn one agent into a business system: One Agent Many Clients, notifications, and when multi-agent is justified.",
-      "downloads": [
-        "One Agent Many Clients PDF",
-        "Automation blueprints (5 industries)",
-        "Workflow map",
-        "Multi-agent decision checklist"
-      ],
-      "badge_after": null,
-      "lessons": [
-        {
-          "file": "M14-S01_First-Multi-Agent-System_fxfDEBHjpC4.mp4",
-          "folder": "Phase-4-Seller/M14-Multi-Agent-Business-Automation",
-          "youtube_id": "fxfDEBHjpC4",
-          "minutes": 16,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Build-Your-First-Multi-Agent-AI-System-w_Media_fxfDEBHjpC4_001_1080p.mp4",
-          "kind": "supplement",
-          "order": "S01",
-          "bunny": {
-            "guid": "760b1b83-f3c8-41fa-b691-77f5b1cac874",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:36:28.462278Z",
-            "length_sec": 958,
-            "aspect": 1.7778
-          },
-          "title": "Short — Build Your First Multi-Agent System"
-        },
-        {
-          "file": "M14-L01_Multi-Agent-Systems-Business-Automation.mp4",
-          "folder": "Phase-4-Seller/M14-Multi-Agent-Business-Automation",
-          "youtube_id": null,
-          "minutes": 42,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M14-L01_Multi-Agent-Systems-Business-Automation_v2.mp4",
-          "kind": "core",
-          "order": "L01",
-          "source_note": "live class 30 Aug 2026",
-          "bunny": {
-            "guid": "a4084558-d668-4fe2-8054-75ce4852fb78",
-            "status": "ready",
-            "version": 2,
-            "uploaded_at": "2026-09-02T17:17:55.230Z",
-            "length_sec": 2522,
-            "thumbnail": "thumbnail.jpg",
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — Multi-Agent Systems and Business Automation"
-        }
-      ],
-      "build_project": "AI Employee for Two Cafés — multi-tenant + owner notification",
-      "vault_files": [
-        "One-Agent-Many-Clients.md",
-        "Automation-Blueprints-5-Industries.md",
-        "Workflow-Map-Template.md",
-        "Multi-Agent-Decision-Checklist.md"
-      ],
-      "slides": [
-        {
-          "file": "M14-D01_Multi-Agent-Systems-and-Business-Automation.pdf",
-          "title": "Multi Agent Systems and Business Automation",
-          "type": "pdf",
-          "bytes": 3999386,
-          "path": "_SLIDES/M14-Multi-Agent-Business-Automation/M14-D01_Multi-Agent-Systems-and-Business-Automation.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M14-slides.zip",
-      "archived": [
-        {
-          "file": "M14-S02_Agents-Workflows-Tools_Nw6vPE3d3XU.mp4",
-          "folder": "Phase-4-Seller/M14-Multi-Agent-Business-Automation",
-          "youtube_id": "Nw6vPE3d3XU",
-          "minutes": 14,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "M14-S02_Agents-Workflows-Tools_Nw6vPE3d3XU.mp4",
-          "kind": "supplement",
-          "order": "S02",
-          "bunny": {
-            "guid": "a8ccc883-e588-41a2-be77-88042b01ba16",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-08-27T00:42:24.928Z",
-            "length_sec": 821,
-            "aspect": 0.9651
-          },
-          "title": "Short — Agents, Workflows and Tools",
-          "archived_reason": "mislabelled — the video is \"AI Agentic System Class 2 — second batch\", a Google AI Studio doodle-generator build; nothing on agents/workflows/tools or multi-agent; AI Studio is M03-L03",
-          "archived_on": "2026-11-04"
-        }
-      ]
-    },
-    {
-      "id": "M15",
-      "title": "Selling AI Solutions",
-      "phase": "4",
-      "phase_name": "Seller",
-      "outcome": "Find a client, run discovery, price, propose, deliver and get paid.",
-      "downloads": [
-        "Client Discovery Sheet",
-        "Proposal template",
-        "Pricing calculator",
-        "SOW/contract",
-        "Outreach pack",
-        "Demo script",
-        "Getting-paid guide"
-      ],
-      "badge_after": "AI Solutions Seller",
-      "lessons": [
-        {
-          "file": "M15-L01_AI-Lead-Generation-Machine.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "youtube_id": null,
-          "minutes": 16,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M15-L01_AI-Lead-Generation-Machine_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "source_note": "recorded 7 Sep 2026",
-          "bunny": {
-            "guid": "7b102fb3-301b-4e34-8f00-e7780476a4f1",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-09-06T22:33:50.876Z",
-            "length_sec": 965,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — The AI Lead Generation Machine"
-        },
-        {
-          "file": "M15-L02_Finding-Clients-Worldwide.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "youtube_id": null,
-          "minutes": 52,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M15-L02_Finding-Clients-Worldwide_v2.mp4",
-          "kind": "core",
-          "order": "L02",
-          "source_note": "live class, 27 Aug 2026",
-          "bunny": {
-            "guid": "3b3c9e6a-faee-4bc0-ba90-d4a9e45f922b",
-            "status": "ready",
-            "version": 2,
-            "uploaded_at": "2026-11-13T13:51:45.921592Z",
-            "length_sec": 3117,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — 10 Ways to Find Clients Worldwide",
-          "previous_bunny": {
-            "guid": "bd24af1d-a235-4027-ae86-bc168d4f5089",
-            "note": "v1 master had a broken index; Bunny encoded only 13:53. Kept, not deleted.",
-            "replaced_at": "2026-11-13"
-          }
-        }
-      ],
-      "build_project": "Your First Proposal — discovery sheet + proposal + 3 outreach messages",
-      "vault_files": [
-        "Client-Discovery-Sheet.md",
-        "Proposal-Template.md",
-        "Pricing-Calculator.md",
-        "SOW-Contract-Template.md",
-        "Outreach-Message-Pack.md",
-        "Demo-Script.md",
-        "Getting-Paid-Guide.md"
-      ],
-      "slides": [
-        {
-          "file": "M15-D01_Claude-Sales-Operating-System.pdf",
-          "title": "Claude Sales Operating System",
-          "type": "pdf",
-          "bytes": 575740,
-          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D01_Claude-Sales-Operating-System.pdf"
-        },
-        {
-          "file": "M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf",
-          "title": "10 Ways to Find Clients Worldwide",
-          "type": "pdf",
-          "bytes": 2876426,
-          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf"
-        },
-        {
-          "file": "M15-D03_AI-Lead-Generation-Machine.pdf",
-          "title": "AI Lead Generation Machine",
-          "type": "pdf",
-          "bytes": 6756068,
-          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D03_AI-Lead-Generation-Machine.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M15-slides.zip"
-    },
-    {
-      "id": "M16",
-      "title": "AI Search Dominance Engine",
-      "phase": "4",
-      "phase_name": "Seller",
-      "outcome": "Take one target query from research to a deployed, AI-cited page — and sell it as a monthly SEO retainer.",
-      "downloads": [
-        "Engine pipeline checklist",
-        "SEO retainer proposal"
-      ],
-      "badge_after": "AI Search Dominator",
-      "build_project": "Your first Dominance page — one target query → research → build → deploy → SEO Win Score",
-      "vault_files": [
-        "Engine-Pipeline-Checklist.md",
-        "SEO-Retainer-Proposal.md"
-      ],
-      "slides": [
-        {
-          "file": "M16-D01_The-AI-Search-Dominance-Engine.pdf",
-          "title": "The AI Search Dominance Engine",
-          "type": "pdf",
-          "bytes": 9551637,
-          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D01_The-AI-Search-Dominance-Engine.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M16-slides.zip",
-      "lessons": [
-        {
-          "file": "M16-L01_The-AI-Search-Dominance-Engine.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "youtube_id": null,
-          "minutes": 27,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M16-L01_The-AI-Search-Dominance-Engine_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "source_note": "recorded 7 Sep 2026",
-          "bunny": {
-            "guid": "17dba285-6abe-4e80-b4c7-14fc675b66b6",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-09-07T22:07:35.991Z",
-            "length_sec": 1607,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — The AI Search Dominance Engine"
         }
       ]
     }

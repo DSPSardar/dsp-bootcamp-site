@@ -44,7 +44,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             : <a href="/app/ai-brain" className="mod locked" aria-disabled="true"><span className="id">🔒</span><span className="t">AI Brain + {brain.pack.employees} AI Employees<br /><small>Unlocks after Module 1</small></span><span className="c" /></a>}
           {phases.map((p) => (
             <div key={p.id}>
-              <div className="ph">Phase {p.id} · {p.name}</div>
+              <div className="ph">{p.name}</div>
               {modules.filter((m) => m.phase === p.id).map((m) => {
                 const s = state[m.id]
                 return (
