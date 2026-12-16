@@ -1641,62 +1641,12 @@
           "title": "Lecture 1 — The AI Search Dominance Engine"
         },
         {
-          "file": "M16-C01_What-Presence-in-AI-Means.mp4",
+          "file": "M16-L02_Presence-in-AI-Master-Class.mp4",
           "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
           "minutes": 0,
-          "kind": "supplement",
-          "order": "C01",
-          "title": "Coming soon — What Presence in AI means: test your brand live in ChatGPT, Gemini and Perplexity",
-          "coming_soon": true,
-          "status": "To record"
-        },
-        {
-          "file": "M16-C02_Your-Home-Base-AI-Reads.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C02",
-          "title": "Coming soon — Your home base that AI reads: website, FAQs, schema",
-          "coming_soon": true,
-          "status": "To record"
-        },
-        {
-          "file": "M16-C03_Corroboration.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C03",
-          "title": "Coming soon — Corroboration: Google Business Profile, directories, reviews, mentions",
-          "coming_soon": true,
-          "status": "To record"
-        },
-        {
-          "file": "M16-C04_ChatGPT-Business-Hub.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C04",
-          "title": "Coming soon — Register your business in the ChatGPT Business Hub",
-          "coming_soon": true,
-          "status": "To record"
-        },
-        {
-          "file": "M16-C05_The-Presence-Employee.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C05",
-          "title": "Coming soon — The Presence Employee: the AI Employee that runs this every week",
-          "coming_soon": true,
-          "status": "To record"
-        },
-        {
-          "file": "M16-C06_Measuring-Presence.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C06",
-          "title": "Coming soon — Measuring Presence: tracking AI mentions month by month",
+          "kind": "core",
+          "order": "L02",
+          "title": "Coming soon — Lecture 2: Presence in AI master class: the live test, your home base, corroboration, the ChatGPT Business Hub, the Presence Employee and measuring it",
           "coming_soon": true,
           "status": "To record"
         }
@@ -2784,7 +2734,8 @@
         "version": 0,
         "uploaded_at": "2026-12-16T11:00:08.060Z",
         "length_sec": 541,
-        "thumbnail": "thumbnail.jpg"
+        "thumbnail": "thumbnail.jpg",
+        "aspect": 1.7778
       },
       "master": "00-W10_AI-Mastery-Walkthrough-Dec-2026.mp4"
     }
