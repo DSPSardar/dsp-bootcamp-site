@@ -1,6 +1,6 @@
 import course from '@/content/mastery/course.json'
 
-export type Lesson = { file: string; title?: string; kind: 'core' | 'supplement'; order: string; minutes: number; youtube_id?: string | null; bunny?: { guid: string; status: string } }
+export type Lesson = { file: string; title?: string; kind: 'core' | 'supplement'; order: string; minutes: number; youtube_id?: string | null; bunny?: { guid: string; status: string }; coming_soon?: boolean }
 export type Module = { id: string; title: string; phase: string; phase_name: string; outcome: string; build_project: string; downloads: string[]; vault_files?: string[]; slides?: { file: string; title: string; type: string; bytes: number }[]; slides_zip?: string | null; badge_after?: string | null; lessons: Lesson[] }
 
 export const modules = course.modules as unknown as Module[]
@@ -20,7 +20,10 @@ export const coreLessons = (m: Module) => m.lessons.filter((l) => l.kind === 'co
 /** Modules open to every student from day one, regardless of progress — M15 (Selling AI
  *  Solutions) is joined directly by alumni who already did the basics live; M16 (AI Search
  *  Dominance Engine) is a standalone course inside Mastery, open to everyone. */
-const ALWAYS_OPEN = new Set(['M15', 'M16'])
+/** Four-part structure (16 Dec 2026): Part 3 Presence in AI (M16, M05) and Part 4 Get paid (M15)
+ *  are open from day one; the Builder Workshop (M04, M06, M11, M12, M13) is optional and open too.
+ *  Only Parts 1–2 (M01→M02→M03→M09→M07→M08→M10→M14) unlock in order during the first 10 days. */
+const ALWAYS_OPEN = new Set(['M15', 'M16', 'M05', 'M04', 'M06', 'M11', 'M12', 'M13'])
 
 // Students Sardar has opened the whole course for (every module unlocked, no order gate).
 // Add a lowercase email here to give a student full access.

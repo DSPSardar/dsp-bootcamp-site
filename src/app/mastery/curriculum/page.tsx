@@ -18,7 +18,7 @@ import { ogImage } from '@/lib/og'
 const PATH = '/mastery/curriculum'
 const TITLE = `DSP AI Agent Mastery Curriculum: All ${mastery.modules} Modules, What You Learn and What You Build`
 const DESCRIPTION =
-  `The complete ${mastery.modules}-module curriculum of DSP AI Agent Mastery in five phases — foundations, builder, agent engineer, production, seller — with each module's outcome and the thing you build, plus the capstone that earns the certificate. Taught in Urdu and English by ${founder.name}.`
+  `The complete ${mastery.modules}-module curriculum of DSP AI Agent Mastery in four parts — build your AI Brain, hire your 18 AI Employees, Presence in AI, get paid — plus an optional Builder Workshop, with each module's outcome and the thing you build, plus the capstone that earns the certificate. Taught in Urdu and English by ${founder.name}.`
 const PUBLISHED = '2026-09-08'
 const UPDATED = '2026-10-13'
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const COURSE_ID = `${site.url}${mastery.url}#course`
 
 const ANSWER =
-  `${mastery.name} has ${mastery.modules} modules in five phases. Phase 0 (Modules 1–3) covers foundations, the 7-Part Job Description and tool setup; Phase 1 (4–6) vibe coding, websites and Git; Phase 2 (7–10) agents, APIs, RAG, memory and MCP; Phase 3 (11–13) testing, security and deployment; Phase 4 (14–16) multi-tenant systems, selling and AI search. A capstone earns the certificate.`
+  `${mastery.name} has ${mastery.modules} modules in four parts plus an optional workshop. Part 1 (Modules 1, 2, 3, 9) builds your AI Brain; Part 2 (7, 8, 10, 14) hires your 18 AI Employees and gives them hands with APIs and MCP; Part 3, Presence in AI (16, 5), makes ChatGPT, Gemini, Claude and Google AI recommend your brand; Part 4 (15) gets you paid. The Builder Workshop (4, 6, 11, 12, 13) covers vibe coding, Git, testing, security and deployment. A capstone earns the certificate.`
 
 const FRAMEWORKS = [
   { module: 'M01', path: '/frameworks/agent-idea-filter', title: 'The Agent Idea Filter', what: 'the five questions an idea passes before anyone builds it' },
@@ -43,15 +43,15 @@ const FRAMEWORKS = [
 const FAQS: Faq[] = [
   {
     q: 'How many modules does DSP AI Agent Mastery have?',
-    a: `Sixteen modules plus a capstone. They are grouped into five phases — Zero (foundations), Builder, Agent Engineer, Production and Seller — and open in order, one build at a time.`,
+    a: `Sixteen modules plus a capstone. They are grouped into four parts — build your AI Brain, hire your 18 AI Employees, Presence in AI, get paid — plus an optional Builder Workshop. Parts 3 and 4 and the workshop are open from day one.`,
   },
   {
     q: 'Do I have to do the modules in order?',
-    a: 'Yes, with one exception. Modules open in sequence because each build extends the previous one — the café AI Employee grows from a job description in Module 2 to a multi-tenant deployment in Module 14. Module 16, the AI Search Dominance Engine, is open from day one with no prerequisites.',
+    a: 'Only Parts 1 and 2, and only during your first ten days: Part 1 builds your AI Brain and Part 2 hires your AI Employees, one step at a time. Part 3 (Presence in AI), Part 4 (Get paid) and the Builder Workshop are open from day one, and after ten days every module is open.',
   },
   {
     q: 'What do I actually build across the course?',
-    a: 'One AI Employee — a café ordering agent — from an empty folder to a live URL: its job description (M02), its website (M05), the agent loop (M07), an email or Sheets action (M08), a knowledge base and memory (M09), an MCP tool (M10), tests and a security checklist (M11–12), the public URL (M13) and a two-café multi-tenant version (M14). Then an original agent of your own for the capstone.',
+    a: 'One system. You install your AI Brain (Part 1), put your 18 AI Employees to work on WhatsApp, APIs and MCP (Part 2), then build Presence in AI for your own brand: a website AI reads, corroboration across Google and directories, and the Presence Employee that runs it weekly (Part 3). Part 4 turns it into a monthly retainer or the job you get hired for. The capstone is Presence in AI for one real business.',
   },
   {
     q: 'How long is each module?',
@@ -113,7 +113,7 @@ export default function MasteryCurriculumPage() {
     >
       <h2>How the curriculum is built</h2>
       <p>
-        One project, sixteen modules. You build a single AI Employee — a café ordering agent — and it grows with every module: an idea in Module 1, a job description in Module 2, a website in Module 5, an agent in Module 7, memory in Module 9, tools in Module 10, a public URL in Module 13, two cafés from one deployment in Module 14. Modules 15 and 16 teach you to sell it. The capstone is your own agent, for a real use case, and it earns the certificate. Every module is taught in Urdu and English — this is the complete <Link href="/ai-agent-course-in-urdu">AI agent course in Urdu</Link> for learners worldwide.
+        One system, sixteen modules, four parts. Part 1 builds your AI Brain, Part 2 hires your 18 AI Employees, Part 3 is Presence in AI — the main part, where ChatGPT, Gemini, Claude and Google AI learn to recommend your brand — and Part 4 gets you paid for it. The Builder Workshop is there for anyone who wants to code, test and deploy deeper. Every module keeps one short video and one full lecture. The capstone is Presence in AI for one real business, and it earns the certificate. Every module is taught in Urdu and English — this is the complete <Link href="/ai-agent-course-in-urdu">AI agent course in Urdu</Link> for learners worldwide.
       </p>
       <p>
         Modules open in order, one build at a time. There are no tests and no grades: you watch, you build, you move on. The table below is the same curriculum the <Link href={mastery.url}>course page</Link> shows and the same one its Course schema carries; this page exists so the whole syllabus can be read — and cited — in one place.
