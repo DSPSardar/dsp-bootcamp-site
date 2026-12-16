@@ -11,7 +11,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
-import { MASTERY_CURRICULUM } from '@/app/mastery/curriculum'
+import { MASTERY_CURRICULUM, moduleLabel } from '@/app/mastery/curriculum'
 import { founder, mastery, socials, waLink } from '@/config/site'
 import type { Faq } from '@/lib/schema'
 import { ogImage } from '@/lib/og'
@@ -158,7 +158,7 @@ export default function AiAgentCourseInUrduPage() {
           <tbody>
             {MASTERY_CURRICULUM.map((m) => (
               <tr key={m.code}>
-                <td><strong>{m.code}</strong></td>
+                <td><strong>{moduleLabel(m.code)}</strong></td>
                 <td>{m.title}</td>
                 <td>{m.outcome}</td>
               </tr>

@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase/server'
-import { modules, phases, unlockState, hasFullAccess } from '@/lib/mastery/course'
+import { modules, phases, unlockState, hasFullAccess, moduleNo } from '@/lib/mastery/course'
 import { enrolledLongEnough, aiBrainModuleDone } from '@/lib/mastery/access'
 import brain from '@/content/mastery/ai-brain.json'
 import '../mastery/mastery.css'
@@ -49,7 +49,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 const s = state[m.id]
                 return (
                   <a key={m.id} href={`/app/m/${m.id}`} className={`mod ${s.unlocked ? '' : 'locked'} ${s.complete ? 'done' : ''}`}>
-                    <span className="id">{m.id}</span><span className="t">{m.title}</span>
+                    <span className="id">{'M' + String(modules.indexOf(m) + 1).padStart(2, '0')}</span><span className="t">{m.title}</span>
                     <span className="c">{s.complete ? '✓' : `${s.doneCount}/${s.total}`}</span>
                   </a>
                 )

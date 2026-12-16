@@ -21,7 +21,7 @@
 import brain from '@/content/mastery/ai-brain.json'
 import { agency, cofounder, distribution, entity, founder, liveGuides, mastery, site, socials } from '@/config/site'
 import { COURSE_DESCRIPTION } from '@/app/mastery/seo'
-import { MASTERY_CURRICULUM } from '@/app/mastery/curriculum'
+import { MASTERY_CURRICULUM, moduleLabel } from '@/app/mastery/curriculum'
 
 export const dynamic = 'force-static'
 
@@ -58,7 +58,7 @@ export function GET() {
     `- **Format**: ${mastery.modules} modules, ${mastery.lectureHours} hours of recorded lectures, self-paced, ${mastery.access.toLowerCase()} access`,
     '',
     '## Curriculum (16 modules, in order)',
-    ...MASTERY_CURRICULUM.map((m) => `- ${m.code} ${m.title}: ${m.outcome}`),
+    ...MASTERY_CURRICULUM.map((m) => `- ${moduleLabel(m.code)} ${m.title}: ${m.outcome}`),
     '',
     '## Links',
     `- [Full Curriculum & Modules](${u('/mastery/curriculum')}): every module's outcome and build, on one page`,

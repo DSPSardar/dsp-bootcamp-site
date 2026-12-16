@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { supabaseServer } from '@/lib/supabase/server'
 import { requireStudent } from '@/lib/mastery/auth'
-import { moduleFor, modules, unlockState, titleOf, lessonSlug, lessonLabel, isDone } from '@/lib/mastery/course'
+import { moduleFor, modules, unlockState, titleOf, lessonSlug, lessonLabel, isDone, moduleNo } from '@/lib/mastery/course'
 import { unlockAllFor } from '@/lib/mastery/access'
 import BunnyPlayer from '@/components/mastery/BunnyPlayer'
 import WatchTracker from '@/components/mastery/WatchTracker'
@@ -75,7 +75,7 @@ export default async function LessonPage({ params }: { params: Promise<{ moduleI
   return (
     <>
       <div className="panel">
-        <a className="muted" href={`/app/m/${m.id}`}>← {m.id} · {m.title}</a>
+        <a className="muted" href={`/app/m/${m.id}`}>← {moduleNo(m)} · {m.title}</a>
         <h1 style={{ marginTop: 8 }}>{titleOf(l)}</h1>
         <p className="muted">{lessonLabel(m, l)} · {l.kind} · {l.minutes} min{(l as { instructor?: string }).instructor ? ` · with ${(l as { instructor?: string }).instructor}` : ''}</p>
         <div style={{ marginTop: 18 }}>
