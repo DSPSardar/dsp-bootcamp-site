@@ -1614,6 +1614,13 @@
           "type": "pdf",
           "bytes": 9551637,
           "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D01_The-AI-Search-Dominance-Engine.pdf"
+        },
+        {
+          "file": "M16-D02_Presence-in-AI-Master-Class.pdf",
+          "title": "Presence in AI Master Class",
+          "type": "pdf",
+          "bytes": 334530,
+          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D02_Presence-in-AI-Master-Class.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M16-slides.zip",
@@ -1643,12 +1650,24 @@
         {
           "file": "M16-L02_Presence-in-AI-Master-Class.mp4",
           "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 0,
+          "minutes": 24,
           "kind": "core",
           "order": "L02",
-          "title": "Coming soon — Lecture 2: Presence in AI master class: the live test, your home base, corroboration, the ChatGPT Business Hub, the Presence Employee and measuring it",
-          "coming_soon": true,
-          "status": "To record"
+          "title": "Lecture 2 — Presence in AI Master Class",
+          "status": "NEW",
+          "source": "NEW",
+          "youtube_id": null,
+          "chapters": [],
+          "master": "M16-L02_Presence-in-AI-Master-Class_v1.mp4",
+          "source_note": "recorded 17 Dec 2026 (Zoom), edited: share-switch cut, pauses tightened, larger camera, contact column and closing contact card",
+          "bunny": {
+            "guid": "ac967fbd-6c7e-4480-a27d-0e1e20e8ca65",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-12-16T22:56:24.375Z",
+            "length_sec": 1448,
+            "thumbnail": "thumbnail.jpg"
+          }
         }
       ],
       "archived": []
