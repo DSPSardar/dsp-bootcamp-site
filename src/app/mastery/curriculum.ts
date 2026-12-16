@@ -22,6 +22,9 @@ export const MASTERY_PHASES: readonly CurriculumPhase[] = [
   { id: 'W', name: 'Builder Workshop (optional)', span: 'Modules 4, 6, 11, 12, 13 — optional' },
 ]
 
+/** Student-facing number in teaching order ('01'…'16'); `code` stays the internal id used in URLs and progress. */
+export const moduleLabel = (code: string) => { const i = MASTERY_CURRICULUM.findIndex((m) => m.code === code); return i < 0 ? code : String(i + 1).padStart(2, '0') }
+
 export type CurriculumModule = { code: string; title: string; outcome: string; build: string; phase: string }
 
 export const MASTERY_CURRICULUM: readonly CurriculumModule[] = [

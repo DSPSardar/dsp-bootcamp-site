@@ -59,7 +59,8 @@
             "version": 0,
             "uploaded_at": "2026-12-16T09:17:36.451Z",
             "length_sec": 2334,
-            "thumbnail": "thumbnail.jpg"
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
           }
         },
         {

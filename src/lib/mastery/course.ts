@@ -14,6 +14,8 @@ export const titleOf = (l: Lesson) => l.title ?? lessonTitle(l.file)
 /** Human position label — lessons are listed in teaching order, which is not always the file code order. */
 export const lessonLabel = (m: Module, l: Lesson) => `${l.kind === 'core' ? 'Lesson' : 'Short'} ${m.lessons.indexOf(l) + 1} of ${m.lessons.length}`
 export const moduleFor = (id: string) => modules.find((m) => m.id === id)
+/** Student-facing module number in teaching order (1–16). The internal id (M01…M16) stays in URLs and progress rows. */
+export const moduleNo = (m: Module) => `Module ${modules.indexOf(m) + 1}`
 export const coreLessons = (m: Module) => m.lessons.filter((l) => l.kind === 'core')
 
 /** Progression rule: module N opens when every core lesson of module N-1 is marked complete. No tests, no grades. */

@@ -26,7 +26,7 @@
 import { site, mastery } from '@/config/site'
 import { welcomeVideoId } from '@/lib/mastery/course'
 import { ORGANIZATION_ID, ORG_IMAGE_URL, PERSON_ID, SCHEMA_CONTEXT, cofounderNode, faqPageNode, organizationNode, personNode, ref, type JsonLd } from '@/lib/schema'
-import { MASTERY_CURRICULUM } from './curriculum'
+import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
 import { CANONICAL, COURSE_DESCRIPTION, PAGE_LAST_MODIFIED, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 
@@ -167,7 +167,7 @@ const course: JsonLd = {
   // curriculum accordion (M01 … M16; the capstone is not a module).
   syllabusSections: MASTERY_CURRICULUM.map((m) => ({
     '@type': 'Syllabus',
-    name: `${m.code} ${m.title}`,
+    name: `${moduleLabel(m.code)} ${m.title}`,
     description: m.outcome,
   })),
   hasCourseInstance: [

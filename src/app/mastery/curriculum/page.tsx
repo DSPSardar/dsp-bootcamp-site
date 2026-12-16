@@ -10,7 +10,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Guide from '@/components/guides/Guide'
-import { MASTERY_CAPSTONE, MASTERY_CURRICULUM, MASTERY_PHASES } from '@/app/mastery/curriculum'
+import { MASTERY_CAPSTONE, MASTERY_CURRICULUM, MASTERY_PHASES, moduleLabel } from '@/app/mastery/curriculum'
 import { founder, mastery, site } from '@/config/site'
 import type { Faq, JsonLd } from '@/lib/schema'
 import { ogImage } from '@/lib/og'
@@ -82,7 +82,7 @@ const itemListLd: JsonLd = {
   itemListElement: MASTERY_CURRICULUM.map((m, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: `${m.code} ${m.title}`,
+    name: `${moduleLabel(m.code)} ${m.title}`,
     description: m.outcome,
     url: `${site.url}${PATH}#${m.code.toLowerCase()}`,
   })),
@@ -137,7 +137,7 @@ export default function MasteryCurriculumPage() {
                 <tbody>
                   {rows.map((m) => (
                     <tr key={m.code} id={m.code.toLowerCase()} className={m.code === 'CAP' ? 'is-dsp' : undefined}>
-                      <td><strong>{m.code}</strong><br />{m.title}</td>
+                      <td><strong>{moduleLabel(m.code)}</strong><br />{m.title}</td>
                       <td>{m.outcome}</td>
                       <td>{m.build}</td>
                     </tr>
