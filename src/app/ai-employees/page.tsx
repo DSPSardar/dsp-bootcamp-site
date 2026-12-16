@@ -67,7 +67,7 @@ const DETAIL: Record<string, { job: string; say: string }> = {
   'Social Growth Strategist': { job: 'what to post, when, and why.', say: 'What should I post this month, and when?' },
   'YouTube Growth Strategist': { job: 'video ideas, titles, descriptions and thumbnails.', say: 'Give me a title and thumbnail idea for this video.' },
   'Ads Reviewer': { job: 'reads your ad results and says what to stop, keep and test.', say: 'Read my ad results and tell me what to stop.' },
-  'SEO & AI Search Specialist': { job: 'helps you get found on Google, Google Maps, and in answers from ChatGPT, Gemini and Perplexity.', say: 'How do I show up when people ask ChatGPT about my service?' },
+  'SEO & AI Search Specialist': { job: 'helps you get found on Google, Google Maps, and in answers from ChatGPT, Gemini and Perplexity, and runs your Presence in AI loop every week.', say: 'How do I show up when people ask ChatGPT about my service?' },
   'PR & Reputation Manager': { job: 'replies to reviews, writes press releases, tracks what people say about you, and drafts crisis replies.', say: "Reply to this week's Google reviews." },
   'Brand Designer': { job: 'your logo, colours and brand rules, kept in one place.', say: 'Set my colours, fonts and logo rules.' },
   'Poster Designer': { job: 'clean, on-brand posters and social graphics.', say: 'Make a clean poster for my new offer.' },
