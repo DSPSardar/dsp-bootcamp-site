@@ -388,13 +388,6 @@
           "type": "pdf",
           "bytes": 9282369,
           "path": "_SLIDES/M02-Prompting-Context-Engineering/M02-D01_Context-Engineering-Day3.pdf"
-        },
-        {
-          "file": "M02-D02_Prompt-Reference-and-Context-Cheatsheet.pdf",
-          "title": "Prompt Reference and Context Cheatsheet",
-          "type": "pdf",
-          "bytes": 248076,
-          "path": "_SLIDES/M02-Prompting-Context-Engineering/M02-D02_Prompt-Reference-and-Context-Cheatsheet.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M02-slides.zip",
@@ -515,6 +508,16 @@
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
         }
+      ],
+      "slides_archived": [
+        {
+          "file": "M02-D02_Prompt-Reference-and-Context-Cheatsheet.pdf",
+          "title": "Prompt Reference and Context Cheatsheet",
+          "type": "pdf",
+          "bytes": 248076,
+          "path": "_SLIDES/M02-Prompting-Context-Engineering/M02-D02_Prompt-Reference-and-Context-Cheatsheet.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        }
       ]
     },
     {
@@ -585,25 +588,11 @@
       ],
       "slides": [
         {
-          "file": "M03-D01_Claude-Master-Class-Day2.pdf",
-          "title": "Claude Master Class Day2",
-          "type": "pdf",
-          "bytes": 946073,
-          "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D01_Claude-Master-Class-Day2.pdf"
-        },
-        {
           "file": "M03-D02_What-Is-Claude-and-How-It-Works-2026.pdf",
           "title": "What Is Claude and How It Works 2026",
           "type": "pdf",
           "bytes": 3847665,
           "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D02_What-Is-Claude-and-How-It-Works-2026.pdf"
-        },
-        {
-          "file": "M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf",
-          "title": "From ChatGPT to GPT-6 Astra",
-          "type": "pdf",
-          "bytes": 3677696,
-          "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf"
         },
         {
           "file": "M03-D04_What-is-Claude-Now-Nov-2026.pdf",
@@ -814,6 +803,24 @@
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
         }
+      ],
+      "slides_archived": [
+        {
+          "file": "M03-D01_Claude-Master-Class-Day2.pdf",
+          "title": "Claude Master Class Day2",
+          "type": "pdf",
+          "bytes": 946073,
+          "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D01_Claude-Master-Class-Day2.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        },
+        {
+          "file": "M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf",
+          "title": "From ChatGPT to GPT-6 Astra",
+          "type": "pdf",
+          "bytes": 3677696,
+          "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        }
       ]
     },
     {
@@ -882,23 +889,8 @@
         "Chunking-Retrieval-Prompt-Pack.md",
         "The-Smart-Library-Overview.md"
       ],
-      "slides": [
-        {
-          "file": "M09-D01_The-Smart-Library-RAG.pdf",
-          "title": "The Smart Library RAG",
-          "type": "pdf",
-          "bytes": 9968788,
-          "path": "_SLIDES/M09-RAG-Memory/M09-D01_The-Smart-Library-RAG.pdf"
-        },
-        {
-          "file": "M09-D02_Tokens-Vectors-and-Embeddings.pdf",
-          "title": "Tokens, Vectors and Embeddings",
-          "type": "pdf",
-          "bytes": 1300144,
-          "path": "_SLIDES/M09-RAG-Memory/M09-D02_Tokens-Vectors-and-Embeddings.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M09-slides.zip",
+      "slides": [],
+      "slides_zip": null,
       "archived": [
         {
           "file": "M09-L03_Tokens-Vectors-Embeddings.mp4",
@@ -946,6 +938,24 @@
           "title": "Lecture 2 — Give Your AI Agent Perfect Memory: RAG Explained",
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M09-D01_The-Smart-Library-RAG.pdf",
+          "title": "The Smart Library RAG",
+          "type": "pdf",
+          "bytes": 9968788,
+          "path": "_SLIDES/M09-RAG-Memory/M09-D01_The-Smart-Library-RAG.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        },
+        {
+          "file": "M09-D02_Tokens-Vectors-and-Embeddings.pdf",
+          "title": "Tokens, Vectors and Embeddings",
+          "type": "pdf",
+          "bytes": 1300144,
+          "path": "_SLIDES/M09-RAG-Memory/M09-D02_Tokens-Vectors-and-Embeddings.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
         }
       ]
     },
@@ -1024,39 +1034,11 @@
           "path": "_SLIDES/M07-AI-Agents/M07-D01_AI-Employee-Cafe-Assistant.pdf"
         },
         {
-          "file": "M07-D02_Building-Your-First-AI-Employee.pdf",
-          "title": "Building Your First AI Employee",
-          "type": "pdf",
-          "bytes": 14046285,
-          "path": "_SLIDES/M07-AI-Agents/M07-D02_Building-Your-First-AI-Employee.pdf"
-        },
-        {
-          "file": "M07-D03_AI-Employee-Masterclass.pdf",
-          "title": "AI Employee Masterclass",
-          "type": "pdf",
-          "bytes": 802734,
-          "path": "_SLIDES/M07-AI-Agents/M07-D03_AI-Employee-Masterclass.pdf"
-        },
-        {
-          "file": "M07-D04_AI-Employee-Claude-Code-Build-Deck.pptx",
-          "title": "AI Employee Claude Code Build Deck",
-          "type": "pptx",
-          "bytes": 336935,
-          "path": "_SLIDES/M07-AI-Agents/M07-D04_AI-Employee-Claude-Code-Build-Deck.pptx"
-        },
-        {
           "file": "M07-D05_AI-Employee-Claude-Code-Prompts.pdf",
           "title": "AI Employee Claude Code Prompts",
           "type": "pdf",
           "bytes": 10175,
           "path": "_SLIDES/M07-AI-Agents/M07-D05_AI-Employee-Claude-Code-Prompts.pdf"
-        },
-        {
-          "file": "M07-D06_Claude-Agent-Blueprint.pdf",
-          "title": "Claude Agent Blueprint",
-          "type": "pdf",
-          "bytes": 16369254,
-          "path": "_SLIDES/M07-AI-Agents/M07-D06_Claude-Agent-Blueprint.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M07-slides.zip",
@@ -1202,6 +1184,40 @@
           "title": "Bootcamp Day 4 — Build Your First AI Agent with Claude Code",
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M07-D02_Building-Your-First-AI-Employee.pdf",
+          "title": "Building Your First AI Employee",
+          "type": "pdf",
+          "bytes": 14046285,
+          "path": "_SLIDES/M07-AI-Agents/M07-D02_Building-Your-First-AI-Employee.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        },
+        {
+          "file": "M07-D03_AI-Employee-Masterclass.pdf",
+          "title": "AI Employee Masterclass",
+          "type": "pdf",
+          "bytes": 802734,
+          "path": "_SLIDES/M07-AI-Agents/M07-D03_AI-Employee-Masterclass.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        },
+        {
+          "file": "M07-D04_AI-Employee-Claude-Code-Build-Deck.pptx",
+          "title": "AI Employee Claude Code Build Deck",
+          "type": "pptx",
+          "bytes": 336935,
+          "path": "_SLIDES/M07-AI-Agents/M07-D04_AI-Employee-Claude-Code-Build-Deck.pptx",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        },
+        {
+          "file": "M07-D06_Claude-Agent-Blueprint.pdf",
+          "title": "Claude Agent Blueprint",
+          "type": "pdf",
+          "bytes": 16369254,
+          "path": "_SLIDES/M07-AI-Agents/M07-D06_Claude-Agent-Blueprint.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
         }
       ]
     },
@@ -1746,13 +1762,6 @@
           "type": "pdf",
           "bytes": 2172613,
           "path": "_SLIDES/M05-Websites/M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf"
-        },
-        {
-          "file": "M05-D02_Website-WebApp-and-AI-Agents.pdf",
-          "title": "Website WebApp and AI Agents",
-          "type": "pdf",
-          "bytes": 1732972,
-          "path": "_SLIDES/M05-Websites/M05-D02_Website-WebApp-and-AI-Agents.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M05-slides.zip",
@@ -1803,6 +1812,16 @@
           "title": "Lecture 2 — Build Your First Frontend with Claude Code (Day 2)",
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M05-D02_Website-WebApp-and-AI-Agents.pdf",
+          "title": "Website WebApp and AI Agents",
+          "type": "pdf",
+          "bytes": 1732972,
+          "path": "_SLIDES/M05-Websites/M05-D02_Website-WebApp-and-AI-Agents.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
         }
       ]
     },
@@ -1998,13 +2017,6 @@
           "type": "pdf",
           "bytes": 2202412,
           "path": "_SLIDES/M04-Vibe-Coding/M04-D01_Claude-Code-Context-Management.pdf"
-        },
-        {
-          "file": "M04-D02_Website-vs-AI-Agent.pdf",
-          "title": "Website vs AI Agent",
-          "type": "pdf",
-          "bytes": 2654126,
-          "path": "_SLIDES/M04-Vibe-Coding/M04-D02_Website-vs-AI-Agent.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M04-slides.zip",
@@ -2080,6 +2092,16 @@
           },
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M04-D02_Website-vs-AI-Agent.pdf",
+          "title": "Website vs AI Agent",
+          "type": "pdf",
+          "bytes": 2654126,
+          "path": "_SLIDES/M04-Vibe-Coding/M04-D02_Website-vs-AI-Agent.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
         }
       ]
     },
@@ -2258,13 +2280,6 @@
           "path": "_SLIDES/M11-Testing-Observability/M11-D01_Testing-Before-and-After-Launch.pdf"
         },
         {
-          "file": "M11-D02_Top-10-AI-Agent-Testing-Tools.pdf",
-          "title": "Top 10 AI Agent Testing Tools",
-          "type": "pdf",
-          "bytes": 8104,
-          "path": "_SLIDES/M11-Testing-Observability/M11-D02_Top-10-AI-Agent-Testing-Tools.pdf"
-        },
-        {
           "file": "M11-D03_Shipping-Trusted-AI-Agents.pdf",
           "title": "Shipping Trusted AI Agents",
           "type": "pdf",
@@ -2320,6 +2335,16 @@
           "title": "Lecture 3 — How to Test, Secure and Deploy AI Agents",
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M11-D02_Top-10-AI-Agent-Testing-Tools.pdf",
+          "title": "Top 10 AI Agent Testing Tools",
+          "type": "pdf",
+          "bytes": 8104,
+          "path": "_SLIDES/M11-Testing-Observability/M11-D02_Top-10-AI-Agent-Testing-Tools.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
         }
       ]
     },
@@ -2496,13 +2521,6 @@
           "type": "pdf",
           "bytes": 315532,
           "path": "_SLIDES/M13-Deployment/M13-D01_Tools-to-Test-Secure-and-Ship-AI-Agents.pdf"
-        },
-        {
-          "file": "M13-D02_Tools-to-Test-Secure-and-Ship-AI-Agents.pptx",
-          "title": "Tools to Test Secure and Ship AI Agents",
-          "type": "pptx",
-          "bytes": 471707,
-          "path": "_SLIDES/M13-Deployment/M13-D02_Tools-to-Test-Secure-and-Ship-AI-Agents.pptx"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M13-slides.zip",
@@ -2530,6 +2548,16 @@
           "title": "Lecture 2 — GitHub to Vercel: Final Deployment",
           "archived_reason": "GitHub→Vercel (old bootcamp cut) superseded by L01 Complete Deployment + L03 full class",
           "archived_on": "2026-09-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M13-D02_Tools-to-Test-Secure-and-Ship-AI-Agents.pptx",
+          "title": "Tools to Test Secure and Ship AI Agents",
+          "type": "pptx",
+          "bytes": 471707,
+          "path": "_SLIDES/M13-Deployment/M13-D02_Tools-to-Test-Secure-and-Ship-AI-Agents.pptx",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
         }
       ]
     }
