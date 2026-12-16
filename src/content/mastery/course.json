@@ -94,6 +94,13 @@
       ],
       "slides": [
         {
+          "file": "M01-D02_From-AI-to-AI-Agents-Master-Class.pdf",
+          "title": "From AI to AI Agents — Master AI Agentic Class (14 Dec 2026)",
+          "type": "pdf",
+          "bytes": 456207,
+          "path": "_SLIDES/M01-AI-Foundations/M01-D02_From-AI-to-AI-Agents-Master-Class.pdf"
+        },
+        {
           "file": "M01-D01_Evolution-to-Agentic-AI-Day1.pdf",
           "title": "Evolution to Agentic AI Day1",
           "type": "pdf",
@@ -889,8 +896,16 @@
         "Chunking-Retrieval-Prompt-Pack.md",
         "The-Smart-Library-Overview.md"
       ],
-      "slides": [],
-      "slides_zip": null,
+      "slides": [
+        {
+          "file": "M09-D03_The-Knowledge-and-Memory-Ladder.pdf",
+          "title": "AI Agents: The Knowledge and Memory Ladder",
+          "type": "pdf",
+          "bytes": 296019,
+          "path": "_SLIDES/M09-RAG-Memory/M09-D03_The-Knowledge-and-Memory-Ladder.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M09-slides.zip",
       "archived": [
         {
           "file": "M09-L03_Tokens-Vectors-Embeddings.mp4",
@@ -1534,6 +1549,13 @@
         "Multi-Agent-Decision-Checklist.md"
       ],
       "slides": [
+        {
+          "file": "M14-D02_DSP-Multi-Agent-Marketing-Team.pdf",
+          "title": "DSP Multi-Agent Marketing Team (short)",
+          "type": "pdf",
+          "bytes": 306739,
+          "path": "_SLIDES/M14-Multi-Agent-Business-Automation/M14-D02_DSP-Multi-Agent-Marketing-Team.pdf"
+        },
         {
           "file": "M14-D01_Multi-Agent-Systems-and-Business-Automation.pdf",
           "title": "Multi Agent Systems and Business Automation",
@@ -2414,6 +2436,13 @@
         "Data-Compliance-Standards.md"
       ],
       "slides": [
+        {
+          "file": "M12-D02_AI-Agent-Security-Masterclass.pdf",
+          "title": "AI Agent Security Masterclass",
+          "type": "pdf",
+          "bytes": 266141,
+          "path": "_SLIDES/M12-Security/M12-D02_AI-Agent-Security-Masterclass.pdf"
+        },
         {
           "file": "M12-D01_Data-Compliance-and-Security-Standards.pdf",
           "title": "Data Compliance and Security Standards",
