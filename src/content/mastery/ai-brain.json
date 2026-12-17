@@ -9,20 +9,6 @@
   },
   "lessons": [
     {
-      "id": "L00",
-      "title": "Your AI Brain, 18 AI Employees and the course",
-      "blurb": "Nine minutes with Sardar: what the AI Brain is, what the 18 AI Employees do, and a tour of the four-part course inside your dashboard.",
-      "thumb": "/mastery/ai-brain/L00.jpg",
-      "bunny": {
-        "guid": "e86a0a14-0aa4-4ac7-8cd2-45fadd632b14",
-        "status": "ready",
-        "aspect": 1.7778,
-        "length_sec": 541,
-        "uploaded_at": "2026-12-16",
-        "previous_guid": "60f0b1bc-99ed-451d-a1bf-abb87902f07e"
-      }
-    },
-    {
       "id": "L01",
       "title": "AI Brain with 18 AI Employees",
       "blurb": "The full walkthrough: what you get, how to download and install your AI Brain, and the AI Employees at work.",
@@ -47,6 +33,13 @@
         "length_sec": 526,
         "uploaded_at": "2026-12-05"
       }
+    },
+    {
+      "id": "L04",
+      "title": "The Job Interview with an AI Brain",
+      "blurb": "Walk into a job interview with your AI Brain and AI Employees, and show the employer what you can run. Video coming soon.",
+      "thumb": "/mastery/ai-brain/L04-interview.jpg",
+      "bunny": null
     }
   ],
   "teams": [
@@ -100,6 +93,24 @@
       "archived": {
         "date": "2026-12-17",
         "reason": "Old 12-employee video; replaced by the 18 AI Employees lesson. Removed on Sardar's instruction."
+      }
+    },
+    {
+      "id": "L00",
+      "title": "Your AI Brain, 18 AI Employees and the course",
+      "blurb": "Nine minutes with Sardar: what the AI Brain is, what the 18 AI Employees do, and a tour of the four-part course inside your dashboard.",
+      "thumb": "/mastery/ai-brain/L00.jpg",
+      "bunny": {
+        "guid": "e86a0a14-0aa4-4ac7-8cd2-45fadd632b14",
+        "status": "ready",
+        "aspect": 1.7778,
+        "length_sec": 541,
+        "uploaded_at": "2026-12-16",
+        "previous_guid": "60f0b1bc-99ed-451d-a1bf-abb87902f07e"
+      },
+      "archived": {
+        "date": "2026-12-18",
+        "reason": "Same video as the dashboard Start-here video and the public /mastery video (00-W10); removed on Sardar's instruction."
       }
     }
   ]
