@@ -47,19 +47,6 @@
         "length_sec": 526,
         "uploaded_at": "2026-12-05"
       }
-    },
-    {
-      "id": "L03",
-      "title": "Meet Your AI Employees",
-      "blurb": "The three teams, what each employee needs, and one live demo of how to give a task.",
-      "thumb": "/mastery/ai-brain/L03.jpg",
-      "bunny": {
-        "guid": "df381d84-9e56-442c-adb9-7d7f0dbc09ec",
-        "status": "ready",
-        "aspect": 1.7778,
-        "length_sec": 834,
-        "uploaded_at": "2026-12-05"
-      }
     }
   ],
   "teams": [
@@ -95,6 +82,25 @@
         "Website Builder",
         "Presentation Designer"
       ]
+    }
+  ],
+  "archived": [
+    {
+      "id": "L03",
+      "title": "Meet Your AI Employees",
+      "blurb": "The three teams, what each employee needs, and one live demo of how to give a task.",
+      "thumb": "/mastery/ai-brain/L03.jpg",
+      "bunny": {
+        "guid": "df381d84-9e56-442c-adb9-7d7f0dbc09ec",
+        "status": "ready",
+        "aspect": 1.7778,
+        "length_sec": 834,
+        "uploaded_at": "2026-12-05"
+      },
+      "archived": {
+        "date": "2026-12-17",
+        "reason": "Old 12-employee video; replaced by the 18 AI Employees lesson. Removed on Sardar's instruction."
+      }
     }
   ]
 }
