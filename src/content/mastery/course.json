@@ -395,6 +395,13 @@
           "type": "pdf",
           "bytes": 9282369,
           "path": "_SLIDES/M02-Prompting-Context-Engineering/M02-D01_Context-Engineering-Day3.pdf"
+        },
+        {
+          "file": "M02-D02_Prompt-Reference-and-Context-Cheatsheet.pdf",
+          "title": "Prompt Reference and Context Command Cheat Sheet",
+          "type": "pdf",
+          "bytes": 248076,
+          "path": "_SLIDES/M02-Prompting-Context-Engineering/M02-D02_Prompt-Reference-and-Context-Cheatsheet.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M02-slides.zip",
@@ -607,6 +614,13 @@
           "type": "pdf",
           "bytes": 8192156,
           "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D04_What-is-Claude-Now-Nov-2026.pdf"
+        },
+        {
+          "file": "M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf",
+          "title": "From ChatGPT to GPT-6 Astra",
+          "type": "pdf",
+          "bytes": 3677696,
+          "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M03-slides.zip",
@@ -903,6 +917,13 @@
           "type": "pdf",
           "bytes": 296019,
           "path": "_SLIDES/M09-RAG-Memory/M09-D03_The-Knowledge-and-Memory-Ladder.pdf"
+        },
+        {
+          "file": "M09-D02_Tokens-Vectors-and-Embeddings.pdf",
+          "title": "What are Tokens, Vectors and Embeddings",
+          "type": "pdf",
+          "bytes": 1300144,
+          "path": "_SLIDES/M09-RAG-Memory/M09-D02_Tokens-Vectors-and-Embeddings.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M09-slides.zip",
@@ -1666,7 +1687,8 @@
             "version": 1,
             "uploaded_at": "2026-12-16T22:56:24.375Z",
             "length_sec": 1448,
-            "thumbnail": "thumbnail.jpg"
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
           }
         }
       ],
@@ -2008,6 +2030,13 @@
           "type": "pdf",
           "bytes": 2202412,
           "path": "_SLIDES/M04-Vibe-Coding/M04-D01_Claude-Code-Context-Management.pdf"
+        },
+        {
+          "file": "M04-D02_Website-vs-AI-Agent.pdf",
+          "title": "Website vs AI Agent",
+          "type": "pdf",
+          "bytes": 2654126,
+          "path": "_SLIDES/M04-Vibe-Coding/M04-D02_Website-vs-AI-Agent.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M04-slides.zip",
@@ -2276,6 +2305,13 @@
           "type": "pdf",
           "bytes": 11144718,
           "path": "_SLIDES/M11-Testing-Observability/M11-D03_Shipping-Trusted-AI-Agents.pdf"
+        },
+        {
+          "file": "M11-D02_Top-10-AI-Agent-Testing-Tools.pdf",
+          "title": "Top 10 AI Agent Testing Tools (reference sheet)",
+          "type": "pdf",
+          "bytes": 8104,
+          "path": "_SLIDES/M11-Testing-Observability/M11-D02_Top-10-AI-Agent-Testing-Tools.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M11-slides.zip",
