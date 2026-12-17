@@ -1913,16 +1913,6 @@
           "title": "Coming soon — The Presence in AI retainer: what to charge, what to deliver monthly",
           "coming_soon": true,
           "status": "To record"
-        },
-        {
-          "file": "M15-C02_Job-Interview-with-an-AI-Brain.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C02",
-          "title": "Coming soon — Path two: the job interview with an AI Brain",
-          "coming_soon": true,
-          "status": "To record"
         }
       ],
       "build_project": "Your First Proposal — discovery sheet + proposal + 3 outreach messages",
@@ -1959,7 +1949,20 @@
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M15-slides.zip",
-      "archived": []
+      "archived": [
+        {
+          "file": "M15-C02_Job-Interview-with-an-AI-Brain.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C02",
+          "title": "Coming soon — Path two: the job interview with an AI Brain",
+          "coming_soon": true,
+          "status": "To record",
+          "archived_reason": "Moved to the AI Brain page as Lesson 3 (18 Dec 2026, Sardar's instruction)",
+          "archived_on": "2026-12-18"
+        }
+      ]
     },
     {
       "id": "M04",
