@@ -16,6 +16,8 @@ import Image from 'next/image'
 import SiteShell from '@/components/site/SiteShell'
 import TrackedLink from '@/components/site/TrackedLink'
 import RevealObserver from '@/components/home/RevealObserver'
+import HeroOrbitLoader from '@/components/home/HeroOrbitLoader'
+import CountUp from '@/components/home/CountUp'
 import { WhatsAppIcon } from '@/components/home/icons'
 import { faqPageLd } from '@/lib/schema'
 import { agency, distribution, founder, mastery, pillars, site } from '@/config/site'
@@ -76,7 +78,11 @@ const revenueWords = `PKR ${(agency.revenue.pkr / 1_000_000).toLocaleString('en-
 const attention = distribution.find((d) => d.id === 'attention')
 
 // Three teams, from the AI Brain pack (WEBSITE-CONTENT.md 1, "Three teams").
-const teams = brain.teams.map((t) => ({ name: t.name, people: t.employees.join(' · ') }))
+const teams = brain.teams.map((t) => ({ name: t.name, employees: t.employees }))
+// The employee the hero orbit opens on. HeroOrbit falls back to the first
+// one if the pack ever drops this name.
+const ORBIT_START = 'Brand Strategist'
+const TAGLINE = 'Course nahin, system.'
 
 // Full AI branding, in 15 steps (WEBSITE-CONTENT.md 1). The full table is /ai-brain#steps.
 const stages = [
@@ -135,11 +141,11 @@ export default function HomePage() {
       />
 
       {/* ============ HERO (WEBSITE-CONTENT.md 1) ============ */}
-      {/* Hero visual left out: the sales-video poster still shows 12 AI
-          employees. One column until an 18-employee poster is supplied. */}
+      {/* Text left, the AI Brain orbit right (HeroOrbit, a client-only chunk
+          that loads after this text). The proof strip runs under both. */}
       <section className="hero-dark home-hero">
-        <div className="wrap" style={{ gridTemplateColumns: '1fr' }}>
-          <div style={{ maxWidth: '52rem' }}>
+        <div className="wrap">
+          <div className="hero-copy">
             <p className="eyebrow">AI BRANDING SYSTEM · {N} AI EMPLOYEES · MASTERY</p>
             <h1>The AI Brain that runs DSP. <em>Now it can run your brand.</em></h1>
             <p className="sub">
@@ -148,22 +154,25 @@ export default function HomePage() {
               help you find clients. Plus a {mastery.modules}-module course that teaches you to build AI
               agents, from zero to live.
             </p>
-            <p className="sub" style={{ marginTop: '.8rem' }}><em>Lessons nahi, system. Pehla module dekhein, phir aapki AI team kaam shuru karti hai.</em></p>
+            <p className="home-tagline">{TAGLINE}</p>
+            <p className="sub" style={{ marginTop: '.5rem' }}><em>Pehla module dekhein, phir aapki AI team kaam shuru karti hai.</em></p>
             <TwoPaths theme="dark" />
             <div className="hero-ctas">
               <MainButton cta="home_hero_main" />
               <ZaraButton cta="home_hero_zara" />
             </div>
-            {/* Proof strip (shared with /mastery). Every figure from site.ts. */}
-            <p className="hero-proofline" aria-label="Proof">
-              <span>Teaching and consulting <b>since 2002</b></span>
-              <span>Agentic AI course, <b>Harvard University</b></span>
-              <span><b>Google and Claude</b> verified AI trainer</span>
-              <span><b>{mastery.certifiedStudentsDisplay}</b> DSP students certified by Anthropic and DSP</span>
-              <span><b>{revenueWords}</b> in course sales, sold with two AI sales agents</span>
-              {attention && <span><b>{attention.display}</b> {attention.metric}</span>}
-            </p>
           </div>
+          <HeroOrbitLoader teams={teams} initial={ORBIT_START} />
+          {/* Proof strip (shared with /mastery). Every figure from site.ts;
+              the numbers count up once when the strip is first seen. */}
+          <p className="hero-proofline" aria-label="Proof">
+            <span>Teaching and consulting <b>since 2002</b></span>
+            <span>Agentic AI course, <b>Harvard University</b></span>
+            <span><b>Google and Claude</b> verified AI trainer</span>
+            <span><b><CountUp text={mastery.certifiedStudentsDisplay} /></b> DSP students certified by Anthropic and DSP</span>
+            <span><b><CountUp text={revenueWords} /></b> in course sales, sold with two AI sales agents</span>
+            {attention && <span><b><CountUp text={attention.display} /></b> {attention.metric}</span>}
+          </p>
         </div>
       </section>
 
@@ -201,13 +210,20 @@ export default function HomePage() {
           <div className="sec-head">
             <h2>Three teams, {N} AI Employees</h2>
           </div>
-          <div className="grid-3" data-reveal="stagger">
-            {teams.map((t) => (
-              <div className="card" key={t.name}>
-                <h3>{t.name}</h3>
-                <p>{t.people}</p>
-              </div>
-            ))}
+          {/* Three panels in one perspective: the side ones angled in, the
+              middle one forward; hover or focus swings a panel flat. */}
+          <div data-reveal="">
+            <div className="teams-3d">
+              {teams.map((t) => (
+                <div className="card team-panel" key={t.name} tabIndex={0} role="group" aria-label={`${t.name}: ${t.employees.length} AI Employees`}>
+                  <p className="kicker">{t.name} · {t.employees.length}</p>
+                  <h3>{t.name}</h3>
+                  <ul>
+                    {t.employees.map((e) => <li key={e}>{e}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
           <p style={{ marginTop: '1.6rem' }}>
             <Link prefetch={false} className="arrow-link" href="/ai-employees">Meet all {N} →</Link>
@@ -222,7 +238,7 @@ export default function HomePage() {
             <p className="eyebrow">FULL AI BRANDING, IN 15 STEPS</p>
             <h2>Everything a branding agency delivers, done by your AI Employees.</h2>
           </div>
-          <div className="grid-3" data-reveal="stagger">
+          <div className="grid-3 stages-rise" data-reveal="stagger">
             {stages.map((st) => (
               <div className="card" key={st.k}>
                 <h3>{st.k}</h3>
@@ -257,7 +273,7 @@ export default function HomePage() {
       <section className="band-dark proof-v2" id="agent-hub">
         <div className="wrap">
           <div className="proof-hero" data-reveal="">
-            <p className="big">{agency.revenue.display}</p>
+            <p className="big"><CountUp text={agency.revenue.display} /></p>
             <p className="lbl">{agency.revenue.label}</p>
             <p className="src">
               Source: {agency.hubName} (ASOS) dashboard, Rs. {agency.revenue.pkr.toLocaleString('en-US')}
@@ -270,9 +286,9 @@ export default function HomePage() {
               <p className="eyebrow">OUR OWN PROOF</p>
               <h2>This is not theory. DSP runs its own admissions on AI agents.</h2>
               <p>
-                Zara, our WhatsApp sales agent, handled <b>{agency.proof.leads.toLocaleString('en-US')} leads</b> and
-                closed <b>{agency.proof.sales.toLocaleString('en-US')} sales</b>, with no human stepping in
-                on <b>{agency.proof.zeroTakeoverPct.toFixed(1)}%</b> of conversations.
+                Zara, our WhatsApp sales agent, handled <b><CountUp text={agency.proof.leads.toLocaleString('en-US')} /> leads</b> and
+                closed <b><CountUp text={agency.proof.sales.toLocaleString('en-US')} /> sales</b>, with no human stepping in
+                on <b><CountUp text={`${agency.proof.zeroTakeoverPct.toFixed(1)}%`} /></b> of conversations.
               </p>
               <div className="hero-ctas"><ZaraButton cta="home_proof_zara" label="Talk to Zara yourself" /></div>
             </div>
@@ -377,6 +393,7 @@ export default function HomePage() {
       <section className="band-ink final">
         <div className="wrap" style={{ textAlign: 'center' }}>
           <h2>Your AI Brain and {N} AI Employees, working in 30 days with a supervisor.</h2>
+          <p className="home-tagline">{TAGLINE}</p>
           <div className="hero-ctas" style={{ justifyContent: 'center' }}>
             <MainButton cta="home_final_main" label="Get the AI Branding System" />
           </div>

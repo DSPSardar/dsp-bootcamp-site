@@ -316,3 +316,126 @@
   .dsp-site .sticky-wa .btn{width:100%}
   .dsp-site .home-main{padding-bottom:76px}
 }
+
+/* ================================================================
+   V7 (19 Dec 2026) · cinematic home. CSS 3D transforms only: no
+   library, no WebGL. Every colour is a token from tokens.css. All
+   motion sits inside prefers-reduced-motion: no-preference, and the
+   3D tilt and spin only from 768px up; below that the same markup
+   lies flat. Nothing starts hidden without JS.
+   ================================================================ */
+
+/* ---------- hero: two columns, proof strip under both ---------- */
+.dsp-site .home-hero .wrap{position:relative;align-items:start}
+.dsp-site .home-hero .hero-copy{min-width:0}
+.dsp-site .home-hero h1{font-size:clamp(2.4rem,4.6vw,3.7rem)}
+.dsp-site .home-hero .hero-proofline{grid-column:1/-1;margin-top:.4rem}
+.dsp-site .home-main p.home-tagline{font-family:var(--body);font-weight:700;font-size:1.875rem;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:1.2rem;max-width:none}
+.dsp-site .home-main .final p.home-tagline{margin-top:1.1rem}
+.dsp-site .count-up,.dsp-site .proof-v2 .count-up{display:inline-block;font:inherit;color:inherit;margin:0;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+
+/* the soft terracotta glow behind the orbit (drifts in the motion block) */
+.dsp-site .home-hero::before{content:"";position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(176,82,47,.18),rgba(176,82,47,0) 65%);pointer-events:none}
+
+/* ---------- hero orbit ---------- */
+/* .orbit is in the server HTML with its final size; the orbit chunk fills
+   it after the text has painted, so nothing moves when it arrives. */
+.dsp-site .orbit{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:500px}
+.dsp-site .orbit-stage{--k:1;position:relative;width:100%;max-width:560px;height:350px;perspective:1100px}
+.dsp-site .orbit-core{position:absolute;left:50%;top:50%;width:calc(116px * var(--k));height:calc(116px * var(--k));margin:calc(-58px * var(--k)) 0 0 calc(-58px * var(--k));pointer-events:none}
+.dsp-site .orbit-halo{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent-bright);opacity:0}
+.dsp-site .orbit-core-disc{position:absolute;inset:0;border-radius:50%;background:var(--ink-2);border:3px solid var(--accent-bright);box-shadow:0 0 60px rgba(176,82,47,.45);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dsp-site .orbit-core-name{font-family:var(--serif);font-size:calc(26px * var(--k));line-height:1;color:#fff}
+.dsp-site .orbit-core-count{margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-tint)}
+.dsp-site .orbit-node{display:block;position:relative;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--accent-tint);background:var(--ink-2);box-shadow:0 0 18px rgba(229,164,136,.45);cursor:pointer;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.dsp-site .orbit-node::after{content:"";position:absolute;inset:-10px;border-radius:50%}
+.dsp-site .orbit-node:hover{transform:scale(1.3)}
+.dsp-site .orbit-node[aria-pressed="true"]{background:var(--accent);border-color:#fff;box-shadow:0 0 18px rgba(176,82,47,.9)}
+.dsp-site .orbit-node:focus-visible,.dsp-site .team-panel:focus-visible{outline:3px solid var(--accent-bright);outline-offset:3px}
+.dsp-site .orbit-card{width:100%;max-width:460px;min-height:138px;margin-top:12px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.dsp-site .orbit-card-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-tint)}
+.dsp-site .orbit-card-name{font-size:1.3rem;font-weight:600;color:#fff;margin-top:.3rem;line-height:1.25}
+.dsp-site .orbit-card-d{font-size:.93rem;line-height:1.55;color:#C9D6EC;margin-top:.3rem}
+
+/* 768px and up: three tilted rings. The plane is tilted once; each ring
+   turns on it; each node is turned back by the same amount (orbit-face)
+   so it always faces the viewer. */
+@media (min-width:768px){
+  .dsp-site .orbit-plane{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg) rotateZ(-12deg)}
+  .dsp-site .orbit-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+  .dsp-site .orbit-ring::before{content:"";position:absolute;width:calc(var(--r) * var(--k) * 2);height:calc(var(--r) * var(--k) * 2);left:calc(var(--r) * var(--k) * -1);top:calc(var(--r) * var(--k) * -1);border-radius:50%;border:1px solid rgba(201,214,236,.2)}
+  .dsp-site .orbit-ring-1::before{border-color:rgba(229,164,136,.35)}
+  .dsp-site .orbit-ring-2::before{border-style:dashed;border-color:rgba(201,214,236,.28)}
+  .dsp-site .orbit-pos{display:block;position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateZ(var(--a)) translateX(calc(var(--r) * var(--k))) rotateZ(calc(var(--a) * -1))}
+  .dsp-site .orbit-face{display:block;transform-style:preserve-3d;transform:rotateZ(12deg) rotateX(-64deg)}
+  .dsp-site .orbit-node{margin:-12px 0 0 -12px}
+}
+@media (min-width:961px) and (max-width:1180px){
+  .dsp-site .orbit-stage{--k:.82}
+}
+
+/* under 768px: no tilt, no spin. The AI Brain on top, then one row of
+   nodes per team, each row labelled with its team name. */
+@media (max-width:767px){
+  .dsp-site .orbit{min-height:600px}
+  .dsp-site .orbit-stage{height:auto;perspective:none;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+  .dsp-site .orbit-plane,.dsp-site .orbit-pos,.dsp-site .orbit-face{display:contents}
+  .dsp-site .orbit-core{position:relative;left:auto;top:auto;margin:0 0 .3rem;order:-1}
+  .dsp-site .orbit-ring{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;width:100%;max-width:268px}
+  .dsp-site .orbit-ring::before{content:attr(data-team);flex:0 0 100%;text-align:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);margin-bottom:-4px}
+  .dsp-site .orbit-node:hover{transform:none}
+  .dsp-site .orbit-card{margin-top:1.2rem;min-height:154px}
+  .dsp-site .home-main p.home-tagline{font-size:1.5rem}
+  .dsp-site .home-hero::before{width:520px;height:520px;right:-220px;top:-200px}
+}
+
+/* ---------- three teams, in one perspective ---------- */
+.dsp-site .teams-3d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;align-items:start;perspective:1400px}
+.dsp-site .team-panel{transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color var(--dur) var(--ease)}
+.dsp-site .team-panel .kicker{color:var(--accent-tint)}
+.dsp-site .team-panel ul{list-style:none;display:grid;gap:.45rem;margin-top:1rem}
+.dsp-site .team-panel li{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border-radius:10px;background:rgba(0,0,0,.2);border:1px solid var(--line-dark);font-size:.93rem;line-height:1.35;color:#C9D6EC}
+.dsp-site .team-panel li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-bright);flex:none}
+@media (min-width:961px){
+  .dsp-site .team-panel:nth-child(1){transform:rotateY(14deg)}
+  .dsp-site .team-panel:nth-child(2){transform:translateZ(10px)}
+  .dsp-site .team-panel:nth-child(3){transform:rotateY(-14deg)}
+  .dsp-site .teams-3d .team-panel:hover,.dsp-site .teams-3d .team-panel:focus-visible{transform:rotateY(0deg) translateZ(30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+}
+@media (max-width:960px){
+  .dsp-site .teams-3d{grid-template-columns:1fr;perspective:none}
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference){
+  /* hero text fades up in sequence. The headline starts part-visible so it
+     is painted, and counted as the largest paint, from the first frame. */
+  .dsp-site .home-hero .eyebrow{animation:home-rise .8s var(--ease) both}
+  .dsp-site .home-hero h1{animation:home-rise-h1 .8s var(--ease) .12s both}
+  .dsp-site .home-hero .hero-ctas{animation:home-rise .8s var(--ease) .24s both}
+  .dsp-site .home-hero::before{animation:home-drift 14s ease-in-out infinite alternate}
+  .dsp-site .orbit-halo{animation:orbit-pulse 2.8s ease-out infinite}
+  @keyframes home-rise{from{opacity:0;transform:translateY(22px)}}
+  @keyframes home-rise-h1{from{opacity:.35;transform:translateY(22px)}}
+  @keyframes home-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,24px,0)}}
+  @keyframes orbit-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+
+  /* the 15 steps: four stages, then Clients, one after another */
+  .dsp-site [data-js] .stages-rise[data-reveal="stagger"] > *{transform:translateY(30px);transition-duration:.6s}
+  .dsp-site [data-js] .stages-rise[data-reveal="stagger"].on > *{transform:none}
+  .dsp-site [data-js] .stages-rise[data-reveal="stagger"].on > :nth-child(2){transition-delay:.12s}
+  .dsp-site [data-js] .stages-rise[data-reveal="stagger"].on > :nth-child(3){transition-delay:.24s}
+  .dsp-site [data-js] .stages-rise[data-reveal="stagger"].on > :nth-child(4){transition-delay:.36s}
+  .dsp-site [data-js] .stages-rise[data-reveal="stagger"].on > :nth-child(5){transition-delay:.48s}
+}
+@media (prefers-reduced-motion: no-preference) and (min-width:768px){
+  .dsp-site .orbit-ring{animation:orbit-spin linear infinite}
+  .dsp-site .orbit-face{animation:orbit-face linear infinite}
+  .dsp-site .orbit-ring-1,.dsp-site .orbit-ring-1 .orbit-face{animation-duration:38s}
+  .dsp-site .orbit-ring-2,.dsp-site .orbit-ring-2 .orbit-face{animation-duration:70s;animation-direction:reverse}
+  .dsp-site .orbit-ring-3,.dsp-site .orbit-ring-3 .orbit-face{animation-duration:54s}
+  .dsp-site .orbit-stage:hover .orbit-ring,.dsp-site .orbit-stage:hover .orbit-face,
+  .dsp-site .orbit-stage:focus-within .orbit-ring,.dsp-site .orbit-stage:focus-within .orbit-face{animation-play-state:paused}
+  @keyframes orbit-spin{to{transform:rotateZ(360deg)}}
+  @keyframes orbit-face{from{transform:rotateZ(0deg) rotateZ(12deg) rotateX(-64deg)}to{transform:rotateZ(-360deg) rotateZ(12deg) rotateX(-64deg)}}
+}
