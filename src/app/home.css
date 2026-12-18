@@ -328,7 +328,10 @@
 /* ---------- hero: two columns, proof strip under both ---------- */
 .dsp-site .home-hero .wrap{position:relative;align-items:start}
 .dsp-site .home-hero .hero-copy{min-width:0}
-.dsp-site .home-hero h1{font-size:clamp(2.4rem,4.6vw,3.7rem)}
+/* headline sized for the half-width column; phones keep the size they had */
+@media (min-width:961px){
+  .dsp-site .home-hero h1{font-size:clamp(2.4rem,4.6vw,3.7rem)}
+}
 .dsp-site .home-hero .hero-proofline{grid-column:1/-1;margin-top:.4rem}
 .dsp-site .home-main p.home-tagline{font-family:var(--body);font-weight:700;font-size:1.875rem;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:1.2rem;max-width:none}
 .dsp-site .home-main .final p.home-tagline{margin-top:1.1rem}
