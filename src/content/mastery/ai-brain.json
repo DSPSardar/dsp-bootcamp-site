@@ -50,9 +50,15 @@
     {
       "id": "L04",
       "title": "The Job Interview with an AI Brain",
-      "blurb": "Walk into a job interview with your AI Brain and AI Employees, and show the employer what you can run. Video coming soon.",
+      "blurb": "Walk into a job interview with your AI Brain and AI Employees, and show the employer what you can run.",
       "thumb": "/mastery/ai-brain/L04-interview.jpg",
-      "bunny": null
+      "bunny": {
+        "guid": "326f4dea-f43b-4bec-9ebc-8a0da796850c",
+        "status": "ready",
+        "aspect": 1.5389,
+        "length_sec": 1023,
+        "uploaded_at": "2026-12-19"
+      }
     }
   ],
   "teams": [
