@@ -37,9 +37,15 @@
     {
       "id": "L05",
       "title": "Your First Week: Run Your Business with 18 AI Employees",
-      "blurb": "For business owners: which AI Employee does which job, a simple weekly routine, and how to give tasks and check the work. Video coming soon.",
+      "blurb": "For business owners: which AI Employee does which job, a simple weekly routine, and how to give tasks and check the work.",
       "thumb": "/mastery/ai-brain/L05-first-week.jpg",
-      "bunny": null
+      "bunny": {
+        "guid": "ed604915-72cf-418a-b6a7-58a3de9778e7",
+        "status": "ready",
+        "aspect": 1.5389,
+        "length_sec": 838,
+        "uploaded_at": "2026-12-19"
+      }
     },
     {
       "id": "L04",
