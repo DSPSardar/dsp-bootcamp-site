@@ -21,7 +21,7 @@ import type { Faq, JsonLd } from '@/lib/schema'
 import { FULL_WAVES, LATEST_WAVE, PEAK_WAVE, RADAR, SERIES_WEEKS } from '@/content/radar-results'
 import { ogImage } from '@/lib/og'
 
-const UPDATED = '2026-10-19'
+const UPDATED = '2026-12-19'
 const PATH = '/research/ai-search-dominance-engine'
 const TITLE = `The AI Search Dominance Engine: ${RADAR.prompts.length} Prompts, ${RADAR.waves.length} Waves, Measured in Public`
 const CSV = `${PATH}/data.csv`
@@ -490,7 +490,7 @@ export default function RadarPage() {
 
       <h2>Who ran it, and what they get out of it</h2>
       <p>
-        <Link href={founder.path}>{founder.name}</Link>, founder of {site.name}, an AI Employee company in
+        <Link href={founder.path}>{founder.name}</Link>, founder of {site.name}, an AI company in
         Islamabad that builds AI Employees for businesses and teaches people to build them. So the interest is
         plain: DSP sells both, and a page demonstrating rigour about search is a page that flatters DSP.
       </p>

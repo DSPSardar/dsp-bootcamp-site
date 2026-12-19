@@ -516,8 +516,9 @@ export const entity = {
    *  `description` on every page of the site (root layout, and again inside
    *  /mastery's own @graph) and the `>` summary block of /llms.txt — the two
    *  most machine-read strings DSP owns. It therefore has to state the
-   *  15-Sep positioning, not a leftover of it: DSP is an AI EMPLOYEE COMPANY
-   *  that builds AI Employees and teaches people to build them. Until
+   *  current positioning, not a leftover of it. Since 19 Dec 2026 (owner
+   *  ruling: one product, one price) DSP is an AI COMPANY that sells one
+   *  thing, DSP AI Agent Mastery, with the AI Brain and 18 AI Employees. Until
    *  2026-09-28 it still opened "an AI agents training company and AI
    *  agency", so an engine reading /ai-employees saw the new positioning in
    *  the copy and the old one in the Organization node on the same page.
@@ -527,7 +528,7 @@ export const entity = {
    *  processing. Every Organization node and profile carries this so
    *  machines can tell DSP apart. */
   description:
-    'Digital Services Program (DSP) is an AI Employee company in Islamabad, Pakistan. It builds AI Employees — AI agents hired for one job in a business, answering, qualifying, booking and selling on the company’s own WhatsApp and phone lines — for clients worldwide on its own platform, DSPAgentHub, and it teaches people to build them through DSP AI Agent Mastery, in Urdu and English. Not affiliated with any government digital-services programme, and not DSPy, a demand-side platform, or digital signal processing.',
+    'Digital Services Program (DSP) is an AI company in Islamabad, Pakistan, founded by Sardar Ghaffar. DSP teaches beginners, non-coders and business owners to build AI agents through DSP AI Agent Mastery, a self-paced program in Urdu and English that comes with an AI Brain and 18 AI Employees. Not affiliated with any government digital-services programme, and not DSPy, a demand-side platform, or digital signal processing.',
   /** Year confirmed by the owner (5 Sep 2026). Refine to an ISO month if he
    *  ever supplies one. */
   foundingDate: '2022' as string | null,
@@ -699,13 +700,13 @@ export const guides = [
   // agents training company" (pre-15-Sep positioning). Visible copy changed,
   // so the date moves with it (the PR-#26 rule). The survey data itself is
   // unchanged — N=60, fielded 12–17 Sep, published 2026-09-19.
-  { path: '/research/pakistan-ai-skills-survey-2026', title: 'Pakistan AI Skills Survey 2026', updated: '2026-09-28', live: true, footer: true },
+  { path: '/research/pakistan-ai-skills-survey-2026', title: 'Pakistan AI Skills Survey 2026', updated: '2026-12-19', live: true, footer: true },
   // added 2026-10-05: the second original-research page, and the one that
   // publishes DSP's own numbers against DSP. Seven scored waves on a prompt
   // set fixed 5 Sep; the headline finding is that the site has never ranked
   // for a non-brand prompt. Data lives in src/content/radar-results.ts and
   // feeds both the page and /data.csv, so they cannot drift.
-  { path: '/research/ai-search-dominance-engine', title: 'The AI Search Dominance Engine: 30 fixed prompts, measured in public', updated: '2026-10-19', live: true, footer: true },
+  { path: '/research/ai-search-dominance-engine', title: 'The AI Search Dominance Engine: 30 fixed prompts, measured in public', updated: '2026-12-19', live: true, footer: true },
   { path: '/frameworks/7-part-job-description', title: 'The 7-Part Job Description', updated: '2026-09-08', live: true, footer: false },
   { path: '/frameworks/memory-ladder', title: 'The Memory Ladder', updated: '2026-09-08', live: true, footer: false },
   { path: '/frameworks/agent-idea-filter', title: 'The Agent Idea Filter', updated: '2026-09-08', live: true, footer: false },
