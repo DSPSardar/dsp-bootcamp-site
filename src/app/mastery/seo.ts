@@ -10,7 +10,7 @@ import { site, mastery } from '@/config/site'
 // layout's '%s | DSP' template does not add a second suffix.
 export const SEO_TITLE = 'AI Agent Course in Urdu + AI Branding System, DSP'
 export const SEO_DESCRIPTION =
-  'Build AI agents from zero to live in 16 modules, and get the AI Brain with 18 AI Employees. 30 days with a supervisor.'
+  'Get an AI Brain with 18 AI Employees that works for you the next day, then learn to build websites, chatbots and AI agents in 30 days.'
 
 /** The Course node's description — longer than the meta description, for
  *  the JSON-LD Course and /llms.txt (GEO pass 2026-09-06). Every clause is
@@ -94,7 +94,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-19T20:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-19T21:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).
