@@ -490,7 +490,7 @@ export default function RadarPage() {
 
       <h2>Who ran it, and what they get out of it</h2>
       <p>
-        <Link href={founder.path}>{founder.name}</Link>, founder of {site.name}, an AI Employee company in
+        <Link href={founder.path}>{founder.name}</Link>, founder of {site.name}, an AI company in
         Islamabad that builds AI Employees for businesses and teaches people to build them. So the interest is
         plain: DSP sells both, and a page demonstrating rigour about search is a page that flatters DSP.
       </p>
