@@ -1,13 +1,6 @@
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
-
+// The Contact page renders its own header and footer through MasteryShell
+// (19 Dec 2026, the /mastery look sitewide), so this layout only passes
+// the page through.
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <Nav />
-      <main id="main-content">{children}</main>
-      <Footer />
-    </>
-  )
+  return <>{children}</>
 }

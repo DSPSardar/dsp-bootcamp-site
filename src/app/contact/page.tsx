@@ -1,117 +1,55 @@
-// src/app/contact/page.tsx
+// src/app/contact/page.tsx — V2 (19 Dec 2026): the /mastery look
+// (MasteryShell). The booking form and its lead capture are unchanged.
 import type { Metadata } from 'next'
 import BookingForm from '@/components/BookingForm'
+import { site } from '@/config/site'
+import MasteryShell, { SeeMastery, TalkToZara, ZARA_HREF } from '@/components/mastery/MasteryShell'
+
+const TITLE = 'Contact Digital Services Program | WhatsApp, Email, Islamabad'
+const DESCRIPTION =
+  'Contact Digital Services Program (DSP), an AI company in Islamabad, Pakistan: WhatsApp, email, registered office, or book a free intro session about DSP AI Agent Mastery.'
 
 export const metadata: Metadata = {
-  title: 'Contact DSP — Book a Free Intro Session',
-  description:
-    'Get in touch with Digital Services Program. Book a free intro session via WhatsApp or reach us by phone.',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: '/contact' },
-  openGraph: {
-    title: 'Contact DSP — Book a Free Intro Session',
-    description:
-      'Get in touch with Digital Services Program. Book a free intro session via WhatsApp or reach us by phone.',
-    url: '/contact',
-    type: 'website',
-  },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: '/contact', type: 'website' },
 }
 
 export default function ContactPage() {
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '5rem 1.25rem' }}>
-      <div style={{ maxWidth: 560, margin: '0 auto' }}>
-        <p
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.75rem',
-            color: 'var(--mint)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            marginBottom: '1rem',
-          }}
-        >
-          Contact
-        </p>
-        <h1
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            color: 'var(--text)',
-            marginBottom: '1rem',
-          }}
-        >
-          Get in touch.
-        </h1>
-        <p
-          style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '1.0625rem',
-            color: 'var(--muted)',
-            lineHeight: 1.65,
-            marginBottom: '2.5rem',
-          }}
-        >
-          Book a free intro session, ask a question, or just say hi. We&apos;re
-          available on WhatsApp every day.
-        </p>
-
-        {/* Quick links */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            marginBottom: '3rem',
-          }}
-        >
-          <a
-            href="https://wa.me/923420580864?text=Hi%20DSP%2C%20I%20want%20to%20learn%20more"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary"
-          >
-            WhatsApp Us →
-          </a>
-          <a href="tel:+923420580864" className="btn-ghost">
-            +92 342 0580864
-          </a>
+    <MasteryShell navTitle="Contact">
+      <header className="hero page-first"><div className="wrap">
+        <div className="hero-copy">
+          <p className="hero-label">CONTACT · DIGITAL SERVICES PROGRAM</p>
+          <p className="hero-tagline">Course nahin, system.</p>
+          <h1>Get in touch.</h1>
+          <p className="lead hero-sub">Ask about DSP AI Agent Mastery, book a free intro session, or just say salaam. We answer on WhatsApp every day.</p>
+          <div className="cta-row hero-cta-top">
+            <TalkToZara location="contact_hero" />
+            <SeeMastery location="contact_hero" />
+          </div>
         </div>
+      </div></header>
 
-        <div
-          style={{
-            background: 'var(--panel)',
-            border: '1px solid var(--line)',
-            borderRadius: 14,
-            padding: '2rem',
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.25rem',
-              color: 'var(--text)',
-              marginBottom: '1.5rem',
-            }}
-          >
-            Book a free intro session
-          </h2>
-          <BookingForm />
+      <section className="band"><div className="wrap">
+        <div className="who" style={{ alignItems: 'start' }}>
+          <div className="card" style={{ padding: '28px' }}>
+            <h2 style={{ fontSize: '28px' }}>Book a free intro session</h2>
+            <BookingForm />
+          </div>
+          <div>
+            <h3>Reach Digital Services Program</h3>
+            <ul className="getlist">
+              <li>WhatsApp: <a className="il" href={ZARA_HREF} target="_blank" rel="noopener">{site.whatsappDisplay}</a></li>
+              <li>Email: <a className="il" href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li>Registered office: {site.addressLine}</li>
+              <li>Training is online, in Urdu and English</li>
+              <li>SECP-registered: Digital Services Program (Private) Limited</li>
+            </ul>
+          </div>
         </div>
-
-        {/* Info */}
-        <div
-          style={{
-            marginTop: '2rem',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.75rem',
-            color: 'var(--muted)',
-            lineHeight: 2,
-          }}
-        >
-          <p>SECP Registered · Digital Services Program</p>
-          <p>digitalservicesprogram.com</p>
-        </div>
-      </div>
-    </div>
+      </div></section>
+    </MasteryShell>
   )
 }

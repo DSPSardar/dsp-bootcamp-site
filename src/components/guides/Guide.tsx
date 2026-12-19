@@ -1,4 +1,6 @@
 // src/components/guides/Guide.tsx — the shell every query-shaped guide uses.
+// V2 (19 Dec 2026): rendered inside MasteryShell, the /mastery look
+// sitewide; reading-column styles in src/app/guides-mastery.css.
 //
 // Corroboration Engine (2026-09-06). Answer engines quote pages that (1) put
 // the query in the title, (2) open with a 40–60-word direct answer, (3) carry
@@ -10,15 +12,14 @@
 // The Urdu block is real content (lang="ur", dir="rtl") for the audience the
 // Urdu queries come from — never decoration. Facts about DSP come from
 // src/config/site.ts; the guide's own content is the page's responsibility.
-import { OneSystemBlock } from '@/components/site/OneSystem'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import SiteShell from '@/components/site/SiteShell'
-import { WhatsAppIcon } from '@/components/home/icons'
-import { founder, mastery, site, waLink } from '@/config/site'
+import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
+import brain from '@/content/mastery/ai-brain.json'
+import { founder, mastery, site } from '@/config/site'
 import { ORGANIZATION_ID, PERSON_ID, SCHEMA_CONTEXT, breadcrumbLd, faqPageNode, ref, type Crumb, type Faq, type JsonLd } from '@/lib/schema'
 import { courseNode } from '@/app/mastery/schema'
-import '@/app/guides.css'
+import '@/app/guides-mastery.css'
 
 export type GuideProps = {
   /** Site-relative path, e.g. '/best-ai-courses-in-pakistan'. */
@@ -92,7 +93,7 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
   const courseLd = course ? { '@context': SCHEMA_CONTEXT, ...courseNode } : null
 
   return (
-    <SiteShell>
+    <MasteryShell navTitle={crumb} navLinks={[{ href: '#answer', label: 'Short answer' }, { href: '#faq', label: 'FAQ' }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([...parents, { name: crumb, path }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
@@ -102,33 +103,42 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
       ))}
 
       <article className="page-guide">
-        <header className="hero-dark guide-hero">
-          <div className="wrap">
-            <p className="eyebrow">{eyebrow}</p>
+        <header className="hero page-first"><div className="wrap">
+          <div className="hero-copy">
+            <p className="hero-label">{eyebrow.toUpperCase()}</p>
             <h1>{title}</h1>
             <p className="byline">
-              By <Link href={founder.path} rel="author">{founder.name}</Link> · {founder.jobTitle}, {site.shortName} ·{' '}
+              By <Link href={founder.path} rel="author">{founder.name}</Link> · {founder.jobTitle}, Digital Services Program ·{' '}
               Published <time dateTime={published}>{fmt(published)}</time> · Updated <time dateTime={updated}>{fmt(updated)}</time>
             </p>
           </div>
-        </header>
+        </div></header>
 
-        <section className="guide-body">
+        <section className="guide-body band">
           <div className="wrap">
             <div className="answer" id="answer">
               <p className="kicker">Short answer</p>
               <p>{answer}</p>
             </div>
 
-            {system && <OneSystemBlock />}
+            {system && (
+              <div className="guide-system">
+                <div className="grid3" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
+                  <div className="card"><div className="k">Part 1 · Your AI workforce</div><h3>An AI Brain with {brain.pack.employees} AI Employees</h3><p>The same system DSP runs on. Install it once, and they work from your business details the next day.</p></div>
+                  <div className="card"><div className="k">Part 2 · Build it yourself</div><h3>From your first website to production AI</h3><p>{mastery.modules} modules in Urdu and English, with a supervisor for 30 days.</p></div>
+                </div>
+              </div>
+            )}
 
             {children}
 
             <section className="guide-faq" id="faq" aria-labelledby="faq-h">
               <h2 id="faq-h">Frequently asked questions</h2>
-              {faqs.map((f) => (
-                <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
-              ))}
+              <div className="faq">
+                {faqs.map((f) => (
+                  <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+                ))}
+              </div>
             </section>
 
             <section className="guide-urdu" id="urdu" aria-label="Urdu summary">
@@ -137,15 +147,6 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
                 <p lang="ur" dir="rtl" key={i}>{p}</p>
               ))}
             </section>
-
-            <div className="guide-cta">
-              <h2>Ready to build your first AI agent?</h2>
-              <p>{mastery.name}: {mastery.modules} modules in Urdu and English, one real AI Employee from zero to a live URL, {mastery.priceDisplay} one-time, lifetime access.</p>
-              <div className="hero-ctas">
-                <Link className="btn btn-primary" href={mastery.url}>See the course</Link>
-                <a className="btn btn-gold" href={waLink(`Hi DSP, I read "${title}".`)}><WhatsAppIcon /> Ask on WhatsApp</a>
-              </div>
-            </div>
 
             {related.length > 0 && (
               <nav className="guide-related" aria-label="Related guides">
@@ -159,7 +160,17 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
             )}
           </div>
         </section>
+
+        <section className="final"><div className="wrap">
+          <p className="hero-tagline">Course nahin, system.</p>
+          <h2>Ready to build your first AI agent?</h2>
+          <p className="lead final-sub">{mastery.name}: {mastery.modules} modules in Urdu and English, an AI Brain with {brain.pack.employees} AI Employees, {mastery.priceDisplay} one-time, lifetime access.</p>
+          <div className="cta-row" style={{ justifyContent: 'center' }}>
+            <SeeMastery location={`guide_${path.replace(/\W+/g, '_')}`} />
+            <TalkToZara location="guide" />
+          </div>
+        </div></section>
       </article>
-    </SiteShell>
+    </MasteryShell>
   )
 }
