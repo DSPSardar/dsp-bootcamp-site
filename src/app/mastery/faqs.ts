@@ -7,27 +7,28 @@
 // (the graph is JSON-LD, not HTML) — put a link near the FAQ, not in it.
 export type Faq = { q: string; a: string }
 
-// Ten questions (owner copy, 19 Dec 2026). The other fifteen were removed
-// from the page and from here on his instruction; do not add them back.
+// Ten questions (owner copy, 19 Dec 2026, final two-part version). The other
+// questions were removed from the page and from here on his instruction; do
+// not add them back.
 export const MASTERY_FAQS: readonly Faq[] = [
   { q: 'Do I need to know coding?',
-    a: 'No.' },
+    a: 'No. You describe what you want in plain words, and AI writes the code.' },
   { q: 'How much time do I need each day?',
-    a: 'About an hour a day for 30 days, or four sessions a week for eight weeks. Each module is one to three lectures plus a build. Lifetime access means you can go slower — the only thing that doesn\'t work is stopping.' },
-  { q: 'What do I need: laptop, phone?',
-    a: 'Any Windows or Mac machine from roughly the last six years with 8 GB of RAM is enough. Claude Code runs in a terminal, the model runs in Anthropic\'s cloud, and your agent is hosted on Vercel — the heavy work never happens on your machine.' },
-  { q: 'Which tools does it work with?',
-    a: 'It runs in Claude. Your supervisor helps you set it up.' },
+    a: 'About an hour a day for 30 days. Lifetime access means you can go slower.' },
+  { q: 'Do I need a powerful laptop?',
+    a: 'No. Any Windows or Mac from roughly the last six years with 8 GB of RAM is enough. Setup guides for both are in Module 3.' },
+  { q: 'Which tools does it use?',
+    a: 'Claude, Claude Code, ChatGPT and Gemini, GitHub and Vercel. Everything has a free tier. Your supervisor helps you set up the AI Brain in Claude.' },
   { q: 'Do I need a paid Claude plan?',
-    a: 'PKR 30,000 covers the entire program, lifetime. You will need a Claude account to build with during the modules — Module 3 walks you through setup and the free-tier route, and a paid Claude plan is optional if you choose to upgrade. GitHub and Vercel are free for what this program uses. No other purchase is required to finish.' },
+    a: 'No. Module 3 covers a free route. A paid plan is optional. No other purchase is needed to finish.' },
   { q: 'What language is it in?',
-    a: 'Urdu and English.' },
+    a: 'Lectures are in Urdu and English. Templates, slides and downloads are in English.' },
   { q: 'What if I get stuck?',
-    a: 'A supervisor for 30 days, Sardar on WhatsApp, weekend live sessions.' },
-  { q: 'Which certificates do I get?',
-    a: '3 Claude Academy badges and the DSP Master certificate.' },
+    a: 'A supervisor helps you for the first 30 days, Sardar debugs your project on WhatsApp, and you can bring any problem to the weekend live session.' },
+  { q: 'What is the difference between Part 1 and Part 2?',
+    a: 'Part 1 gives you a working AI team from day one. Part 2 teaches you to build websites, apps and AI agents yourself. You get both.' },
   { q: 'How do I pay?',
     a: 'Bank transfer, JazzCash or Easypaisa.' },
   { q: 'Can I get a refund?',
-    a: 'Yes, during Module 1, before you download the AI Brain.' },
+    a: 'Yes. Full refund during Module 1, before you download the AI Brain.' },
 ]

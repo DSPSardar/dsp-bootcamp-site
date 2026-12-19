@@ -29,6 +29,12 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-19 · final two-part copy (owner, same evening): the hero says
+ *                 Mastery is a system in two parts and links to each; Part 1
+ *                 (your AI workforce) and Part 2 (build it yourself, with the
+ *                 six-step build path) are separate sections; student
+ *                 stories move below them; the problem section is gone; ten
+ *                 FAQs reworded, "Part 1 and Part 2" replaces "certificates"
  *    2026-12-19 · conversion rewrite (owner copy, MASTERY-CONVERSION-COPY.md):
  *                 the page goes to twelve sections with one action, Enrol
  *                 now. New hero and proof strip, student stories moved up
@@ -94,7 +100,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-19T21:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-19T23:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).
