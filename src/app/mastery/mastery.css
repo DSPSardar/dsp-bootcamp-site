@@ -603,3 +603,68 @@
 /* The site-wide "Talk to SARDAR" pill sits bottom-right; lift it clear of the
    bar while the bar is showing, so it never covers the WhatsApp button. */
 @media(max-width:767px){body:has(.page-mastery .enrolbar.show) .sardar-launcher{bottom:calc(88px + env(safe-area-inset-bottom))}}
+
+/* ── Two-part copy, 19 Dec 2026 evening (owner) ──────────────────────────
+   Part 1 and Part 2 are separate blocks everywhere. Same rules as above:
+   one navy background, terracotta fills only buttons and number circles,
+   labels in JetBrains Mono, h1/h2 in Instrument Serif. */
+html:has(.page-mastery){scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html:has(.page-mastery){scroll-behavior:auto}}
+/* Hero: one column now (the feed moved to Part 1). */
+.page-mastery .hero .wrap{grid-template-columns:minmax(0,1fr)}
+.page-mastery .hero-copy{display:flex;flex-direction:column;min-width:0}
+.page-mastery .hero h1{max-width:900px}
+.page-mastery .hero .hero-sub{max-width:680px}
+.page-mastery .hero-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.page-mastery .hero-part{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid rgba(245,241,230,.18);border-radius:18px;background:#0E2A47;transition:border-color .2s ease,transform .2s ease}
+.page-mastery .hero-part:hover{border-color:var(--t-accent-tint);transform:translateY(-2px)}
+.page-mastery .hero-part:focus-visible{outline:2px solid var(--t-accent-tint);outline-offset:3px}
+.page-mastery .hp-label,.page-mastery .part-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-accent-tint)}
+.page-mastery .hp-h{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.12;color:#fff}
+.page-mastery .hp-line{font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.82);flex:1}
+.page-mastery .hp-go{font-weight:600;font-size:15px;color:var(--t-accent-tint)}
+@media(prefers-reduced-motion:reduce){.page-mastery .hero-part{transition:none}.page-mastery .hero-part:hover{transform:none}}
+/* Proof strip heading: a small mono label, not a serif headline. */
+.page-mastery h2.proof-h{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;line-height:1.5;color:var(--t-accent-tint);margin:48px 0 0;max-width:none}
+.page-mastery h2.proof-h + ul.proofbar{margin-top:14px}
+/* Part sections */
+.page-mastery .part-label{margin-bottom:14px}
+.page-mastery h2.h2-big{font-size:clamp(34px,4.8vw,58px);max-width:960px}
+.page-mastery section .lead.wide + .lead.wide{margin-top:14px}
+.page-mastery .lead.wide b{color:#fff;font-weight:600}
+.page-mastery h3.sub-h{margin:52px 0 14px}
+.page-mastery h3.sub-h + .getlist,.page-mastery h3.sub-h + .lead{margin-top:0}
+.page-mastery .p1-run{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start;margin-top:44px}
+.page-mastery .steps.steps-3{grid-template-columns:1fr;margin-top:18px}
+.page-mastery .steps.steps-3 .step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:center}
+.page-mastery .steps.steps-3 .step .sn{margin-bottom:0}
+.page-mastery .step .sn{background:var(--t-accent);border-color:var(--t-accent);color:#fff;font-weight:700}
+.page-mastery .step p b{font-size:17px}
+@media(max-width:900px){.page-mastery .p1-run{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* V4 · build path: six steps joined by a thin line */
+.page-mastery .buildpath{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:8px;position:relative}
+.page-mastery .buildpath::before{content:"";position:absolute;top:18px;left:18px;right:18px;height:1px;background:rgba(245,241,230,.28)}
+.page-mastery .buildpath li{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.page-mastery .bp-n{width:36px;height:36px;border-radius:50%;background:var(--t-accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;margin-bottom:6px;box-shadow:0 0 0 6px #0c2340}
+.page-mastery .buildpath b{font-family:var(--display);font-size:17px;line-height:1.25;color:#fff}
+.page-mastery .bp-line{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.82);flex:1}
+.page-mastery .bp-mod{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--t-accent-tint)}
+.page-mastery .bp-live{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid var(--t-accent-tint);border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;color:var(--t-accent-tint);vertical-align:middle}
+@media(max-width:1000px){
+  .page-mastery .buildpath{grid-template-columns:1fr;gap:22px}
+  .page-mastery .buildpath::before{top:18px;bottom:18px;left:18px;right:auto;width:1px;height:auto}
+  .page-mastery .buildpath li{padding-left:56px;gap:4px}
+  .page-mastery .bp-n{position:absolute;left:0;top:0;margin:0}
+}
+.page-mastery #part-2 .fullcur{margin-top:36px}
+.page-mastery #instructor .who{margin-top:28px}
+.page-mastery .final .final-sub{margin:14px auto 0}
+/* Phones: the Enrol button stays in the first screen, so the buttons are
+   shown above the two cards. The order in the HTML is the copy's. */
+@media(max-width:640px){
+  .page-mastery .hero-parts{grid-template-columns:1fr;gap:12px;margin-top:22px;order:2}
+  .page-mastery .hero-part{padding:18px}
+  .page-mastery .hero-copy .hero-cta-top{order:1}
+  .page-mastery .hero-copy .hero-refund{order:1}
+  .page-mastery h3.sub-h{margin-top:38px}
+}

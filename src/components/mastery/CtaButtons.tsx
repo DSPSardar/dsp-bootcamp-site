@@ -42,3 +42,13 @@ export function WhatsAppButton({ href, section, location, className = 'btn btn-g
     >{children}</a>
   )
 }
+
+/** One of the two hero cards (Part 1, Part 2). A plain in-page link, so it
+ *  works without JavaScript; the click also fires `hero_part_click` with
+ *  `{part}`. Smooth scrolling comes from the stylesheet, and is off under
+ *  reduced motion. */
+export function HeroPartLink({ part, href, children }: { part: 1 | 2; href: string; children: React.ReactNode }) {
+  return (
+    <a className="hero-part" href={href} onClick={() => track('hero_part_click', { part })}>{children}</a>
+  )
+}
