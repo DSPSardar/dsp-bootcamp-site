@@ -18,9 +18,9 @@ import LazyEmbed from '@/components/site/LazyEmbed'
 import BuildPath from '@/components/mastery/BuildPath'
 import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 
-const SEO_TITLE = 'Step by Step AI Training in Urdu: AI Mastery, DSP'
+const SEO_TITLE = 'Digital Services Program | AI Agents & AI Training in Islamabad'
 const SEO_DESCRIPTION =
-  'Learn AI step by step, in Urdu. Get an AI Brain with 18 AI Employees from day one, then build websites, chatbots and AI agents yourself. No coding needed.'
+  'Digital Services Program is an AI company in Islamabad, Pakistan, teaching beginners, non-coders and business owners to build AI agents through DSP AI Agent Mastery, with an AI Brain and 18 AI Employees.'
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -35,6 +35,8 @@ const N = brain.pack.employees
 
 // One array feeds the visible list and the FAQPage JSON-LD. No prices here.
 const faqs = [
+  { q: 'What is Digital Services Program?',
+    a: 'Digital Services Program (DSP) is an AI company based in Islamabad, Pakistan, founded by Sardar Ghaffar. DSP teaches people to build AI agents through DSP AI Agent Mastery.' },
   { q: 'What does DSP sell?',
     a: `One product: AI Mastery. Part 1 is an AI Brain with ${N} AI Employees that work for your business from the next day. Part 2 teaches you to build websites, chatbots and AI agents yourself.` },
   { q: 'Do I need to know coding?',
@@ -71,8 +73,8 @@ export default function HomePage() {
         <div className="hero-copy">
           <p className="hero-label">DIGITAL SERVICES PROGRAM · AN AI COMPANY</p>
           <p className="hero-tagline">Course nahin, system.</p>
-          <h1>Step by step AI training, in Urdu.</h1>
-          <p className="lead hero-sub">DSP sells one thing: AI Mastery. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
+          <h1>Digital Services Program: step by step AI training, in Urdu.</h1>
+          <p className="lead hero-sub">Digital Services Program (DSP) is an AI company in Islamabad, Pakistan. DSP teaches beginners, non-coders and business owners to build AI agents through <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>, with an AI Brain and {N} AI Employees. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
           <div className="hero-parts">
             <a className="hero-part" href="#part-1">
               <span className="hp-label">PART 1 · YOUR AI WORKFORCE</span>
@@ -119,7 +121,8 @@ export default function HomePage() {
           <div className="step"><div className="sn">2</div><p>Install it in Claude in under 25 minutes. Your supervisor helps you.</p></div>
           <div className="step"><div className="sn">3</div><p>Tomorrow, give your first task to an AI Employee by name.</p></div>
         </div>
-        <div className="cta-row sec-cta"><SeeMastery location="home_part_1" label="Meet your AI Employees" /></div>
+        <p className="lead wide"><Link className="il" href="/ai-employees">See the {N} AI Employees</Link> · <Link className="il" href="/about">About Digital Services Program</Link></p>
+        <div className="cta-row sec-cta"><SeeMastery location="home_part_1" label="Explore DSP AI Agent Mastery" /></div>
       </div></section>
 
       {/* 4. PART 2 */}
@@ -155,7 +158,7 @@ export default function HomePage() {
         <div className="who">
           <div className="portrait"><Image src="/mastery/sardar.jpg" alt="Sardar Ghaffar, founder and lead instructor, Digital Services Program" width={640} height={800} /></div>
           <div>
-            <h3><Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of DSP, an AI company</h3>
+            <h3><Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of Digital Services Program</h3>
             <ul className="getlist">
               <li>Teaching, training and consulting since 2002, in London, the UAE and Pakistan</li>
               <li>Agentic AI course, Harvard University</li>

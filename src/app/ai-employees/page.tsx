@@ -34,7 +34,7 @@ import './ai-employees.css'
 import { ogImage } from '@/lib/og'
 
 // Search title and description: WEBSITE-CONTENT.md section 6.
-const TITLE = '18 AI Employees for Branding, Marketing and Sales'
+const TITLE = '18 AI Employees | Digital Services Program'
 const DESCRIPTION =
   'Meet the 18 AI Employees: brand strategy, design, content, video, SEO and AI search, PR, outreach, proposals and support.'
 

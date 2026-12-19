@@ -8,7 +8,7 @@ import { site, mastery } from '@/config/site'
 // Title and description: WEBSITE-CONTENT.md section 6 (AI Branding System
 // launch, 11 Dec 2026). page.tsx sets the title with `absolute`, so the root
 // layout's '%s | DSP' template does not add a second suffix.
-export const SEO_TITLE = 'AI Agent Course in Urdu + AI Branding System, DSP'
+export const SEO_TITLE = 'DSP AI Agent Mastery in Urdu | Digital Services Program'
 export const SEO_DESCRIPTION =
   'Get an AI Brain with 18 AI Employees that works for you the next day, then learn to build websites, chatbots and AI agents in 30 days.'
 
