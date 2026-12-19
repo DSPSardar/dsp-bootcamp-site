@@ -1,32 +1,23 @@
-// src/app/sardar-ghaffar/page.tsx — the founder's entity page.
-//
-// Corroboration Engine, Day 1 (Entity Lock, 2026-09-06). This is the ONE URL
-// the founder's Person node (src/lib/schema.ts personNode → PERSON_ID) points
-// at, and the target of every byline on the site. Its job is machine
-// disambiguation as much as reading: the same name, title, one-sentence
-// description and credential links that appear on /about, /mastery and the
-// off-site profiles (LinkedIn, YouTube, GitHub), plus everything he has
-// written on this site, so an answer engine that asks "who is Sardar
-// Ghaffar?" finds one consistent answer with verifiable links.
-//
-// Every fact here comes from src/config/site.ts (`founder`, `entity`) or is
-// visible elsewhere on the site — nothing is claimed that a visitor cannot
-// verify. The Urdu paragraph is real content for the Urdu-speaking audience
-// (lang="ur"), not decoration.
-import { OneSystemBlock } from '@/components/site/OneSystem'
+// src/app/sardar-ghaffar/page.tsx — the founder's entity page. V2 (19 Dec
+// 2026): the /mastery look (MasteryShell) and the current positioning, one
+// product. This is the ONE URL the founder's Person node (src/lib/schema.ts,
+// PERSON_ID) points at, and the target of every byline on the site. Every
+// fact comes from src/config/site.ts (`founder`, `entity`) so the name,
+// title, one-sentence description and credential links match /about,
+// /mastery and the off-site profiles. The Urdu paragraph is real content for
+// the Urdu-speaking audience (lang="ur").
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import SiteShell from '@/components/site/SiteShell'
-import Mentions from '@/components/site/Mentions'
-import { CheckIcon, WhatsAppIcon } from '@/components/home/icons'
-import { entity, founder, mastery, site, socials, waLink } from '@/config/site'
+import { entity, founder, mastery, site, socials } from '@/config/site'
 import { getAllPosts } from '@/lib/posts'
 import { ORGANIZATION_ID, PERSON_ID, SCHEMA_CONTEXT, breadcrumbLd, ref } from '@/lib/schema'
+import Mentions from '@/components/site/Mentions'
+import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 import { PAGE_LAST_MODIFIED } from './seo'
 
 const CANONICAL = `${site.url}${founder.path}`
-const TITLE = `${founder.name} — ${founder.jobTitle}, Digital Services Program (DSP)`
+const TITLE = `${founder.name} | Founder of Digital Services Program`
 const DESCRIPTION = founder.description
 
 export const metadata: Metadata = {
@@ -38,12 +29,11 @@ export const metadata: Metadata = {
     url: founder.path,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: founder.image, width: 640, height: 800, alt: `${founder.name}, founder and lead instructor, Digital Services Program` }],
+    images: [{ url: founder.image, width: 640, height: 800, alt: `${founder.name}, founder of Digital Services Program` }],
   },
 }
 
-// ProfilePage whose mainEntity is the sitewide Person node (defined in the
-// root layout's entity graph) — this page does not redefine him.
+// ProfilePage whose mainEntity is the sitewide Person node (root layout).
 const profilePageLd = {
   '@context': SCHEMA_CONTEXT,
   '@type': 'ProfilePage',
@@ -60,185 +50,129 @@ const profilePageLd = {
 
 const frameworks = [
   { name: 'Agent = Claude + Job Description + Tools + Loop', what: 'The four-part formula every DSP build starts from.' },
-  { name: 'The 7-Part Job Description', what: 'Role, Goal, Audience, Tone, Steps, Rules, Examples — how a system prompt is written at DSP.', href: '/frameworks/7-part-job-description' },
+  { name: 'The 7-Part Job Description', what: 'Role, Goal, Audience, Tone, Steps, Rules, Examples: how a system prompt is written at DSP.', href: '/frameworks/7-part-job-description' },
   { name: 'The Memory Ladder', what: 'From a single prompt to RAG: which kind of memory an agent needs, and when.', href: '/frameworks/memory-ladder' },
   { name: 'The Agent Idea Filter', what: 'The test an idea passes before anyone builds it.', href: '/frameworks/agent-idea-filter' },
-  { name: 'One Agent, Many Clients', what: 'The multi-tenant model behind DSP’s own AI Employees.' },
-  { name: 'The AI Employee', what: 'An agent with a job, tools and a loop, deployed to a live URL — the project every Mastery student ships.', href: '/what-is-an-ai-employee' },
+  { name: 'The AI Brain', what: 'One memory of your business that every AI Employee reads before it works.' },
+  { name: 'The AI Employee', what: 'An agent with a job, tools and a loop, deployed to a live URL: the project every Mastery student ships.', href: '/what-is-an-ai-employee' },
 ] as const
 
 export default function SardarGhaffarPage() {
   const posts = getAllPosts()
 
   return (
-    <SiteShell>
+    <MasteryShell
+      navTitle={founder.name}
+      navLinks={[
+        { href: '#who', label: 'Who he is' },
+        { href: '#frameworks', label: 'What he teaches' },
+        { href: '#writing', label: 'Writing' },
+      ]}
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: founder.name, path: founder.path }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageLd) }} />
 
-      {/* ============ HERO ============ */}
-      <section className="hero-dark">
-        <div className="wrap split" style={{ alignItems: 'center' }}>
-          <div>
-            <p className="eyebrow">{founder.jobTitle}</p>
+      {/* 1. HERO */}
+      <header className="hero page-first"><div className="wrap">
+        <div className="who" style={{ alignItems: 'center' }}>
+          <div className="hero-copy">
+            <p className="hero-label">{founder.jobTitle.toUpperCase()} · DIGITAL SERVICES PROGRAM</p>
             <h1>{founder.name}</h1>
-            <p className="sub">{founder.description}</p>
-            <div className="hero-ctas">
-              <Link className="btn btn-primary" href={mastery.url}>Learn from him: {mastery.shortName}</Link>
-              <a className="btn btn-ghost-light" href={founder.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <p className="lead hero-sub">{founder.description}</p>
+            <div className="cta-row hero-cta-top">
+              <SeeMastery location="founder_hero" label={`Learn from him: ${mastery.shortName}`} />
+              <a className="btn btn-ghost" href={founder.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
           </div>
-          <div style={{ maxWidth: 360, justifySelf: 'center' }}>
-            <Image
-              src={founder.image}
-              alt={`${founder.name}, founder and lead instructor, Digital Services Program`}
-              width={640}
-              height={800}
-              priority
-              style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)' }}
-            />
-          </div>
+          <div className="portrait"><Image src={founder.image} alt={`${founder.name}, founder of Digital Services Program`} width={640} height={800} priority /></div>
         </div>
-      </section>
+      </div></header>
 
-      {/* ============ FACTS ============ */}
-      <section>
-        <div className="wrap split" style={{ alignItems: 'start' }}>
-          <div>
-            <p className="eyebrow">Who he is</p>
-            <h2>Teaching technology since 2002. Building AI agents since they existed.</h2>
-            <p style={{ color: 'var(--navy-soft)', marginTop: '.9rem' }}>
-              {founder.name} (full name {founder.alternateName}) founded {site.name} in {site.city},{' '}
-              {site.country}, together with its Course Director, Sundus Khan. DSP has two divisions:
-              DSP Agents builds AI Employees for businesses worldwide, and DSP Academy teaches people to
-              build them — today through {mastery.name}, a self-paced program taught in Urdu and English.
-            </p>
-            <p style={{ color: 'var(--navy-soft)', marginTop: '.9rem' }}>
-              He teaches every DSP class himself. Students describe an agent in plain English and Claude
-              writes the code — the method DSP calls Vibe Coding — and every student finishes with an AI
-              Employee running at a live URL.
-            </p>
-            <ul className="check-list" style={{ marginTop: '1.4rem' }}>
-              <li><CheckIcon /> Founder &amp; Lead Instructor, Digital Services Program (DSP), Islamabad</li>
-              <li><CheckIcon /> Google Certified AI Agentic Trainer · Gemini Certified Educator (2025–2028)</li>
-              <li><CheckIcon /> Anthropic (Claude)-verified educator</li>
-              <li><CheckIcon /> 24+ years in IT — London 🇬🇧, UAE 🇦🇪, Pakistan 🇵🇰; teaching since 2002</li>
-              <li><CheckIcon /> Founder, {site.parentCompany}</li>
-              <li><CheckIcon /> Teaches in Urdu and English to students in {entity.areaServed.length} countries</li>
+      {/* 2. WHO HE IS */}
+      <section id="who" className="band"><div className="wrap">
+        <h2>Teaching technology since 2002. Building AI agents since they existed.</h2>
+        <p className="lead wide">{founder.name} (full name {founder.alternateName}) founded <Link className="il" href="/about">Digital Services Program</Link> in {site.city}, {site.country}, together with its Course Director, Sundus Khan. DSP is an AI company that sells one product, <Link className="il" href="/mastery">{mastery.name}</Link>: an AI Brain with AI Employees from day one, and a self-paced program in Urdu and English that teaches people to build AI agents themselves.</p>
+        <p className="lead wide">He teaches the DSP method himself: students describe an agent in plain words, Claude writes the code, and every student finishes with an AI Employee running at a live URL.</p>
+        <ul className="getlist">
+          <li>Founder &amp; Lead Instructor, Digital Services Program (DSP), Islamabad</li>
+          <li>Agentic AI course, Harvard University</li>
+          <li>Google Certified AI Agentic Trainer · Gemini Certified Educator (2025–2028)</li>
+          <li>Anthropic (Claude)-verified educator</li>
+          <li>24+ years in IT in London, the UAE and Pakistan; teaching since 2002</li>
+          <li>Founder, {site.parentCompany}</li>
+          <li>Teaches in Urdu and English to students in {entity.areaServed.length} countries</li>
+        </ul>
+        <div className="grid3" style={{ marginTop: '36px' }}>
+          <a className="card" href={founder.credentials[0].url} target="_blank" rel="noopener noreferrer">
+            <Image src="/gemini-certified-educator-badge.png" alt="Gemini Certified Educator badge issued by Google for Education" width={72} height={72} />
+            <h3 style={{ marginTop: '12px' }}>Gemini Certified Educator</h3>
+            <p>Issued by Google for Education, valid to Oct 2028. Verify credential ↗</p>
+          </a>
+          <a className="card" href={founder.credentials[1].url} target="_blank" rel="noopener noreferrer">
+            {/* eslint-disable-next-line @next/next/no-img-element -- external Kaggle SVG badge, served as-is */}
+            <img src="/kaggle-vibecoding-agents-badge.svg" alt="Google/Kaggle 5-Day AI Agents: Intensive Vibe Coding Course certification badge" width={72} height={72} />
+            <h3 style={{ marginTop: '12px' }}>Google/Kaggle: 5-Day AI Agents</h3>
+            <p>Certified by Google, Intensive Vibe Coding Course, 2026. Verify credential ↗</p>
+          </a>
+          <div className="card">
+            <div className="k">Find him elsewhere</div>
+            <ul className="getlist" style={{ marginTop: '10px' }}>
+              <li><a className="il" href={founder.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className="il" href={socials.youtube} target="_blank" rel="noopener noreferrer">YouTube: @DigitalServicesProgram</a></li>
+              <li><a className="il" href={socials.github} target="_blank" rel="noopener noreferrer">GitHub: DSPSardar</a></li>
+              <li><a className="il" href={founder.udemy} target="_blank" rel="noopener noreferrer">Udemy: free AI agents course in Urdu</a></li>
+              <li><a className="il" href={socials.facebook} target="_blank" rel="noopener noreferrer">Facebook: Digital Services Program</a></li>
             </ul>
           </div>
-          <div>
-            <a
-              className="card"
-              style={{ display: 'flex', gap: '1rem', alignItems: 'center', textDecoration: 'none' }}
-              href={founder.credentials[0].url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Image src="/gemini-certified-educator-badge.png" alt="Gemini Certified Educator badge issued by Google for Education" width={72} height={72} />
-              <span>
-                <strong style={{ display: 'block' }}>Gemini Certified Educator</strong>
-                <span style={{ fontSize: '.85rem', color: 'var(--navy-soft)' }}>Issued by Google for Education · valid to Oct 2028</span>
-                <span style={{ display: 'block', fontFamily: 'var(--mono)', fontSize: '.78rem', color: 'var(--teal-deep)', marginTop: '.3rem' }}>Verify credential ↗</span>
-              </span>
-            </a>
-            <a
-              className="card"
-              style={{ display: 'flex', gap: '1rem', alignItems: 'center', textDecoration: 'none', marginTop: '1.2rem' }}
-              href={founder.credentials[1].url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- external Kaggle SVG badge, served as-is */}
-              <img src="/kaggle-vibecoding-agents-badge.svg" alt="Google/Kaggle 5-Day AI Agents: Intensive Vibe Coding Course certification badge" width={72} height={72} />
-              <span>
-                <strong style={{ display: 'block' }}>Google/Kaggle: 5-Day AI Agents</strong>
-                <span style={{ fontSize: '.85rem', color: 'var(--navy-soft)' }}>Certified by Google — 5-Day AI Agents: Intensive Vibe Coding Course, 2026</span>
-                <span style={{ display: 'block', fontFamily: 'var(--mono)', fontSize: '.78rem', color: 'var(--teal-deep)', marginTop: '.3rem' }}>Verify credential ↗</span>
-              </span>
-            </a>
-            <div className="card dark" style={{ marginTop: '1.2rem' }}>
-              <p className="kicker">Find him elsewhere</p>
-              <ul className="check-list" style={{ marginTop: 0 }}>
-                <li><a href={founder.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}>LinkedIn — {founder.name}</a></li>
-                <li><a href={socials.youtube} target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}>YouTube — @DigitalServicesProgram</a></li>
-                <li><a href={socials.github} target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}>GitHub — DSPSardar</a></li>
-                <li><a href={founder.udemy} target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}>Udemy — free AI agents course in Urdu</a></li>
-                <li><a href={socials.facebook} target="_blank" rel="noopener noreferrer" style={{ color: '#fff' }}>Facebook — Digital Services Program</a></li>
-              </ul>
+        </div>
+        <div style={{ marginTop: '28px' }}><Mentions dark /></div>
+      </div></section>
+
+      {/* 3. URDU */}
+      <section><div className="wrap">
+        <p className="part-label">اردو میں</p>
+        <p lang="ur" dir="rtl" className="lead wide" style={{ fontSize: '1.25rem', lineHeight: 1.9 }}>
+          سردار غفار ڈیجیٹل سروسز پروگرام (DSP) اسلام آباد کے بانی اور لیڈ انسٹرکٹر ہیں۔ وہ 2002 سے ٹیکنالوجی پڑھا رہے ہیں اور لندن، متحدہ عرب امارات اور پاکستان میں 24 سال سے زیادہ آئی ٹی کا تجربہ رکھتے ہیں۔ گوگل اور اینتھروپک (Claude) سے تصدیق شدہ AI ٹرینر ہیں اور DSP AI Agent Mastery میں اردو اور انگریزی میں سکھاتے ہیں کہ بغیر کوڈنگ سیکھے AI ایجنٹ کیسے بنائے، لانچ کیے اور بیچے جاتے ہیں۔
+        </p>
+      </div></section>
+
+      {/* 4. FRAMEWORKS */}
+      <section id="frameworks" className="band"><div className="wrap">
+        <h2>What he teaches: the DSP frameworks.</h2>
+        <p className="lead wide">Named, repeatable methods every DSP student learns and every DSP build uses.</p>
+        <div className="grid3">
+          {frameworks.map((f) => (
+            <div className="card" key={f.name}>
+              <h3>{'href' in f ? <Link className="il" href={f.href}>{f.name}</Link> : f.name}</h3>
+              <p>{f.what}</p>
             </div>
-            <Mentions dark />
-          </div>
+          ))}
         </div>
-      </section>
+      </div></section>
 
-      {/* ============ URDU ============ */}
-      <section className="band-dark">
-        <div className="wrap">
-          <div className="sec-head">
-            <p className="eyebrow">اردو میں</p>
-          </div>
-          <p lang="ur" dir="rtl" style={{ fontSize: '1.2rem', lineHeight: 1.9, maxWidth: 720 }}>
-            سردار غفار ڈیجیٹل سروسز پروگرام (DSP) اسلام آباد کے بانی اور لیڈ انسٹرکٹر ہیں۔ وہ 2002 سے ٹیکنالوجی پڑھا رہے ہیں اور لندن، متحدہ عرب امارات اور پاکستان میں 24 سال سے زیادہ آئی ٹی کا تجربہ رکھتے ہیں۔ گوگل اور اینتھروپک (Claude) سے تصدیق شدہ AI ٹرینر ہیں اور DSP AI Agent Mastery میں اردو اور انگریزی میں سکھاتے ہیں کہ بغیر کوڈنگ سیکھے AI ایجنٹ کیسے بنائے، لانچ کیے اور بیچے جاتے ہیں۔
-          </p>
-        </div>
-      </section>
+      {/* 5. WRITING */}
+      <section id="writing"><div className="wrap">
+        <h2>{posts.length} articles on the DSP blog.</h2>
+        <p className="lead wide">Plus the program itself: <Link className="il" href={mastery.url}>{mastery.name}</Link>.</p>
+        <ul className="getlist" style={{ columns: 2, columnGap: '2rem' }}>
+          {posts.map((p) => (
+            <li key={p.slug} style={{ breakInside: 'avoid' }}>
+              <Link className="il" href={`/blog/${p.slug}`}>{p.title}</Link>{' '}
+              <span className="muted" style={{ fontSize: '12px' }}>· <time dateTime={p.date}>{p.date.slice(0, 10)}</time></span>
+            </li>
+          ))}
+        </ul>
+      </div></section>
 
-      {/* ============ FRAMEWORKS ============ */}
-      <section>
-        <div className="wrap">
-          <OneSystemBlock />
+      {/* 6. FINAL CALL */}
+      <section className="final"><div className="wrap">
+        <p className="hero-tagline">Course nahin, system.</p>
+        <h2>Learn from him.</h2>
+        <div className="cta-row" style={{ justifyContent: 'center' }}>
+          <SeeMastery location="founder_final" label={`Explore ${mastery.shortName}`} />
+          <TalkToZara location="founder_final" />
         </div>
-      </section>
-
-      <section id="frameworks">
-        <div className="wrap">
-          <div className="sec-head">
-            <p className="eyebrow">What he teaches</p>
-            <h2>The DSP frameworks.</h2>
-            <p>Named, repeatable methods every DSP student learns and every DSP build uses.</p>
-          </div>
-          <div className="grid-2">
-            {frameworks.map((f) => (
-              <div className="card" key={f.name}>
-                <h3>{'href' in f ? <Link href={f.href}>{f.name}</Link> : f.name}</h3>
-                <p>{f.what}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ WRITING ============ */}
-      <section className="band-dark">
-        <div className="wrap">
-          <div className="sec-head">
-            <p className="eyebrow">Everything he has written here</p>
-            <h2>{posts.length} articles on the DSP blog.</h2>
-            <p>Plus the course itself: <Link href={mastery.url} style={{ color: 'var(--gold)' }}>{mastery.name}</Link>.</p>
-          </div>
-          <ul style={{ columns: 2, columnGap: '2rem', listStyle: 'none', padding: 0, margin: 0 }}>
-            {posts.map((p) => (
-              <li key={p.slug} style={{ breakInside: 'avoid', padding: '.35rem 0', borderBottom: '1px solid var(--line-dark)' }}>
-                <Link href={`/blog/${p.slug}`} style={{ color: '#fff', textDecoration: 'none' }}>{p.title}</Link>
-                <span style={{ display: 'block', fontFamily: 'var(--mono)', fontSize: '.72rem', color: '#C9D6EC' }}>{p.category} · <time dateTime={p.date}>{p.date.slice(0, 10)}</time></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ============ CTA ============ */}
-      <section style={{ paddingTop: 56, paddingBottom: 56 }}>
-        <div className="wrap" style={{ textAlign: 'center' }}>
-          <h2>Learn from him.</h2>
-          <div className="hero-ctas" style={{ justifyContent: 'center' }}>
-            <Link className="btn btn-primary" href={mastery.url}>Explore {mastery.shortName}</Link>
-            <a className="btn btn-gold" href={waLink(`Hi DSP, I read about ${founder.name}.`)}>
-              <WhatsAppIcon /> Say salaam
-            </a>
-          </div>
-        </div>
-      </section>
-    </SiteShell>
+      </div></section>
+    </MasteryShell>
   )
 }

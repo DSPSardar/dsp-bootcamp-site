@@ -10,8 +10,7 @@ import { ORGANIZATION_ID, breadcrumbLd as breadcrumbLd_build, faqPageLd } from '
 import { COURSE_ID } from '@/app/mastery/schema'
 import { PAGE_LAST_MODIFIED } from './seo'
 import Link from 'next/link'
-import SiteShell from '@/components/site/SiteShell'
-import { CheckIcon } from '@/components/home/icons'
+import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 import { mastery, site } from '@/config/site'
 import { ogImage } from '@/lib/og'
 
@@ -88,63 +87,54 @@ const faqs = [
 
 export default function PricingPage() {
   return (
-    <SiteShell>
+    <MasteryShell navTitle="Pricing" navLinks={[{ href: '#included', label: "What's included" }, { href: '#faq', label: 'FAQ' }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(faqs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      {/* ============ 1 · HERO ============ */}
-      <section className="hero-dark">
-        <div className="wrap">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span className="sep">→</span>Pricing
-          </nav>
-          <p className="eyebrow">Course nahin, system.</p>
-          <h1>One product. <em>One price.</em></h1>
-          <p className="sub">{ANSWER}</p>
+      {/* 1 · HERO */}
+      <header className="hero page-first"><div className="wrap">
+        <div className="hero-copy">
+          <p className="hero-label">PRICING · DIGITAL SERVICES PROGRAM</p>
+          <p className="hero-tagline">Course nahin, system.</p>
+          <h1>One product. One price.</h1>
+          <p className="lead hero-sub">{ANSWER}</p>
         </div>
-      </section>
+      </div></header>
 
-      {/* ============ 2 · THE ONE PLAN ============ */}
-      <section>
-        <div className="wrap">
-          <div className="card tier gold" id="mastery" style={{ maxWidth: '36rem', margin: '0 auto' }}>
-            <h2>{mastery.shortName}</h2>
-            <p className="price">{mastery.priceDisplay}<small> one-time</small></p>
-            <ul className="check-list">
-              {included.map((f) => (
-                <li key={f}><CheckIcon /> {f}</li>
-              ))}
-            </ul>
-            <div className="hero-ctas">
-              <Link className="btn btn-gold" href={`${mastery.url}/enrol`}>Enrol now</Link>
-              <Link className="btn btn-ghost" href={mastery.url}>See what&apos;s inside →</Link>
-            </div>
-            <p style={{ marginTop: '1rem', fontSize: '.95rem' }}>
-              Bank transfer · JazzCash · Easypaisa. {mastery.refundPolicy}
-            </p>
-          </div>
+      {/* 2 · THE ONE PLAN */}
+      <section id="included" className="band"><div className="wrap">
+        <h2>One payment. Both parts. Lifetime access.</h2>
+        <div className="stack">
+          <ul>
+            {included.map((f, i) => <li key={f} className={i % 2 === 0 ? 'hi' : undefined}><span>{f}</span></li>)}
+          </ul>
+          <aside className="pricebox">
+            <div className="big">{mastery.priceDisplay}<small>one time</small></div>
+            <Link className="btn btn-gold" href={`${mastery.url}/enrol`}>Enrol now</Link>
+            <Link className="btn btn-ghost" href={mastery.url} style={{ marginTop: '10px' }}>See what&apos;s inside</Link>
+            <div className="guarantee">{mastery.refundPolicy}</div>
+            <div className="pay">Bank transfer · JazzCash · Easypaisa</div>
+          </aside>
         </div>
-      </section>
+      </div></section>
 
-      {/* ============ 3 · FAQ ============ */}
-      <section>
-        <div className="wrap">
-          <div className="sec-head center">
-            <p className="eyebrow">FAQ</p>
-            <h2>Price questions, answered.</h2>
-          </div>
-          <div className="faq-list">
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
+      {/* 3 · FAQ */}
+      <section id="faq"><div className="wrap">
+        <h2>Price questions, answered.</h2>
+        <div className="faq" style={{ maxWidth: '820px' }}>
+          {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
-      </section>
-    </SiteShell>
+      </div></section>
+
+      <section className="final"><div className="wrap">
+        <h2>Questions before you pay?</h2>
+        <div className="cta-row" style={{ justifyContent: 'center' }}>
+          <SeeMastery location="pricing_final" label="See AI Mastery" />
+          <TalkToZara location="pricing_final" />
+        </div>
+      </div></section>
+    </MasteryShell>
   )
 }

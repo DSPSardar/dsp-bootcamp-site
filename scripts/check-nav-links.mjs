@@ -5,9 +5,10 @@ import { dirname, join } from 'node:path'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 
 // V3 primary nav (owner ruling 15 Sep 2026), identical on both shells:
-// AI Employees · Agent Hub · Mastery · Case Studies · About · Blog
-// + one CTA [Talk to Zara] → WhatsApp (agency.zaraDemoWaNumber). Agent Hub
-// is a homepage anchor. /academy/bootcamp and /contact are out of nav but stay
+// AI Employees · Pricing · Mastery · Case Studies · About · Blog
+// (Agent Hub, a homepage anchor, replaced by Pricing on 19 Dec 2026: the
+// V7 homepage has no #agent-hub section.)
+// + one CTA [Talk to Zara] → WhatsApp (agency.zaraDemoWaNumber). /academy/bootcamp and /contact are out of nav but stay
 // live via the footers. /agents and /channelops now redirect to /mastery
 // (owner ruling 19 Dec 2026: one product, one price).
 const navSources = [
@@ -17,7 +18,7 @@ const navSources = [
 
 const requiredLinks = [
   '/ai-employees',
-  '/#agent-hub',
+  '/pricing',
   '/mastery',
   '/agents/case-studies',
   '/about',

@@ -17,4 +17,4 @@
 //   2026-12-19 · one product, one price (owner): the AI Employee agency
 //                packages are retired; /pricing now shows only AI Mastery,
 //                PKR 30,000 one-time, read from `mastery` in site.ts
-export const PAGE_LAST_MODIFIED = '2026-12-19T21:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-19T22:00:00+05:00'

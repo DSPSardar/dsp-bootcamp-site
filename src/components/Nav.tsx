@@ -12,7 +12,7 @@ const links = [
   { label: 'AI Brain', href: '/ai-brain' },
   { label: 'AI Employees', href: '/ai-employees' },
   { label: 'Mastery', href: '/mastery' },
-  { label: 'Agent Hub', href: '/#agent-hub' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Case Studies', href: '/agents/case-studies' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
