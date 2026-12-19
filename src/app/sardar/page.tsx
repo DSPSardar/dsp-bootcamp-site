@@ -56,7 +56,7 @@ export default function SardarPage() {
               <div className="eyebrow">SARDAR · voice AI Employee · built on {agency.hubName}</div>
               <h1>Meet <em>SARDAR</em>. Ask it anything a sales team does.</h1>
               <p className="lead">
-                A voice AI Employee running on {agency.hubProduct}. Tap a question, watch it work, then build your own in {mastery.shortName} or get one for your business from {site.name}.
+                A voice AI Employee running on {agency.hubProduct}. Tap a question, watch it work, then learn to build your own in {mastery.shortName}.
               </p>
             </div>
             <SardarClient avatarUrl={AVATAR_URL} />
@@ -75,11 +75,9 @@ export default function SardarPage() {
             <h2>What is a voice AI Employee?</h2>
             <p className="answer-body">{ANSWER}</p>
             <p className="muted answer-links">
-              The demo above is free. The Employee that does this on your own number is built by{' '}
-              <Link href="/agents">DSP Agents</Link>, the AI automation agency in Islamabad;{' '}
-              <Link href="/ai-employees">AI Employees</Link> lists the roles it can take and{' '}
-              <Link href="/pricing">pricing</Link> the packages. To build one yourself, start at{' '}
-              <Link href={mastery.url}>{mastery.shortName}</Link>.
+              The demo above is free. DSP sells one product at one price: to build an agent like this
+              yourself, with the AI Brain and its <Link href="/ai-employees">18 AI Employees</Link>, start at{' '}
+              <Link href={mastery.url}>{mastery.shortName}</Link>, {mastery.priceDisplay} one-time.
             </p>
           </div>
         </section>

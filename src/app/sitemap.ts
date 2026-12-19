@@ -17,12 +17,11 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/posts'
 import { getPostRefit } from '@/content/post-refits'
-import { agency, liveGuides } from '@/config/site'
+import { liveGuides } from '@/config/site'
 import { PAGE_LAST_MODIFIED as MASTERY_LAST_MODIFIED } from '@/app/mastery/seo'
 import { PAGE_LAST_MODIFIED as FOUNDER_LAST_MODIFIED } from '@/app/sardar-ghaffar/seo'
 import { PAGE_LAST_MODIFIED as SARDAR_LAST_MODIFIED } from '@/app/sardar/seo'
 import { SARDAR_ENABLED } from '@/components/sardar/config'
-import { PAGE_LAST_MODIFIED as AGENTS_LAST_MODIFIED } from '@/app/agents/seo'
 import { PAGE_LAST_MODIFIED as AI_EMPLOYEES_LAST_MODIFIED } from '@/app/ai-employees/seo'
 import { PAGE_LAST_MODIFIED as AI_BRAIN_LAST_MODIFIED } from '@/app/ai-brain/seo'
 import { PAGE_LAST_MODIFIED as ABOUT_LAST_MODIFIED } from '@/app/about/seo'
@@ -56,21 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // constant the page's WebPage node reports as dateModified.
     { url: `${SITE}/ai-brain`, lastModified: new Date(AI_BRAIN_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.95 },
     { url: `${SITE}/ai-employees`, lastModified: new Date(AI_EMPLOYEES_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.95 },
-    ...agency.employees.map((e) => ({
-      url: `${SITE}/ai-employees/${e.id}`,
-      lastModified: new Date('2026-09-09'),
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
-    })),
     // Real content-change date (see src/app/pricing/seo.ts): the same
     // constant the page's WebPage node reports as dateModified. Was
     // hard-coded 2026-08-30.
     { url: `${SITE}/pricing`, lastModified: new Date(PRICING_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${SITE}/agents/restaurant-ai`, lastModified: new Date('2026-08-30'), changeFrequency: 'weekly', priority: 0.9 },
-    // Real content-change date (see src/app/agents/seo.ts): the same constant
-    // the page's WebPage node reports as dateModified.
-    { url: `${SITE}/agents`, lastModified: new Date(AGENTS_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${SITE}/channelops`, lastModified: new Date('2026-08-30'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE}/agents/case-studies`, lastModified: new Date('2026-08-30'), changeFrequency: 'monthly', priority: 0.7 },
     // Real content-change date (see src/app/about/seo.ts): the same constant
     // the page's AboutPage node reports as dateModified. Was hard-coded

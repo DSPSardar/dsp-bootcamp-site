@@ -24,6 +24,15 @@ const nextConfig: NextConfig = {
       { source: "/bootcamp", destination: "/academy/bootcamp", permanent: true },
       { source: "/academy", destination: "/mastery", permanent: true },
       { source: "/fde", destination: "/mastery", permanent: true },
+      // One product, one price (Sardar, 19 Dec 2026): DSP sells only AI
+      // Mastery, PKR 30,000. The done-for-you agency pages, the restaurant
+      // AI product, ChannelOps and the per-employee service pages (Zara,
+      // Adam, Maya, Emma) are retired to /mastery. /agents/case-studies
+      // stays live: it is client proof, not an offer.
+      { source: "/agents", destination: "/mastery", permanent: true },
+      { source: "/agents/restaurant-ai", destination: "/mastery", permanent: true },
+      { source: "/channelops", destination: "/mastery", permanent: true },
+      { source: "/ai-employees/:slug(zara|adam|maya|emma)", destination: "/mastery", permanent: true },
       { source: "/academy/fde", destination: "/mastery", permanent: true },
 
       // Legacy URLs from the pre-2026 PHP site. Google still crawls them and

@@ -2,7 +2,7 @@
 // node in ./schema.ts — schema may only describe what a visitor can read, so
 // there is exactly one copy of this text. Buyer-intent questions first (what
 // it is · can I try one free · does it speak Urdu · can it answer my WhatsApp
-// and phone · what it costs · how long to go live), because those are the
+// and phone · what it costs to learn), because those are the
 // queries this page has to answer; the "how is it different" and "can I learn
 // it" questions follow.
 import type { Faq } from '@/lib/schema'
@@ -18,19 +18,15 @@ export const SARDAR_FAQS: ReadonlyArray<Faq> = [
   },
   {
     q: 'Does SARDAR speak Urdu?',
-    a: 'Yes — English, Urdu and Roman Urdu, in the same conversation. The AI Employees DSP builds for clients are deployed in the languages that client’s customers actually use, which in Pakistan is usually both.',
+    a: 'Yes — English, Urdu and Roman Urdu, in the same conversation. An agent built this way can answer in the languages its customers actually use, which in Pakistan is usually both.',
   },
   {
     q: 'Can a voice AI agent answer my WhatsApp messages and my phone line?',
-    a: 'That is what the production version does. SARDAR here is the showcase; the Employee DSP builds for your business sits on your own WhatsApp Business API number or phone line, answers around the clock, and reports every conversation and outcome on your DSPAgentHub dashboard.',
+    a: 'Yes. SARDAR here is the showcase; a production version sits on a WhatsApp Business API number or phone line and answers around the clock. DSP AI Agent Mastery teaches how to build and deploy one.',
   },
   {
-    q: 'How much does a voice AI Employee cost in Pakistan?',
-    a: 'Setup from $500 one-time, then from $199 a month, cancel anytime. Full packages are on the pricing page. A human receptionist costs salary plus training plus turnover, works eight hours a day and handles one call at a time.',
-  },
-  {
-    q: 'How long does it take to go live?',
-    a: 'Seven days from sign-off. DSP collects your price list, business rules and escalation contacts, builds and tests the Employee against acceptance tests, connects it to your number, and hands you the dashboard.',
+    q: 'How much does it cost to learn to build a voice AI Employee?',
+    a: 'DSP sells one product at one price: DSP AI Agent Mastery, PKR 30,000 one-time, with lifetime access. It teaches the build step by step and includes the AI Brain with 18 AI Employees. There is no monthly fee.',
   },
   {
     q: 'How is this different from an IVR menu or a chatbot?',
@@ -38,6 +34,6 @@ export const SARDAR_FAQS: ReadonlyArray<Faq> = [
   },
   {
     q: 'Who builds voice AI agents in Pakistan, and can I learn to build one myself?',
-    a: 'Digital Services Program builds and supervises them from Islamabad for businesses in Pakistan and worldwide, and teaches the same build step by step in DSP AI Agent Mastery. SARDAR is assembled from the modules students work through, so every answer on this page maps to a lesson.',
+    a: 'Digital Services Program builds them in Islamabad for its own business (Zara runs DSP admissions on WhatsApp) and teaches the same build step by step in DSP AI Agent Mastery. SARDAR is assembled from the modules students work through, so every answer on this page maps to a lesson.',
   },
 ]

@@ -7,8 +7,9 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 // V3 primary nav (owner ruling 15 Sep 2026), identical on both shells:
 // AI Employees · Agent Hub · Mastery · Case Studies · About · Blog
 // + one CTA [Talk to Zara] → WhatsApp (agency.zaraDemoWaNumber). Agent Hub
-// is a homepage anchor. /agents, /channelops, /academy/bootcamp and /contact
-// are out of nav but stay live via the footers.
+// is a homepage anchor. /academy/bootcamp and /contact are out of nav but stay
+// live via the footers. /agents and /channelops now redirect to /mastery
+// (owner ruling 19 Dec 2026: one product, one price).
 const navSources = [
   'src/components/Nav.tsx', // blog/contact shell
   'src/components/site/SiteHeader.tsx', // company shell
@@ -32,8 +33,8 @@ const bannedHeadings = ['DSP Academy', 'Agentic Lab</h3>', 'AI Agents</h3>', '>A
 
 // Both footers must keep the pages that left the header reachable.
 const footerSources = {
-  'src/components/site/SiteFooter.tsx': ['/contact', '/agents', '/channelops', '/academy/bootcamp'],
-  'src/components/Footer.tsx': ['/contact', '/agents', '/channelops'],
+  'src/components/site/SiteFooter.tsx': ['/contact', '/academy/bootcamp'],
+  'src/components/Footer.tsx': ['/contact'],
 }
 
 let failed = false

@@ -214,7 +214,7 @@ export default function SardarGhaffarPage() {
           <div className="sec-head">
             <p className="eyebrow">Everything he has written here</p>
             <h2>{posts.length} articles on the DSP blog.</h2>
-            <p>Plus the course itself: <Link href={mastery.url} style={{ color: 'var(--gold)' }}>{mastery.name}</Link> and the <Link href="/channelops#course" style={{ color: 'var(--gold)' }}>ChannelOps course</Link>.</p>
+            <p>Plus the course itself: <Link href={mastery.url} style={{ color: 'var(--gold)' }}>{mastery.name}</Link>.</p>
           </div>
           <ul style={{ columns: 2, columnGap: '2rem', listStyle: 'none', padding: 0, margin: 0 }}>
             {posts.map((p) => (
@@ -230,10 +230,9 @@ export default function SardarGhaffarPage() {
       {/* ============ CTA ============ */}
       <section style={{ paddingTop: 56, paddingBottom: 56 }}>
         <div className="wrap" style={{ textAlign: 'center' }}>
-          <h2>Learn from him, or hire the team.</h2>
+          <h2>Learn from him.</h2>
           <div className="hero-ctas" style={{ justifyContent: 'center' }}>
             <Link className="btn btn-primary" href={mastery.url}>Explore {mastery.shortName}</Link>
-            <Link className="btn btn-ghost" href="/agents">Hire DSP Agents</Link>
             <a className="btn btn-gold" href={waLink(`Hi DSP, I read about ${founder.name}.`)}>
               <WhatsAppIcon /> Say salaam
             </a>
