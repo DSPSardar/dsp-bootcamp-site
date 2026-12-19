@@ -1,0 +1,55 @@
+/* src/app/guides-mastery.css — the guide pages in the /mastery look (19 Dec
+   2026). Guide.tsx renders inside MasteryShell (.page-mastery), whose
+   stylesheet resets every margin and padding, so the reading column's
+   spacing, tables, definition blocks and FAQ are restated here, on the
+   dark navy palette. Scoped under .page-mastery .page-guide. */
+.page-mastery .page-guide .byline{color:var(--muted);font-size:14px;margin-top:18px}
+.page-mastery .page-guide .byline a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+
+.page-mastery .page-guide .guide-body{padding:56px 0 76px}
+.page-mastery .page-guide .guide-body > .wrap{max-width:860px}
+.page-mastery .page-guide .guide-body h2{font-size:clamp(26px,3.2vw,36px);margin:56px 0 14px}
+.page-mastery .page-guide .guide-body h3{font-size:20px;margin:30px 0 10px}
+.page-mastery .page-guide .guide-body p,.page-mastery .page-guide .guide-body li{color:var(--muted);line-height:1.7;font-size:17px}
+.page-mastery .page-guide .guide-body p{margin:12px 0}
+.page-mastery .page-guide .guide-body ul,.page-mastery .page-guide .guide-body ol{padding-left:22px;margin:10px 0 18px}
+.page-mastery .page-guide .guide-body ul{list-style:disc}
+.page-mastery .page-guide .guide-body ol{list-style:decimal}
+.page-mastery .page-guide .guide-body li{margin:6px 0}
+.page-mastery .page-guide .guide-body strong{color:var(--cream)}
+.page-mastery .page-guide .guide-body a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.page-mastery .page-guide .guide-body a.btn{text-decoration:none;color:#fff}
+
+.page-mastery .page-guide .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:0 0 8px}
+.page-mastery .page-guide .answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--t-accent);border-radius:var(--r);padding:20px 24px;margin:0 0 28px}
+.page-mastery .page-guide .answer p:last-child{margin:0;color:var(--cream);font-size:18px}
+.page-mastery .page-guide .note{font-size:14px;color:var(--muted)}
+
+.page-mastery .page-guide .table-scroll{overflow-x:auto;margin:16px 0 22px;-webkit-overflow-scrolling:touch}
+.page-mastery .page-guide table{width:100%;min-width:720px;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px}
+.page-mastery .page-guide th,.page-mastery .page-guide td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--muted)}
+.page-mastery .page-guide thead th{background:var(--navy);color:var(--cream);font-family:var(--display);font-weight:600}
+.page-mastery .page-guide tbody th{color:var(--cream)}
+.page-mastery .page-guide tbody tr.is-dsp td,.page-mastery .page-guide tbody tr.is-dsp th{background:rgba(217,123,82,.14);color:var(--cream)}
+@media (min-width:900px){
+  .page-mastery .page-guide .table-scroll.wide{width:min(1112px,calc(100vw - 48px));margin-left:calc(50% - min(1112px,calc(100vw - 48px)) / 2)}
+}
+
+.page-mastery .page-guide .definition{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:18px 0 26px}
+.page-mastery .page-guide .definition p{color:var(--cream);font-size:18px;line-height:1.6;margin:0}
+.page-mastery .page-guide .definition p strong{color:var(--gold2)}
+.page-mastery .page-guide pre{background:#0A1730;color:#E6EDF7;font-family:var(--mono);font-size:14px;line-height:1.6;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:16px 0 22px;overflow-x:auto;white-space:pre;tab-size:2}
+.page-mastery .page-guide pre b{color:var(--gold2)}
+.page-mastery .page-guide code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.08);padding:.1em .35em;border-radius:4px;color:var(--cream)}
+.page-mastery .page-guide dl{margin:12px 0 22px;display:grid;gap:12px}
+.page-mastery .page-guide dl > div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+.page-mastery .page-guide dt{font-weight:700;color:var(--cream);margin:0 0 4px}
+.page-mastery .page-guide dt .n{font-family:var(--mono);font-size:12px;color:var(--gold2);letter-spacing:.08em;margin-right:10px}
+.page-mastery .page-guide dd{margin:0;color:var(--muted);line-height:1.6}
+
+.page-mastery .page-guide .guide-system{margin:8px 0 32px}
+.page-mastery .page-guide .guide-urdu{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px}
+.page-mastery .page-guide .guide-urdu .kicker{text-align:right;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',var(--body);font-size:16px;letter-spacing:0;text-transform:none}
+.page-mastery .page-guide .guide-urdu p[lang="ur"]{color:var(--cream);font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',var(--body);font-size:20px;line-height:2.1;margin:6px 0}
+.page-mastery .page-guide .guide-related ul{list-style:none;padding:0}
+.page-mastery .page-guide .guide-related li{padding:8px 0;border-top:1px solid var(--line)}

@@ -19,7 +19,7 @@ const TITLE = 'How to Learn AI Agents in Pakistan (2026): A 6-Stage Roadmap'
 const DESCRIPTION =
   'A six-stage roadmap for learning to build AI agents from Pakistan without a coding background: understand what an AI employee is, learn prompting and Claude, build a first agent with Claude Code, add memory and tools, deploy to a live URL, and deliver to a paying client. With approximate tool costs and a free-vs-paid path.'
 const PUBLISHED = '2026-09-08'
-const UPDATED = '2026-10-13'
+const UPDATED = '2026-12-19'
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
@@ -138,7 +138,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What can I earn building AI agents in Pakistan?',
-    a: 'Local businesses pay a setup fee and a monthly fee for an agent that answers customers or takes bookings; DSP\'s own agency publishes its USD prices on its pricing page as a reference. Overseas clients pay in dollars. The roadmap\'s sixth stage is designed so your first client is one business you already know.',
+    a: 'Local businesses pay a setup fee and a monthly fee for an agent that answers customers or takes bookings; Overseas clients pay in dollars. The roadmap\'s sixth stage is designed so your first client is one business you already know.',
   },
 ]
 
