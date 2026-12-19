@@ -24,11 +24,17 @@ export const CANONICAL = `${site.url}${mastery.url}`
 
 /** When the visible page last changed. One constant feeds three places —
  *  the sitemap's `lastModified`, the WebPage node's `dateModified`, and the
- *  "Last updated" byline under the hero — so they can never disagree.
+ *  "Last updated" byline — so they can never disagree.
  *  Deliberately a fixed date, not `new Date()` (which re-stamps every deploy
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-19 · conversion rewrite (owner copy, MASTERY-CONVERSION-COPY.md):
+ *                 the page goes to twelve sections with one action, Enrol
+ *                 now. New hero and proof strip, student stories moved up
+ *                 with Zafar, Romana and Riffat named, ten FAQs (was 25),
+ *                 the long comparison tables, the Urdu paragraph, the free
+ *                 lessons block and "488 paying students" removed
  *    2026-12-11 · 18 AI Employees and the 15 branding steps (WEBSITE-CONTENT.md
  *                 section 4): new hero label and line, the six-item proof
  *                 strip, Part 1 of "What you get", "Your first 30 days",
@@ -88,7 +94,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-18T02:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-19T18:00:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).
