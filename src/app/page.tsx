@@ -148,11 +148,11 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="eyebrow">AI BRANDING SYSTEM · {N} AI EMPLOYEES · MASTERY</p>
             <h1>The AI Brain that runs DSP. <em>Now it can run your brand.</em></h1>
+            {/* One string, so the paragraph is a single text node: split into
+                pieces, the later pieces moved up a line when the web font
+                arrived, which counted as layout shift. */}
             <p className="sub">
-              An AI Brain with {N} AI Employees that take your brand through all 15 branding steps: strategy,
-              logo and identity, company profile, website, content, AI search, PR and reputation. Then they
-              help you find clients. Plus a {mastery.modules}-module course that teaches you to build AI
-              agents, from zero to live.
+              {`An AI Brain with ${N} AI Employees that take your brand through all 15 branding steps: strategy, logo and identity, company profile, website, content, AI search, PR and reputation. Then they help you find clients. Plus a ${mastery.modules}-module course that teaches you to build AI agents, from zero to live.`}
             </p>
             <p className="home-tagline">{TAGLINE}</p>
             <p className="sub" style={{ marginTop: '.5rem' }}><em>Pehla module dekhein, phir aapki AI team kaam shuru karti hai.</em></p>
