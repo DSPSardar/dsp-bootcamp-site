@@ -1,22 +1,25 @@
 // src/app/agents/case-studies/page.tsx — Problem → Architecture → Result.
+// V2 (19 Dec 2026): the /mastery look (MasteryShell). DSP sells one product
+// (AI Mastery), so these are proof of the method taught there, not an
+// agency offer: no sales wording about client builds or subscriptions.
 import type { Metadata } from 'next'
 import { breadcrumbLd } from '@/lib/schema'
-import SiteShell from '@/components/site/SiteShell'
+import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 import Link from 'next/link'
 import { mastery } from '@/config/site'
 import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Case Studies — AI Agent Deployments | DSP Agents' },
+  title: { absolute: 'Case Studies: AI Agent Systems | Digital Services Program' },
   description:
-    'How DSP builds production AI agent systems: the RankPilot 7-agent SEO system and multi-tenant restaurant phone-agent deployments, told as Problem → Architecture → Result.',
+    'How Digital Services Program (DSP) builds production AI agent systems: the RankPilot 7-agent SEO system and multi-tenant restaurant phone-agent deployments, told as Problem → Architecture → Result.',
   alternates: { canonical: '/agents/case-studies' },
   openGraph: {
     type: 'website',
     url: '/agents/case-studies',
-    title: 'DSP Agents case studies — Problem → Architecture → Result',
+    title: 'Case Studies: AI Agent Systems | Digital Services Program',
     description: 'Real agent systems in production: RankPilot 7-agent SEO and restaurant phone AI.',
-    images: [ogImage('DSP Agents case studies — Problem → Architecture → Result', '/agents/case-studies')],
+    images: [ogImage('Case Studies: AI Agent Systems | Digital Services Program', '/agents/case-studies')],
   },
 }
 
@@ -42,7 +45,7 @@ const CASES: CaseStudy[] = [
       'Each agent has its own job description, tools, and knowledge — the QA agent literally holds the style guide and checks the others\' work against it.',
     ],
     result:
-      'A content pipeline that runs end-to-end with human review at the gates instead of human labour at every stage — consistent briefs, consistent drafts, and QA that never gets tired. The same architecture pattern now powers our client agent-team builds.',
+      'A content pipeline that runs end-to-end with human review at the gates instead of human labour at every stage — consistent briefs, consistent drafts, and QA that never gets tired. The same pattern, one agent per job with gates between them, is how the AI Employees in DSP AI Agent Mastery work together.',
   },
   {
     id: 'restaurant',
@@ -56,66 +59,46 @@ const CASES: CaseStudy[] = [
       'Completed orders are delivered to the restaurant by text and email the moment the call ends; guardrails keep the agent inside its menu and policies.',
     ],
     result:
-      'Restaurants go live in days, not months. Every call answered, every order captured, no hold music — and one platform serves them all, which is what keeps the price at a monthly subscription instead of a custom-software invoice.',
+      'Restaurants go live in days, not months. Every call answered, every order captured, no hold music, and one platform serves them all.',
   },
 ]
 
 export default function CaseStudiesPage() {
   return (
-    <SiteShell>
+    <MasteryShell navTitle="Case Studies" navLinks={CASES.map((c) => ({ href: `#${c.id}`, label: c.title.split(' — ')[0] }))}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'Case studies', path: '/agents/case-studies' }])) }} />
 
-      {/* ============ HERO ============ */}
-      <section className="hero-dark" style={{ paddingBottom: 56 }}>
-        <div className="wrap">
-          <p className="eyebrow">Case studies</p>
-          <h1>Problem. Architecture. <em>Result.</em></h1>
-          <p className="sub">
-            How we actually build agent systems — told the way an engineer would tell it,
-            not the way a brochure would.
-          </p>
+      {/* HERO */}
+      <header className="hero page-first"><div className="wrap">
+        <div className="hero-copy">
+          <p className="hero-label">CASE STUDIES · DIGITAL SERVICES PROGRAM</p>
+          <h1>Problem. Architecture. Result.</h1>
+          <p className="lead hero-sub">How Digital Services Program (DSP) builds AI agent systems, told the way an engineer would tell it, not the way a brochure would. The same methods are taught step by step in <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>.</p>
         </div>
-      </section>
+      </div></header>
 
-      {/* ============ CASES ============ */}
+      {/* CASES */}
       {CASES.map((c, i) => (
-        <section key={c.id} id={c.id} className={i % 2 === 1 ? 'band-dark' : undefined}>
-          <div className="wrap">
-            <div className="sec-head">
-              <p className="eyebrow">{c.kicker}</p>
-              <h2>{c.title}</h2>
-            </div>
-            <div className="grid-3" style={{ alignItems: 'stretch' }}>
-              <div className={i % 2 === 1 ? 'card dark' : 'card'} style={i % 2 === 1 ? { background: 'rgba(255,255,255,.05)', borderColor: 'var(--line-dark)' } : undefined}>
-                <p className="kicker">Problem</p>
-                <p>{c.problem}</p>
-              </div>
-              <div className={i % 2 === 1 ? 'card dark' : 'card'} style={i % 2 === 1 ? { background: 'rgba(255,255,255,.05)', borderColor: 'var(--line-dark)' } : undefined}>
-                <p className="kicker">Architecture</p>
-                {c.architecture.map((a, j) => (
-                  <p key={j} style={{ marginBottom: '.7rem' }}>{a}</p>
-                ))}
-              </div>
-              <div className="card dark" style={i % 2 === 1 ? undefined : undefined}>
-                <p className="kicker">Result</p>
-                <p>{c.result}</p>
-              </div>
-            </div>
+        <section key={c.id} id={c.id} className={i % 2 === 0 ? 'band' : undefined}><div className="wrap">
+          <p className="part-label">{c.kicker.toUpperCase()}</p>
+          <h2>{c.title}</h2>
+          <div className="grid3">
+            <div className="card"><div className="k">Problem</div><p>{c.problem}</p></div>
+            <div className="card"><div className="k">Architecture</div>{c.architecture.map((a, j) => <p key={j} style={{ marginBottom: '.7rem' }}>{a}</p>)}</div>
+            <div className="card"><div className="k">Result</div><p>{c.result}</p></div>
           </div>
-        </section>
+        </div></section>
       ))}
 
-      {/* ============ CTA ============ */}
-      <section style={{ paddingTop: 56, paddingBottom: 56 }}>
-        <div className="wrap" style={{ textAlign: 'center' }}>
-          <h2>Learn to build the next one yourself.</h2>
-          <div className="hero-ctas" style={{ justifyContent: 'center' }}>
-            <Link className="btn btn-primary" href={mastery.url}>
-              {mastery.shortName}, {mastery.priceDisplay} one-time →
-            </Link>
-          </div>
+      {/* FINAL CALL */}
+      <section className="final"><div className="wrap">
+        <p className="hero-tagline">Course nahin, system.</p>
+        <h2>Learn to build the next one yourself.</h2>
+        <div className="cta-row" style={{ justifyContent: 'center' }}>
+          <SeeMastery location="cases_final" label={`${mastery.shortName}, ${mastery.priceDisplay} one-time`} />
+          <TalkToZara location="cases_final" />
         </div>
-      </section>
-    </SiteShell>
+      </div></section>
+    </MasteryShell>
   )
 }

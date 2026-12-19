@@ -628,9 +628,9 @@ export const founder = {
   path: '/sardar-ghaffar',
   /** One sentence, used verbatim on /sardar-ghaffar, /about, /mastery and off-site profiles. */
   description:
-    'Founder and CEO of Digital Services Program (DSP), Islamabad, and its lead AI instructor. Google-certified AI Agentic Trainer, Gemini Certified Educator and Anthropic (Claude)-verified educator; teaching technology since 2002, with 24+ years in IT across London, the UAE and Pakistan.',
+    'Founder and CEO of Digital Services Program (DSP), an AI company in Islamabad, and its lead AI instructor. Agentic AI course, Harvard University; Google-certified AI Agentic Trainer, Gemini Certified Educator and Anthropic (Claude)-verified educator; teaching technology since 2002, with 24+ years in IT across London, the UAE and Pakistan.',
   image: '/mastery/sardar.jpg',
-  linkedin: 'https://www.linkedin.com/in/sardar-abdul-ghaffar-khan',
+  linkedin: 'https://www.linkedin.com/in/sardarghaffar/',
   /** Udemy instructor profile (live 2026-09-12). The slug is a legacy one
    *  from the account's old display name; the profile itself shows the
    *  canonical "Sardar Ghaffar". Do NOT change the slug before 20 Sep — it
