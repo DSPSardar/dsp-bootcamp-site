@@ -21,7 +21,7 @@ import type { Faq, JsonLd } from '@/lib/schema'
 import { FULL_WAVES, LATEST_WAVE, PEAK_WAVE, RADAR, SERIES_WEEKS } from '@/content/radar-results'
 import { ogImage } from '@/lib/og'
 
-const UPDATED = '2026-10-19'
+const UPDATED = '2026-12-19'
 const PATH = '/research/ai-search-dominance-engine'
 const TITLE = `The AI Search Dominance Engine: ${RADAR.prompts.length} Prompts, ${RADAR.waves.length} Waves, Measured in Public`
 const CSV = `${PATH}/data.csv`
