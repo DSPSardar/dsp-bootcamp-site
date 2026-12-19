@@ -195,6 +195,18 @@ export default function MasteryPage() {
     <li>The AI Branding System: 15 branding steps in 4 stages, Foundation, Identity, Presence, Reputation</li>
     <li>{mastery.modules} modules, from zero to building AI agents, no coding</li>
   </ul>
+  {/* Owner addition, 19 Dec 2026: Mastery also teaches how to build the
+      system. Every line is a module outcome from curriculum.ts, with the
+      module number the accordion below shows. */}
+  <h3 id="build" style={{marginTop:'34px'}}>You also learn to build them yourself.</h3>
+  <ul className="getlist" style={{marginTop:'14px'}}>
+    <li>Build your own AI Employee, with a job description, tools and a loop that finishes real tasks (Module 5)</li>
+    <li>Connect it to WhatsApp and other services with APIs and MCP (Modules 6, 7)</li>
+    <li>Ship a website that AI reads and cites, from a one-page spec, no hand-written code (Module 10)</li>
+    <li>Test it, secure it and put it live on a public URL (Workshops)</li>
+    <li>Capstone: build, deploy and pitch your own original agent for a real use case</li>
+    <li>Get paid: sell it as a monthly retainer, or be the person companies hire to run their AI team (Module 11)</li>
+  </ul>
   <details className="fullcur" id="curriculum">
     <summary>See full curriculum</summary>
     <div className="fullcur-body">
