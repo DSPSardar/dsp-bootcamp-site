@@ -2,9 +2,8 @@
 import type { Metadata } from 'next'
 import { breadcrumbLd } from '@/lib/schema'
 import SiteShell from '@/components/site/SiteShell'
-import TrackedLink from '@/components/site/TrackedLink'
-import { WhatsAppIcon } from '@/components/home/icons'
-import { waLink } from '@/config/site'
+import Link from 'next/link'
+import { mastery } from '@/config/site'
 import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -64,7 +63,7 @@ const CASES: CaseStudy[] = [
 export default function CaseStudiesPage() {
   return (
     <SiteShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'AI Agents', path: '/agents' }, { name: 'Case studies', path: '/agents/case-studies' }])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'Case studies', path: '/agents/case-studies' }])) }} />
 
       {/* ============ HERO ============ */}
       <section className="hero-dark" style={{ paddingBottom: 56 }}>
@@ -109,16 +108,11 @@ export default function CaseStudiesPage() {
       {/* ============ CTA ============ */}
       <section style={{ paddingTop: 56, paddingBottom: 56 }}>
         <div className="wrap" style={{ textAlign: 'center' }}>
-          <h2>Your workflow could be the next one on this page.</h2>
+          <h2>Learn to build the next one yourself.</h2>
           <div className="hero-ctas" style={{ justifyContent: 'center' }}>
-            <TrackedLink
-              className="btn btn-primary"
-              href={waLink('Hi DSP, I read your case studies and want to discuss a project.')}
-              event="agents_cta_click"
-              params={{ cta: 'cases_footer_hire' }}
-            >
-              <WhatsAppIcon /> Talk to us about your project
-            </TrackedLink>
+            <Link className="btn btn-primary" href={mastery.url}>
+              {mastery.shortName}, {mastery.priceDisplay} one-time →
+            </Link>
           </div>
         </div>
       </section>

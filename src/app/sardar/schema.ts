@@ -7,7 +7,7 @@
 // into the sitewide Organization @id, areaServed Islamabad/Pakistan/Worldwide)
 // and FAQPage. The Offer's prices are the published /pricing figures and are
 // printed in the visible ANSWER on the page, so the same rule still holds.
-import { site, agency } from '@/config/site'
+import { site, agency, mastery } from '@/config/site'
 import { ORGANIZATION_ID, SCHEMA_CONTEXT, breadcrumbNode, cofounderNode, faqPageNode, organizationNode, personNode, ref, type JsonLd } from '@/lib/schema'
 import { SARDAR_FAQS } from './faq'
 import { ANSWER, CANONICAL, OG_IMAGE, PAGE_LAST_MODIFIED, SEO_TITLE } from './seo'
@@ -86,11 +86,11 @@ export function sardarSchema(): JsonLd {
         isRelatedTo: ref(APP_ID),
         offers: {
           '@type': 'Offer',
-          name: 'Voice AI Employee packages',
-          description: 'Setup from $500 one-time, then from $199/month. Cancel anytime.',
-          price: agency.pricing.tiers[0].monthlyUsd,
-          priceCurrency: 'USD',
-          url: `${site.url}/pricing`,
+          name: mastery.shortName,
+          description: `One product, one price: ${mastery.priceDisplay} one-time.`,
+          price: mastery.pricePkr,
+          priceCurrency: 'PKR',
+          url: `${site.url}${mastery.url}`,
         },
       },
       // Mirrors the <details> list at the foot of the page, word for word.

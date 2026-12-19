@@ -71,7 +71,7 @@ const EXAMPLES = agency.employees.map((e) => ({
   role: e.role,
   what: e.hubLine,
   bestFor: e.bestFor,
-  href: `/ai-employees/${e.id}`,
+  href: '/mastery',
 }))
 
 const FAQS: Faq[] = [
@@ -89,7 +89,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What does an AI employee cost?',
-    a: `Two costs: building it, and running it. DSP's agency publishes its USD setup and monthly prices on its pricing page. Running costs are the AI model's usage, hosting and the channel (for example, WhatsApp's per-message fees) — small for a single business, and covered in the deployment stage of the course.`,
+    a: `Two costs: building it, and running it. DSP sells one product at one price: AI Mastery, PKR 30,000 one-time, which teaches you to build one. Running costs are the AI model's usage, hosting and the channel (for example, WhatsApp's per-message fees) — small for a single business, and covered in the deployment stage of the course.`,
   },
   {
     q: 'Can I build an AI employee myself without coding?',

@@ -153,7 +153,7 @@ export default function AboutPage() {
           <p style={{ marginTop: '.9rem' }}>
             <Link href="/ai-employees" style={{ color: 'var(--teal-deep)', fontWeight: 600 }}>What an AI Employee is →</Link>
             {' · '}
-            <Link href="/agents" style={{ color: 'var(--teal-deep)', fontWeight: 600 }}>The agents we build for clients →</Link>
+            <Link href="/pricing" style={{ color: 'var(--teal-deep)', fontWeight: 600 }}>One product, one price →</Link>
           </p>
         </div>
       </section>
@@ -303,10 +303,9 @@ export default function AboutPage() {
       {/* ============ CTA ============ */}
       <section className="band-dark" style={{ paddingTop: 56, paddingBottom: 56 }}>
         <div className="wrap" style={{ textAlign: 'center' }}>
-          <h2>Learn from them, or hire the team.</h2>
+          <h2>Learn from them.</h2>
           <div className="hero-ctas" style={{ justifyContent: 'center' }}>
             <Link className="btn btn-primary" href="/mastery">Explore DSP AI Agent Mastery</Link>
-            <Link className="btn btn-ghost-light" href="/agents">Hire DSP Agents</Link>
             <a className="btn btn-gold" href={waLink('Hi DSP, I found you through the About page.')}>
               <WhatsAppIcon /> Say salaam
             </a>

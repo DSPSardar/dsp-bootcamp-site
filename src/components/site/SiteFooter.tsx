@@ -20,9 +20,6 @@ export default function SiteFooter() {
               <li><Link prefetch={false} href="/ai-employees">AI Employees</Link></li>
               <li><a href={agency.hubUrl} rel="noopener">{agency.hubName} ↗</a></li>
               <li><Link prefetch={false} href="/pricing">Pricing</Link></li>
-              <li><Link prefetch={false} href="/agents">Custom agent builds</Link></li>
-              <li><Link prefetch={false} href="/agents/restaurant-ai">Restaurant AI</Link></li>
-              <li><Link prefetch={false} href="/channelops">ChannelOps</Link></li>
               <li><Link prefetch={false} href="/agents/case-studies">Case studies</Link></li>
             </ul>
           </div>
@@ -30,7 +27,6 @@ export default function SiteFooter() {
             <h3>Learn</h3>
             <ul>
               <li><Link prefetch={false} href="/mastery">AI Agent Mastery</Link></li>
-              <li><Link prefetch={false} href="/channelops#course">ChannelOps training</Link></li>
             </ul>
             {footerGuides.length > 0 && (
               <>

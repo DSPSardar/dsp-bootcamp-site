@@ -64,8 +64,6 @@ export default function Footer() {
             { label: 'Pricing', href: '/pricing' },
             { label: 'AI Mastery', href: '/mastery' },
             { label: 'Case Studies', href: '/agents/case-studies' },
-            { label: 'Custom agent builds', href: '/agents' },
-            { label: 'ChannelOps', href: '/channelops' },
             { label: 'Blog', href: '/blog' },
             { label: 'Contact', href: '/contact' },
             { label: 'DSP Agent Hub', href: 'https://dspagenthub.com/', external: true },

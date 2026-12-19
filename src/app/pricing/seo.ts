@@ -14,4 +14,7 @@
 //                of the bare string 'Worldwide'. sitemap.ts had hard-coded
 //                2026-08-30 — 29 days stale — and the page emitted no
 //                dateModified at all
-export const PAGE_LAST_MODIFIED = '2026-09-28T14:30:00+05:00'
+//   2026-12-19 · one product, one price (owner): the AI Employee agency
+//                packages are retired; /pricing now shows only AI Mastery,
+//                PKR 30,000 one-time, read from `mastery` in site.ts
+export const PAGE_LAST_MODIFIED = '2026-12-19T21:00:00+05:00'
