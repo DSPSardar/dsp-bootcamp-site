@@ -128,8 +128,8 @@ export default function MasteryPage() {
   <div>
     <p className="hero-label">DSP AI AGENT MASTERY · ZERO TO MASTER</p>
     <p className="hero-tagline">Course nahin, system.</p>
-    <h1>Your own AI Brain and {N} AI Employees, working for you in 30 days.</h1>
-    <p className="lead hero-sub">No coding. Learn in Urdu and English. A supervisor stays with you for the first 30 days, and Sardar Ghaffar debugs your project on WhatsApp.</p>
+    <h1>Your own AI Brain and {N} AI Employees, working for you the next day.</h1>
+    <p className="lead hero-sub">Download your AI Brain in 10 minutes. Then, in 30 days, learn to build it all yourself: websites, chatbots, AI agents and multi-agent systems, tested and deployed as a full production system. No coding. In Urdu and English, with a supervisor for the first 30 days and Sardar Ghaffar debugging your project on WhatsApp.</p>
     <div className="cta-row hero-cta-top">
       <EnrolButton section={1} location="hero" />
       <WhatsAppButton section={1} location="hero" />
@@ -199,6 +199,7 @@ export default function MasteryPage() {
       system. Every line is a module outcome from curriculum.ts, with the
       module number the accordion below shows. */}
   <h3 id="build" style={{marginTop:'34px'}}>You also learn to build them yourself.</h3>
+  <p className="lead" style={{marginTop:'8px',maxWidth:'820px'}}>Websites, chatbots, AI agents, multi-agent systems, testing and deployment: every phase of a full production system.</p>
   <ul className="getlist" style={{marginTop:'14px'}}>
     <li>Build your own AI Employee, with a job description, tools and a loop that finishes real tasks (Module 5)</li>
     <li>Connect it to WhatsApp and other services with APIs and MCP (Modules 6, 7)</li>
@@ -262,7 +263,7 @@ export default function MasteryPage() {
     <div className="step"><div className="sn">1</div><p>Module 1 (under 30 minutes): learn how the AI Brain works.</p></div>
     <div className="step"><div className="sn">2</div><p>Your AI Brain unlocks. Download it and add it to Claude. Your supervisor helps you set it up.</p></div>
     <div className="step"><div className="sn">3</div><p>Next day, your AI Employees start work.</p></div>
-    <div className="step"><div className="sn">4</div><p>30 days with a supervisor, until it runs for your business.</p></div>
+    <div className="step"><div className="sn">4</div><p>30 days with a supervisor, while you learn to build it all yourself.</p></div>
   </div>
 </div></section>
 
