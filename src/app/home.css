@@ -391,6 +391,13 @@
   .dsp-site .home-main p.home-tagline{font-size:1.5rem}
   .dsp-site .home-hero::before{width:520px;height:520px;right:-220px;top:-200px}
 }
+/* CLS: on phones the "Two ways it pays" title sat right at the edge of one
+   line, so it took two lines in the fallback font and one once Inter
+   loaded, and everything under it jumped up a line. Capped here so it is
+   two lines in either font. */
+@media (max-width:560px){
+  .dsp-site .home-hero .osb-title{max-width:17rem}
+}
 
 /* ---------- three teams, in one perspective ---------- */
 .dsp-site .teams-3d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;align-items:start;perspective:1400px}
