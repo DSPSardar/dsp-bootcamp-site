@@ -96,11 +96,12 @@ export function organizationNode(): JsonLd {
     email: site.email,
     address: postalAddressNode(),
     ...(entity.foundingDate ? { foundingDate: entity.foundingDate } : {}),
-    numberOfStudents: entity.studentsEnrolled,
+    // No numberOfStudents and no parentOrganization (owner, 19 Dec 2026): this
+    // node prints on every page, and /mastery no longer states either fact.
+    // The student count stays in `entity`, the parent group on /about.
     founder: [ref(PERSON_ID), ref(COFOUNDER_ID)],
     knowsLanguage: [...entity.knowsLanguage],
     areaServed: [...entity.areaServed],
-    parentOrganization: { '@type': 'Organization', name: site.parentCompany },
     sameAs: Object.values(socials),
   }
 }

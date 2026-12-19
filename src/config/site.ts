@@ -40,6 +40,8 @@ export const site = {
   addressLine: `${address.streetAddress}, ${address.addressLocality} ${address.postalCode}, ${country}`,
   /** Parent group named in the /mastery footer, /about and the Organization schema */
   parentCompany: 'Sardar Group of Companies',
+  /** The company line in the /mastery footer, as the owner wrote it (19 Dec 2026). */
+  companyLine: 'Digital Services Program (Private) Limited, SECP-registered, Islamabad',
 } as const
 
 /** wa.me link with a pre-filled message */
@@ -89,6 +91,9 @@ export const mastery = {
   /** DSP students who have earned certificates from Anthropic and DSP —
    *  figure given by the owner, 10 Dec 2026. Update only on his word. */
   certifiedStudentsDisplay: '400+',
+  /** DSP students who have started their own companies: figure given by the
+   *  owner, 19 Dec 2026 ("At least 10"). Update only on his word. */
+  studentCompaniesDisplay: 'At least 10',
   /** The refund rule, as Sardar set it on 13 Oct 2026. The seven-day window
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */

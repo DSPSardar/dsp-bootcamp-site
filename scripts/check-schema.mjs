@@ -138,7 +138,7 @@ const has = (node, key) => {
 }
 // Entity types are checked where they are defined (top level of the graph);
 // a nested mention such as Course.provider is a bare @id reference, and the
-// one inline nested Organization (parentOrganization) is name-only by design.
+// inline nested Organizations (credential issuers) are name-only by design.
 const ENTITY_TYPES = new Set(['Organization', 'WebSite', 'WebPage', 'Person', 'Course', 'FAQPage'])
 const isTopLevel = (path) => /^@graph\[\d+\]$/.test(path)
 const typeCounts = {}

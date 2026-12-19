@@ -114,7 +114,7 @@ const course: JsonLd = {
     'Vercel Deployment and Environment Security',
     'Client Acquisition and Commercial AI Solutions',
   ],
-  // Mirrors the FAQ ("Windows or Mac?", "Is PKR 30,000 really all I pay?").
+  // Mirrors the FAQ ("What do I need: laptop, phone?", "Do I need a paid Claude plan?").
   coursePrerequisites: 'No prior coding required. A Windows or Mac computer and a free Claude account.',
   // Total recorded-lecture time — mastery.lectureHours is '30+'.
   timeRequired: 'PT30H',

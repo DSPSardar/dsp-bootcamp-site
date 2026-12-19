@@ -90,7 +90,9 @@ for (const file of walk(join(root, 'src')).concat(join(root, 'next.config.ts')))
 const mastery = readFileSync(join(root, 'src/app/mastery/page.tsx'), 'utf8')
 const block = mastery.slice(mastery.indexOf('const FREE_LESSONS = ['))
 const lessons = [...block.slice(0, block.indexOf(']')).matchAll(/slug: '([^']+)'/g)].map((m) => m[1])
-if (lessons.length === 0) {
+// The list was removed from the page on 19 Dec 2026 (conversion rewrite); the
+// check stays for the day a free-lessons list comes back.
+if (mastery.includes('const FREE_LESSONS = [') && lessons.length === 0) {
   console.error('src/app/mastery/page.tsx: could not read FREE_LESSONS — this check needs updating')
   failed = true
 }
