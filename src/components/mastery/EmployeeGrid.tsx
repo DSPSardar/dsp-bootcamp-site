@@ -5,22 +5,39 @@ import { EMPLOYEE_DETAIL, cap } from '@/content/mastery/ai-employees'
  *  teams come from the AI Brain pack (ai-brain.json); the one-line job is the
  *  same line /ai-employees shows. An employee with no job line stops the build
  *  rather than shipping an empty card.
- *  20 Dec 2026 (owner): the Software Engineer and its dev team sit on top, in
- *  their own block; it is left out of its pack team below, so the total stays 18. */
+ *  20 Dec 2026 (owner): the Software Engineer leads a "Software team" block on
+ *  top, followed by the ten roles it runs (skill dev-team in the AI Brain), each
+ *  explained like the marketing cards. It is left out of its pack team below,
+ *  so the AI Employee total stays 18. */
 const FEATURED = 'Software Engineer'
-const DEV_TEAM = ['Requirements', 'Architect', 'Database', 'Backend', 'Frontend', 'QA', 'Code Review', 'Security', 'Deploy', 'Docs']
+const DEV_TEAM: [string, string][] = [
+  ['Requirements', 'Turns your idea into a clear plan you approve before any code.'],
+  ['Architect', 'Picks the right tech and designs how every part fits together.'],
+  ['Database', 'Builds where your data lives, safely, with backups first.'],
+  ['Backend', 'Builds the logic, logins and links to WhatsApp, payments and AI.'],
+  ['Frontend', 'Builds the screens your customers use, phone first.'],
+  ['QA', 'Tests everything and sends bugs back before you see it.'],
+  ['Code Review', 'Checks every change the way a senior engineer would.'],
+  ['Security', 'Finds holes, leaked keys and risky packages before launch.'],
+  ['Deploy', 'Puts it live step by step, only after your go, with a way back.'],
+  ['Docs', 'Writes the guide so you or your client can run it.'],
+]
 
-function Card({ name, extra }: { name: string; extra?: string }) {
-  const d = EMPLOYEE_DETAIL[name]
-  if (!d) throw new Error(`/mastery: no EMPLOYEE_DETAIL entry for AI Employee "${name}"`)
+function Card({ name, job, label = 'working', lead = false }: { name: string; job: string; label?: string; lead?: boolean }) {
   return (
-    <li>
+    <li className={lead ? 'lead' : undefined}>
       <span className="emp-i" aria-hidden="true">{name.charAt(0)}</span>
       <b>{name}</b>
-      <span className="emp-job">{cap(d.job)}{extra ? <> {extra}</> : null}</span>
-      <span className="emp-live"><i aria-hidden="true" />working</span>
+      <span className="emp-job">{job}</span>
+      <span className="emp-live"><i aria-hidden="true" />{label}</span>
     </li>
   )
+}
+
+function jobOf(name: string) {
+  const d = EMPLOYEE_DETAIL[name]
+  if (!d) throw new Error(`/mastery: no EMPLOYEE_DETAIL entry for AI Employee "${name}"`)
+  return cap(d.job)
 }
 
 export default function EmployeeGrid() {
@@ -31,16 +48,17 @@ export default function EmployeeGrid() {
   return (
     <div className="empgrid" id="employees">
       <div className="empteam featured">
-        <h3>Software team <span>(1 AI Employee, {DEV_TEAM.length} roles)</span></h3>
+        <h3>Software team <span>(1 AI Employee + {DEV_TEAM.length} roles)</span></h3>
         <ul>
-          <Card name={FEATURED} extra={`Its team: ${DEV_TEAM.join(', ')}.`} />
+          <Card name={FEATURED} job={`${jobOf(FEATURED)} It leads the ${DEV_TEAM.length} roles beside it.`} label="team lead" lead />
+          {DEV_TEAM.map(([role, job]) => <Card key={role} name={role} job={job} label="role" />)}
         </ul>
       </div>
       {teams.map((t) => (
         <div className="empteam" key={t.name}>
           <h3>{t.name} <span>({t.employees.length})</span></h3>
           <ul>
-            {t.employees.map((name) => <Card key={name} name={name} />)}
+            {t.employees.map((name) => <Card key={name} name={name} job={jobOf(name)} />)}
           </ul>
         </div>
       ))}
