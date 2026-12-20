@@ -2,9 +2,9 @@
   "title": "AI Brain and AI Employees",
   "pack": {
     "file": "DSP-AI-Brain.zip",
-    "version": "1.5",
-    "updated": "2026-12-18",
-    "files": 56,
+    "version": "1.6",
+    "updated": "2026-12-20",
+    "files": 162,
     "employees": 18
   },
   "lessons": [
@@ -91,7 +91,7 @@
       "employees": [
         "Personal Assistant",
         "Customer Support",
-        "Website Builder",
+        "Software Engineer",
         "Presentation Designer"
       ]
     }

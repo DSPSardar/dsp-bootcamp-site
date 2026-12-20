@@ -77,7 +77,7 @@ const TEAMS: { name: string; people: [string, string][] }[] = [
     people: [
       ['Personal Assistant', 'plans your day and prepares you for meetings.'],
       ['Customer Support', 'drafts replies to questions and complaints.'],
-      ['Website Builder', 'plans, writes and builds your website, page by page.'],
+      ['Software Engineer', 'builds your website, apps and tools, with a full dev team behind it.'],
       ['Presentation Designer', 'turns notes into a clear slide deck.'],
     ],
   },
@@ -114,7 +114,7 @@ const STAGES: { name: string; rows: StepRow[] }[] = [
   {
     name: 'Stage 3. Presence: where you are seen and found',
     rows: [
-      ['9', 'Digital presence', 'Website, social profiles, Google Business Profile', 'Website Builder, SEO & AI Search Specialist'],
+      ['9', 'Digital presence', 'Website, social profiles, Google Business Profile', 'Software Engineer, SEO & AI Search Specialist'],
       ['10', 'Content and campaigns', 'Posts, posters, reels, YouTube videos, ads', 'Content Creator, Poster Designer, Video Editor, Social Growth Strategist, YouTube Growth Strategist, Ads Reviewer'],
       ['11', 'AI search visibility', 'Being named when people ask ChatGPT, Gemini or Perplexity', 'SEO & AI Search Specialist'],
     ],
@@ -147,7 +147,7 @@ if (STAGES.flatMap((st) => st.rows).length !== 15) throw new Error('/ai-brain #s
 const WEEKS: [string, string, string][] = [
   ['1. Foundation and identity', 'Download and install your AI Brain. Fill it with your business, offers, customers and voice. Mission, values and positioning. Logo, colours, brand guide, business card and company profile.', 'Brand Strategist, Competitor Analyst, Brand Designer, Presentation Designer, Personal Assistant'],
   ['2. Be seen', 'Your first week of posts, posters and short videos, all on brand.', 'Content Creator, Poster Designer, Video Editor, Social Growth Strategist, YouTube Growth Strategist'],
-  ['3. Be found and trusted', 'Website pages, Google Business Profile, search and AI-search plan, ready replies for customer questions, review replies.', 'Website Builder, SEO & AI Search Specialist, Customer Support, PR & Reputation Manager'],
+  ['3. Be found and trusted', 'Website pages, Google Business Profile, search and AI-search plan, ready replies for customer questions, review replies.', 'Software Engineer, SEO & AI Search Specialist, Customer Support, PR & Reputation Manager'],
   ['4. Get clients', 'Prospect list, first messages, first proposal, a review of any ads you run, and your first brand audit.', 'Outreach Expert, Follow-up Manager, Proposal Writer, Ads Reviewer, Brand Strategist'],
 ]
 
