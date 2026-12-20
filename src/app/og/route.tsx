@@ -54,7 +54,7 @@ export async function GET(req: Request) {
               <div style={{ fontFamily: 'Montserrat', fontWeight: 600, fontSize: 13, marginTop: 4, opacity: 0.85 }}>Digital Services Program</div>
             </div>
           </div>
-          <div style={{ fontFamily: 'Montserrat', fontWeight: 800, fontSize: 56, marginTop: 34, letterSpacing: -1 }}>Lessons nahi, system.</div>
+          <div style={{ fontFamily: 'Montserrat', fontWeight: 800, fontSize: 38, lineHeight: 1.15, marginTop: 30, letterSpacing: -0.5 }}>The miracle of AI: everyone is a programmer now. No code needed.</div>
           <div style={{ display: 'flex', flexGrow: 1, flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ fontFamily: 'Montserrat', fontWeight: 800, fontSize: titleSize(title), lineHeight: 1.05, letterSpacing: -2 }}>{title}</div>
             {sub ? <div style={{ fontSize: 30, marginTop: 16, opacity: 0.92 }}>{sub}</div> : null}
