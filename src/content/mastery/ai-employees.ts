@@ -23,7 +23,7 @@ export const EMPLOYEE_DETAIL: Record<string, { job: string; say: string }> = {
   'Video Editor': { job: 'turns raw recordings into clean videos and short clips.', say: 'Cut this recording into three short clips.' },
   'Personal Assistant': { job: 'plans your day and prepares you for meetings.', say: 'Plan my day and prepare me for my 3 pm meeting.' },
   'Customer Support': { job: 'drafts replies to questions and complaints.', say: 'Draft a reply to this complaint.' },
-  'Website Builder': { job: 'plans, writes and builds your website, page by page.', say: 'Plan and write my website, page by page.' },
+  'Software Engineer': { job: 'builds your website, apps and tools, with a full dev team behind it.', say: 'Build a booking app with an admin dashboard for my business.' },
   'Presentation Designer': { job: 'turns notes into a clear slide deck.', say: 'Turn these notes into a 10-slide deck.' },
 }
 // The job lines are written to follow the name ("Outreach Expert: finds…").
