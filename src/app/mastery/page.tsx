@@ -132,7 +132,7 @@ export default function MasteryPage() {
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
     <p className="hero-label">DSP AI AGENT MASTERY</p>
-    <p className="hero-tagline">Course nahin, system.</p>
+    <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
     <h1>AI Mastery is a complete system, in two parts.</h1>
     <p className="lead hero-sub">First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
     <div className="hero-parts">
@@ -425,7 +425,7 @@ export default function MasteryPage() {
 
 {/* 12. FINAL CALL + FOOTER */}
 <section className="final" id="checkout"><div className="wrap">
-  <p className="hero-tagline">Course nahin, system.</p>
+  <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
   <h2>Your AI Brain is waiting with {N} AI Employees.</h2>
   <p className="lead final-sub">Your AI team starts tomorrow. Your skills grow every day after.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>

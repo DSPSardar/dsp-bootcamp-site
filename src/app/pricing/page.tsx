@@ -97,7 +97,7 @@ export default function PricingPage() {
       <header className="hero page-first"><div className="wrap">
         <div className="hero-copy">
           <p className="hero-label">PRICING · DIGITAL SERVICES PROGRAM</p>
-          <p className="hero-tagline">Course nahin, system.</p>
+          <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h1>One product. One price.</h1>
           <p className="lead hero-sub">{ANSWER}</p>
         </div>

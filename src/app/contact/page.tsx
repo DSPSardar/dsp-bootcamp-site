@@ -22,7 +22,7 @@ export default function ContactPage() {
       <header className="hero page-first"><div className="wrap">
         <div className="hero-copy">
           <p className="hero-label">CONTACT · DIGITAL SERVICES PROGRAM</p>
-          <p className="hero-tagline">Course nahin, system.</p>
+          <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h1>Get in touch.</h1>
           <p className="lead hero-sub">Ask about DSP AI Agent Mastery, book a free intro session, or just say salaam. We answer on WhatsApp every day.</p>
           <div className="cta-row hero-cta-top">

@@ -82,7 +82,7 @@ export default function AboutPage() {
       <header className="hero page-first"><div className="wrap">
         <div className="hero-copy">
           <p className="hero-label">ABOUT · ISLAMABAD, PAKISTAN</p>
-          <p className="hero-tagline">Course nahin, system.</p>
+          <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h1>About Digital Services Program.</h1>
           <p className="lead hero-sub" id="what">{ANSWER}</p>
           <div className="cta-row hero-cta-top">
@@ -136,7 +136,7 @@ export default function AboutPage() {
 
       {/* 5. FINAL CALL */}
       <section className="final"><div className="wrap">
-        <p className="hero-tagline">Course nahin, system.</p>
+        <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
         <h2>Learn from the people who run DSP this way.</h2>
         <div className="cta-row" style={{ justifyContent: 'center' }}>
           <SeeMastery location="about_final" label="Explore DSP AI Agent Mastery" />

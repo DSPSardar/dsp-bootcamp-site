@@ -92,7 +92,7 @@ export default function CaseStudiesPage() {
 
       {/* FINAL CALL */}
       <section className="final"><div className="wrap">
-        <p className="hero-tagline">Course nahin, system.</p>
+        <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
         <h2>Learn to build the next one yourself.</h2>
         <div className="cta-row" style={{ justifyContent: 'center' }}>
           <SeeMastery location="cases_final" label={`${mastery.shortName}, ${mastery.priceDisplay} one-time`} />

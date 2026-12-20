@@ -162,7 +162,7 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
         </section>
 
         <section className="final"><div className="wrap">
-          <p className="hero-tagline">Course nahin, system.</p>
+          <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h2>Ready to build your first AI agent?</h2>
           <p className="lead final-sub">{mastery.name}: {mastery.modules} modules in Urdu and English, an AI Brain with {brain.pack.employees} AI Employees, {mastery.priceDisplay} one-time, lifetime access.</p>
           <div className="cta-row" style={{ justifyContent: 'center' }}>
