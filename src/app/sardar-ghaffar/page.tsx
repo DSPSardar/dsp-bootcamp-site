@@ -166,7 +166,7 @@ export default function SardarGhaffarPage() {
 
       {/* 6. FINAL CALL */}
       <section className="final"><div className="wrap">
-        <p className="hero-tagline">Course nahin, system.</p>
+        <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
         <h2>Learn from him.</h2>
         <div className="cta-row" style={{ justifyContent: 'center' }}>
           <SeeMastery location="founder_final" label={`Explore ${mastery.shortName}`} />

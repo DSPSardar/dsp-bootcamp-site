@@ -72,7 +72,7 @@ export default function HomePage() {
       <header className="hero page-first"><div className="wrap">
         <div className="hero-copy">
           <p className="hero-label">DIGITAL SERVICES PROGRAM · AN AI COMPANY</p>
-          <p className="hero-tagline">Course nahin, system.</p>
+          <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h1>Digital Services Program: step by step AI training, in Urdu.</h1>
           <p className="lead hero-sub">Digital Services Program (DSP) is an AI company in Islamabad, Pakistan. DSP teaches beginners, non-coders and business owners to build AI agents through <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>, with an AI Brain and {N} AI Employees. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
           <div className="hero-parts">
@@ -179,7 +179,7 @@ export default function HomePage() {
 
       {/* 8. FINAL CALL */}
       <section className="final"><div className="wrap">
-        <p className="hero-tagline">Course nahin, system.</p>
+        <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
         <h2>Your AI Brain is waiting with {N} AI Employees.</h2>
         <p className="lead final-sub">Your AI team starts tomorrow. Your skills grow every day after.</p>
         <div className="cta-row" style={{ justifyContent: 'center' }}>
