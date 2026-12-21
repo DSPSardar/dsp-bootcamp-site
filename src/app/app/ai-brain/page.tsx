@@ -4,7 +4,7 @@ import { requireStudent } from '@/lib/mastery/auth'
 import { aiBrainUnlocked, brainLessonAlwaysOpen } from '@/lib/mastery/access'
 import BunnyPlayer from '@/components/mastery/BunnyPlayer'
 
-type BrainLesson = { id: string; title: string; blurb: string; thumb: string; bunny?: { guid: string; status: string; aspect?: number } | null }
+type BrainLesson = { id: string; title: string; blurb: string; thumb: string; bunny?: { guid: string; status: string; aspect?: number } | null; slides?: { file: string; count: number } }
 const lessons = brain.lessons as BrainLesson[]
 const isReady = (l: BrainLesson) => l.bunny?.status === 'ready'
 
@@ -23,7 +23,9 @@ who my customers are, and how I like you to write.`
  *  It is NOT a course module on purpose —
  *  it sits outside course.json so it never touches progress, unlocking, the capstone gate or the
  *  certificate count. To put a video in a box: upload it to the Bunny library and set that lesson's
- *  `bunny` in src/content/mastery/ai-brain.json to { "guid": "...", "status": "ready" }. */
+ *  `bunny` in src/content/mastery/ai-brain.json to { "guid": "...", "status": "ready" }.
+ *  To add a lesson's slide deck: put the PDF in src/content/mastery/downloads/slides and set that
+ *  lesson's `slides` to { "file": "...", "count": n }; it follows the same lock as the lesson. */
 export default async function AiBrainPage({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const { sb, user } = await requireStudent()
   const { v } = await searchParams
@@ -77,9 +79,18 @@ export default async function AiBrainPage({ searchParams }: { searchParams: Prom
                 <p className="muted" style={{ margin: '6px 0 0' }}>{l.blurb}</p>
               </>
             )
-            return ready
-              ? <a className={`brain-card ${current?.id === l.id ? 'on' : ''}`} key={l.id} href={`/app/ai-brain?v=${l.id}#lessons`}>{card}</a>
-              : <div className="brain-card" key={l.id} style={locked ? { opacity: 0.55 } : undefined}>{card}</div>
+            return (
+              <div className="brain-cell" key={l.id}>
+                {ready
+                  ? <a className={`brain-card ${current?.id === l.id ? 'on' : ''}`} href={`/app/ai-brain?v=${l.id}#lessons`}>{card}</a>
+                  : <div className="brain-card" style={locked ? { opacity: 0.55 } : undefined}>{card}</div>}
+                {l.slides && !locked && (
+                  <a className="brain-slides" href={`/api/mastery/ai-brain/slides?l=${l.id}`} download aria-label={`Download the slides for ${l.title} (PDF)`}>
+                    ⬇ Download slides (PDF · {l.slides.count} slides)
+                  </a>
+                )}
+              </div>
+            )
           })}
         </div>
       </div>

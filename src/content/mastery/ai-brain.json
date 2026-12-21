@@ -45,6 +45,10 @@
         "aspect": 1.5389,
         "length_sec": 838,
         "uploaded_at": "2026-12-19"
+      },
+      "slides": {
+        "file": "AIB-L05_Your-First-Week-Run-Your-Business-with-18-AI-Employees.pdf",
+        "count": 12
       }
     },
     {
@@ -58,6 +62,10 @@
         "aspect": 1.5389,
         "length_sec": 1023,
         "uploaded_at": "2026-12-19"
+      },
+      "slides": {
+        "file": "AIB-L04_The-Job-Interview-with-an-AI-Brain.pdf",
+        "count": 14
       }
     }
   ],
