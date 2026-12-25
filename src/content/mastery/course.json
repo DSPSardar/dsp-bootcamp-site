@@ -1272,25 +1272,27 @@
       "badge_after": null,
       "lessons": [
         {
-          "file": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
+          "file": "M08-S05_AI-Integration.mp4",
           "folder": "Phase-2-Agent-Engineer/M08-APIs",
-          "youtube_id": "XfKnYZG_VJk",
-          "minutes": 16,
-          "source": "DOWNLOAD",
-          "status": "To download",
+          "youtube_id": null,
+          "minutes": 19,
+          "source": "ZOOM 2026-12-25 (edited)",
+          "status": "Replaces M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
           "chapters": [],
+          "master": "M08-S05_AI-Integration_v1.mp4",
           "kind": "supplement",
-          "order": "S03",
-          "title": "Short — Build a WhatsApp AI Employee for Your Business",
+          "order": "S05",
+          "title": "Short — AI Integration: Connect Your AI Brain to Your Tools (API and MCP)",
+          "cut_from": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
           "bunny": {
-            "guid": "4c05c287-9c26-4bcb-9cca-1c3954974a92",
+            "guid": "6730e945-e684-400d-894d-2c3ba9588f66",
             "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T16:01:45.949Z",
-            "length_sec": 960,
-            "aspect": 1.7778
-          },
-          "master": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4"
+            "version": 1,
+            "uploaded_at": "2026-12-25T12:44:42.041Z",
+            "length_sec": 1128,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.5389
+          }
         },
         {
           "file": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
@@ -1328,6 +1330,13 @@
           "type": "pdf",
           "bytes": 18287340,
           "path": "_SLIDES/M08-APIs/M08-D01_WhatsApp-Voice-AI-Agent-with-ElevenLabs.pdf"
+        },
+        {
+          "file": "M08-D02_AI-Integration.pdf",
+          "title": "AI Integration",
+          "type": "pdf",
+          "bytes": 2254019,
+          "path": "_SLIDES/M08-APIs/M08-D02_AI-Integration.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M08-slides.zip",
@@ -1423,6 +1432,29 @@
           "master": "M08-S04_Voice-Agent-in-15-Minutes_vQoxD-t90rg.mp4",
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
+          "folder": "Phase-2-Agent-Engineer/M08-APIs",
+          "youtube_id": "XfKnYZG_VJk",
+          "minutes": 16,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "supplement",
+          "order": "S03",
+          "title": "Short — Build a WhatsApp AI Employee for Your Business",
+          "bunny": {
+            "guid": "4c05c287-9c26-4bcb-9cca-1c3954974a92",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T16:01:45.949Z",
+            "length_sec": 960,
+            "aspect": 1.7778
+          },
+          "master": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
+          "archived_reason": "Replaced by the 25 Dec 2026 AI Integration class (M08-S05) on Sardar's instruction",
+          "archived_on": "2026-12-25"
         }
       ]
     },
