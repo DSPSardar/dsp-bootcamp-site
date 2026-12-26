@@ -29,6 +29,9 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-27 · page reordered into one story (owner: "it does not make
+ *                 sense"): new h1, hero cards removed, demo video moved up,
+ *                 the working day folded into Part 1, one 30-day section
  *    2026-12-27 · that block redone as one system in two parts (owner):
  *                 Part 1 the automation system, Part 2 idea to live
  *                 production; no "New" label; larger hero statement

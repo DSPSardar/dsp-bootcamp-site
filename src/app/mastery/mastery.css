@@ -747,3 +747,8 @@ html:has(.page-mastery){scroll-behavior:smooth;scroll-padding-top:76px}
   .page-mastery .hero .hero-tagline-xl + h1{font-size:23px;line-height:1.15}
   .page-mastery .ia-defs > div{padding:18px}
 }
+/* Page reorder (owner, 27 Dec 2026): the demo video has its own section. */
+.page-mastery #welcome{text-align:center}
+.page-mastery #welcome h2,.page-mastery #welcome .lead{margin-left:auto;margin-right:auto}
+.page-mastery #welcome .demo-video{margin-top:28px}
+.page-mastery .hero .hero-tagline-xl + h1{max-width:860px}
