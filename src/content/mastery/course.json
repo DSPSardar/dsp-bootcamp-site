@@ -1295,25 +1295,27 @@
           }
         },
         {
-          "file": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
+          "file": "M08-L03_AI-Automation.mp4",
           "folder": "Phase-2-Agent-Engineer/M08-APIs",
-          "youtube_id": "jVJwoOBkGms",
-          "minutes": 65,
-          "source": "DOWNLOAD",
-          "status": "To download",
+          "youtube_id": null,
+          "minutes": 29,
+          "source": "ZOOM 2026-12-26",
+          "status": "Replaces M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
           "chapters": [],
+          "master": "M08-L03_AI-Automation_v1.mp4",
           "kind": "core",
-          "order": "L02",
-          "title": "Lecture 1 — External API Integration: WhatsApp AI Employee with Claude Code",
+          "order": "L03",
+          "title": "Lecture 1 — AI Automation: Give Your AI Employees a Schedule",
+          "cut_from": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
           "bunny": {
-            "guid": "469d34a2-727b-4752-8e97-bd5a5631940f",
+            "guid": "52d5e2a4-603e-424d-a02d-9b0298b67cd2",
             "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T16:01:16.023Z",
-            "length_sec": 3887,
-            "aspect": 1.7778
-          },
-          "master": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4"
+            "version": 1,
+            "uploaded_at": "2026-12-26T18:36:28.634Z",
+            "length_sec": 1724,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.5389
+          }
         }
       ],
       "build_project": "AI Employee Part 4: Wired Up — backend + one external API",
@@ -1337,6 +1339,13 @@
           "type": "pdf",
           "bytes": 2254019,
           "path": "_SLIDES/M08-APIs/M08-D02_AI-Integration.pdf"
+        },
+        {
+          "file": "M08-D03_AI-Automation.pdf",
+          "title": "AI Automation",
+          "type": "pdf",
+          "bytes": 1297148,
+          "path": "_SLIDES/M08-APIs/M08-D03_AI-Automation.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M08-slides.zip",
@@ -1455,6 +1464,29 @@
           "master": "M08-S03_WhatsApp-Agent-for-Your-Business_XfKnYZG_VJk.mp4",
           "archived_reason": "Replaced by the 25 Dec 2026 AI Integration class (M08-S05) on Sardar's instruction",
           "archived_on": "2026-12-25"
+        },
+        {
+          "file": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
+          "folder": "Phase-2-Agent-Engineer/M08-APIs",
+          "youtube_id": "jVJwoOBkGms",
+          "minutes": 65,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "core",
+          "order": "L02",
+          "title": "Lecture 1 — External API Integration: WhatsApp AI Employee with Claude Code",
+          "bunny": {
+            "guid": "469d34a2-727b-4752-8e97-bd5a5631940f",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T16:01:16.023Z",
+            "length_sec": 3887,
+            "aspect": 1.7778
+          },
+          "master": "M08-L02_WhatsApp-AI-Agent-with-Claude-Code_jVJwoOBkGms.mp4",
+          "archived_reason": "Replaced by the 26 Dec 2026 AI Automation class (M08-L03) on Sardar's instruction",
+          "archived_on": "2026-12-26"
         }
       ]
     },
