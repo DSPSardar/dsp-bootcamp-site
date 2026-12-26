@@ -10,7 +10,7 @@ import { site, mastery } from '@/config/site'
 // layout's '%s | DSP' template does not add a second suffix.
 export const SEO_TITLE = 'DSP AI Agent Mastery in Urdu | Digital Services Program'
 export const SEO_DESCRIPTION =
-  'Get an AI Brain with 18 AI Employees that works for you the next day, then learn to build websites, chatbots and AI agents in 30 days.'
+  'Learn AI integration, AI automation and AI agents in Urdu, with no code. Includes an AI Brain with 18 AI Employees that works for you the next day.'
 
 /** The Course node's description — longer than the meta description, for
  *  the JSON-LD Course and /llms.txt (GEO pass 2026-09-06). Every clause is
@@ -29,6 +29,8 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-26 · AI Integration + AI Automation block after the hero, the
+ *                 pill above it, and both terms in the description
  *    2026-12-19 · final two-part copy (owner, same evening): the hero says
  *                 Mastery is a system in two parts and links to each; Part 1
  *                 (your AI workforce) and Part 2 (build it yourself, with the
@@ -100,7 +102,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-19T23:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-26T23:55:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).

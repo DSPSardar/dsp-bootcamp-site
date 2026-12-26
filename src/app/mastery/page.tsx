@@ -8,6 +8,7 @@ import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
 import EmployeeGrid from '@/components/mastery/EmployeeGrid'
 import StickyEnrolBar from '@/components/mastery/StickyEnrolBar'
 import BuildPath from '@/components/mastery/BuildPath'
+import IntegrationAutomation, { IntegrationAutomationPill } from '@/components/mastery/IntegrationAutomation'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import { breadcrumbLd } from '@/lib/schema'
 import { masterySchema } from './schema'
@@ -131,6 +132,7 @@ export default function MasteryPage() {
     of the system; each scrolls to its own section. */}
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
+    <IntegrationAutomationPill />
     <p className="hero-label">DSP AI AGENT MASTERY</p>
     <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
     <h1>AI Mastery is a complete system, in two parts.</h1>
@@ -170,6 +172,13 @@ export default function MasteryPage() {
   </ul>
   <p className="proof-cred">Teaching and consulting since 2002 · Agentic AI course, Harvard University · Google and Claude verified AI trainer</p>
 </div></header>
+
+{/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026). Outside the numbered
+    copy, so it reports as section 0 in GA4. Shared with the homepage. */}
+<IntegrationAutomation>
+  <EnrolButton section={0} location="integration_automation" />
+  <WhatsAppButton section={0} location="integration_automation" />
+</IntegrationAutomation>
 
 {/* 3. PART 1: YOUR AI WORKFORCE. Only Part 1 lives here. */}
 <section id="part-1"><div className="wrap">

@@ -16,11 +16,12 @@ import brain from '@/content/mastery/ai-brain.json'
 import { STUDENT_BUILDS } from '@/app/mastery/students'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import BuildPath from '@/components/mastery/BuildPath'
+import IntegrationAutomation, { AI_AUTOMATION_ANSWER, AI_INTEGRATION_ANSWER, IntegrationAutomationPill } from '@/components/mastery/IntegrationAutomation'
 import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 
 const SEO_TITLE = 'Digital Services Program | AI Agents & AI Training in Islamabad'
 const SEO_DESCRIPTION =
-  'Digital Services Program is an AI company in Islamabad, Pakistan, teaching beginners, non-coders and business owners to build AI agents through DSP AI Agent Mastery, with an AI Brain and 18 AI Employees.'
+  'Digital Services Program is an AI company in Islamabad, Pakistan, teaching AI integration, AI automation and AI agents in Urdu to beginners, non-coders and business owners.'
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -39,6 +40,8 @@ const faqs = [
     a: 'Digital Services Program (DSP) is an AI company based in Islamabad, Pakistan, founded by Sardar Ghaffar. DSP teaches people to build AI agents through DSP AI Agent Mastery.' },
   { q: 'What does DSP sell?',
     a: `One product: AI Mastery. Part 1 is an AI Brain with ${N} AI Employees that work for your business from the next day. Part 2 teaches you to build websites, chatbots and AI agents yourself.` },
+  { q: 'What is AI integration?', a: AI_INTEGRATION_ANSWER },
+  { q: 'What is AI automation?', a: AI_AUTOMATION_ANSWER },
   { q: 'Do I need to know coding?',
     a: 'No. You describe what you want in plain words, and AI writes the code. Everything is explained step by step, for beginners.' },
   { q: 'What language is it in?',
@@ -71,6 +74,7 @@ export default function HomePage() {
       {/* 1. HERO */}
       <header className="hero page-first"><div className="wrap">
         <div className="hero-copy">
+          <IntegrationAutomationPill />
           <p className="hero-label">DIGITAL SERVICES PROGRAM · AN AI COMPANY</p>
           <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h1>Digital Services Program: step by step AI training, in Urdu.</h1>
@@ -109,6 +113,12 @@ export default function HomePage() {
         </ul>
         <p className="proof-cred">Teaching and consulting since 2002 · Agentic AI course, Harvard University · Google and Claude verified AI trainer</p>
       </div></header>
+
+      {/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026), shared with /mastery */}
+      <IntegrationAutomation>
+        <SeeMastery location="home_integration_automation" label="Learn both in AI Mastery" />
+        <TalkToZara location="home_integration_automation" />
+      </IntegrationAutomation>
 
       {/* 3. PART 1 */}
       <section id="part-1"><div className="wrap">
