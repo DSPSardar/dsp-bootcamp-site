@@ -134,7 +134,7 @@ export default function MasteryPage() {
   <div className="hero-copy">
     <IntegrationAutomationPill />
     <p className="hero-label">DSP AI AGENT MASTERY</p>
-    <p className="hero-tagline hero-tagline-xl">The miracle of AI: everyone is a programmer now. No code needed.</p>
+    <p className="hero-tagline hero-tagline-xl">With AI, anyone can build. No code needed.</p>
     <h1>Get an AI automation system working for your business. Then learn to build one yourself.</h1>
     <p className="lead hero-sub">Start with an AI Brain and {N} AI Employees, ready to work. Then learn AI integration and AI automation step by step, from your first idea to a live system, in Urdu and English.</p>
     <div className="cta-row hero-cta-top">
@@ -423,7 +423,7 @@ export default function MasteryPage() {
 
 {/* 12. FINAL CALL + FOOTER */}
 <section className="final" id="checkout"><div className="wrap">
-  <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
+  <p className="hero-tagline">With AI, anyone can build. No code needed.</p>
   <h2>Your AI Brain is waiting with {N} AI Employees.</h2>
   <p className="lead final-sub">Your AI team starts tomorrow. Your skills grow every day after.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>
