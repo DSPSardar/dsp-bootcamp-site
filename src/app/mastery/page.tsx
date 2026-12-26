@@ -134,7 +134,7 @@ export default function MasteryPage() {
   <div className="hero-copy">
     <IntegrationAutomationPill />
     <p className="hero-label">DSP AI AGENT MASTERY</p>
-    <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
+    <p className="hero-tagline hero-tagline-xl">The miracle of AI: everyone is a programmer now. No code needed.</p>
     <h1>AI Mastery is a complete system, in two parts.</h1>
     <p className="lead hero-sub">First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
     <div className="hero-parts">

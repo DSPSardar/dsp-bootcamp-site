@@ -76,7 +76,7 @@ export default function HomePage() {
         <div className="hero-copy">
           <IntegrationAutomationPill />
           <p className="hero-label">DIGITAL SERVICES PROGRAM · AN AI COMPANY</p>
-          <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
+          <p className="hero-tagline hero-tagline-xl">The miracle of AI: everyone is a programmer now. No code needed.</p>
           <h1>Digital Services Program: step by step AI training, in Urdu.</h1>
           <p className="lead hero-sub">Digital Services Program (DSP) is an AI company in Islamabad, Pakistan. DSP teaches beginners, non-coders and business owners to build AI agents through <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>, with an AI Brain and {N} AI Employees. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
           <div className="hero-parts">
