@@ -8,6 +8,7 @@ import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
 import EmployeeGrid from '@/components/mastery/EmployeeGrid'
 import StickyEnrolBar from '@/components/mastery/StickyEnrolBar'
 import BuildPath from '@/components/mastery/BuildPath'
+import IntegrationAutomation, { IntegrationAutomationPill } from '@/components/mastery/IntegrationAutomation'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import { breadcrumbLd } from '@/lib/schema'
 import { masterySchema } from './schema'
@@ -131,6 +132,7 @@ export default function MasteryPage() {
     of the system; each scrolls to its own section. */}
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
+    <IntegrationAutomationPill />
     <p className="hero-label">DSP AI AGENT MASTERY</p>
     <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
     <h1>AI Mastery is a complete system, in two parts.</h1>
@@ -170,6 +172,13 @@ export default function MasteryPage() {
   </ul>
   <p className="proof-cred">Teaching and consulting since 2002 · Agentic AI course, Harvard University · Google and Claude verified AI trainer</p>
 </div></header>
+
+{/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026). Outside the numbered
+    copy, so it reports as section 0 in GA4. Shared with the homepage. */}
+<IntegrationAutomation>
+  <EnrolButton section={0} location="integration_automation" />
+  <WhatsAppButton section={0} location="integration_automation" />
+</IntegrationAutomation>
 
 {/* 3. PART 1: YOUR AI WORKFORCE. Only Part 1 lives here. */}
 <section id="part-1"><div className="wrap">
@@ -225,7 +234,7 @@ export default function MasteryPage() {
     <details><summary><span className="n">03</span>One Brain, any model: Claude, ChatGPT, Gemini<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Know the models your AI Brain can run on and why the Brain stays the same whichever you pick.</div><div><b>You build</b>A working Claude Project and a completed setup checklist.</div></div></details>
     <details><summary><span className="n">04</span>How your Brain remembers: RAG &amp; Memory<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Give your AI Brain knowledge and memory using the Memory Ladder; pick the right rung.</div><div><b>You build</b>Five grounded answers from a knowledge base and memory across two sessions.</div></div></details>
     <details><summary><span className="n">05</span>Hire your first AI Employee<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Build a real AI Employee with a Job Description, tools and a loop that completes a multi-step task and asks for your yes.</div><div><b>You build</b>A demo of your AI Employee taking a full order, plus its architecture on one page.</div></div></details>
-    <details><summary><span className="n">06</span>Giving Employees hands: APIs<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Connect an AI Employee to WhatsApp and one external service; keep keys safe; handle errors and cost.</div><div><b>You build</b>An order sent by email/Sheets from the agent, with a clean repo history.</div></div></details>
+    <details><summary><span className="n">06</span>Giving Employees hands: APIs<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Connect your AI Brain to your tools with APIs and MCP, then put your AI Employees on a schedule.</div><div><b>You build</b>An order sent by email/Sheets from the agent, with a clean repo history.</div></div></details>
     <details><summary><span className="n">07</span>Giving Employees hands: MCP<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Connect an AI Employee to real tools via MCP and explain what MCP standardises.</div><div><b>You build</b>An MCP tool executing from the agent, result visible in the external app.</div></div></details>
     <details><summary><span className="n">08</span>The AI Team: 18 Employees working together<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Turn one Employee into a business system: one team, many clients, notifications, and when multi-agent is justified.</div><div><b>You build</b>your AI Employee serving two cafés from one deployment.</div></div></details>
     <details><summary><span className="n">09</span>Presence in AI<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.</div><div><b>You build</b>Your first Dominance page: one query → live URL → SEO Win Score. Open from day one, no prerequisites.</div></div></details>

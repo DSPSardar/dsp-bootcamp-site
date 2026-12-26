@@ -44,7 +44,7 @@ export const MASTERY_CURRICULUM: readonly CurriculumModule[] = [
     outcome: 'Build a real AI Employee with a Job Description, tools and a loop that completes a multi-step task and asks for your yes.',
     build: 'A demo of your AI Employee taking a full order, plus its architecture on one page.' },
   { code: 'M08', title: 'Giving Employees hands: APIs', phase: '2',
-    outcome: 'Connect an AI Employee to WhatsApp and one external service; keep keys safe; handle errors and cost.',
+    outcome: 'Connect your AI Brain to your tools with APIs and MCP, then put your AI Employees on a schedule.',
     build: 'An order sent by email/Sheets from the agent, with a clean repo history.' },
   { code: 'M10', title: 'Giving Employees hands: MCP', phase: '2',
     outcome: 'Connect an AI Employee to real tools via MCP and explain what MCP standardises.',
