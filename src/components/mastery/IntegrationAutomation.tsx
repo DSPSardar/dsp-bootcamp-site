@@ -1,13 +1,23 @@
-/** AI Integration + AI Automation (owner, 26 Dec 2026): the two things people
- *  search Google and ask ChatGPT for, shown large, straight after the hero on
- *  `/` and `/mastery`. One component, so the two pages never disagree.
+import brain from '@/content/mastery/ai-brain.json'
+
+/** AI Integration + AI Automation (owner, 26 to 27 Dec 2026): the two things
+ *  people search Google and ask ChatGPT for, shown large, straight after the
+ *  hero on `/` and `/mastery`. One component, so the two pages never disagree.
  *
- *  Each card opens with the question a visitor types and a one-paragraph
- *  answer, the passage an answer engine lifts. What is taught comes from the
- *  two M08 classes (module 06 in the visitor's numbering). No price, no
- *  "course" and no enrolment wording in here: it also renders on `/`. The
- *  page passes its own button as `children`. The day in the second visual is
- *  an example and is labelled as one. */
+ *  Owner's structure (27 Dec 2026): one system in two parts. Part 1 is the
+ *  automation system itself, the AI Brain with its AI Employees: download it
+ *  and put it to work. Part 2 is learning AI integration and AI automation
+ *  step by step, from idea to live production. The two parts stay in
+ *  separate cards, like everywhere else on /mastery.
+ *
+ *  Never label this "new": the AI Brain with its AI Employees IS AI
+ *  automation, and DSP has taught it from day one. No price, no "course" and
+ *  no enrolment wording in here: it also renders on `/`. The page passes its
+ *  own buttons as `children`. The day in the first visual is an example and
+ *  is labelled as one. */
+
+// The employee count comes from the AI Brain pack, never typed by hand.
+const N = brain.pack.employees
 
 /** The definitions, shared with the homepage FAQ and its FAQPage JSON-LD. */
 export const AI_INTEGRATION_ANSWER =
@@ -22,12 +32,24 @@ const DAY: readonly (readonly [string, string])[] = [
   ['11:00', 'Replies drafted'],
   ['You', 'Read and approve'],
 ]
+const USE: readonly string[] = [
+  'Download your AI Brain after Module 1.',
+  'Install it in Claude in under 25 minutes. Your supervisor helps you.',
+  'Put them to work: posts, posters, leads, follow-ups and proposals.',
+]
+const PATH: readonly (readonly [string, string])[] = [
+  ['Idea', 'Pick one real task in a real business.'],
+  ['Integrate', 'Connect AI to the tools, with APIs and MCP.'],
+  ['Automate', 'Put it on a schedule, so the work starts by itself.'],
+  ['Test and secure', 'Check every result. Protect your keys and data.'],
+  ['Live', 'Deploy it, running like a real product.'],
+]
 
 /** The pill above the hero label: the first thing on the page. */
 export function IntegrationAutomationPill() {
   return (
     <a className="ia-pill" href="#ai-integration-automation">
-      <b>New</b><span>AI Integration + AI Automation</span><i aria-hidden="true">↓</i>
+      <span>AI Integration + AI Automation</span><i aria-hidden="true">↓</i>
     </a>
   )
 }
@@ -37,9 +59,26 @@ export default function IntegrationAutomation({ children }: { children: React.Re
     <section id="ai-integration-automation" className="ia"><div className="wrap">
       <p className="ia-kicker">Looking for AI integration or AI automation?</p>
       <h2 className="ia-h"><span>AI Integration.</span> <span className="ia-accent">AI Automation.</span></h2>
-      <p className="ia-sub">You learn both here, in Urdu, with no code.</p>
+      <p className="ia-sub">The two skills every business is looking for. We have taught both from day one, as one system in two parts.</p>
 
       <div className="ia-grid">
+        <article className="ia-card">
+          <div className="ia-visual ia-day">
+            <p>An example day</p>
+            <ol>
+              {DAY.map(([time, job]) => <li key={time}><b>{time}</b><span>{job}</span></li>)}
+            </ol>
+          </div>
+          <p className="ia-label">PART 1 · YOUR AI AUTOMATION SYSTEM</p>
+          <h3>Download it. Put it to work.</h3>
+          <p className="ia-answer">Your AI Brain with {N} AI Employees is a complete AI automation system, already built. You do not start from zero. You download it, install it, and give your first task the next day.</p>
+          <ol className="ia-steps">
+            {USE.map((s) => <li key={s}><span>{s}</span></li>)}
+          </ol>
+          <p className="ia-close">They do the work. You give the final yes.</p>
+          <a className="ia-go" href="#part-1">See your {N} AI Employees ↓</a>
+        </article>
+
         <article className="ia-card">
           <div className="ia-visual ia-hub" aria-hidden="true">
             <svg viewBox="0 0 400 220" preserveAspectRatio="none">
@@ -48,34 +87,20 @@ export default function IntegrationAutomation({ children }: { children: React.Re
             <span className="ia-core">AI Brain</span>
             {TOOLS.map((t) => <span className="ia-tool" key={t}>{t}</span>)}
           </div>
-          <p className="ia-label">AI INTEGRATION</p>
-          <h3>Connect AI to your business tools.</h3>
-          <h4>What is AI integration?</h4>
-          <p className="ia-answer">{AI_INTEGRATION_ANSWER}</p>
-          <ul>
-            <li>Connect your AI Brain to your tools</li>
-            <li>APIs and MCP, explained in simple words</li>
-            <li>Keep your keys and passwords safe</li>
-          </ul>
+          <p className="ia-label">PART 2 · BUILD IT YOURSELF</p>
+          <h3>From idea to live production, step by step.</h3>
+          <p className="ia-answer">Then you learn how this system is made, so you can build one for any business. AI integration and AI automation, in Urdu, with no code.</p>
+          <ol className="ia-steps">
+            {PATH.map(([name, line]) => <li key={name}><span><b>{name}.</b> {line}</span></li>)}
+          </ol>
+          <p className="ia-close">You describe it. AI writes the code. You ship it.</p>
+          <a className="ia-go" href="#part-2">See your build path ↓</a>
         </article>
+      </div>
 
-        <article className="ia-card">
-          <div className="ia-visual ia-day">
-            <p>An example day</p>
-            <ol>
-              {DAY.map(([time, job]) => <li key={time}><b>{time}</b><span>{job}</span></li>)}
-            </ol>
-          </div>
-          <p className="ia-label">AI AUTOMATION</p>
-          <h3>Make the work happen on its own.</h3>
-          <h4>What is AI automation?</h4>
-          <p className="ia-answer">{AI_AUTOMATION_ANSWER}</p>
-          <ul>
-            <li>Give your AI Employees a schedule</li>
-            <li>Turn a task you repeat into one that runs itself</li>
-            <li>Keep the final yes in your hands</li>
-          </ul>
-        </article>
+      <div className="ia-defs">
+        <div><h3>What is AI integration?</h3><p>{AI_INTEGRATION_ANSWER}</p></div>
+        <div><h3>What is AI automation?</h3><p>{AI_AUTOMATION_ANSWER}</p></div>
       </div>
 
       <p className="ia-line">Integration gives your AI <em>access</em>. Automation makes it <em>act</em>.</p>

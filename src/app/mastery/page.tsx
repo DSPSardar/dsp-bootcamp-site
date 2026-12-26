@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { site, mastery, distribution, agency, socials } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
-import { EnrolButton as EnrolCta, WhatsAppButton as WhatsAppCta, HeroPartLink } from '@/components/mastery/CtaButtons'
+import { EnrolButton as EnrolCta, WhatsAppButton as WhatsAppCta } from '@/components/mastery/CtaButtons'
 import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
 import EmployeeGrid from '@/components/mastery/EmployeeGrid'
 import StickyEnrolBar from '@/components/mastery/StickyEnrolBar'
@@ -128,29 +128,15 @@ export default function MasteryPage() {
 </div></nav>
 
 <main>
-{/* 1. HERO. No price up here (owner rule). The two cards are the two parts
-    of the system; each scrolls to its own section. */}
+{/* 1. HERO. No price up here (owner rule). The two parts are introduced by
+    the block straight after the proof strip, not by cards in the hero. */}
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
     <IntegrationAutomationPill />
     <p className="hero-label">DSP AI AGENT MASTERY</p>
-    <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
-    <h1>AI Mastery is a complete system, in two parts.</h1>
-    <p className="lead hero-sub">First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
-    <div className="hero-parts">
-      <HeroPartLink part={1} href="#part-1">
-        <span className="hp-label">PART 1 · YOUR AI WORKFORCE</span>
-        <span className="hp-h">Your AI team, at work from tomorrow.</span>
-        <span className="hp-line">An AI Brain that remembers your business, and {N} AI Employees that work from it. Installed in under 25 minutes.</span>
-        <span className="hp-go">See your AI team ↓</span>
-      </HeroPartLink>
-      <HeroPartLink part={2} href="#part-2">
-        <span className="hp-label">PART 2 · BUILD IT YOURSELF</span>
-        <span className="hp-h">From your first website to production-ready AI.</span>
-        <span className="hp-line">Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed.</span>
-        <span className="hp-go">See what you&apos;ll build ↓</span>
-      </HeroPartLink>
-    </div>
+    <p className="hero-tagline hero-tagline-xl">With AI, anyone can build. No code needed.</p>
+    <h1>Get an AI automation system working for your business. Then learn to build one yourself.</h1>
+    <p className="lead hero-sub">Start with an AI Brain and {N} AI Employees, ready to work. Then learn AI integration and AI automation step by step, from your first idea to a live system, in Urdu and English.</p>
     <div className="cta-row hero-cta-top">
       <EnrolButton section={1} location="hero" />
       <WhatsAppButton section={1} location="hero" />
@@ -180,13 +166,31 @@ export default function MasteryPage() {
   <WhatsAppButton section={0} location="integration_automation" />
 </IntegrationAutomation>
 
+{/* THE DEMO VIDEO, straight after the overview: see it before reading on. */}
+{welcomeSrc && (
+<section id="welcome" className="band"><div className="wrap">
+  <h2>Watch it working first.</h2>
+  <p className="lead wide">Before you read any further, see the AI Brain and the AI Employees doing real work.</p>
+  <div className="demo-video">
+      <LazyEmbed
+        src={welcomeSrc}
+        title="Build your AI Brain and AI Employees with DSP AI Agent Mastery"
+        caption="Watch it working: the AI Brain and the AI Employees, live"
+        poster={mastery.welcomePoster ?? undefined}
+        load="click"
+        style={{borderRadius:'20px',border:'1px solid var(--line)'}}
+      />
+  </div>
+</div></section>
+)}
+
 {/* 3. PART 1: YOUR AI WORKFORCE. Only Part 1 lives here. */}
 <section id="part-1"><div className="wrap">
-  <p className="part-label">PART 1 · YOUR AI WORKFORCE</p>
+  <p className="part-label">PART 1 · YOUR AI AUTOMATION SYSTEM</p>
   <h2>Your AI team, at work from tomorrow.</h2>
   <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero, and you explain your business again and again.</em></p>
   <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
-  <p className="lead wide">Install your AI Brain and {N} AI Employees in under 25 minutes. From the next day, they write, design, sell and follow up for your business. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
+  <p className="lead wide">Together they are a complete AI automation system. Install your AI Brain and {N} AI Employees in under 25 minutes. From the next day, they write, design, sell and follow up for your business. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
   <div className="p1-run">
     <div>
       <h3>Up and running in three steps</h3>
@@ -200,8 +204,20 @@ export default function MasteryPage() {
   </div>
   <h3 className="sub-h">Meet your {N} AI Employees</h3>
   <EmployeeGrid />
+  <h3 className="sub-h">One day with your AI Employees</h3>
+  <div id="working-day">
+  <div className="grid3">
+    <div className="card"><div className="k">01 · Morning</div><h3>One page to start</h3><p>Personal Assistant: what worked, what is booked, what is next.</p></div>
+    <div className="card"><div className="k">02 · Research</div><h3>Know the market</h3><p>Competitor Analyst and SEO &amp; AI Search Specialist find what people are asking for.</p></div>
+    <div className="card"><div className="k">03 · Create</div><h3>Make the content</h3><p>Content Creator, Poster Designer and Video Editor draft the day&apos;s posts, posters and videos.</p></div>
+    <div className="card"><div className="k">04 · You</div><h3>Check and approve</h3><p>You read it, fix it and decide. Nothing goes out without you.</p></div>
+    <div className="card"><div className="k">05 · Sell</div><h3>Reach out and follow up</h3><p>Outreach Expert, Proposal Writer and Follow-up Manager work the leads.</p></div>
+    <div className="card"><div className="k">06 · Learn</div><h3>Feed it back</h3><p>What brought calls and sales goes into your AI Brain for next week.</p></div>
+  </div>
+  </div>
+  <p className="keyline">Every result goes back into your AI Brain, so next week is better than this week.</p>
   <h3 className="sub-h">Build your brand with them</h3>
-  <p className="lead wide">The AI Branding System: 15 steps in 4 stages, Foundation, Identity, Presence, Reputation.</p>
+  <p className="lead wide">The AI Branding System takes you through 15 steps in 4 stages: Foundation, Identity, Presence and Reputation.</p>
   <h3 className="sub-h">You are never on your own.</h3>
   <ul className="getlist">
     <li>A supervisor with you for the first 30 days</li>
@@ -214,8 +230,9 @@ export default function MasteryPage() {
 {/* 4. PART 2: BUILD IT YOURSELF. Only Part 2 lives here. */}
 <section id="part-2" className="band"><div className="wrap">
   <p className="part-label">PART 2 · BUILD IT YOURSELF</p>
-  <h2 className="h2-big">The miracle of AI: everyone is a programmer now. No code needed.</h2>
-  <p className="lead wide">Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, then test, secure and deploy them as full production systems. You describe what you want. AI writes the code. You ship it.</p>
+  <h2 className="h2-big">Learn AI integration and AI automation, from idea to live production.</h2>
+  <p className="lead wide">You have used the system. Now you learn how it is made. Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, connect them to real tools, put them on a schedule, then test, secure and deploy them as full production systems.</p>
+  <p className="lead wide"><b>You describe what you want. AI writes the code. You ship it.</b></p>
   <h3 className="sub-h">Your build path</h3>
   <BuildPath />
   <h3 className="sub-h">What you finish with</h3>
@@ -245,21 +262,6 @@ export default function MasteryPage() {
     <details><summary><span className="n">14</span>Workshop: Testing &amp; Observability<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.</div><div><b>You build</b>The completed sheet, three fixes with before/after, and a log.</div></div></details>
     <details><summary><span className="n">15</span>Workshop: Security<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.</div><div><b>You build</b>A 15-point checklist signed off and ten injection attempts logged.</div></div></details>
     <details><summary><span className="n">16</span>Workshop: Deployment<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.</div><div><b>You build</b>The live URL — share it in the group.</div></div></details>
-  </div>
-      <h3 style={{marginTop:'36px'}}>Your first 30 days</h3>
-  <div className="tscroll" tabIndex={0} role="region" aria-label="Your first 30 days" style={{maxWidth:'880px'}}>
-    <table className="glance">
-      <thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Day 1</th><td>Enrol and start Module 1.</td></tr>
-        <tr><th scope="row">After Module 1 (under 25 minutes on how the AI Brain works)</th><td>Your AI Brain unlocks. Download it. Your supervisor contacts you.</td></tr>
-        <tr><th scope="row">Week 1</th><td>AI Brain filled. Mission, values, positioning, logo, brand guide, business card and company profile.</td></tr>
-        <tr><th scope="row">Week 2</th><td>First week of posts, posters and short videos.</td></tr>
-        <tr><th scope="row">Week 3</th><td>Website pages, Google profile, search and AI-search plan, review replies.</td></tr>
-        <tr><th scope="row">Week 4</th><td>Prospect list, first messages, first proposal, first brand audit.</td></tr>
-        <tr><th scope="row">After 30 days</th><td>Keep going through the 16 modules at your own pace, with lifetime access.</td></tr>
-      </tbody>
-    </table>
   </div>
       <p className="md" style={{marginTop:'18px',color:'var(--muted)'}}>Every module, its outcome and what you build, on one page: <Link className="il" href="/mastery/curriculum">the full curriculum</Link>.</p>
     </div>
@@ -301,35 +303,22 @@ export default function MasteryPage() {
     <div className="step"><div className="sn">3</div><p><b>Next day, your AI Employees start work.</b> You give tasks; they deliver; you approve.</p></div>
     <div className="step"><div className="sn">4</div><p><b>30 days with a supervisor.</b> You build your brand with Part 1 and start Part 2 at your own pace.</p></div>
   </div>
+  <div className="tscroll" tabIndex={0} role="region" aria-label="Your first 30 days" style={{maxWidth:'780px',marginTop:'32px'}}>
+    <table className="glance">
+      <thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Day 1</th><td>Enrol and start Module 1.</td></tr>
+        <tr><th scope="row">After Module 1 (under 25 minutes on how the AI Brain works)</th><td>Your AI Brain unlocks. Download it. Your supervisor contacts you.</td></tr>
+        <tr><th scope="row">Week 1</th><td>AI Brain filled. Mission, values, positioning, logo, brand guide, business card and company profile.</td></tr>
+        <tr><th scope="row">Week 2</th><td>First week of posts, posters and short videos.</td></tr>
+        <tr><th scope="row">Week 3</th><td>Website pages, Google profile, search and AI-search plan, review replies.</td></tr>
+        <tr><th scope="row">Week 4</th><td>Prospect list, first messages, first proposal, first brand audit.</td></tr>
+        <tr><th scope="row">After 30 days</th><td>Keep going through the 16 modules at your own pace, with lifetime access.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p className="keyline">About an hour a day is enough. Lifetime access means you can go slower.</p>
   <div className="cta-row sec-cta"><EnrolButton section={6} location="how_it_works" /></div>
-</div></section>
-
-{/* 7. A WORKING DAY: the six stages (live wording kept), then the demo video */}
-<section id="working-day"><div className="wrap">
-  <h2>One day with your AI Employees.</h2>
-  <div className="grid3">
-    <div className="card"><div className="k">01 · Morning</div><h3>One page to start</h3><p>Personal Assistant: what worked, what is booked, what is next.</p></div>
-    <div className="card"><div className="k">02 · Research</div><h3>Know the market</h3><p>Competitor Analyst and SEO &amp; AI Search Specialist find what people are asking for.</p></div>
-    <div className="card"><div className="k">03 · Create</div><h3>Make the content</h3><p>Content Creator, Poster Designer and Video Editor draft the day&apos;s posts, posters and videos.</p></div>
-    <div className="card"><div className="k">04 · You</div><h3>Check and approve</h3><p>You read it, fix it and decide. Nothing goes out without you.</p></div>
-    <div className="card"><div className="k">05 · Sell</div><h3>Reach out and follow up</h3><p>Outreach Expert, Proposal Writer and Follow-up Manager work the leads.</p></div>
-    <div className="card"><div className="k">06 · Learn</div><h3>Feed it back</h3><p>What brought calls and sales goes into your AI Brain for next week.</p></div>
-  </div>
-  <p className="keyline">Results go back into the AI Brain.</p>
-  <div className="demo-video" id="welcome">
-    <p className="lead">Watch it working first.</p>
-    {welcomeSrc && (
-      <LazyEmbed
-        src={welcomeSrc}
-        title="Build your AI Brain and AI Employees with DSP AI Agent Mastery"
-        caption="Watch it working: the AI Brain and the AI Employees, live"
-        poster={mastery.welcomePoster ?? undefined}
-        load="click"
-        style={{borderRadius:'20px',border:'1px solid var(--line)'}}
-      />
-    )}
-  </div>
 </div></section>
 
 {/* 8. WHO IT'S FOR (live card text kept) */}
@@ -434,7 +423,7 @@ export default function MasteryPage() {
 
 {/* 12. FINAL CALL + FOOTER */}
 <section className="final" id="checkout"><div className="wrap">
-  <p className="hero-tagline">The miracle of AI: everyone is a programmer now. No code needed.</p>
+  <p className="hero-tagline">With AI, anyone can build. No code needed.</p>
   <h2>Your AI Brain is waiting with {N} AI Employees.</h2>
   <p className="lead final-sub">Your AI team starts tomorrow. Your skills grow every day after.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>
