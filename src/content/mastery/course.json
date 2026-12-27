@@ -1032,25 +1032,27 @@
           "title": "Short — From Idea to Live AI Employee"
         },
         {
-          "file": "M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU.mp4",
+          "file": "M07-L06_Build-Your-First-AI-Employee.mp4",
           "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
-          "youtube_id": "ZG3JXm-L8XU",
-          "minutes": 49,
-          "source": "LOCAL",
-          "status": "Located",
+          "youtube_id": null,
+          "minutes": 31,
+          "source": "ZOOM 2026-12-28",
+          "status": "Replaces M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU.mp4",
           "chapters": [],
-          "master": "M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU_v1.mp4",
+          "master": "M07-L06_Build-Your-First-AI-Employee_v1.mp4",
           "kind": "core",
-          "order": "L05",
+          "order": "L06",
+          "title": "Lecture 1 — Build Your First AI Employee: the Skills that Impress",
+          "cut_from": "M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU.mp4",
           "bunny": {
-            "guid": "601f2c8b-adf9-42e5-aa2c-066cf79470aa",
+            "guid": "ba3febec-b1f7-4e92-bb55-df362b64bc2c",
             "status": "ready",
             "version": 1,
-            "uploaded_at": "2026-08-26T12:25:32.657Z",
-            "length_sec": 2934,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — Final Build: an AI Employee from Zero to Live"
+            "uploaded_at": "2026-12-27T22:48:46.316Z",
+            "length_sec": 1839,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.5389
+          }
         }
       ],
       "build_project": "AI Employee: The Ordering Agent — full order demo + architecture page",
@@ -1075,6 +1077,13 @@
           "type": "pdf",
           "bytes": 10175,
           "path": "_SLIDES/M07-AI-Agents/M07-D05_AI-Employee-Claude-Code-Prompts.pdf"
+        },
+        {
+          "file": "M07-D07_Build-Your-First-AI-Employee.pdf",
+          "title": "Build Your First AI Employee: the Skills that Impress",
+          "type": "pdf",
+          "bytes": 6293078,
+          "path": "_SLIDES/M07-AI-Agents/M07-D07_Build-Your-First-AI-Employee.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M07-slides.zip",
@@ -1220,6 +1229,29 @@
           "title": "Bootcamp Day 4 — Build Your First AI Agent with Claude Code",
           "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
           "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU.mp4",
+          "folder": "Phase-2-Agent-Engineer/M07-AI-Agents",
+          "youtube_id": "ZG3JXm-L8XU",
+          "minutes": 49,
+          "source": "LOCAL",
+          "status": "Located",
+          "chapters": [],
+          "master": "M07-L05_CafeBot-Zero-to-Live_ZG3JXm-L8XU_v1.mp4",
+          "kind": "core",
+          "order": "L05",
+          "bunny": {
+            "guid": "601f2c8b-adf9-42e5-aa2c-066cf79470aa",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-08-26T12:25:32.657Z",
+            "length_sec": 2934,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — Final Build: an AI Employee from Zero to Live",
+          "archived_reason": "Replaced by the 28 Dec 2026 'Build your first AI Employee' class (M07-L06) on Sardar's instruction",
+          "archived_on": "2026-12-28"
         }
       ],
       "slides_archived": [
