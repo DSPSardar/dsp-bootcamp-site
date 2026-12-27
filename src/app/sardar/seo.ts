@@ -34,4 +34,4 @@ export const ANSWER =
  *                 <details>; links out to /agents, /ai-employees and /pricing */
 /*    2026-12-19 · one product, one price (owner): voice AI packages
  *                 ($500 / $199) removed; the page points to AI Mastery */
-export const PAGE_LAST_MODIFIED = '2026-12-19T21:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-27T23:00:00+05:00'

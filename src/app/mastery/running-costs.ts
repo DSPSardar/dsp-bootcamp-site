@@ -13,7 +13,7 @@ export const RUNNING_COST_COMPONENTS: readonly CostComponent[] = [
   { item: 'Claude API',
     billedBy: 'Anthropic, metered per token',
     free: 'No monthly minimum — you pay for what the agent uses',
-    note: 'The only bill that grows with orders. Module 8 covers handling cost; Module 12 caps what the agent may spend.' },
+    note: 'The only bill that grows with orders. Module 6 covers handling cost; Module 13 caps what the agent may spend.' },
   { item: 'Hosting — website + agent backend',
     billedBy: 'Vercel',
     free: 'Hobby plan is free and covers what this course deploys',
@@ -21,15 +21,15 @@ export const RUNNING_COST_COMPONENTS: readonly CostComponent[] = [
   { item: 'Code + version control',
     billedBy: 'GitHub',
     free: 'Free',
-    note: 'Public or private repo, unlimited commits — Module 6.' },
+    note: 'Public or private repo, unlimited commits — Module 11.' },
   { item: 'Kitchen email + Google Sheets via MCP',
     billedBy: 'Google',
     free: 'Free with a Google account',
-    note: 'Orders are emailed and written to Sheets through MCP — Modules 8 and 10.' },
+    note: 'Orders are emailed and written to Sheets through MCP — Modules 6 and 7.' },
   { item: 'WhatsApp or voice channel',
     billedBy: 'Meta (per conversation) or a telephony provider',
     free: 'Optional — the café agent in the course runs on a web URL',
-    note: 'Zero until you add a channel. Modules 14 and 15 cover when a client\'s use case justifies one.' },
+    note: 'Zero until you add a channel. Modules 8 and 16 cover when a client\'s use case justifies one.' },
 ]
 
 export type CostRow = { orders: string; api: string; hosting: string; channel: string; total: string }

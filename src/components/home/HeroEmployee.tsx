@@ -35,7 +35,7 @@ export default function HeroEmployee() {
             <time>11:05 PM</time>
           </p>
           <p className="m out">
-            Good fit — in Module 7 you build a booking agent for your own WhatsApp. Want the details now,
+            Good fit — in Module 5 you build a booking agent for your own WhatsApp. Want the details now,
             or a quick call with the team first?
             <time>11:05 PM</time>
           </p>

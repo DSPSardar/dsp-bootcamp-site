@@ -1,3 +1,4 @@
+import { moduleLabel } from '@/app/mastery/curriculum'
 import { mastery } from '@/config/site'
 import { DEMO_CHIPS, DEMO_MODULES } from './demo'
 
@@ -16,7 +17,7 @@ export default function ModuleCards() {
         <div className="cards">
           {DEMO_MODULES.map((m) => (
             <article className="card" key={m.code}>
-              <div className="k">{m.code} · {m.title}</div>
+              <div className="k">M{moduleLabel(m.code)} · {m.title}</div>
               <span className="chipref">“{chipLabel(m.chip)}”</span>
               <p>{m.saw}</p>
               <a href={`${mastery.url}/curriculum#${m.code.toLowerCase()}`}>Learn this →</a>

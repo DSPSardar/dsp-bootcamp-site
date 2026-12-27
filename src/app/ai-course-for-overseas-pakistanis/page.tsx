@@ -21,7 +21,7 @@ const TITLE = 'AI Course for Overseas Pakistanis: Build AI Agents in Urdu from t
 const DESCRIPTION =
   'A guide for Pakistanis abroad who want to learn AI agents in Urdu: what exists, how the time zones work, how to actually pay a Pakistani course from the Gulf, and which certificates are worth having. Facts verified September 2026.'
 const PUBLISHED = '2026-09-10'
-const UPDATED = '2026-10-13'
+const UPDATED = '2026-12-27'
 const FACTS_VERIFIED = '10 September 2026'
 
 export const metadata: Metadata = {
@@ -130,7 +130,7 @@ const FAQS: ReadonlyArray<Faq> = [
   },
   {
     q: 'Will this help me get freelance work from where I live?',
-    a: 'It gives you the two things a client asks for: something running they can open and test, and evidence you were trained on the tool by the company that makes it. Whether work follows depends on the effort you put into finding clients — Module 15 covers pricing, proposals and finding them. Nothing here is a promise of income.',
+    a: 'It gives you the two things a client asks for: something running they can open and test, and evidence you were trained on the tool by the company that makes it. Whether work follows depends on the effort you put into finding clients — Module 16 covers pricing, proposals and finding them. Nothing here is a promise of income.',
   },
 ]
 

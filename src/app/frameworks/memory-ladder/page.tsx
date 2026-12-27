@@ -1,7 +1,7 @@
 // src/app/frameworks/memory-ladder/page.tsx — Framework page (Day 3).
 //
 // DSP's way of deciding which kind of memory an agent needs, as taught in
-// Module 9 (RAG & Memory). The rungs are the ones on the Memory Ladder
+// Module 4 (RAG & Memory). The rungs are the ones on the Memory Ladder
 // diagram students download in that module, from least to most persistent:
 // context window → files → retrieval (RAG) → persistent store — plus the
 // rung above it that the agency's multi-tenant AI Employees use, shared
@@ -19,7 +19,7 @@ const TITLE = 'The Memory Ladder: Which Kind of Memory an AI Agent Needs, and Wh
 const DESCRIPTION =
   'The Memory Ladder is DSP\'s framework for choosing an AI agent\'s memory: five rungs from the context window, through files and retrieval (RAG), to a persistent per-customer store and shared memory across a business\'s agents. Pick the lowest rung that solves the problem. With a decision table and the café example.'
 const PUBLISHED = '2026-09-08'
-const UPDATED = '2026-09-08'
+const UPDATED = '2026-12-27'
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
@@ -75,7 +75,7 @@ const RUNGS = [
     persists: 'Across agents and channels, for one business',
     what: 'One memory that several agents read and write — the sales agent on WhatsApp, the booking agent on the website, the phone agent — so a customer who booked on one channel is known on the others. It needs an owner (who may write what), rules for conflicts, and care about what one agent is allowed to see. This is how the agency\'s AI Sales Team runs Zara, Adam and Maya on one number.',
     use: 'More than one agent, or more than one channel, serving the same customers.',
-    example: 'Module 14: one deployment serving two cafés, each with its own memory, no leakage between them.',
+    example: 'Module 8: one deployment serving two cafés, each with its own memory, no leakage between them.',
   },
 ]
 
@@ -94,7 +94,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Do I need a vector database to build an AI agent?',
-    a: 'Only when you reach rung 3 with a knowledge base too large to paste into the prompt. A one-page menu is rung 2 and needs nothing. Most students meet their first vector store in Module 9, when the café\'s menu and policies outgrow a single file.',
+    a: 'Only when you reach rung 3 with a knowledge base too large to paste into the prompt. A one-page menu is rung 2 and needs nothing. Most students meet their first vector store in Module 4, when the café\'s menu and policies outgrow a single file.',
   },
   {
     q: 'Why not just give the agent all the memory it can have?',
@@ -106,17 +106,17 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Which rung does the café AI Employee use?',
-    a: 'Rungs 3 and 4 by Module 9 — the menu and policies through retrieval, returning customers in a persistent store — and rung 5 in Module 14, when the same deployment serves two cafés.',
+    a: 'Rungs 3 and 4 by Module 4 — the menu and policies through retrieval, returning customers in a persistent store — and rung 5 in Module 8, when the same deployment serves two cafés.',
   },
   {
     q: 'Where is this taught?',
-    a: `Module 9 of ${mastery.name} (RAG & Memory), where you give the café agent a knowledge base and memory across two sessions. The Memory Ladder diagram, a knowledge-base formatting guide and a chunking prompt pack are the module's downloads.`,
+    a: `Module 4 of ${mastery.name} (RAG & Memory), where you give the café agent a knowledge base and memory across two sessions. The Memory Ladder diagram, a knowledge-base formatting guide and a chunking prompt pack are the module's downloads.`,
   },
 ]
 
 const URDU = [
   'میموری لیڈر DSP کا طریقہ ہے یہ طے کرنے کا کہ AI ایجنٹ کو کیا یاد رکھنا چاہیے۔ پانچ سیڑھیاں ہیں، کم سے زیادہ پائیدار تک: موجودہ گفتگو (context window)، ایک سیشن کے لیے فائل، نالج بیس سے تلاش (RAG)، ہر گاہک کا مستقل ریکارڈ، اور ایک کاروبار کے کئی ایجنٹس کی مشترکہ میموری۔ اصول ایک ہے: وہ سب سے نیچی سیڑھی چنیں جو آپ کا اصل مسئلہ حل کرے۔',
-  `زیادہ تر AI ایمپلائیز کو تیسری سیڑھی (کاروبار کی معلومات) اور چوتھی (واپس آنے والا گاہک) چاہیے ہوتی ہے — اس سے اوپر شاذ ہی۔ کیفے کا ایجنٹ مینو RAG سے پڑھتا ہے اور "احمد صاحب، وہی آرڈر؟" مستقل ریکارڈ سے۔ یہ ${mastery.name} کے ماڈیول 9 میں سکھایا جاتا ہے، ${founder.name} کے ساتھ، اردو اور انگریزی میں۔`,
+  `زیادہ تر AI ایمپلائیز کو تیسری سیڑھی (کاروبار کی معلومات) اور چوتھی (واپس آنے والا گاہک) چاہیے ہوتی ہے — اس سے اوپر شاذ ہی۔ کیفے کا ایجنٹ مینو RAG سے پڑھتا ہے اور "احمد صاحب، وہی آرڈر؟" مستقل ریکارڈ سے۔ یہ ${mastery.name} کے ماڈیول 4 میں سکھایا جاتا ہے، ${founder.name} کے ساتھ، اردو اور انگریزی میں۔`,
 ]
 
 const definedTermLd: JsonLd = {
@@ -151,7 +151,7 @@ export default function MemoryLadderPage() {
       title={TITLE}
       crumb="The Memory Ladder"
       parents={[{ name: 'DSP frameworks', path: `${founder.path}#frameworks` }]}
-      eyebrow="Framework · Module 9 · Updated September 2026"
+      eyebrow="Framework · Module 4 · Updated December 2026"
       answer={ANSWER}
       published={PUBLISHED}
       updated={UPDATED}
@@ -222,12 +222,12 @@ Rung 1  CONTEXT WINDOW    → what has been said in this conversation`}</pre>
       <h2>The café agent, rung by rung</h2>
       <ol>
         <li><strong>Module 2 — rung 2.</strong> A one-page menu in a Claude Project, so the job description can be tested.</li>
-        <li><strong>Module 7 — rung 1.</strong> The agent holds an order in the conversation while the customer adds items.</li>
-        <li><strong>Module 9 — rungs 3 and 4.</strong> The full menu and policies move into a knowledge base the agent searches; returning customers get a record. Five grounded answers, memory across two sessions.</li>
-        <li><strong>Module 14 — rung 5.</strong> One deployment serves two cafés; each café&apos;s memory is its own, and nothing leaks between them.</li>
+        <li><strong>Module 4 — rungs 3 and 4.</strong> The full menu and policies move into a knowledge base the agent searches; returning customers get a record. Five grounded answers, memory across two sessions.</li>
+        <li><strong>Module 5 — rung 1.</strong> The agent holds an order in the conversation while the customer adds items.</li>
+        <li><strong>Module 8 — rung 5.</strong> One deployment serves two cafés; each café&apos;s memory is its own, and nothing leaks between them.</li>
       </ol>
       <p>
-        Notice that the agent reached a paying-customer standard at rungs 3 and 4. That is where most <Link href="/what-is-an-ai-employee">AI employees</Link> live, and it is what <Link href="/mastery/curriculum#m09">Module 9</Link> of {mastery.shortName} teaches you to build.
+        Notice that the agent reached a paying-customer standard at rungs 3 and 4. That is where most <Link href="/what-is-an-ai-employee">AI employees</Link> live, and it is what <Link href="/mastery/curriculum#m09">Module 4</Link> of {mastery.shortName} teaches you to build.
       </p>
     </Guide>
   )
