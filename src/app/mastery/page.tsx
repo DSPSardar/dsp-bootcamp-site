@@ -109,7 +109,6 @@ export default function MasteryPage() {
   // video only when the recording is on Bunny; otherwise it is a text card.
   const stories = STUDENT_BUILDS.map((v) => ({ ...v, src: bunnyConfigured && v.guid ? `/api/video/${v.guid}` : null }))
   // DSP's own published figures come from config, never typed here by hand.
-  const revenueWords = `PKR ${(agency.revenue.pkr / 1_000_000).toLocaleString('en-US')} million`
   const leads = agency.proof.leads.toLocaleString('en-US')
   const attention = distribution.find((d) => d.id === 'attention')
   return (
@@ -148,11 +147,11 @@ export default function MasteryPage() {
 {/* 2. PROOF STRIP, directly under the hero. It does not name Zara: a first
     visitor does not know the name (owner, 19 Dec 2026). */}
 <div className="wrap proofwrap" id="proof">
-  <h2 className="proof-h">THE SYSTEM DSP RUNS ON. THE RESULTS ARE REAL.</h2>
+  <h2 className="proof-h">THE SYSTEM OUR COMPANY, DSP, RUNS ON. THE RESULTS ARE REAL.</h2>
   <ul className="proofbar">
-    <li><b>{revenueWords}</b><span>in Mastery sales, sold by two AI sales agents</span></li>
+    <li><b>{agency.revenue.headline}</b><span>{agency.revenue.proofLabel}</span></li>
     <li><b>{leads}</b><span>leads handled by our own AI sales employee</span></li>
-    <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and DSP</span></li>
+    <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and our company</span></li>
     <li><b>{mastery.studentCompaniesDisplay}</b><span>students have started their own companies</span></li>
     {attention && <li><b>{attention.display}</b><span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
   </ul>
@@ -349,7 +348,7 @@ export default function MasteryPage() {
         <li>Agentic AI course, Harvard University</li>
         <li>Google and Claude verified AI agentic trainer</li>
       </ul>
-      <p className="keyline">DSP sells this course with the same AI Employees it teaches you to run.</p>
+      <p className="keyline">Our company, DSP, sells this course with the same AI Employees it teaches you to run.</p>
     </div>
   </div>
   <div className="certrow" id="certificates">

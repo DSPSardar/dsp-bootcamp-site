@@ -210,7 +210,6 @@ function ZaraButton({ location }: { location: string }) {
 }
 
 export default function AiBrainPage() {
-  const revenueWords = `PKR ${(agency.revenue.pkr / 1_000_000).toLocaleString('en-US')} million`
   const attention = distribution.find((d) => d.id === 'attention')
   return (
     <>
@@ -235,7 +234,7 @@ export default function AiBrainPage() {
   <div style={{ maxWidth: '860px' }}>
     <div className="eyebrow">THE AI BRANDING SYSTEM</div>
     <h1>One <em>AI Brain</em>. <em>{N} AI Employees</em>. Your brand, run by AI.</h1>
-    <p className="lead">The same system DSP runs on, set up for your brand or business in 30 days, with a supervisor beside you at every step.</p>
+    <p className="lead">The same system our company, DSP, runs on, set up for your brand or business in 30 days, with a supervisor beside you at every step.</p>
     <p className="lead"><em>Aapka business, aapki awaaz, aapki AI team.</em></p>
     <TwoPaths theme="dark" />
     <ul className="pillars">
@@ -256,8 +255,8 @@ export default function AiBrainPage() {
     <li><b>Since 2002</b><span>Teaching and consulting</span></li>
     <li className="hl"><b>Harvard University</b><span>Agentic AI course</span></li>
     <li><b>Google and Claude</b><span>verified AI trainer</span></li>
-    <li><b>{mastery.certifiedStudentsDisplay}</b><span>DSP students certified by Anthropic and DSP</span></li>
-    <li><b>{revenueWords}</b><span>in course sales, sold with two AI sales agents</span></li>
+    <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and our company, DSP</span></li>
+    <li><b>{agency.revenue.headline}</b><span>{agency.revenue.proofLabel}</span></li>
     {attention && <li><b>{attention.display}</b><span>{attention.metric}</span></li>}
   </ul>
 </div></header>
@@ -399,7 +398,7 @@ export default function AiBrainPage() {
 <section id="proof" className="tight"><div className="wrap">
   <div className="eyebrow">OUR OWN PROOF</div>
   <p className="answer">
-    This is not theory. DSP runs its own admissions on AI agents. Zara, our WhatsApp sales agent, handled{' '}
+    This is not theory. Our company, DSP, runs its own admissions on AI agents. Zara, our WhatsApp sales agent, handled{' '}
     {agency.proof.leads.toLocaleString('en-US')} leads and closed {agency.proof.sales.toLocaleString('en-US')} sales,
     with no human stepping in on {agency.proof.zeroTakeoverPct.toFixed(1)}% of conversations.
   </p>
