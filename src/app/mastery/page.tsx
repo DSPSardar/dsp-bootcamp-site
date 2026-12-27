@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { site, mastery, distribution, agency, socials } from '@/config/site'
+import { site, mastery, distribution, agency, socials, proofPeriod } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { EnrolButton as EnrolCta, WhatsAppButton as WhatsAppCta } from '@/components/mastery/CtaButtons'
 import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
@@ -145,10 +145,10 @@ export default function MasteryPage() {
 <div className="wrap proofwrap" id="proof">
   <h2 className="proof-h">THE SYSTEM OUR COMPANY, DSP, RUNS ON. THE RESULTS ARE REAL.</h2>
   <ul className="proofbar">
-    <li><b>{agency.revenue.headline}</b><span>{agency.revenue.proofLabel}</span></li>
-    <li><b>{leads}</b><span>leads handled by our own AI sales employee</span></li>
-    <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and our company</span></li>
-    <li><b>{mastery.studentCompaniesDisplay}</b><span>students have started their own companies</span></li>
+    <li className="wide"><b>{agency.revenue.headline}</b><em className="proof-time">{proofPeriod}</em><span>{agency.revenue.proofLabel}</span></li>
+    <li><b>{leads}</b><em className="proof-time">{proofPeriod}</em><span>leads handled by our own AI sales employee</span></li>
+    <li><b>{mastery.certifiedStudentsDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students certified by Anthropic and our company</span></li>
+    <li><b>{mastery.studentCompaniesDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students have started their own companies</span></li>
     {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
   </ul>
   <p className="proof-cred">Teaching and consulting since 2002 · Agentic AI course, Harvard University · Google and Claude verified AI trainer</p>

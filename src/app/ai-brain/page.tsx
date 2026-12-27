@@ -20,7 +20,7 @@ import SiteFooter from '@/components/site/SiteFooter'
 import TrackedLink from '@/components/site/TrackedLink'
 import MasteryClient from '@/app/mastery/MasteryClient'
 import { COURSE_ID } from '@/app/mastery/schema'
-import { agency, distribution, mastery, site } from '@/config/site'
+import { agency, distribution, mastery, site, proofPeriod } from '@/config/site'
 import { PAGE_LAST_MODIFIED, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
@@ -255,8 +255,8 @@ export default function AiBrainPage() {
     <li><b>Since 2002</b><span>Teaching and consulting</span></li>
     <li className="hl"><b>Harvard University</b><span>Agentic AI course</span></li>
     <li><b>Google and Claude</b><span>verified AI trainer</span></li>
-    <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and our company, DSP</span></li>
-    <li><b>{agency.revenue.headline}</b><span>{agency.revenue.proofLabel}</span></li>
+    <li><b>{mastery.certifiedStudentsDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students certified by Anthropic and our company, DSP</span></li>
+    <li className="wide"><b>{agency.revenue.headline}</b><em className="proof-time">{proofPeriod}</em><span>{agency.revenue.proofLabel}</span></li>
     {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span>{attention.metric}</span></li>}
   </ul>
 </div></header>
