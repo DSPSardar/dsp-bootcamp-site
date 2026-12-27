@@ -105,7 +105,7 @@ export const mastery = {
   /** Still frame shown on the welcome video's play facade — null until a
    *  frame export exists. Drop a 1280×720 JPG at public/mastery/
    *  welcome-poster.jpg and set this to '/mastery/welcome-poster.jpg'. */
-  welcomePoster: '/mastery/welcome-poster-one-person-18.jpg' as string | null,
+  welcomePoster: '/mastery/welcome-poster-1-crore.jpg' as string | null,
   url: '/mastery',
   /** Local payment rails. There is no card payment (owner, 10 Dec 2026). */
   pkr: {
