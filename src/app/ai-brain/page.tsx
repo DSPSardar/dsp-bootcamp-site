@@ -234,7 +234,7 @@ export default function AiBrainPage() {
   <div style={{ maxWidth: '860px' }}>
     <div className="eyebrow">THE AI BRANDING SYSTEM</div>
     <h1>One <em>AI Brain</em>. <em>{N} AI Employees</em>. Your brand, run by AI.</h1>
-    <p className="lead">The same system DSP runs on, set up for your brand or business in 30 days, with a supervisor beside you at every step.</p>
+    <p className="lead">The same system our company, DSP, runs on, set up for your brand or business in 30 days, with a supervisor beside you at every step.</p>
     <p className="lead"><em>Aapka business, aapki awaaz, aapki AI team.</em></p>
     <TwoPaths theme="dark" />
     <ul className="pillars">
