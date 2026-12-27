@@ -6,9 +6,8 @@ import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { EnrolButton as EnrolCta, WhatsAppButton as WhatsAppCta } from '@/components/mastery/CtaButtons'
 import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
 import EmployeeGrid from '@/components/mastery/EmployeeGrid'
-import StickyEnrolBar from '@/components/mastery/StickyEnrolBar'
 import BuildPath from '@/components/mastery/BuildPath'
-import IntegrationAutomation, { IntegrationAutomationPill } from '@/components/mastery/IntegrationAutomation'
+import IntegrationAutomation from '@/components/mastery/IntegrationAutomation'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import { breadcrumbLd } from '@/lib/schema'
 import { masterySchema } from './schema'
@@ -33,7 +32,7 @@ const ENROL_HREF = mastery.checkoutUrl ?? '/mastery/enrol'
 // The employee count comes from the AI Brain pack students download.
 const N = brain.pack.employees
 
-type Cta = { section: number; location: string; small?: boolean; children?: React.ReactNode; style?: React.CSSProperties }
+type Cta = { section: number; location: string; small?: boolean; className?: string; children?: React.ReactNode; style?: React.CSSProperties }
 const EnrolButton = (p: Cta) => <EnrolCta href={ENROL_HREF} {...p} />
 const WhatsAppButton = (p: Cta) => <WhatsAppCta href={ZARA_HREF} {...p} />
 
@@ -119,27 +118,24 @@ export default function MasteryPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(masterySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'AI Agent Mastery', path: '/mastery' }])) }} />
 <nav className="nav"><div className="wrap">
-  <a className="logo" href="#top">DSP <span>·</span> AI Agent Mastery</a>
+  <a className="logo" href="#top" aria-label="DSP AI Agent Mastery">DSP<i className="logo-rest"> <span>·</span> AI Agent Mastery</i></a>
   <div className="navlinks">
     <a href="#part-1">Your AI team</a><a href="#part-2">What you build</a><a href="#students">Students</a><a href="#how-it-works">How it works</a><a href="#included">Price</a><a href="#faq">FAQ</a>
   </div>
-  <div className="nav-cta"><EnrolButton section={0} location="nav" small /></div>
+  <div className="nav-cta"><WhatsAppButton section={0} location="nav" className="btn btn-gold btn-sm">Talk to Zara</WhatsAppButton><EnrolButton section={0} location="nav" small /></div>
 </div></nav>
 
 <main>
 {/* 1. HERO. No price up here (owner rule). The two parts are introduced by
     the block straight after the proof strip, not by cards in the hero. */}
+{/* READ FIRST (owner, 27 Dec 2026): Enrol and Talk to Zara sit in the top bar, in the
+    price box and in the final section only. No button inside the story in between. */}
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
-    <IntegrationAutomationPill />
     <p className="hero-label">DSP AI AGENT MASTERY</p>
     <p className="hero-tagline hero-tagline-xl">With AI, anyone can build. No code needed.</p>
     <h1>Get an AI automation system working for your business. Then learn to build one yourself.</h1>
     <p className="lead hero-sub">Start with an AI Brain and {N} AI Employees, ready to work. Then learn AI integration and AI automation step by step, from your first idea to a live system, in Urdu and English.</p>
-    <div className="cta-row hero-cta-top">
-      <EnrolButton section={1} location="hero" />
-      <WhatsAppButton section={1} location="hero" />
-    </div>
     <p className="hero-refund">No coding needed · Urdu and English · Full refund during Module 1</p>
   </div>
 </div>
@@ -160,10 +156,7 @@ export default function MasteryPage() {
 
 {/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026). Outside the numbered
     copy, so it reports as section 0 in GA4. Shared with the homepage. */}
-<IntegrationAutomation>
-  <EnrolButton section={0} location="integration_automation" />
-  <WhatsAppButton section={0} location="integration_automation" />
-</IntegrationAutomation>
+<IntegrationAutomation />
 
 {/* THE DEMO VIDEO, straight after the overview: see it before reading on. */}
 {welcomeSrc && (
@@ -223,7 +216,6 @@ export default function MasteryPage() {
     <li>Sardar Ghaffar on WhatsApp to debug your project</li>
     <li>Live debugging sessions every weekend (recorded)</li>
   </ul>
-  <div className="cta-row sec-cta"><EnrolButton section={3} location="part_1" /></div>
 </div></section>
 
 {/* 4. PART 2: BUILD IT YOURSELF. Only Part 2 lives here. */}
@@ -265,7 +257,6 @@ export default function MasteryPage() {
       <p className="md" style={{marginTop:'18px',color:'var(--muted)'}}>Every module, its outcome and what you build, on one page: <Link className="il" href="/mastery/curriculum">the full curriculum</Link>.</p>
     </div>
   </details>
-  <div className="cta-row sec-cta"><EnrolButton section={4} location="part_2" /></div>
 </div></section>
 
 {/* 5. STUDENT STORIES. Real students on camera; cards come from ./students.ts */}
@@ -290,7 +281,6 @@ export default function MasteryPage() {
     ))}
   </div>
   <p className="muted" style={{marginTop:'22px'}}>Results depend on the work each student puts in.</p>
-  <div className="cta-row sec-cta"><EnrolButton section={5} location="students" /></div>
 </div></section>
 
 {/* 6. HOW IT WORKS */}
@@ -317,7 +307,6 @@ export default function MasteryPage() {
     </table>
   </div>
   <p className="keyline">About an hour a day is enough. Lifetime access means you can go slower.</p>
-  <div className="cta-row sec-cta"><EnrolButton section={6} location="how_it_works" /></div>
 </div></section>
 
 {/* 8. WHO IT'S FOR (live card text kept) */}
@@ -333,7 +322,6 @@ export default function MasteryPage() {
   </div>
   <p className="keyline">If you can use WhatsApp, you can run your AI Employees.</p>
   <p className="roman">Urdu aur English mein, bilkul shuru se.</p>
-  <div className="cta-row sec-cta"><EnrolButton section={8} location="who" /></div>
 </div></section>
 
 {/* 9. YOUR INSTRUCTOR: one section, with the badges and certificate images in one row */}
@@ -443,7 +431,6 @@ export default function MasteryPage() {
   <span>Privacy · Terms · Refund policy · <Link href="/blog">Free lessons on the blog</Link></span>
 </div></footer>
 
-<StickyEnrolBar enrolHref={ENROL_HREF} whatsappHref={ZARA_HREF} />
     </div>
     </>
   )

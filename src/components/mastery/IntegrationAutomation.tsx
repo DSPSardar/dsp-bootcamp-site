@@ -54,7 +54,7 @@ export function IntegrationAutomationPill() {
   )
 }
 
-export default function IntegrationAutomation({ children }: { children: React.ReactNode }) {
+export default function IntegrationAutomation({ children }: { children?: React.ReactNode }) {
   return (
     <section id="ai-integration-automation" className="ia"><div className="wrap">
       <p className="ia-kicker">Looking for AI integration or AI automation?</p>
@@ -104,7 +104,7 @@ export default function IntegrationAutomation({ children }: { children: React.Re
       </div>
 
       <p className="ia-line">Integration gives your AI <em>access</em>. Automation makes it <em>act</em>.</p>
-      <div className="cta-row ia-cta">{children}</div>
+      {children && <div className="cta-row ia-cta">{children}</div>}
     </div></section>
   )
 }

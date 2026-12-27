@@ -43,7 +43,9 @@
 .page-mastery .paylink{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .page-mastery .paylink:hover{color:var(--cream)}
 .page-mastery .paynote{margin-top:14px;font-size:12.5px}
-.page-mastery .nav-cta{display:flex;align-items:center;gap:14px}
+.page-mastery .nav-cta{display:flex;align-items:center;gap:10px}
+.page-mastery .logo .logo-rest{font-style:normal;color:inherit}
+@media(max-width:560px){.page-mastery .logo .logo-rest{display:none}.page-mastery .nav-cta .btn-sm{white-space:nowrap}}
 @media(max-width:420px){.page-mastery .nav .nav-cta .paylink{display:none}}
 .page-mastery /* NAV */
 .nav{position:sticky;top:0;z-index:50;background:rgba(11,31,54,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}

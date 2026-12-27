@@ -29,6 +29,8 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *  and tells Google nothing) and not derived from git at build time (a
  *  metadata-only commit would bump it too). Bump it by hand, to the day the
  *  content change ships:
+ *    2026-12-27 · read first (owner): buttons only in the top bar, the price
+ *                 box and the final section; hero pill and phone bar removed
  *    2026-12-27 · curriculum in five parts (owner): Build it and go live moves
  *                 before Presence in AI and Get paid; the build path follows
  *    2026-12-27 · page reordered into one story (owner: "it does not make
@@ -110,7 +112,7 @@ export const CANONICAL = `${site.url}${mastery.url}`
  *    2026-09-05 · Tier A on-page upgrade (question H2s, at-a-glance,
  *                 comparison, Urdu section, running costs, 6 new FAQs)
  *    2026-08-28 · 1b552c5 · M05-L01 replaced with the 17 Aug re-recording */
-export const PAGE_LAST_MODIFIED = '2026-12-27T23:15:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-27T23:35:00+05:00'
 
 // Fixed month names so the byline renders identically on every Node/ICU
 // build (toLocaleDateString gives "Sep" on some, "Sept" on others).
