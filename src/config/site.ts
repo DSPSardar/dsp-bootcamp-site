@@ -553,6 +553,11 @@ export const entity = {
   studentsEnrolledAsOf: '2026-12-27',
 } as const
 
+/** Owner, 27 Dec 2026: every result in the proof strips happened within six
+ *  months, and each one carries this time as a highlighted chip. The one place
+ *  the wording lives. Credentials (since 2002, Harvard) never carry it. */
+export const proofPeriod = 'in 6 months'
+
 /** ─── Distribution engine (homepage §06) — owner dashboards, 15 Sep 2026 ───
  *  RULES: every stage is a number read off a named dashboard, with the metric
  *  called by the platform's own name and its period. Views are views — never
@@ -585,7 +590,7 @@ export const distribution: ReadonlyArray<DistributionStage> = [
     // asked for the time to be highlighted). Reels are about 87% of it, so never
     // call this figure "reel views". `highlight` must stay true of `period`.
     display: '20 million+',
-    highlight: 'in 6 months',
+    highlight: proofPeriod,
     exact: 20_329_078,
     metric: 'views on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
@@ -622,6 +627,7 @@ export const distribution: ReadonlyArray<DistributionStage> = [
     id: 'revenue',
     stage: 'Revenue',
     display: 'More than 1 crore',
+    highlight: proofPeriod,
     exact: 'Rs. 10,004,000',
     metric: 'PKR 10 million in sales by our company, DSP',
     source: 'DSP Agent Hub · ASOS',
