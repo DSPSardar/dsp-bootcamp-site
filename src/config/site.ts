@@ -578,11 +578,12 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'attention',
     stage: 'Attention',
-    // 27 Dec 2026: Reels views 17,721,599, read from the Page's Insights (Reels
-    // tab, custom range 1 Jun – 27 Dec 2026). All content: 20,406,543.
-    display: '17.7M',
-    exact: 17_721_599,
-    metric: 'reel views on our company\u2019s Facebook Page',
+    // 27 Dec 2026: total Views 20,406,543, read from the Page's Insights (All
+    // views, custom range 1 Jun – 27 Dec 2026; owner chose the total). Reels
+    // alone are 17,721,599, so never call this figure "reel views".
+    display: '20 million+',
+    exact: 20_406_543,
+    metric: 'views on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
     period: '1 Jun – 27 Dec 2026',
   },
