@@ -209,9 +209,9 @@ const welcomeVideo: JsonLd | null =
     ? {
         '@type': 'VideoObject',
         '@id': WELCOME_VIDEO_ID,
-        name: 'Your AI Brain, 18 AI Employees and the four-part course: DSP AI Agent Mastery walkthrough',
+        name: 'Your AI Brain, 18 AI Employees and the course: DSP AI Agent Mastery walkthrough',
         description:
-          'A nine-minute walkthrough by Sardar Ghaffar: your AI Brain, the 18 AI Employees, and a tour of the four-part DSP AI Agent Mastery course inside the student dashboard, in Urdu and English.',
+          'A nine-minute walkthrough by Sardar Ghaffar: your AI Brain, the 18 AI Employees, and a tour of the DSP AI Agent Mastery course inside the student dashboard, in Urdu and English.',
         thumbnailUrl: `${site.url}${mastery.welcomePoster}`,
         uploadDate: welcomeVideoId.uploaded_at,
         ...(welcomeVideoId.length_sec ? { duration: isoDuration(welcomeVideoId.length_sec) } : {}),

@@ -230,7 +230,7 @@ export default function AiEmployeesPage() {
       <Image src="/mastery/welcome-poster-one-person-18.jpg" alt="The AI Brain and the AI Employees" width={1280} height={720} sizes="(max-width: 900px) 100vw, 520px" style={{width:'100%',height:'auto',borderRadius:'20px',border:'1px solid var(--line)'}} />
     )}
     {/* The video (00-W09) names 18 AI Employees, matching the pack. */}
-    <p className="hero-video-note">Nine minutes: your AI Brain, the 18 AI Employees, and a tour of the four-part course inside the student dashboard.</p>
+    <p className="hero-video-note">Nine minutes: your AI Brain, the 18 AI Employees, and a tour of the course inside the student dashboard.</p>
   </div>
 </div>
 <div className="wrap proofwrap">

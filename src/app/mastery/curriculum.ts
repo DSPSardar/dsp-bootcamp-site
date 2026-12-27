@@ -15,11 +15,11 @@
 export type CurriculumPhase = { id: string; name: string; span: string }
 
 export const MASTERY_PHASES: readonly CurriculumPhase[] = [
-  { id: '1', name: 'Part 1 — Build your AI Brain', span: 'Modules 1, 2, 3, 9' },
-  { id: '2', name: 'Part 2 — Hire your 18 AI Employees', span: 'Modules 7, 8, 10, 14' },
-  { id: '3', name: 'Part 3 — Presence in AI', span: 'Modules 16, 5 — open from day one' },
-  { id: '4', name: 'Part 4 — Get paid', span: 'Module 15 + capstone — open from day one' },
-  { id: 'W', name: 'Builder Workshop (optional)', span: 'Modules 4, 6, 11, 12, 13 — optional' },
+  { id: '1', name: 'Part 1 — Build your AI Brain', span: 'Modules 1–4' },
+  { id: '2', name: 'Part 2 — Hire your 18 AI Employees', span: 'Modules 5–8' },
+  { id: '3', name: 'Part 3 — Build it and go live', span: 'Modules 9–14 — open from day one' },
+  { id: '4', name: 'Part 4 — Presence in AI', span: 'Module 15 — open from day one' },
+  { id: '5', name: 'Part 5 — Get paid', span: 'Module 16 + capstone — open from day one' },
 ]
 
 /** Student-facing number in teaching order ('01'…'16'); `code` stays the internal id used in URLs and progress. */
@@ -52,35 +52,35 @@ export const MASTERY_CURRICULUM: readonly CurriculumModule[] = [
   { code: 'M14', title: 'The AI Team: 18 Employees working together', phase: '2',
     outcome: 'Turn one Employee into a business system: one team, many clients, notifications, and when multi-agent is justified.',
     build: 'Your AI Employee serving two cafés from one deployment.' },
-  { code: 'M16', title: 'Presence in AI', phase: '3',
-    outcome: 'When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.',
-    build: 'Your first Dominance page: one query → live URL → SEO Win Score. Open from day one, no prerequisites.' },
+  { code: 'M04', title: 'Vibe Coding', phase: '3',
+    outcome: 'Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.',
+    build: 'Your AI Employee, Part 1 running locally, on video.' },
   { code: 'M05', title: 'Your home base that AI reads: Websites', phase: '3',
     outcome: 'Ship the website AI reads and cites, from a one-page spec, no hand-written code.',
     build: 'The AI Employee\'s four pages, desktop and mobile screenshots.' },
-  { code: 'M15', title: 'Get paid: Selling AI Solutions', phase: '4',
-    outcome: 'Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.',
-    build: 'A discovery sheet and a proposal for a real business.' },
-  { code: 'M04', title: 'Workshop: Vibe Coding', phase: 'W',
-    outcome: 'Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.',
-    build: 'Your AI Employee, Part 1 running locally, on video.' },
-  { code: 'M06', title: 'Workshop: Git & GitHub', phase: 'W',
+  { code: 'M06', title: 'Git & GitHub', phase: '3',
     outcome: 'Version-control every project: commit, push, branch, recover a mistake, fix permission errors.',
     build: 'A public repo with ten meaningful commits.' },
-  { code: 'M11', title: 'Workshop: Testing & Observability', phase: 'W',
+  { code: 'M11', title: 'Testing & Observability', phase: '3',
     outcome: 'Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.',
     build: 'The completed sheet, three fixes with before/after, and a log.' },
-  { code: 'M12', title: 'Workshop: Security', phase: 'W',
+  { code: 'M12', title: 'Security', phase: '3',
     outcome: 'Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.',
     build: 'A 15-point checklist signed off and ten injection attempts logged.' },
-  { code: 'M13', title: 'Workshop: Deployment', phase: 'W',
+  { code: 'M13', title: 'Deployment', phase: '3',
     outcome: 'Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.',
     build: 'The live URL — share it in the group.' },
+  { code: 'M16', title: 'Presence in AI', phase: '4',
+    outcome: 'When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.',
+    build: 'Your first Dominance page: one query → live URL → SEO Win Score. Open from day one, no prerequisites.' },
+  { code: 'M15', title: 'Get paid: Selling AI Solutions', phase: '5',
+    outcome: 'Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.',
+    build: 'A discovery sheet and a proposal for a real business.' },
 ]
 
 /** The capstone — shown on /mastery and /mastery/curriculum, never a syllabus section. */
 export const MASTERY_CAPSTONE: CurriculumModule = {
-  code: 'CAP', title: 'Capstone — your own agent', phase: '4',
+  code: 'CAP', title: 'Capstone — your own agent', phase: '5',
   outcome: 'Build, test, secure, deploy and pitch an original agent for a real use case — not the café AI Employee.',
   build: 'Live URL, repo, 3-minute demo, 1-page proposal — reviewed by the DSP team. This earns the certificate.',
 }

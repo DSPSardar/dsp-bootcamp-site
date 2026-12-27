@@ -18,9 +18,9 @@ import { ogImage } from '@/lib/og'
 const PATH = '/mastery/curriculum'
 const TITLE = `DSP AI Agent Mastery Curriculum: All ${mastery.modules} Modules, What You Learn and What You Build`
 const DESCRIPTION =
-  `The complete ${mastery.modules}-module curriculum of DSP AI Agent Mastery in four parts — build your AI Brain, hire your 18 AI Employees, Presence in AI, get paid — plus an optional Builder Workshop, with each module's outcome and the thing you build, plus the capstone that earns the certificate. Taught in Urdu and English by ${founder.name}.`
+  `The complete ${mastery.modules}-module curriculum of DSP AI Agent Mastery in five parts — build your AI Brain, hire your 18 AI Employees, build it and go live, Presence in AI, get paid — with each module's outcome and the thing you build, plus the capstone that earns the certificate. Taught in Urdu and English by ${founder.name}.`
 const PUBLISHED = '2026-09-08'
-const UPDATED = '2026-10-13'
+const UPDATED = '2026-12-27'
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const COURSE_ID = `${site.url}${mastery.url}#course`
 
 const ANSWER =
-  `${mastery.name} has ${mastery.modules} modules in four parts plus an optional workshop. Part 1 (Modules 1, 2, 3, 9) builds your AI Brain; Part 2 (7, 8, 10, 14) hires your 18 AI Employees and gives them hands with APIs and MCP; Part 3, Presence in AI (16, 5), makes ChatGPT, Gemini, Claude and Google AI recommend your brand; Part 4 (15) gets you paid. The Builder Workshop (4, 6, 11, 12, 13) covers vibe coding, Git, testing, security and deployment. A capstone earns the certificate.`
+  `${mastery.name} has ${mastery.modules} modules in five parts. Part 1 (Modules 1–4) builds your AI Brain; Part 2 (5–8) hires your 18 AI Employees and gives them hands with APIs and MCP; Part 3 (9–14) builds your website, then tests, secures and deploys your work to a live URL; Part 4 (15), Presence in AI, makes ChatGPT, Gemini, Claude and Google AI recommend your brand; Part 5 (16) gets you paid. A capstone earns the certificate.`
 
 const FRAMEWORKS = [
   { module: 'M01', path: '/frameworks/agent-idea-filter', title: 'The Agent Idea Filter', what: 'the five questions an idea passes before anyone builds it' },
@@ -43,15 +43,15 @@ const FRAMEWORKS = [
 const FAQS: Faq[] = [
   {
     q: 'How many modules does DSP AI Agent Mastery have?',
-    a: `Sixteen modules plus a capstone. They are grouped into four parts — build your AI Brain, hire your 18 AI Employees, Presence in AI, get paid — plus an optional Builder Workshop. Parts 3 and 4 and the workshop are open from day one.`,
+    a: `Sixteen modules plus a capstone. They are grouped into five parts: build your AI Brain, hire your 18 AI Employees, build it and go live, Presence in AI, and get paid. Parts 3, 4 and 5 are open from day one.`,
   },
   {
     q: 'Do I have to do the modules in order?',
-    a: 'Only Parts 1 and 2, and only during your first ten days: Part 1 builds your AI Brain and Part 2 hires your AI Employees, one step at a time. Part 3 (Presence in AI), Part 4 (Get paid) and the Builder Workshop are open from day one, and after ten days every module is open.',
+    a: 'Only Parts 1 and 2, and only during your first ten days: Part 1 builds your AI Brain and Part 2 hires your AI Employees, one step at a time. Part 3 (Build it and go live), Part 4 (Presence in AI) and Part 5 (Get paid) are open from day one, and after ten days every module is open. If you only want AI Employees for your own business, you can go from Part 2 straight to Part 4.',
   },
   {
     q: 'What do I actually build across the course?',
-    a: 'One system. You install your AI Brain (Part 1), put your 18 AI Employees to work on WhatsApp, APIs and MCP (Part 2), then build Presence in AI for your own brand: a website AI reads, corroboration across Google and directories, and the Presence Employee that runs it weekly (Part 3). Part 4 turns it into a monthly retainer or the job you get hired for. The capstone is Presence in AI for one real business.',
+    a: 'One system. You install your AI Brain (Part 1), put your 18 AI Employees to work on WhatsApp, APIs and MCP (Part 2), then build your website and put your work live, tested and secured (Part 3). Next comes Presence in AI for your own brand: corroboration across Google and directories, and the weekly work that keeps it running (Part 4). Part 5 turns it into a monthly retainer or the job you get hired for. The capstone is Presence in AI for one real business.',
   },
   {
     q: 'How long is each module?',
@@ -68,8 +68,8 @@ const FAQS: Faq[] = [
 ]
 
 const URDU = [
-  `${mastery.name} میں ${mastery.modules} ماڈیول اور ایک کیپ سٹون ہے، پانچ مرحلوں میں: بنیادیں (ماڈیول 1 تا 3)، بلڈر (4 تا 6)، ایجنٹ انجینئر (7 تا 10)، پروڈکشن (11 تا 13) اور سیلر (14 تا 16)۔ ہر ماڈیول کے آخر میں آپ کچھ بناتے ہیں — جاب ڈسکرپشن، ویب سائٹ، ایجنٹ، میموری، ٹول، لائیو URL — اور وہی ایک AI ایمپلائی ہر ماڈیول کے ساتھ بڑھتا جاتا ہے۔`,
-  `ماڈیول ترتیب سے کھلتے ہیں، ایک وقت میں ایک بلڈ۔ کوئی امتحان نہیں، کوئی گریڈ نہیں۔ کیپ سٹون میں آپ اپنا الگ ایجنٹ بناتے، ڈیپلائے کرتے اور پیش کرتے ہیں — اسی سے سرٹیفکیٹ ملتا ہے۔ فیس ${mastery.pkr.price} یک مشت، تاحیات رسائی۔ استاد ${founder.name} ہیں، اردو اور انگریزی میں۔`,
+  `${mastery.name} میں ${mastery.modules} ماڈیول اور ایک کیپ سٹون ہے، پانچ حصوں میں: اپنا AI Brain بنائیں (ماڈیول 1 تا 4)، اپنے 18 AI ایمپلائز رکھیں (5 تا 8)، بنائیں اور لائیو کریں (9 تا 14)، Presence in AI (ماڈیول 15) اور کمائی (ماڈیول 16)۔ ہر ماڈیول کے آخر میں آپ کچھ بناتے ہیں — جاب ڈسکرپشن، ویب سائٹ، ایجنٹ، میموری، ٹول، لائیو URL — اور وہی ایک AI ایمپلائی ہر ماڈیول کے ساتھ بڑھتا جاتا ہے۔`,
+  `پہلے دو حصے ترتیب سے کھلتے ہیں، ایک وقت میں ایک بلڈ؛ باقی تین حصے پہلے دن سے کھلے ہیں۔ کوئی امتحان نہیں، کوئی گریڈ نہیں۔ کیپ سٹون میں آپ اپنا الگ ایجنٹ بناتے، ڈیپلائے کرتے اور پیش کرتے ہیں — اسی سے سرٹیفکیٹ ملتا ہے۔ فیس ${mastery.pkr.price} یک مشت، تاحیات رسائی۔ استاد ${founder.name} ہیں، اردو اور انگریزی میں۔`,
 ]
 
 const itemListLd: JsonLd = {
@@ -96,7 +96,7 @@ export default function MasteryCurriculumPage() {
       title={TITLE}
       crumb="Curriculum"
       parents={[{ name: mastery.shortName, path: mastery.url }]}
-      eyebrow="Guide · The full syllabus · Updated September 2026"
+      eyebrow="Guide · The full syllabus · Updated December 2026"
       answer={ANSWER}
       published={PUBLISHED}
       updated={UPDATED}
@@ -113,15 +113,15 @@ export default function MasteryCurriculumPage() {
     >
       <h2>How the curriculum is built</h2>
       <p>
-        One system, sixteen modules, four parts. Part 1 builds your AI Brain, Part 2 hires your 18 AI Employees, Part 3 is Presence in AI — the main part, where ChatGPT, Gemini, Claude and Google AI learn to recommend your brand — and Part 4 gets you paid for it. The Builder Workshop is there for anyone who wants to code, test and deploy deeper. Every module keeps one short video and one full lecture. The capstone is Presence in AI for one real business, and it earns the certificate. Every module is taught in Urdu and English — this is the complete <Link href="/ai-agent-course-in-urdu">AI agent course in Urdu</Link> for learners worldwide.
+        One system, sixteen modules, five parts. Part 1 builds your AI Brain, Part 2 hires your 18 AI Employees, and Part 3 takes your work live: a website, tested, secured and deployed. Part 4 is Presence in AI — the main part, where ChatGPT, Gemini, Claude and Google AI learn to recommend your brand — and Part 5 gets you paid for it. Each part uses what the one before it produced. Every module keeps one short video and one full lecture. The capstone is Presence in AI for one real business, and it earns the certificate. Every module is taught in Urdu and English — this is the complete <Link href="/ai-agent-course-in-urdu">AI agent course in Urdu</Link> for learners worldwide.
       </p>
       <p>
-        Modules open in order, one build at a time. There are no tests and no grades: you watch, you build, you move on. The table below is the same curriculum the <Link href={mastery.url}>course page</Link> shows and the same one its Course schema carries; this page exists so the whole syllabus can be read — and cited — in one place.
+        Parts 1 and 2 open in order, one build at a time; Parts 3, 4 and 5 are open from day one. There are no tests and no grades: you watch, you build, you move on. The table below is the same curriculum the <Link href={mastery.url}>course page</Link> shows and the same one its Course schema carries; this page exists so the whole syllabus can be read — and cited — in one place.
       </p>
 
       {MASTERY_PHASES.map((ph) => {
         const mods = MASTERY_CURRICULUM.filter((m) => m.phase === ph.id)
-        const rows = ph.id === '4' ? [...mods, MASTERY_CAPSTONE] : mods
+        const rows = ph.id === '5' ? [...mods, MASTERY_CAPSTONE] : mods
         return (
           <section key={ph.id} id={`phase-${ph.id}`} aria-labelledby={`phase-${ph.id}-h`}>
             <h2 id={`phase-${ph.id}-h`}>{ph.name} <span className="note">({ph.span})</span></h2>
@@ -153,7 +153,7 @@ export default function MasteryCurriculumPage() {
       <p>Three of the modules are built around a named DSP framework. Each has its own page, written so you can use it before you enrol:</p>
       <ul>
         {FRAMEWORKS.map((f) => (
-          <li key={f.path}><strong>{f.module}</strong> · <Link href={f.path}>{f.title}</Link> — {f.what}.</li>
+          <li key={f.path}><strong>Module {Number(moduleLabel(f.module))}</strong> · <Link href={f.path}>{f.title}</Link> — {f.what}.</li>
         ))}
       </ul>
 
