@@ -216,7 +216,10 @@ export const agency = {
   // ALL DSP sales, bootcamp fees included, so never label it "Mastery sales".
   revenue: {
     pkr: 10_000_000,
-    display: 'PKR 10M',
+    /** Owner rule, 27 Dec 2026: always say "more than 1 crore (PKR 10 million)". */
+    display: 'More than 1 crore (PKR 10 million)',
+    headline: 'More than 1 crore',
+    proofLabel: 'PKR 10 million in sales by our company, DSP, sold by two AI sales agents',
     label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
     asOf: '2026-12-27',
@@ -579,7 +582,7 @@ export const distribution: ReadonlyArray<DistributionStage> = [
     // tab, custom range 1 Jun – 27 Dec 2026). All content: 20,406,543.
     display: '17.7M',
     exact: 17_721_599,
-    metric: 'reel views on the DSP Facebook Page',
+    metric: 'reel views on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
     period: '1 Jun – 27 Dec 2026',
   },
@@ -613,9 +616,9 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'PKR 10M',
+    display: 'More than 1 crore',
     exact: 'Rs. 10,004,000',
-    metric: 'revenue closed through DSP Agent Hub',
+    metric: 'PKR 10 million in sales by our company, DSP',
     source: 'DSP Agent Hub · ASOS',
     period: 'as of 27 Dec 2026',
   },
