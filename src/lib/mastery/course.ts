@@ -22,8 +22,8 @@ export const coreLessons = (m: Module) => m.lessons.filter((l) => l.kind === 'co
 /** Modules open to every student from day one, regardless of progress — M15 (Selling AI
  *  Solutions) is joined directly by alumni who already did the basics live; M16 (AI Search
  *  Dominance Engine) is a standalone course inside Mastery, open to everyone. */
-/** Four-part structure (16 Dec 2026): Part 3 Presence in AI (M16, M05) and Part 4 Get paid (M15)
- *  are open from day one; the Builder Workshop (M04, M06, M11, M12, M13) is optional and open too.
+/** Five-part structure (27 Dec 2026): Part 3 Build it and go live (M04, M05, M06, M11, M12, M13),
+ *  Part 4 Presence in AI (M16) and Part 5 Get paid (M15) are open from day one.
  *  Only Parts 1–2 (M01→M02→M03→M09→M07→M08→M10→M14) unlock in order during the first 10 days. */
 const ALWAYS_OPEN = new Set(['M15', 'M16', 'M05', 'M04', 'M06', 'M11', 'M12', 'M13'])
 

@@ -1,6 +1,6 @@
 {
   "course": "DSP AI Agent Mastery — Zero to Master",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "price_usd": 100,
   "access": "lifetime",
   "support": "One month of supervised support: a personal supervisor for 30 days, the DSP WhatsApp group and the live weekend debugging session",
@@ -17,15 +17,15 @@
     },
     {
       "id": "3",
-      "name": "Part 3 — Presence in AI"
+      "name": "Part 3 — Build it and go live"
     },
     {
       "id": "4",
-      "name": "Part 4 — Get paid"
+      "name": "Part 4 — Presence in AI"
     },
     {
-      "id": "W",
-      "name": "Builder Workshop (optional)"
+      "id": "5",
+      "name": "Part 5 — Get paid"
     }
   ],
   "modules": [
@@ -1677,362 +1677,10 @@
       ]
     },
     {
-      "id": "M16",
-      "title": "Presence in AI",
-      "phase": "3",
-      "phase_name": "Part 3 — Presence in AI",
-      "outcome": "When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.",
-      "downloads": [
-        "Engine pipeline checklist",
-        "SEO retainer proposal"
-      ],
-      "badge_after": "AI Search Dominator",
-      "build_project": "Your first Dominance page — one target query → research → build → deploy → SEO Win Score",
-      "vault_files": [
-        "Engine-Pipeline-Checklist.md",
-        "SEO-Retainer-Proposal.md"
-      ],
-      "slides": [
-        {
-          "file": "M16-D01_The-AI-Search-Dominance-Engine.pdf",
-          "title": "The AI Search Dominance Engine",
-          "type": "pdf",
-          "bytes": 9551637,
-          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D01_The-AI-Search-Dominance-Engine.pdf"
-        },
-        {
-          "file": "M16-D02_Presence-in-AI-Master-Class.pdf",
-          "title": "Presence in AI Master Class",
-          "type": "pdf",
-          "bytes": 334530,
-          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D02_Presence-in-AI-Master-Class.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M16-slides.zip",
-      "lessons": [
-        {
-          "file": "M16-L01_The-AI-Search-Dominance-Engine.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "youtube_id": null,
-          "minutes": 27,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M16-L01_The-AI-Search-Dominance-Engine_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "source_note": "recorded 7 Sep 2026",
-          "bunny": {
-            "guid": "17dba285-6abe-4e80-b4c7-14fc675b66b6",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-09-07T22:07:35.991Z",
-            "length_sec": 1607,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — The AI Search Dominance Engine"
-        },
-        {
-          "file": "M16-L02_Presence-in-AI-Master-Class.mp4",
-          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
-          "minutes": 24,
-          "kind": "core",
-          "order": "L02",
-          "title": "Lecture 2 — Presence in AI Master Class",
-          "status": "NEW",
-          "source": "NEW",
-          "youtube_id": null,
-          "chapters": [],
-          "master": "M16-L02_Presence-in-AI-Master-Class_v1.mp4",
-          "source_note": "recorded 17 Dec 2026 (Zoom), edited: share-switch cut, pauses tightened, larger camera, contact column and closing contact card",
-          "bunny": {
-            "guid": "ac967fbd-6c7e-4480-a27d-0e1e20e8ca65",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-12-16T22:56:24.375Z",
-            "length_sec": 1448,
-            "thumbnail": "thumbnail.jpg",
-            "aspect": 1.7778
-          }
-        }
-      ],
-      "archived": []
-    },
-    {
-      "id": "M05",
-      "title": "Your home base that AI reads: Websites",
-      "phase": "3",
-      "phase_name": "Part 3 — Presence in AI",
-      "outcome": "Ship the website AI reads and cites, from a one-page spec, no hand-written code.",
-      "downloads": [
-        "Website spec template",
-        "10 landing-page prompts",
-        "Design-polish prompt pack",
-        "Website vs Web App vs Agent PDF"
-      ],
-      "badge_after": null,
-      "lessons": [
-        {
-          "file": "M05-L01-build-and-publish-websites-live.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": null,
-          "minutes": 41,
-          "source": "LOCAL",
-          "status": "ready",
-          "chapters": [],
-          "master": "M05-L01-build-and-publish-websites-live.mp4",
-          "kind": "core",
-          "order": "L01",
-          "bunny": {
-            "guid": "9f714aa3-1ee8-4e5d-9ba0-e3b7bd405a49",
-            "status": "ready",
-            "version": 4,
-            "uploaded_at": "2026-09-06T14:44:57Z",
-            "length_sec": 2482,
-            "aspect": 1.7778
-          },
-          "source_note": "live class 5 Sep 2026 — build and publish a website end to end (replaces the 24 Aug video, which was the wrong lesson for M05-L01)",
-          "previous_bunny": {
-            "guid": "0ef70693-31e1-4b26-bc03-33740a146d9c",
-            "status": "ready",
-            "version": 3,
-            "uploaded_at": "2026-08-28T08:00:27.013Z",
-            "length_sec": 2742,
-            "aspect": 1.7778
-          },
-          "previous_note": "live class 24 Aug 2026 — complete step-by-step: vibe coding, website, chatbot, AI agents with Claude",
-          "title": "Lecture 1 — Build and Publish a Website Live with Claude Code"
-        },
-        {
-          "file": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": "mD-gzOE94Yg",
-          "minutes": 38,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "kind": "core",
-          "order": "L04",
-          "title": "Lecture 2 — The Golden Rule of Building Websites with Claude Code",
-          "bunny": {
-            "guid": "d0b61dee-39a5-493f-9d78-54a8128ca637",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T15:58:39.685Z",
-            "length_sec": 2305,
-            "aspect": 1.5389
-          },
-          "master": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4"
-        }
-      ],
-      "build_project": "AI Employee Part 2: The Café Website — 4 pages, desktop + mobile",
-      "vault_files": [
-        "Website-Spec-Template.md",
-        "10-Landing-Page-Prompts.md",
-        "Design-Polish-Prompt-Pack.md",
-        "Website-vs-WebApp-vs-Agent.md"
-      ],
-      "slides": [
-        {
-          "file": "M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf",
-          "title": "Build a Website Frontend with Claude Code",
-          "type": "pdf",
-          "bytes": 2172613,
-          "path": "_SLIDES/M05-Websites/M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M05-slides.zip",
-      "archived": [
-        {
-          "file": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": "1oM2aneRSX8",
-          "minutes": 35,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "kind": "core",
-          "order": "L03",
-          "title": "Lecture 1 — Building Real AI Applications with Claude (Day 1)",
-          "bunny": {
-            "guid": "5a51a524-bf40-435f-ab1f-b2e734211e31",
-            "status": "ready",
-            "version": 0,
-            "uploaded_at": "2026-09-08T15:58:02.925Z",
-            "length_sec": 2082,
-            "aspect": 1.7778
-          },
-          "master": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
-          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
-          "archived_on": "2026-12-16"
-        },
-        {
-          "file": "M05-L02_First-Frontend-with-Claude-Code-Day2_FMsPKSDfft4.mp4",
-          "folder": "Phase-1-Builder/M05-Websites",
-          "youtube_id": "FMsPKSDfft4",
-          "minutes": 31,
-          "source": "DOWNLOAD",
-          "status": "To download",
-          "chapters": [],
-          "master": "YTDown.com_YouTube_Build-Your-First-Frontend-with-Claude-Co_Media_FMsPKSDfft4_001_1080p.mp4",
-          "kind": "core",
-          "order": "L02",
-          "bunny": {
-            "guid": "bdfb6e1b-76be-4376-8f11-29ecb240303b",
-            "status": "ready",
-            "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:36:24.415949Z",
-            "length_sec": 1829,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — Build Your First Frontend with Claude Code (Day 2)",
-          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
-          "archived_on": "2026-12-16"
-        }
-      ],
-      "slides_archived": [
-        {
-          "file": "M05-D02_Website-WebApp-and-AI-Agents.pdf",
-          "title": "Website WebApp and AI Agents",
-          "type": "pdf",
-          "bytes": 1732972,
-          "path": "_SLIDES/M05-Websites/M05-D02_Website-WebApp-and-AI-Agents.pdf",
-          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
-        }
-      ]
-    },
-    {
-      "id": "M15",
-      "title": "Get paid: Selling AI Solutions",
-      "phase": "4",
-      "phase_name": "Part 4 — Get paid",
-      "outcome": "Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.",
-      "downloads": [
-        "Client Discovery Sheet",
-        "Proposal template",
-        "Pricing calculator",
-        "SOW/contract",
-        "Outreach pack",
-        "Demo script",
-        "Getting-paid guide"
-      ],
-      "badge_after": "AI Solutions Seller",
-      "lessons": [
-        {
-          "file": "M15-L01_AI-Lead-Generation-Machine.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "youtube_id": null,
-          "minutes": 16,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M15-L01_AI-Lead-Generation-Machine_v1.mp4",
-          "kind": "core",
-          "order": "L01",
-          "source_note": "recorded 7 Sep 2026",
-          "bunny": {
-            "guid": "7b102fb3-301b-4e34-8f00-e7780476a4f1",
-            "status": "ready",
-            "version": 1,
-            "uploaded_at": "2026-09-06T22:33:50.876Z",
-            "length_sec": 965,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 1 — The AI Lead Generation Machine"
-        },
-        {
-          "file": "M15-L02_Finding-Clients-Worldwide.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "youtube_id": null,
-          "minutes": 52,
-          "source": "NEW",
-          "status": "NEW",
-          "chapters": [],
-          "master": "M15-L02_Finding-Clients-Worldwide_v2.mp4",
-          "kind": "core",
-          "order": "L02",
-          "source_note": "live class, 27 Aug 2026",
-          "bunny": {
-            "guid": "3b3c9e6a-faee-4bc0-ba90-d4a9e45f922b",
-            "status": "ready",
-            "version": 2,
-            "uploaded_at": "2026-11-13T13:51:45.921592Z",
-            "length_sec": 3117,
-            "aspect": 1.7778
-          },
-          "title": "Lecture 2 — 10 Ways to Find Clients Worldwide",
-          "previous_bunny": {
-            "guid": "bd24af1d-a235-4027-ae86-bc168d4f5089",
-            "note": "v1 master had a broken index; Bunny encoded only 13:53. Kept, not deleted.",
-            "replaced_at": "2026-11-13"
-          }
-        },
-        {
-          "file": "M15-C01_Presence-in-AI-Retainer.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C01",
-          "title": "Coming soon — The Presence in AI retainer: what to charge, what to deliver monthly",
-          "coming_soon": true,
-          "status": "To record"
-        }
-      ],
-      "build_project": "Your First Proposal — discovery sheet + proposal + 3 outreach messages",
-      "vault_files": [
-        "Client-Discovery-Sheet.md",
-        "Proposal-Template.md",
-        "Pricing-Calculator.md",
-        "SOW-Contract-Template.md",
-        "Outreach-Message-Pack.md",
-        "Demo-Script.md",
-        "Getting-Paid-Guide.md"
-      ],
-      "slides": [
-        {
-          "file": "M15-D01_Claude-Sales-Operating-System.pdf",
-          "title": "Claude Sales Operating System",
-          "type": "pdf",
-          "bytes": 575740,
-          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D01_Claude-Sales-Operating-System.pdf"
-        },
-        {
-          "file": "M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf",
-          "title": "10 Ways to Find Clients Worldwide",
-          "type": "pdf",
-          "bytes": 2876426,
-          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf"
-        },
-        {
-          "file": "M15-D03_AI-Lead-Generation-Machine.pdf",
-          "title": "AI Lead Generation Machine",
-          "type": "pdf",
-          "bytes": 6756068,
-          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D03_AI-Lead-Generation-Machine.pdf"
-        }
-      ],
-      "slides_zip": "_SLIDES/_ZIP/M15-slides.zip",
-      "archived": [
-        {
-          "file": "M15-C02_Job-Interview-with-an-AI-Brain.mp4",
-          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
-          "minutes": 0,
-          "kind": "supplement",
-          "order": "C02",
-          "title": "Coming soon — Path two: the job interview with an AI Brain",
-          "coming_soon": true,
-          "status": "To record",
-          "archived_reason": "Moved to the AI Brain page as Lesson 3 (18 Dec 2026, Sardar's instruction)",
-          "archived_on": "2026-12-18"
-        }
-      ]
-    },
-    {
       "id": "M04",
-      "title": "Workshop: Vibe Coding",
-      "phase": "W",
-      "phase_name": "Builder Workshop (optional)",
+      "title": "Vibe Coding",
+      "phase": "3",
+      "phase_name": "Part 3 — Build it and go live",
       "outcome": "Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.",
       "downloads": [
         "AI Employee build-prompts PDF",
@@ -2193,10 +1841,154 @@
       ]
     },
     {
+      "id": "M05",
+      "title": "Your home base that AI reads: Websites",
+      "phase": "3",
+      "phase_name": "Part 3 — Build it and go live",
+      "outcome": "Ship the website AI reads and cites, from a one-page spec, no hand-written code.",
+      "downloads": [
+        "Website spec template",
+        "10 landing-page prompts",
+        "Design-polish prompt pack",
+        "Website vs Web App vs Agent PDF"
+      ],
+      "badge_after": null,
+      "lessons": [
+        {
+          "file": "M05-L01-build-and-publish-websites-live.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": null,
+          "minutes": 41,
+          "source": "LOCAL",
+          "status": "ready",
+          "chapters": [],
+          "master": "M05-L01-build-and-publish-websites-live.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "9f714aa3-1ee8-4e5d-9ba0-e3b7bd405a49",
+            "status": "ready",
+            "version": 4,
+            "uploaded_at": "2026-09-06T14:44:57Z",
+            "length_sec": 2482,
+            "aspect": 1.7778
+          },
+          "source_note": "live class 5 Sep 2026 — build and publish a website end to end (replaces the 24 Aug video, which was the wrong lesson for M05-L01)",
+          "previous_bunny": {
+            "guid": "0ef70693-31e1-4b26-bc03-33740a146d9c",
+            "status": "ready",
+            "version": 3,
+            "uploaded_at": "2026-08-28T08:00:27.013Z",
+            "length_sec": 2742,
+            "aspect": 1.7778
+          },
+          "previous_note": "live class 24 Aug 2026 — complete step-by-step: vibe coding, website, chatbot, AI agents with Claude",
+          "title": "Lecture 1 — Build and Publish a Website Live with Claude Code"
+        },
+        {
+          "file": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": "mD-gzOE94Yg",
+          "minutes": 38,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "core",
+          "order": "L04",
+          "title": "Lecture 2 — The Golden Rule of Building Websites with Claude Code",
+          "bunny": {
+            "guid": "d0b61dee-39a5-493f-9d78-54a8128ca637",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T15:58:39.685Z",
+            "length_sec": 2305,
+            "aspect": 1.5389
+          },
+          "master": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4"
+        }
+      ],
+      "build_project": "AI Employee Part 2: The Café Website — 4 pages, desktop + mobile",
+      "vault_files": [
+        "Website-Spec-Template.md",
+        "10-Landing-Page-Prompts.md",
+        "Design-Polish-Prompt-Pack.md",
+        "Website-vs-WebApp-vs-Agent.md"
+      ],
+      "slides": [
+        {
+          "file": "M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf",
+          "title": "Build a Website Frontend with Claude Code",
+          "type": "pdf",
+          "bytes": 2172613,
+          "path": "_SLIDES/M05-Websites/M05-D01_Build-a-Website-Frontend-with-Claude-Code.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M05-slides.zip",
+      "archived": [
+        {
+          "file": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": "1oM2aneRSX8",
+          "minutes": 35,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "kind": "core",
+          "order": "L03",
+          "title": "Lecture 1 — Building Real AI Applications with Claude (Day 1)",
+          "bunny": {
+            "guid": "5a51a524-bf40-435f-ab1f-b2e734211e31",
+            "status": "ready",
+            "version": 0,
+            "uploaded_at": "2026-09-08T15:58:02.925Z",
+            "length_sec": 2082,
+            "aspect": 1.7778
+          },
+          "master": "M05-L03_Building-Real-AI-Applications-Day1_1oM2aneRSX8.mp4",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        },
+        {
+          "file": "M05-L02_First-Frontend-with-Claude-Code-Day2_FMsPKSDfft4.mp4",
+          "folder": "Phase-1-Builder/M05-Websites",
+          "youtube_id": "FMsPKSDfft4",
+          "minutes": 31,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_Build-Your-First-Frontend-with-Claude-Co_Media_FMsPKSDfft4_001_1080p.mp4",
+          "kind": "core",
+          "order": "L02",
+          "bunny": {
+            "guid": "bdfb6e1b-76be-4376-8f11-29ecb240303b",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:36:24.415949Z",
+            "length_sec": 1829,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — Build Your First Frontend with Claude Code (Day 2)",
+          "archived_reason": "one short + one long per module rule (Sardar, 16 Dec 2026)",
+          "archived_on": "2026-12-16"
+        }
+      ],
+      "slides_archived": [
+        {
+          "file": "M05-D02_Website-WebApp-and-AI-Agents.pdf",
+          "title": "Website WebApp and AI Agents",
+          "type": "pdf",
+          "bytes": 1732972,
+          "path": "_SLIDES/M05-Websites/M05-D02_Website-WebApp-and-AI-Agents.pdf",
+          "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        }
+      ]
+    },
+    {
       "id": "M06",
-      "title": "Workshop: Git & GitHub",
-      "phase": "W",
-      "phase_name": "Builder Workshop (optional)",
+      "title": "Git & GitHub",
+      "phase": "3",
+      "phase_name": "Part 3 — Build it and go live",
       "outcome": "Version-control every project: commit, push, branch, recover a mistake, fix permission errors.",
       "downloads": [
         "Git command card",
@@ -2294,9 +2086,9 @@
     },
     {
       "id": "M11",
-      "title": "Workshop: Testing & Observability",
-      "phase": "W",
-      "phase_name": "Builder Workshop (optional)",
+      "title": "Testing & Observability",
+      "phase": "3",
+      "phase_name": "Part 3 — Build it and go live",
       "outcome": "Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.",
       "downloads": [
         "10-Question Test Sheet",
@@ -2444,9 +2236,9 @@
     },
     {
       "id": "M12",
-      "title": "Workshop: Security",
-      "phase": "W",
-      "phase_name": "Builder Workshop (optional)",
+      "title": "Security",
+      "phase": "3",
+      "phase_name": "Part 3 — Build it and go live",
       "outcome": "Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.",
       "downloads": [
         "Security checklist (15)",
@@ -2552,9 +2344,9 @@
     },
     {
       "id": "M13",
-      "title": "Workshop: Deployment",
-      "phase": "W",
-      "phase_name": "Builder Workshop (optional)",
+      "title": "Deployment",
+      "phase": "3",
+      "phase_name": "Part 3 — Build it and go live",
       "outcome": "Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.",
       "downloads": [
         "Deploy checklist",
@@ -2605,6 +2397,16 @@
             "aspect": 1.7778
           },
           "master": "M13-L03_Build-and-Deploy-Agents-with-Vercel_83G2n_gxvT4.mp4"
+        },
+        {
+          "file": "M13-S01_Launch-Your-First-AI-Employee-Live.mp4",
+          "folder": "M13-Deployment",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "S01",
+          "title": "Coming soon — Launch your first AI Employee live",
+          "coming_soon": true,
+          "status": "To record"
         }
       ],
       "build_project": "AI Employee LIVE — on a public URL",
@@ -2659,6 +2461,214 @@
           "bytes": 471707,
           "path": "_SLIDES/M13-Deployment/M13-D02_Tools-to-Test-Secure-and-Ship-AI-Agents.pptx",
           "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "Presence in AI",
+      "phase": "4",
+      "phase_name": "Part 4 — Presence in AI",
+      "outcome": "When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.",
+      "downloads": [
+        "Engine pipeline checklist",
+        "SEO retainer proposal"
+      ],
+      "badge_after": "AI Search Dominator",
+      "build_project": "Your first Dominance page — one target query → research → build → deploy → SEO Win Score",
+      "vault_files": [
+        "Engine-Pipeline-Checklist.md",
+        "SEO-Retainer-Proposal.md"
+      ],
+      "slides": [
+        {
+          "file": "M16-D01_The-AI-Search-Dominance-Engine.pdf",
+          "title": "The AI Search Dominance Engine",
+          "type": "pdf",
+          "bytes": 9551637,
+          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D01_The-AI-Search-Dominance-Engine.pdf"
+        },
+        {
+          "file": "M16-D02_Presence-in-AI-Master-Class.pdf",
+          "title": "Presence in AI Master Class",
+          "type": "pdf",
+          "bytes": 334530,
+          "path": "_SLIDES/M16-AI-Search-Dominance-Engine/M16-D02_Presence-in-AI-Master-Class.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M16-slides.zip",
+      "lessons": [
+        {
+          "file": "M16-L01_The-AI-Search-Dominance-Engine.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "youtube_id": null,
+          "minutes": 27,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M16-L01_The-AI-Search-Dominance-Engine_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "source_note": "recorded 7 Sep 2026",
+          "bunny": {
+            "guid": "17dba285-6abe-4e80-b4c7-14fc675b66b6",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-09-07T22:07:35.991Z",
+            "length_sec": 1607,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — The AI Search Dominance Engine"
+        },
+        {
+          "file": "M16-L02_Presence-in-AI-Master-Class.mp4",
+          "folder": "Phase-4-Seller/M16-AI-Search-Dominance-Engine",
+          "minutes": 24,
+          "kind": "core",
+          "order": "L02",
+          "title": "Lecture 2 — Presence in AI Master Class",
+          "status": "NEW",
+          "source": "NEW",
+          "youtube_id": null,
+          "chapters": [],
+          "master": "M16-L02_Presence-in-AI-Master-Class_v1.mp4",
+          "source_note": "recorded 17 Dec 2026 (Zoom), edited: share-switch cut, pauses tightened, larger camera, contact column and closing contact card",
+          "bunny": {
+            "guid": "ac967fbd-6c7e-4480-a27d-0e1e20e8ca65",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-12-16T22:56:24.375Z",
+            "length_sec": 1448,
+            "thumbnail": "thumbnail.jpg",
+            "aspect": 1.7778
+          }
+        }
+      ],
+      "archived": []
+    },
+    {
+      "id": "M15",
+      "title": "Get paid: Selling AI Solutions",
+      "phase": "5",
+      "phase_name": "Part 5 — Get paid",
+      "outcome": "Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.",
+      "downloads": [
+        "Client Discovery Sheet",
+        "Proposal template",
+        "Pricing calculator",
+        "SOW/contract",
+        "Outreach pack",
+        "Demo script",
+        "Getting-paid guide"
+      ],
+      "badge_after": "AI Solutions Seller",
+      "lessons": [
+        {
+          "file": "M15-L01_AI-Lead-Generation-Machine.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "youtube_id": null,
+          "minutes": 16,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M15-L01_AI-Lead-Generation-Machine_v1.mp4",
+          "kind": "core",
+          "order": "L01",
+          "source_note": "recorded 7 Sep 2026",
+          "bunny": {
+            "guid": "7b102fb3-301b-4e34-8f00-e7780476a4f1",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-09-06T22:33:50.876Z",
+            "length_sec": 965,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — The AI Lead Generation Machine"
+        },
+        {
+          "file": "M15-L02_Finding-Clients-Worldwide.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "youtube_id": null,
+          "minutes": 52,
+          "source": "NEW",
+          "status": "NEW",
+          "chapters": [],
+          "master": "M15-L02_Finding-Clients-Worldwide_v2.mp4",
+          "kind": "core",
+          "order": "L02",
+          "source_note": "live class, 27 Aug 2026",
+          "bunny": {
+            "guid": "3b3c9e6a-faee-4bc0-ba90-d4a9e45f922b",
+            "status": "ready",
+            "version": 2,
+            "uploaded_at": "2026-11-13T13:51:45.921592Z",
+            "length_sec": 3117,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 2 — 10 Ways to Find Clients Worldwide",
+          "previous_bunny": {
+            "guid": "bd24af1d-a235-4027-ae86-bc168d4f5089",
+            "note": "v1 master had a broken index; Bunny encoded only 13:53. Kept, not deleted.",
+            "replaced_at": "2026-11-13"
+          }
+        },
+        {
+          "file": "M15-C01_Presence-in-AI-Retainer.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C01",
+          "title": "Coming soon — The Presence in AI retainer: what to charge, what to deliver monthly",
+          "coming_soon": true,
+          "status": "To record"
+        }
+      ],
+      "build_project": "Your First Proposal — discovery sheet + proposal + 3 outreach messages",
+      "vault_files": [
+        "Client-Discovery-Sheet.md",
+        "Proposal-Template.md",
+        "Pricing-Calculator.md",
+        "SOW-Contract-Template.md",
+        "Outreach-Message-Pack.md",
+        "Demo-Script.md",
+        "Getting-Paid-Guide.md"
+      ],
+      "slides": [
+        {
+          "file": "M15-D01_Claude-Sales-Operating-System.pdf",
+          "title": "Claude Sales Operating System",
+          "type": "pdf",
+          "bytes": 575740,
+          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D01_Claude-Sales-Operating-System.pdf"
+        },
+        {
+          "file": "M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf",
+          "title": "10 Ways to Find Clients Worldwide",
+          "type": "pdf",
+          "bytes": 2876426,
+          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D02_10-Ways-to-Find-Clients-Worldwide.pdf"
+        },
+        {
+          "file": "M15-D03_AI-Lead-Generation-Machine.pdf",
+          "title": "AI Lead Generation Machine",
+          "type": "pdf",
+          "bytes": 6756068,
+          "path": "_SLIDES/M15-Selling-AI-Solutions/M15-D03_AI-Lead-Generation-Machine.pdf"
+        }
+      ],
+      "slides_zip": "_SLIDES/_ZIP/M15-slides.zip",
+      "archived": [
+        {
+          "file": "M15-C02_Job-Interview-with-an-AI-Brain.mp4",
+          "folder": "Phase-4-Seller/M15-Selling-AI-Solutions",
+          "minutes": 0,
+          "kind": "supplement",
+          "order": "C02",
+          "title": "Coming soon — Path two: the job interview with an AI Brain",
+          "coming_soon": true,
+          "status": "To record",
+          "archived_reason": "Moved to the AI Brain page as Lesson 3 (18 Dec 2026, Sardar's instruction)",
+          "archived_on": "2026-12-18"
         }
       ]
     }

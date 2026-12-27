@@ -1,5 +1,5 @@
 import { requireStudent } from '@/lib/mastery/auth'
-import { modules, unlockState, badges, courseMeta } from '@/lib/mastery/course'
+import { modules, unlockState, badges, courseMeta, moduleNo } from '@/lib/mastery/course'
 import { unlockAllFor, aiBrainUnlocked } from '@/lib/mastery/access'
 import { autoCompleteWatched } from '@/lib/mastery/progress'
 import StartHere from './StartHere'
@@ -22,10 +22,10 @@ export default async function Dashboard() {
       <StartHere started={doneN > 0} />
       <div className="panel">
         <div className="eyebrow">Your journey</div>
-        <h1>{doneN === 0 ? 'Start with Module 1, Lesson 1.' : next ? `Next up: ${next.id} · ${next.title}` : 'All modules complete — go build your capstone.'}</h1>
+        <h1>{doneN === 0 ? 'Start with Module 1, Lesson 1.' : next ? `Next up: ${moduleNo(next)} · ${next.title}` : 'All modules complete — go build your capstone.'}</h1>
         <div className="progress"><i style={{ width: `${total ? Math.round((doneN / total) * 100) : 0}%` }} /></div>
         <p className="muted">{doneN} of {total} core lessons complete. {courseMeta.formula}</p>
-        {next && <a className="btn btn-gold" style={{ marginTop: 16 }} href={`/app/m/${next.id}`}>Open {next.id}</a>}
+        {next && <a className="btn btn-gold" style={{ marginTop: 16 }} href={`/app/m/${next.id}`}>Open {moduleNo(next)}</a>}
         {earned.length > 0 && <div style={{ marginTop: 18 }}>{earned.map((b) => <span className="badge" key={b.name}>{b.name}</span>)}</div>}
       </div>
       {/* Greyed with a lock until Module 1 is complete (admins always open). The page

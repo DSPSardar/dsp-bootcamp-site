@@ -18,7 +18,7 @@ export default function StartHere({ started }: { started: boolean }) {
         <h2 style={{ margin: '6px 0 0' }}>{started ? 'How this course works' : 'Watch this first: how to do this course'} <span className="muted">· 9 min</span></h2>
       </div>
       <p className="muted" style={{ marginTop: 12 }}>
-        Your AI Brain, the 18 AI Employees, how the four parts unlock, and where your slides and downloads are. Watch it once before Module 1.
+        Your AI Brain, the 18 AI Employees, how the course unlocks, and where your slides and downloads are. Watch it once before Module 1.
       </p>
       <div style={{ position: 'relative', paddingTop: '56.25%', borderRadius: 12, overflow: 'hidden', marginTop: 12 }}>
         <iframe

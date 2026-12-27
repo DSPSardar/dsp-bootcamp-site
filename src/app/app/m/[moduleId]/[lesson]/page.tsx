@@ -90,8 +90,8 @@ export default async function LessonPage({ params }: { params: Promise<{ moduleI
           </form>
           {!canComplete && <a className="btn btn-ghost" href={`/app/m/${m.id}/${lessonSlug(l.file)}`}>Already watched it? Refresh ↻</a>}
           {nextL && <a className="btn btn-ghost" href={`/app/m/${m.id}/${lessonSlug(nextL.file)}`}>Next: {titleOf(nextL)} →</a>}
-          {nextM && nextMOpen && <a className="btn btn-ghost" href={`/app/m/${nextM.id}`}>Next module: {nextM.id} · {nextM.title} →</a>}
-          {nextM && !nextMOpen && <a className="btn btn-ghost" href={`/app/m/${m.id}`}>Back to {m.id} — finish it to open {nextM.id} →</a>}
+          {nextM && nextMOpen && <a className="btn btn-ghost" href={`/app/m/${nextM.id}`}>Next: {moduleNo(nextM)} · {nextM.title} →</a>}
+          {nextM && !nextMOpen && <a className="btn btn-ghost" href={`/app/m/${m.id}`}>Back to {moduleNo(m)} — finish it to open {moduleNo(nextM)} →</a>}
         </div>
       </div>
       {/* Stuck at 1am with nobody to ask — this is the answer to that. */}

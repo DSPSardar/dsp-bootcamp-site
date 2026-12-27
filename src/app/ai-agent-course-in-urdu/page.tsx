@@ -22,7 +22,7 @@ const SEO_TITLE = 'AI Agents Course in Urdu | Online AI Course | DSP'
 const DESCRIPTION =
   'Online AI course in Urdu and English: build AI agents without prior coding. Self-paced lessons for learners worldwide. See curriculum, fees and support.'
 const PUBLISHED = '2026-09-06'
-const UPDATED = '2026-12-16'
+const UPDATED = '2026-12-27'
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -237,7 +237,7 @@ export default function AiAgentCourseInUrduPage() {
       <ol>
         <li>Watch the seven-minute tour on the <Link href={mastery.url}>course page</Link> — it is in the same Urdu–English mix as the lectures, so you will know in seven minutes whether the language works for you.</li>
         <li>In Pakistan, follow the <Link href="/mastery/enrol">enrollment instructions</Link>. Outside Pakistan, confirm your payment option with DSP first. Your sign-in link arrives by email after payment is verified.</li>
-        <li>Do an hour a day. Module 1 is understanding; Module 4 is the first thing you build; Module 13 is the first thing you deploy.</li>
+        <li>Do an hour a day. Module 1 is understanding; Module 5 is the first AI Employee you build; Module 14 is where your work goes live.</li>
         <li>Bring whatever breaks to the weekend debugging call.</li>
       </ol>
       <h2>Free, open-source: the Urdu glossary and templates</h2>
