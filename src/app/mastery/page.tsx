@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { site, mastery, distribution, agency, socials, proofPeriod } from '@/config/site'
+import { site, mastery, distribution, agency, socials, proofPeriod, founder } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { EnrolButton as EnrolCta, WhatsAppButton as WhatsAppCta } from '@/components/mastery/CtaButtons'
 import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
@@ -151,7 +151,7 @@ export default function MasteryPage() {
     <li><b>{mastery.studentCompaniesDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students have started their own companies</span></li>
     {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
   </ul>
-  <p className="proof-cred">Teaching and consulting since 2002 · Agentic AI course, Harvard University · Google and Claude verified AI trainer</p>
+  <p className="proof-cred"><span className="proof-who">Led by our founder, <a href={founder.path}>{founder.name}</a></span><span className="proof-creds"><em className="proof-time">Harvard University</em> Agentic AI course · Teaching and consulting since 2002 · Google and Claude verified AI trainer</span></p>
 </div></header>
 
 {/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026). Outside the numbered
