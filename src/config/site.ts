@@ -566,6 +566,8 @@ export type DistributionStage = {
   stage: string
   /** Display value, formatted by hand so the rounding is deliberate. */
   display: string
+  /** Short time span shown as a highlighted chip under the figure. */
+  highlight?: string
   /** Exact figure as read (for the visually-hidden precise value + comments). */
   exact: number | string
   /** What the number counts, in the platform's own words. */
@@ -578,14 +580,16 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'attention',
     stage: 'Attention',
-    // 27 Dec 2026: total Views 20,406,543, read from the Page's Insights (All
-    // views, custom range 1 Jun – 27 Dec 2026; owner chose the total). Reels
-    // alone are 17,721,599, so never call this figure "reel views".
+    // 27 Dec 2026: total Views 20,329,078, read from the Page's Insights (All
+    // views, custom range 1 Jul – 27 Dec 2026, so just under six months; owner
+    // asked for the time to be highlighted). Reels are about 87% of it, so never
+    // call this figure "reel views". `highlight` must stay true of `period`.
     display: '20 million+',
-    exact: 20_406_543,
+    highlight: 'in 6 months',
+    exact: 20_329_078,
     metric: 'views on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
-    period: '1 Jun – 27 Dec 2026',
+    period: '1 Jul – 27 Dec 2026',
   },
   {
     id: 'engagement',

@@ -238,7 +238,7 @@ export default function AiEmployeesPage() {
     <li className="hl"><b>Harvard University</b><span>where Sardar studied agentic AI</span></li>
     <li><b>Since 2002</b><span>24 years teaching in London, the UAE and Pakistan</span></li>
     <li><b>Thousands</b><span>of students taught, in person and online</span></li>
-    {proof.map((p) => (<li key={p.id}><b>{p.display}</b><span>{p.metric}</span></li>))}
+    {proof.map((p) => (<li key={p.id}><b>{p.display}</b>{p.highlight && <em className="proof-time">{p.highlight}</em>}<span>{p.metric}</span></li>))}
   </ul>
 </div></header>
 

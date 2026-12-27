@@ -108,7 +108,7 @@ export default function HomePage() {
           <li><b>{leads}</b><span>leads handled by our own AI sales employee</span></li>
           <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and our company</span></li>
           <li><b>{mastery.studentCompaniesDisplay}</b><span>students have started their own companies</span></li>
-          {attention && <li><b>{attention.display}</b><span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
+          {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
         </ul>
         <p className="proof-cred">Teaching and consulting since 2002 · Agentic AI course, Harvard University · Google and Claude verified AI trainer</p>
       </div></header>

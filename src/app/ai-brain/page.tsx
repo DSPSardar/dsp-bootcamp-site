@@ -257,7 +257,7 @@ export default function AiBrainPage() {
     <li><b>Google and Claude</b><span>verified AI trainer</span></li>
     <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and our company, DSP</span></li>
     <li><b>{agency.revenue.headline}</b><span>{agency.revenue.proofLabel}</span></li>
-    {attention && <li><b>{attention.display}</b><span>{attention.metric}</span></li>}
+    {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span>{attention.metric}</span></li>}
   </ul>
 </div></header>
 
