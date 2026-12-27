@@ -1055,7 +1055,7 @@
           }
         }
       ],
-      "build_project": "AI Employee: The Ordering Agent — full order demo + architecture page",
+      "build_project": "Your first AI Employee for a real business — facts file, Job Description, one skill file, all five tests passed, and a three-minute demo",
       "vault_files": [
         "Agent-Architecture-Template.md",
         "7-Layer-Multi-Agent-Design.md",
@@ -1064,20 +1064,6 @@
         "AI-Employee-System-Prompt.md"
       ],
       "slides": [
-        {
-          "file": "M07-D01_AI-Employee-Cafe-Assistant.pdf",
-          "title": "AI Employee Cafe Assistant",
-          "type": "pdf",
-          "bytes": 6933307,
-          "path": "_SLIDES/M07-AI-Agents/M07-D01_AI-Employee-Cafe-Assistant.pdf"
-        },
-        {
-          "file": "M07-D05_AI-Employee-Claude-Code-Prompts.pdf",
-          "title": "AI Employee Claude Code Prompts",
-          "type": "pdf",
-          "bytes": 10175,
-          "path": "_SLIDES/M07-AI-Agents/M07-D05_AI-Employee-Claude-Code-Prompts.pdf"
-        },
         {
           "file": "M07-D07_Build-Your-First-AI-Employee.pdf",
           "title": "Build Your First AI Employee: the Skills that Impress",
@@ -1286,6 +1272,22 @@
           "bytes": 16369254,
           "path": "_SLIDES/M07-AI-Agents/M07-D06_Claude-Agent-Blueprint.pdf",
           "archived_reason": "deck belongs to a lesson archived 16 Dec 2026; not shown in any live recording"
+        },
+        {
+          "file": "M07-D01_AI-Employee-Cafe-Assistant.pdf",
+          "title": "AI Employee Cafe Assistant",
+          "type": "pdf",
+          "bytes": 6933307,
+          "path": "_SLIDES/M07-AI-Agents/M07-D01_AI-Employee-Cafe-Assistant.pdf",
+          "archived_reason": "belongs to the cafe lecture (M07-L05) replaced 28 Dec 2026; removed on Sardar's yes"
+        },
+        {
+          "file": "M07-D05_AI-Employee-Claude-Code-Prompts.pdf",
+          "title": "AI Employee Claude Code Prompts",
+          "type": "pdf",
+          "bytes": 10175,
+          "path": "_SLIDES/M07-AI-Agents/M07-D05_AI-Employee-Claude-Code-Prompts.pdf",
+          "archived_reason": "belongs to the cafe lecture (M07-L05) replaced 28 Dec 2026; removed on Sardar's yes"
         }
       ]
     },
