@@ -2304,26 +2304,27 @@
           "title": "Short — Memory and Security Guardrails"
         },
         {
-          "file": "M12-L01_Security-Masterclass-Pt1_oZTxq7XBZbk.mp4",
+          "file": "M12-L02_AI-Agent-Security-Masterclass.mp4",
           "folder": "Phase-3-Production/M12-Security",
-          "youtube_id": "oZTxq7XBZbk",
-          "minutes": 41,
-          "source": "DOWNLOAD",
-          "status": "To download",
+          "youtube_id": null,
+          "minutes": 16,
+          "source": "CUT",
+          "status": "Cut from M12-L01_Security-Masterclass-Pt1_oZTxq7XBZbk.mp4",
           "chapters": [],
-          "master": "YTDown.com_YouTube_AI-Agents-Security-Master-class-part-1_Media_oZTxq7XBZbk_001_1080p.mp4",
+          "master": "M12-L02_AI-Agent-Security-Masterclass_v1.mp4",
           "kind": "core",
-          "order": "L01",
+          "order": "L02",
+          "title": "Lecture 1 — AI Agent Security Masterclass",
+          "cut_from": "M12-L01_Security-Masterclass-Pt1_oZTxq7XBZbk.mp4",
           "bunny": {
-            "guid": "fdbbc578-764f-4d2d-bab3-84d0dfb86b28",
+            "guid": "88beb4a1-2fdc-4ec4-bd7f-1d68bca2ea97",
             "status": "ready",
             "version": 1,
-            "source": "drive-fetch",
-            "uploaded_at": "2026-08-26T13:35:51.576545Z",
-            "length_sec": 2486,
+            "uploaded_at": "2026-12-27T23:11:07.958Z",
+            "length_sec": 986,
+            "thumbnail": "thumbnail.jpg",
             "aspect": 1.7778
-          },
-          "title": "Lecture 1 — AI Agent Security Masterclass"
+          }
         }
       ],
       "build_project": "Harden AI Employee — 15-item checklist + 10 injection tests",
@@ -2373,6 +2374,30 @@
           "title": "Short — Securing AI Agent Memory",
           "archived_reason": "Securing Agent Memory duplicates S01 Memory & Security Guardrails",
           "archived_on": "2026-09-16"
+        },
+        {
+          "file": "M12-L01_Security-Masterclass-Pt1_oZTxq7XBZbk.mp4",
+          "folder": "Phase-3-Production/M12-Security",
+          "youtube_id": "oZTxq7XBZbk",
+          "minutes": 41,
+          "source": "DOWNLOAD",
+          "status": "To download",
+          "chapters": [],
+          "master": "YTDown.com_YouTube_AI-Agents-Security-Master-class-part-1_Media_oZTxq7XBZbk_001_1080p.mp4",
+          "kind": "core",
+          "order": "L01",
+          "bunny": {
+            "guid": "fdbbc578-764f-4d2d-bab3-84d0dfb86b28",
+            "status": "ready",
+            "version": 1,
+            "source": "drive-fetch",
+            "uploaded_at": "2026-08-26T13:35:51.576545Z",
+            "length_sec": 2486,
+            "aspect": 1.7778
+          },
+          "title": "Lecture 1 — AI Agent Security Masterclass",
+          "archived_reason": "First 25 min were a Claude Projects walkthrough, not security; cut to the security part on Sardar's instruction, 28 Dec 2026",
+          "archived_on": "2026-12-28"
         }
       ]
     },
