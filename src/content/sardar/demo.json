@@ -76,19 +76,19 @@
     {
       "id": "build",
       "label": "How do I build you?",
-      "answer": "I am an agent: a job description, a set of tools, and a loop. My tools are APIs, my memory is a small retrieval store, and my sales brain is a second agent I hand leads to. You learn every piece in DSP AI Agent Mastery, in Urdu and English, and ship your own version to a live URL. Start with Module 7.",
+      "answer": "I am an agent: a job description, a set of tools, and a loop. My tools are APIs, my memory is a small retrieval store, and my sales brain is a second agent I hand leads to. You learn every piece in DSP AI Agent Mastery, in Urdu and English, and ship your own version to a live URL. Start with Module 5.",
       "chart": {
         "type": "ring",
         "title": "The build, module by module",
         "unit": "modules",
         "items": [
-          { "label": "M07 Agents", "value": 1 },
-          { "label": "M08 APIs", "value": 1 },
-          { "label": "M09 Memory", "value": 1 },
-          { "label": "M14 Multi-agent", "value": 1 }
+          { "label": "M05 Agents", "value": 1 },
+          { "label": "M06 APIs", "value": 1 },
+          { "label": "M04 Memory", "value": 1 },
+          { "label": "M08 Multi-agent", "value": 1 }
         ]
       },
-      "cta": { "kind": "mastery", "label": "Start Module 7" },
+      "cta": { "kind": "mastery", "label": "Start Module 5" },
       "modules": ["M07", "M08"]
     }
   ],
@@ -98,6 +98,6 @@
     { "code": "M09", "title": "RAG & Memory", "chip": "linkedin", "saw": "The LinkedIn draft was written in your voice because SARDAR retrieves your past posts first." },
     { "code": "M14", "title": "Multi-Agent & Business Automation", "chip": "leads", "saw": "Qualifying leads and queuing replies is a second agent SARDAR hands work to." },
     { "code": "M15", "title": "Selling AI Solutions", "chip": "followup", "saw": "The three-touch follow-up is a sales playbook, not a prompt. This module teaches the playbook." },
-    { "code": "M16", "title": "AI Search Dominance Engine", "chip": "earnings", "saw": "The enrolments came from search because the content was built to be cited. This module shows how." }
+    { "code": "M16", "title": "Presence in AI", "chip": "earnings", "saw": "The enrolments came from search because the content was built to be cited. This module shows how." }
   ]
 }

@@ -19,7 +19,7 @@ const TITLE = 'How to Learn AI Agents in Pakistan (2026): A 6-Stage Roadmap'
 const DESCRIPTION =
   'A six-stage roadmap for learning to build AI agents from Pakistan without a coding background: understand what an AI employee is, learn prompting and Claude, build a first agent with Claude Code, add memory and tools, deploy to a live URL, and deliver to a paying client. With approximate tool costs and a free-vs-paid path.'
 const PUBLISHED = '2026-09-08'
-const UPDATED = '2026-12-19'
+const UPDATED = '2026-12-27'
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DSP` },
@@ -97,7 +97,7 @@ const STAGES: Stage[] = [
     need: 'One warm contact, a proposal template, a bank or JazzCash account.',
     done: 'Money received for an agent that is live for someone else.',
     href: mastery.url,
-    hrefLabel: 'How Mastery teaches selling (Modules 14–16)',
+    hrefLabel: 'How Mastery teaches selling (Modules 15–16)',
   },
 ]
 

@@ -684,11 +684,11 @@ export const guides = [
   // added 2026-12-16: the broad "AI course in Urdu" query (free start + AI Brain / 18 AI Employees).
   { path: '/ai-course-in-urdu', title: 'AI Course in Urdu for Beginners', updated: '2026-12-16', live: true, footer: true },
   { path: '/ai-training-islamabad', title: 'AI Training in Islamabad', updated: '2026-10-13', live: true, footer: true },
-  { path: '/learn-ai-agents-pakistan', title: 'How to Learn AI Agents in Pakistan', updated: '2026-12-19', live: true, footer: true },
+  { path: '/learn-ai-agents-pakistan', title: 'How to Learn AI Agents in Pakistan', updated: '2026-12-27', live: true, footer: true },
   { path: '/mastery/curriculum', title: 'Mastery Curriculum: All 16 Modules', updated: '2026-12-27', live: true, footer: true },
   { path: '/what-is-an-ai-employee', title: 'What Is an AI Employee?', updated: '2026-09-08', live: true, footer: true },
-  { path: '/claude-code-course-pakistan', title: 'Claude Code Course in Pakistan (+ Anthropic certificates)', updated: '2026-10-10', live: true, footer: true },
-  { path: '/ai-course-for-overseas-pakistanis', title: 'AI Course for Overseas Pakistanis', updated: '2026-10-13', live: true, footer: true },
+  { path: '/claude-code-course-pakistan', title: 'Claude Code Course in Pakistan (+ Anthropic certificates)', updated: '2026-12-27', live: true, footer: true },
+  { path: '/ai-course-for-overseas-pakistanis', title: 'AI Course for Overseas Pakistanis', updated: '2026-12-27', live: true, footer: true },
   // added 2026-11-17: the free 30-day Urdu course for non-coders (Urdu, RTL).
   // Companion page to the daily social series; every part points at /mastery.
   // updated 2026-11-20: hero now links to the English edition (visible copy).
@@ -708,7 +708,7 @@ export const guides = [
   // feeds both the page and /data.csv, so they cannot drift.
   { path: '/research/ai-search-dominance-engine', title: 'The AI Search Dominance Engine: 30 fixed prompts, measured in public', updated: '2026-12-19', live: true, footer: true },
   { path: '/frameworks/7-part-job-description', title: 'The 7-Part Job Description', updated: '2026-09-08', live: true, footer: false },
-  { path: '/frameworks/memory-ladder', title: 'The Memory Ladder', updated: '2026-09-08', live: true, footer: false },
+  { path: '/frameworks/memory-ladder', title: 'The Memory Ladder', updated: '2026-12-27', live: true, footer: false },
   { path: '/frameworks/agent-idea-filter', title: 'The Agent Idea Filter', updated: '2026-09-08', live: true, footer: false },
 ] as const
 

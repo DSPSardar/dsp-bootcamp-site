@@ -26,7 +26,7 @@ const SEO_TITLE = 'Claude Code Course in Pakistan for Beginners | DSP'
 const DESCRIPTION =
   'Explore Claude Code training in Urdu and English, practical projects and course fees. Learn how DSP training and Anthropic completion badges differ.'
 const PUBLISHED = '2026-09-10'
-const UPDATED = '2026-10-10'
+const UPDATED = '2026-12-27'
 const FACTS_VERIFIED = '9 September 2026'
 
 export const metadata: Metadata = {
@@ -68,7 +68,7 @@ const ROWS = [
   {
     name: 'DSP AI Agent Mastery',
     by: 'Digital Services Program, Islamabad',
-    claudeCode: 'Yes — from Module 4 (Vibe Coding) onward; it is the main build tool for all 16 modules',
+    claudeCode: 'Yes — taught in Module 9 (Vibe Coding); it is the main build tool across the course',
     format: 'Self-paced recorded lectures + weekend live debugging sessions',
     language: 'Urdu and English',
     price: `${mastery.priceDisplay} one-time, lifetime access`,
@@ -133,7 +133,7 @@ const FAQS: ReadonlyArray<Faq> = [
   },
   {
     q: 'Which AI course in Pakistan teaches Claude Code?',
-    a: 'As of September 2026: DSP AI Agent Mastery (from Module 4, in Urdu and English, no coding), AI School Pakistan’s free Claude Code & MCP Masterclass, PIAIC in its first quarter, Panaversity in its early levels, and NobleProg’s one-day corporate course. NexSkill’s agentic AI course does not mention Claude Code; its stack is Python, LangChain and the OpenAI APIs.',
+    a: 'As of September 2026: DSP AI Agent Mastery (Module 9, in Urdu and English, no coding), AI School Pakistan’s free Claude Code & MCP Masterclass, PIAIC in its first quarter, Panaversity in its early levels, and NobleProg’s one-day corporate course. NexSkill’s agentic AI course does not mention Claude Code; its stack is Python, LangChain and the OpenAI APIs.',
   },
   {
     q: 'Can I learn Claude Code without knowing how to code?',
