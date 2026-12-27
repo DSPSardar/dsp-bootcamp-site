@@ -63,7 +63,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is the curriculum the same as the old live bootcamp?',
-    a: 'Same café AI Employee, same frameworks, same instructor — but the live DSP Agentic Lab (closed August 2026) covered the material in seven days of Zoom classes. Mastery is the self-paced, sixteen-module version with lifetime access and twelve months of group support.',
+    a: `Same café AI Employee, same frameworks, same instructor — but the live DSP Agentic Lab (closed August 2026) covered the material in seven days of Zoom classes. Mastery is the self-paced, sixteen-module version with lifetime access and one month of supervised support.`,
   },
 ]
 
