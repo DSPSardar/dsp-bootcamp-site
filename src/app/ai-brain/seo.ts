@@ -10,4 +10,4 @@
 export const SEO_TITLE = 'AI Branding System: 15 Steps, 18 AI Employees'
 export const SEO_DESCRIPTION =
   'Full AI branding in 15 steps: strategy, identity, collateral, website, AI search, PR. One AI Brain, 18 AI Employees.'
-export const PAGE_LAST_MODIFIED = '2026-12-27T23:15:00+05:00'
+export const PAGE_LAST_MODIFIED = '2026-12-27T23:50:00+05:00'

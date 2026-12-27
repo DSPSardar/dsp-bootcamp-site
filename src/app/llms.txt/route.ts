@@ -77,7 +77,7 @@ export function GET() {
     `- [Case studies](${u('/agents/case-studies')})`,
     '',
     '## Results (owner dashboards, DSP tenant)',
-    ...distribution.map((s) => `- ${s.stage}: ${s.display} ${s.metric} — ${s.source}, ${s.period}`),
+    ...distribution.map((s) => `- ${s.stage}: ${s.display} ${s.metric}${s.highlight ? ` ${s.highlight}` : ''} — ${s.source}, ${s.period}`),
     `- ${agency.revenue.display} ${agency.revenue.label} — as of ${agency.revenue.asOf}. ${agency.revenue.footnote}`,
     '',
     '## Blog',
