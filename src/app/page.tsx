@@ -105,7 +105,7 @@ export default function HomePage() {
       <div className="wrap proofwrap" id="proof">
         <h2 className="proof-h">THE SYSTEM DSP RUNS ON. THE RESULTS ARE REAL.</h2>
         <ul className="proofbar">
-          <li><b>{revenueWords}</b><span>in Mastery sales, sold by two AI sales agents</span></li>
+          <li><b>{revenueWords}</b><span>in DSP sales, sold by two AI sales agents</span></li>
           <li><b>{leads}</b><span>leads handled by our own AI sales employee</span></li>
           <li><b>{mastery.certifiedStudentsDisplay}</b><span>students certified by Anthropic and DSP</span></li>
           <li><b>{mastery.studentCompaniesDisplay}</b><span>students have started their own companies</span></li>

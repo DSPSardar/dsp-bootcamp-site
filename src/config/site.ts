@@ -211,14 +211,15 @@ export const agency = {
   // 30 Nov 2026: "Revenue: Rs. 8,150,000", DSP Reports header (all time),
   // owner screenshot of dspagenthub.com/dsp-reports.
   // 9 Dec 2026: PKR 8.5 million, figure given by the owner (rounded).
-  // 18 Dec 2026: PKR 9 million, figure given by the owner (rounded). Replace
-  // with the exact DSP Reports header figure when it is next read.
+  // 27 Dec 2026: "Revenue Rs. 10,004,000", DSP Reports header (all time, owner
+  // screenshot). Rounded down here because pages print it in millions. It covers
+  // ALL DSP sales, bootcamp fees included, so never label it "Mastery sales".
   revenue: {
-    pkr: 9_000_000,
-    display: 'PKR 9M',
+    pkr: 10_000_000,
+    display: 'PKR 10M',
     label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
-    asOf: '2026-12-18',
+    asOf: '2026-12-27',
   },
 
   /** Product proof bar — our own DSP Agent Hub numbers (DSP tenant). Update
@@ -232,10 +233,12 @@ export const agency = {
     // 30 Nov 2026, owner screenshot of DSP Reports (90-day view): Total
     // Leads 4,377 · Enrolled 488 (all time) · AI Handle Rate 48.0%.
     leads: 4_377,
-    sales: 488,
+    // 27 Dec 2026: Enrolled 537 (all time), same page. Leads and zero-takeover
+    // stay on the 30 Nov reading: the 90-day window has since moved.
+    sales: 537,
     zeroTakeoverPct: 48.0,
     daysToLive: 7,
-    asOf: '2026-11-30',
+    asOf: '2026-12-27',
     kpiSource: 'Agent Hub Reports, 90-day view',
     kpiAsOf: '2026-11-30',
   },
@@ -542,8 +545,9 @@ export const entity = {
    *  seats) and is retired. Never estimate this figure — read it off the
    *  dashboard and move `studentsEnrolledAsOf` with it. */
   // 30 Nov 2026: "Enrolled: 488", DSP Reports header (owner screenshot).
-  studentsEnrolled: 488,
-  studentsEnrolledAsOf: '2026-11-30',
+  // 27 Dec 2026: "Enrolled: 537", DSP Reports header (owner screenshot).
+  studentsEnrolled: 537,
+  studentsEnrolledAsOf: '2026-12-27',
 } as const
 
 /** ─── Distribution engine (homepage §06) — owner dashboards, 15 Sep 2026 ───
@@ -571,13 +575,13 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'attention',
     stage: 'Attention',
-    // 9 Dec 2026: "16M reel views", the DSP Facebook Page's own header (owner
-    // screenshot). Facebook rounds it; the header is the only figure it shows.
-    display: '16M',
-    exact: 16_000_000,
+    // 27 Dec 2026: Reels views 17,721,599, read from the Page's Insights (Reels
+    // tab, custom range 1 Jun – 27 Dec 2026). All content: 20,406,543.
+    display: '17.7M',
+    exact: 17_721_599,
     metric: 'reel views on the DSP Facebook Page',
-    source: 'Facebook Page header',
-    period: 'as of 9 Dec 2026',
+    source: 'Facebook Page Insights',
+    period: '1 Jun – 27 Dec 2026',
   },
   {
     id: 'engagement',
@@ -600,20 +604,20 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'customers',
     stage: 'Customers',
-    display: '488',
-    exact: 488,
+    display: '537',
+    exact: 537,
     metric: 'students enrolled, fee recorded',
     source: 'DSP Agent Hub · DSP Reports',
-    period: 'as of 30 Nov 2026',
+    period: 'as of 27 Dec 2026',
   },
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'PKR 9M',
-    exact: 'Rs. 9,000,000',
+    display: 'PKR 10M',
+    exact: 'Rs. 10,004,000',
     metric: 'revenue closed through DSP Agent Hub',
     source: 'DSP Agent Hub · ASOS',
-    period: 'as of 18 Dec 2026',
+    period: 'as of 27 Dec 2026',
   },
 ]
 
