@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const COURSE_ID = `${site.url}${mastery.url}#course`
 
 const ANSWER =
-  `${mastery.name} has ${mastery.modules} modules in five parts. Part 1 (Modules 1–4) builds your AI Brain; Part 2 (5–8) hires your 18 AI Employees and gives them hands with APIs and MCP; Part 3 (9–14) builds your website, then tests, secures and deploys your work to a live URL; Part 4 (15), Presence in AI, makes ChatGPT, Gemini, Claude and Google AI recommend your brand; Part 5 (16) gets you paid. A capstone earns the certificate.`
+  `${mastery.name} has ${mastery.modules} modules in five parts. Part 1 (Modules 1–4) builds your AI Brain; Part 2 (5–8) hires your 18 AI Employees and gives them hands: integration and automation with APIs, MCP and schedules; Part 3 (9–14) builds your website, then tests, secures and deploys your work to a live URL; Part 4 (15), Presence in AI, makes ChatGPT, Gemini, Claude and Google AI recommend your brand; Part 5 (16) gets you paid. A capstone earns the certificate.`
 
 const FRAMEWORKS = [
   { module: 'M01', path: '/frameworks/agent-idea-filter', title: 'The Agent Idea Filter', what: 'the five questions an idea passes before anyone builds it' },

@@ -903,7 +903,7 @@
           "title": "Lecture 1 — How your Brain remembers: the Memory Ladder"
         }
       ],
-      "build_project": "AI Employee Part 5: Knows the Menu, Remembers the Customer",
+      "build_project": "AI Employee: Knows the Menu, Remembers the Customer",
       "vault_files": [
         "Memory-Ladder-Diagram.md",
         "Knowledge-Base-Formatting-Guide.md",
@@ -1053,7 +1053,7 @@
           "title": "Lecture 1 — Final Build: an AI Employee from Zero to Live"
         }
       ],
-      "build_project": "AI Employee Part 3: The Ordering Agent — full order demo + architecture page",
+      "build_project": "AI Employee: The Ordering Agent — full order demo + architecture page",
       "vault_files": [
         "Agent-Architecture-Template.md",
         "7-Layer-Multi-Agent-Design.md",
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "M08",
-      "title": "Giving Employees hands: APIs",
+      "title": "Giving Employees hands: Integrate and Automate",
       "phase": "2",
       "phase_name": "Part 2 — Hire your 18 AI Employees",
       "outcome": "Connect your AI Brain to your tools with APIs and MCP, then put your AI Employees on a schedule.",
@@ -1318,7 +1318,7 @@
           }
         }
       ],
-      "build_project": "AI Employee Part 4: Wired Up — backend + one external API",
+      "build_project": "AI Employee: Wired Up — backend + one external API",
       "vault_files": [
         "API-Integration-Prompt-Pack.md",
         "Keys-and-env-Checklist.md",
@@ -1547,7 +1547,7 @@
           "master": "M10-L01_MCP-Explained_CjVBozQx3jc.mp4"
         }
       ],
-      "build_project": "AI Employee Part 6: Talks to the Outside World — one MCP tool live",
+      "build_project": "AI Employee: Talks to the Outside World — one MCP tool live",
       "vault_files": [
         "MCP-Setup-Guide.md",
         "Connector-Directory.md",
@@ -1733,7 +1733,7 @@
           "title": "Lecture 1 — Claude Code Live: Structuring a Real AI Agent Project"
         }
       ],
-      "build_project": "AI Employee Part 1: The Skeleton — app running locally on video",
+      "build_project": "AI Employee: The Skeleton — app running locally on video",
       "vault_files": [
         "AI-Employee-Build-Prompts.md",
         "Claude-Code-Command-Card.md"
@@ -1907,7 +1907,7 @@
           "master": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4"
         }
       ],
-      "build_project": "AI Employee Part 2: The Café Website — 4 pages, desktop + mobile",
+      "build_project": "AI Employee: The Café Website — 4 pages, desktop + mobile",
       "vault_files": [
         "Website-Spec-Template.md",
         "10-Landing-Page-Prompts.md",
