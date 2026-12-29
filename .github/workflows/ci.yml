@@ -63,3 +63,5 @@ jobs:
 
       - name: Mastery JSON-LD schema
         run: npm run test:schema
+      - name: Hours claim never exceeds the live lessons (test:hours)
+        run: npm run test:hours

@@ -116,7 +116,7 @@ export default function AiCourseInUrduPage() {
             <tr>
               <th scope="row">Length</th>
               <td>30 short daily lessons</td>
-              <td>{mastery.modules} modules, {mastery.lectureHours} hours, self-paced</td>
+              <td>{mastery.modules} modules, about {mastery.lectureHours} hours plus {mastery.bonusHours} hours of bonus classes, self-paced</td>
             </tr>
             <tr>
               <th scope="row">You leave with</th>

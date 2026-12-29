@@ -47,7 +47,7 @@ const ROWS: Row[] = [
     name: 'DSP AI Agent Mastery',
     by: 'Digital Services Program, Islamabad',
     price: `${mastery.priceDisplay} one-time, lifetime access`,
-    format: `Self-paced recorded lectures (${mastery.modules} modules, ${mastery.lectureHours} hours) + ${mastery.supportText} and a live debugging session every weekend`,
+    format: `Self-paced recorded lectures (${mastery.modules} modules, about ${mastery.lectureHours} hours plus ${mastery.bonusHours} hours of bonus classes) + ${mastery.supportText} and a live debugging session every weekend`,
     language: 'Urdu and English',
     build: 'One AI Employee from an empty folder to a live URL, using Claude and Claude Code — no coding background required',
     credential: 'Three Anthropic (Claude Academy) course-completion badges + the DSP Master certificate, whose verification page shows the live agent you built',

@@ -17,7 +17,7 @@ export const SEO_DESCRIPTION =
  *  visible on the page: the at-a-glance table, the #build section, the tools
  *  row and the "Who is this for" answer. */
 export const COURSE_DESCRIPTION =
-  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 18 AI Employees, then across ${mastery.modules} modules and ${mastery.lectureHours} hours of video instruction build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
+  `A self-paced AI agent training program taught in an Urdu and English mix. Students install their own AI Brain with 18 AI Employees, then across ${mastery.modules} modules and about ${mastery.lectureHours} hours of video lessons build, secure, and deploy an AI agent to a live URL using Claude Code, Model Context Protocol (MCP), APIs, GitHub, and Vercel without prior manual coding experience.`
 
 /** Absolute canonical URL of the landing page. */
 export const CANONICAL = `${site.url}${mastery.url}`

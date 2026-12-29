@@ -117,8 +117,8 @@ const course: JsonLd = {
   ],
   // Mirrors the FAQ ("What do I need: laptop, phone?", "Do I need a paid Claude plan?").
   coursePrerequisites: 'No prior coding required. A Windows or Mac computer and a free Claude account.',
-  // Total recorded-lecture time — mastery.lectureHours is '30+'.
-  timeRequired: 'PT30H',
+  // Live lesson time, from mastery.lectureHours (guarded by test:hours).
+  timeRequired: `PT${mastery.lectureHours}H`,
   // Mirrors the FAQ ("Is there a certificate?"): the DSP Master certificate
   // (verifiable URL) plus the three Claude Academy badges Module 3 walks
   // through — issued by Anthropic, not by DSP.
@@ -176,8 +176,7 @@ const course: JsonLd = {
       '@type': 'CourseInstance',
       '@id': INSTANCE_ID,
       courseMode: 'Online',
-      // Total recorded-lecture workload — mastery.lectureHours is '30+'.
-      courseWorkload: 'PT30H',
+      courseWorkload: `PT${mastery.lectureHours}H`,
       courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Self-paced' },
       instructor: ref(PERSON_ID),
     },
