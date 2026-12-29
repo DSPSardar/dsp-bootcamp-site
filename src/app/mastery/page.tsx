@@ -21,7 +21,7 @@ import { ogImage } from '@/lib/og'
 
 // 2027 sales page (owner decisions, 30 Dec 2026, from docs/mastery-2027/K):
 // sixteen sections in this order — hero · proof · demo · transformation ·
-// seven levels · portfolio · AI Brain + AI Employees · curriculum · students ·
+// AI Brain + AI Employees · seven levels · portfolio · curriculum · students ·
 // founder · support · graduation · certificates · investment · FAQ · final.
 // The four rules the owner changed that day: (1) the hero carries text links
 // to the demo and the price, and one Enrol + WhatsApp pair sits after the
@@ -103,7 +103,7 @@ export default function MasteryPage() {
 <nav className="nav"><div className="wrap">
   <a className="logo" href="#top" aria-label="DSP AI Agent Mastery">DSP<i className="logo-rest"> <span>·</span> AI Agent Mastery</i></a>
   <div className="navlinks">
-    <a href="#levels">Levels</a><a href="#ai-team">Your AI team</a><a href="#curriculum">Curriculum</a><a href="#students">Students</a><a href="#graduation">Graduation</a><a href="#included">Price</a><a href="#faq">FAQ</a>
+    <a href="#ai-team">Your AI team</a><a href="#levels">Levels</a><a href="#curriculum">Curriculum</a><a href="#students">Students</a><a href="#graduation">Graduation</a><a href="#included">Price</a><a href="#faq">FAQ</a>
   </div>
   <div className="nav-cta"><WhatsAppButton section={0} location="nav" className="btn btn-gold btn-sm">Talk to Zara</WhatsAppButton><EnrolButton section={0} location="nav" small /></div>
 </div></nav>
@@ -161,8 +161,23 @@ export default function MasteryPage() {
   <p className="keyline">You describe the work. AI does the work. You give the final yes.</p>
 </div></section>
 
-{/* 05. THE SEVEN LEVELS, always visible (rule 4). Data: src/content/mastery/levels.ts */}
-<section id="levels" className="band"><div className="wrap">
+{/* 05. THE AI BRAIN AND THE AI EMPLOYEES first (owner, 30 Dec 2026, late: "AI Brain + 18
+    Employees first, then how to build them"): what a student USES from week one. */}
+<section id="ai-team" className="band"><div className="wrap">
+  <p className="part-label">WHAT YOU USE FROM WEEK ONE</p>
+  <h2>Your AI team, at work from the first week.</h2>
+  <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero, and you explain your business again and again.</em></p>
+  <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
+  <p className="lead wide">Install your AI Brain and {N} AI Employees in Claude. The install itself takes under 25 minutes, with your supervisor on the call. From the next day, they write, design, sell and follow up for your business. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
+  <h3 className="sub-h">Meet your {N} AI Employees</h3>
+  <EmployeeGrid compact />
+  <h3 className="sub-h">Build your brand with them</h3>
+  <p className="lead wide">The AI Branding System takes you through 15 steps in 4 stages, Foundation, Identity, Presence and Reputation, with these Employees doing the work and you approving it.</p>
+  <p className="muted">The AI Employees run inside Claude on your account. Module 3 shows the free route; a paid Claude plan is optional.</p>
+</div></section>
+
+{/* 06. THE SEVEN LEVELS, always visible (rule 4). Data: src/content/mastery/levels.ts */}
+<section id="levels"><div className="wrap">
   <h2>Seven levels. One system you build from the first week to the last.</h2>
   <p className="lead wide">Each level ends with something you made, checked against a published standard. Levels are learning milestones, not formal qualifications; the certificate at the end is proof of a working project, not of attendance.</p>
   <ol className="levels">
@@ -178,8 +193,8 @@ export default function MasteryPage() {
   <p className="md"><a className="il" href="#curriculum">See all {mastery.modules} modules ↓</a></p>
 </div></section>
 
-{/* 06. PORTFOLIO. The twelve deliverables and three illustrative examples. */}
-<section id="portfolio"><div className="wrap">
+{/* 07. PORTFOLIO. The twelve deliverables and three illustrative examples. */}
+<section id="portfolio" className="band"><div className="wrap">
   <h2>Not a certificate of watching. A portfolio you can open in front of a client.</h2>
   <p className="lead wide">Every module ends with one thing you submit. By graduation you have twelve. That is what a client or employer can ask to see, and most graduates of most courses have none of it.</p>
   <ul className="chips" aria-label="The twelve graduation deliverables">
@@ -190,20 +205,6 @@ export default function MasteryPage() {
       <div className="card" key={e.k}><div className="k">{e.k} · Example project</div><h3>{e.h}</h3><p>{e.p}</p><p className="muted" style={{marginTop:'10px',fontSize:'13px'}}>Illustrative. Your own business replaces it, from Module 1.</p></div>
     ))}
   </div>
-</div></section>
-
-{/* 07. THE AI BRAIN AND THE AI EMPLOYEES: what a student USES from week one (Levels 1 and 2 install it). */}
-<section id="ai-team" className="band"><div className="wrap">
-  <p className="part-label">WHAT YOU USE FROM WEEK ONE</p>
-  <h2>Your AI team, at work from the first week.</h2>
-  <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero, and you explain your business again and again.</em></p>
-  <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
-  <p className="lead wide">Install your AI Brain and {N} AI Employees in Claude. The install itself takes under 25 minutes, with your supervisor on the call. From the next day, they write, design, sell and follow up for your business. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
-  <h3 className="sub-h">Meet your {N} AI Employees</h3>
-  <EmployeeGrid compact />
-  <h3 className="sub-h">Build your brand with them</h3>
-  <p className="lead wide">The AI Branding System takes you through 15 steps in 4 stages, Foundation, Identity, Presence and Reputation, with these Employees doing the work and you approving it.</p>
-  <p className="muted">The AI Employees run inside Claude on your account. Module 3 shows the free route; a paid Claude plan is optional.</p>
 </div></section>
 
 {/* 08. THE CURRICULUM: what a student LEARNS TO BUILD. Sixteen modules under their
