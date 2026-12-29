@@ -87,7 +87,14 @@ export const mastery = {
    *  is right for 12 and wrong for 1. That is why no month number is kept here. */
   supportDurationUrdu: 'ایک مہینہ',
   modules: 16,
-  lectureHours: '30+',
+  /** Hours of lessons live on Bunny, rounded to the nearest hour. The primary
+   *  source is course.json: `npm run test:hours` (strict, in CI) fails when this
+   *  figure or the schema workload exceeds the live lesson time. Raise it only
+   *  after new lessons are live; never from a plan. (Owner ruling 30 Dec 2026:
+   *  the earlier "30+" counted bonus and archived classes and is retired.) */
+  lectureHours: '15',
+  /** Hours of bonus classes in the vault (not the course), same rule. */
+  bonusHours: '11',
   /** DSP students who have earned certificates from Anthropic and DSP —
    *  figure given by the owner, 10 Dec 2026. Update only on his word. */
   certifiedStudentsDisplay: '400+',

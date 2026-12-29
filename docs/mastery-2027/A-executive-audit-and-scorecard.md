@@ -30,7 +30,7 @@ The AI Brain and the 18 Employees as a shipped artefact · the five frameworks (
 
 ## A.3 The five decisions only the owner can make
 
-1. **Replace "30+ hours" with the true figure now**, and commit to the recording plan (R) that makes 30 real hours true by Q3 2027.
+1. ~~Replace "30+ hours" with the true figure now~~ **Decided 30 Dec 2026:** `mastery.lectureHours` = 15 (live 14.7 h), `bonusHours` = 11; schema derives PT15H; `test:hours` is strict and runs in CI. The recording plan (R) raises the figure as lessons go live.
 2. **Make the certificate mean something**: gates and the Graduation Challenge rubric (J) — "no exams" becomes "no exams, real work".
 3. ~~Supply or drop the Harvard and "Claude verified" lines~~ **Decided 30 Dec 2026:** Harvard = "Agentic AI Foundations, Harvard Online (2026)" (owner dashboard, 100% complete); "Claude verified" removed everywhere. Applied in the working copy; certificate link to follow when issued.
 4. **Allow the four sales-page rule changes in K.0** (soft mid-page actions, h1 largest, new order, levels open) or accept the current page's measured conversion ceiling.

@@ -55,7 +55,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How long is each module?',
-    a: 'Long enough to finish its build. DSP does not publish lesson counts or minutes because lectures are re-recorded and re-cut as tools change; the whole course is about 30 hours of lectures, designed as roughly an hour a day for 30 days or four sessions a week for eight weeks.',
+    a: `Long enough to finish its build. The course is about ${mastery.lectureHours} hours of lessons today, plus ${mastery.bonusHours} hours of bonus classes; the figure is checked against the lesson data on every build and rises only when new lessons are live. Lectures are re-recorded and re-cut as tools change, and every new lesson is included. Planned as roughly an hour a day for 30 days.`,
   },
   {
     q: 'What earns the certificate?',

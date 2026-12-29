@@ -397,7 +397,7 @@ export default function AiEmployeesPage() {
     <ul>
       <li className="hi"><span>AI Brain + {COUNT} AI Employees &mdash; one download, installed in one video</span><span>included</span></li>
       <li className="hi"><span>AI Brain lessons: your AI Brain with 18 AI Employees, install it live, your first week running your business, and the job interview with an AI Brain</span><span>{brain.lessons.length} lessons</span></li>
-      <li><span>{mastery.shortName}: {mastery.lectureHours} hours of lectures across {mastery.modules} modules</span><span>{mastery.modules} modules</span></li>
+      <li><span>{mastery.shortName}: about {mastery.lectureHours} hours of lessons across {mastery.modules} modules, plus {mastery.bonusHours} hours of bonus classes</span><span>{mastery.modules} modules</span></li>
       <li className="hi"><span>One month of supervised support &mdash; a personal supervisor on every step</span><span>30 days</span></li>
       <li className="hi"><span>WhatsApp debugging &mdash; send your error, Sardar helps you fix your project</span><span>WhatsApp</span></li>
       <li className="hi"><span>Live weekend session &mdash; bring your build, we debug it on the call, recorded</span><span>every weekend</span></li>

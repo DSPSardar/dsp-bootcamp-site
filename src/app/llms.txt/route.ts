@@ -54,7 +54,7 @@ export function GET() {
     '- **Core Practical Build**: An AI Employee for the student\'s own business, taken from idea to a public HTTPS URL (the café ordering agent is the worked demo)',
     '- **Certifications**: Verifiable DSP Master Certificate + 3 Anthropic Claude Academy badges (Claude 101, Claude Code 101, Introduction to Claude Cowork)',
     `- **Tuition**: ${mastery.priceDisplay} one-time fee (payable by bank transfer, JazzCash or Easypaisa). ${mastery.refundPolicy}`,
-    `- **Format**: ${mastery.modules} modules, ${mastery.lectureHours} hours of recorded lectures, self-paced, ${mastery.access.toLowerCase()} access`,
+    `- **Format**: ${mastery.modules} modules, about ${mastery.lectureHours} hours of recorded lessons plus ${mastery.bonusHours} hours of bonus classes, self-paced, ${mastery.access.toLowerCase()} access`,
     '',
     '## Curriculum (16 modules, in order)',
     ...MASTERY_CURRICULUM.map((m) => `- ${moduleLabel(m.code)} ${m.title}: ${m.outcome}`),

@@ -12,7 +12,7 @@ Format per item: what is wrong · why it matters · how to fix · what the fixed
 **Wrong (VERIFIED by `test:hours`):** 882 live minutes = 14.7 h; the claim counts 11 h of bonus YouTube classes and 22 h of archived lectures.
 **Why:** the owner's own rule — one unverifiable claim discredits the page; the schema repeats it to engines.
 **Fix:** derive the figure from `course.json`; copy "about 15 hours of lessons today, plus 11 hours of bonus classes"; recording plan to 30 real hours (R).
-**Fixed looks like:** `test:hours --strict` passes in CI.
+**Fixed looks like:** `test:hours` (strict by default) passes in CI. **Applied 30 Dec 2026.**
 
 ### C3. Eight professional competencies are absent and fifteen only named (P0/P1)
 **Wrong (VERIFIED, F):** databases, auth, automated testing, evaluation, logging/observability, production reliability, monitoring/maintenance, client documentation — absent; tool schemas, approvals, permissions, structured outputs, cost — named only. The sales page promises "web app — logins, data and dashboards".
