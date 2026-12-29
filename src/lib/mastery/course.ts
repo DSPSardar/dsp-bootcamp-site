@@ -1,6 +1,6 @@
 import course from '@/content/mastery/course.json'
 
-export type Lesson = { file: string; title?: string; kind: 'core' | 'supplement'; order: string; minutes: number; youtube_id?: string | null; bunny?: { guid: string; status: string }; coming_soon?: boolean }
+export type Lesson = { file: string; title?: string; kind: 'core' | 'supplement'; order: string; minutes: number; youtube_id?: string | null; bunny?: { guid: string; status: string }; coming_soon?: boolean; required?: boolean }
 export type Module = { id: string; title: string; phase: string; phase_name: string; outcome: string; build_project: string; downloads: string[]; vault_files?: string[]; slides?: { file: string; title: string; type: string; bytes: number }[]; slides_zip?: string | null; badge_after?: string | null; lessons: Lesson[] }
 
 export const modules = course.modules as unknown as Module[]
@@ -16,7 +16,9 @@ export const lessonLabel = (m: Module, l: Lesson) => `${l.kind === 'core' ? 'Les
 export const moduleFor = (id: string) => modules.find((m) => m.id === id)
 /** Student-facing module number in teaching order (1–16). The internal id (M01…M16) stays in URLs and progress rows. */
 export const moduleNo = (m: Module) => `Module ${modules.indexOf(m) + 1}`
-export const coreLessons = (m: Module) => m.lessons.filter((l) => l.kind === 'core')
+/** Lessons that count towards completing a module. `required: false` in course.json marks a core lecture added
+ *  later, so nobody who already finished the module loses their tick, certificate or the next module. */
+export const coreLessons = (m: Module) => m.lessons.filter((l) => l.kind === 'core' && l.required !== false)
 
 /** Progression rule: module N opens when every core lesson of module N-1 is marked complete. No tests, no grades. */
 /** Modules open to every student from day one, regardless of progress — M15 (Selling AI
