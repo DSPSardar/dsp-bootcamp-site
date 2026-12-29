@@ -112,7 +112,10 @@ export default function MasteryPage() {
 {/* 01. HERO. No price and no button here; two text links instead (rule 1). */}
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
-    <p className="hero-label">DSP AI AGENT MASTERY · 2027 EDITION</p>
+    <p className="hero-label edition" aria-label="DSP AI Agent Mastery, 2027 edition">
+      <span className="ed-brand"><span className="ed-dsp">DSP</span> AI Agent Mastery</span>
+      <span className="ed-stamp" aria-hidden="true"><span className="ed-year">2027</span><span className="ed-word">Edition</span></span>
+    </p>
     <p className="hero-tagline">With AI, anyone can build. No code needed.</p>
     <h1>Learn AI. Build AI. Run a business with AI.</h1>
     <p className="lead hero-sub">One AI Brain. {N} AI Employees. {mastery.modules} practical modules in {LEVELS.length} levels. From your first AI instruction to your own deployed AI system, taught in Urdu and English, built for people who have never written code.</p>
