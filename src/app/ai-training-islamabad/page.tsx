@@ -443,7 +443,7 @@ export default function AiTrainingIslamabadPage() {
 
       <h2>What would you build in DSP’s online course?</h2>
       <p>
-        The guided project is a café ordering AI Employee. You start with a website, add an agent that takes an order, connect it to tools and memory, then test and deploy it to a public URL. The <Link href="/mastery/curriculum">curriculum</Link> explains each stage; this is agent-building practice rather than a Python or machine-learning qualification.
+        The running project is an AI Employee for your own business, chosen in Module 1; the lectures use a café ordering agent as the worked demo. You start with a website, add an agent that does one real job, connect it to tools and memory, then test and deploy it to a public URL. The <Link href="/mastery/curriculum">curriculum</Link> explains each stage; this is agent-building practice rather than a Python or machine-learning qualification.
       </p>
       <p>
         Before paying, watch the <Link href={`${mastery.url}#welcome`}>course walkthrough</Link>, check the <Link href={`${mastery.url}#students`}>student stories</Link>, and read the course’s current fees, support and enrollment details on the <Link href={mastery.url}>Mastery page</Link>. A learner’s project or testimonial shows an individual experience, not a promise of employment or income.

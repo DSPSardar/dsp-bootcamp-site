@@ -92,7 +92,7 @@ const course: JsonLd = {
   courseCode: 'DSP-AIM-2026',
   // Fuller than the WebPage's meta description (GEO pass 2026-09-06); every
   // clause is on the page — the at-a-glance table (self-paced video, 30+
-  // hours, 16 modules), the #build section (café ordering AI Employee,
+  // hours, 16 modules), the #build section (the student's own-business AI Employee; café is the worked demo,
   // multi-tenant, live URL) and the tools row.
   description: COURSE_DESCRIPTION,
   url: CANONICAL,
