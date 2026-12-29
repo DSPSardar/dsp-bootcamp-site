@@ -63,9 +63,9 @@ const webPageLd = {
 const breadcrumbLd = breadcrumbLd_build([{ name: 'Pricing', path: '/pricing' }])
 
 const included = [
-  'Part 1, your AI workforce: an AI Brain with 18 AI Employees, working for you from day one',
+  'Your AI workforce: an AI Brain with 18 AI Employees, working for you from day one',
   'The AI Branding System, 15 steps',
-  `Part 2, build it yourself: ${mastery.modules} modules, from your first website to production-ready AI agents`,
+  `Build it yourself: ${mastery.modules} modules in seven levels, from your first website to production-ready AI agents`,
   '30 days with a supervisor',
   `${mastery.access} access`,
   'Urdu and English, no coding needed',

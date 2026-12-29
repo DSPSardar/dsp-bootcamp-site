@@ -48,6 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // deliberately NOT listed: it is noindex (checkout page) and a sitemap
     // entry for a noindex URL only produces a Search Console error.
     { url: `${SITE}/mastery`, lastModified: new Date(MASTERY_LAST_MODIFIED), changeFrequency: 'weekly', priority: 0.95 },
+    // The public Graduation Challenge rubric (30 Dec 2026): the standard every certificate is marked against.
+    { url: `${SITE}/mastery/graduation`, lastModified: new Date('2026-12-30'), changeFrequency: 'monthly', priority: 0.7 },
     // Evergreen explainer of the sunset Agentic Lab — stays indexed, but
     // it is a history page now, not a priority landing page.
     { url: `${SITE}/academy/bootcamp`, lastModified: new Date('2026-08-30'), changeFrequency: 'monthly', priority: 0.5 },

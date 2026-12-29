@@ -125,7 +125,7 @@ const course: JsonLd = {
   educationalCredentialAwarded: [
     {
       '@type': 'EducationalOccupationalCredential',
-      name: 'DSP Master Certificate',
+      name: mastery.certificateName,
       credentialCategory: 'Certificate',
       // Mirrors the FAQ: "a public verification page showing the live agent
       // you built — that is proof of work, not attendance."

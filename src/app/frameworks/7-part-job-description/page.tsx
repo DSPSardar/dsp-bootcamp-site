@@ -218,7 +218,7 @@ You: "[ideal reply]"`}</pre>
       <h2>A worked example, in one paragraph each</h2>
       <p><strong>Role:</strong> Sara, the ordering assistant for Chai Corner, a café in F-10; she exists to take orders on WhatsApp and send them to the kitchen. <strong>Goal:</strong> a confirmed, correctly priced order; secondary, suggest one add-on. <strong>Audience:</strong> regulars in a hurry who know the menu and want speed. <strong>Tone:</strong> warm, short, in whichever of English or Urdu the customer writes; never pushy. <strong>Steps:</strong> greet, take items and sizes, look up prices in the menu, read the total back, on &quot;yes&quot; add the order to the sheet and send the confirmation. <strong>Rules:</strong> never invent an item or price; never confirm before the customer says yes; escalate complaints and anything about allergies to the owner&apos;s number with the conversation attached. <strong>Examples:</strong> a two-item order; a customer who asks for something not on the menu; an order in Roman Urdu.</p>
       <p>
-        That JD is the first thing every {mastery.shortName} student writes, in <Link href="/mastery/curriculum#m02">Module 2</Link> — and the café agent it describes is the one they build from it, module by module, to a live URL.
+        That JD is the first thing every {mastery.shortName} student writes, in <Link href="/mastery/curriculum#m02">Module 2</Link> — and the café agent it describes is the lecture demo; each student writes the same JD for their own business and builds from it, module by module, to a live URL.
       </p>
     </Guide>
   )

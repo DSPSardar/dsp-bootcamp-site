@@ -161,7 +161,6 @@ export default function ChannelOpsPage() {
               <ul className="check-list">
                 <li><CheckIcon /> 5 live classes + weekend capstone on a real channel</li>
                 <li><CheckIcon /> You keep everything you build</li>
-                <li><CheckIcon /> Agentic Lab alumni get priority seats</li>
               </ul>
               <TrackedLink className="btn btn-gold" href="#course" event="channelops_course_cta" params={{ cta: 'door_builders' }}>
                 See the course →

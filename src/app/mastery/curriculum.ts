@@ -6,22 +6,13 @@
 // <summary> title and its "Outcome" line in the #curriculum accordion of
 // ./page.tsx (schema may only describe what a visitor can read) — the
 // outcomes here are the page's, not course.json's, which is worded
-// differently. `build` mirrors the accordion's "You build" line and `phase`
-// the phase names of the /mastery journey rail. The capstone (CAP) is
+// differently. `build` mirrors the accordion's "You build" line; `phase` is the
+// internal five-group unlock order of course.json (public grouping is the seven
+// LEVELS in src/content/mastery/levels.ts). The capstone (CAP) is
 // deliberately not a syllabus section — it is exported separately for
 // /mastery/curriculum. `npm run test:schema` diffs this file against the
 // page, so edit both together. Lesson counts and minutes are NOT published
 // here or anywhere on the site.
-export type CurriculumPhase = { id: string; name: string; span: string }
-
-export const MASTERY_PHASES: readonly CurriculumPhase[] = [
-  { id: '1', name: 'Part 1 — Build your AI Brain', span: 'Modules 1–4' },
-  { id: '2', name: 'Part 2 — Hire your 18 AI Employees', span: 'Modules 5–8' },
-  { id: '3', name: 'Part 3 — Build it and go live', span: 'Modules 9–14 — open from day one' },
-  { id: '4', name: 'Part 4 — Presence in AI', span: 'Module 15 — open from day one' },
-  { id: '5', name: 'Part 5 — Get paid', span: 'Module 16 + capstone — open from day one' },
-]
-
 /** Student-facing number in teaching order ('01'…'16'); `code` stays the internal id used in URLs and progress. */
 export const moduleLabel = (code: string) => { const i = MASTERY_CURRICULUM.findIndex((m) => m.code === code); return i < 0 ? code : String(i + 1).padStart(2, '0') }
 
@@ -34,20 +25,20 @@ export const MASTERY_CURRICULUM: readonly CurriculumModule[] = [
   { code: 'M02', title: 'Feeding the Brain: Context Engineering', phase: '1',
     outcome: 'Write the Context files your AI Brain runs on and explain why context, not prompts, decides whether an AI Employee works.',
     build: 'Your JD v2 with three real test inputs and a note on what you changed.' },
-  { code: 'M03', title: 'One Brain, any model: Claude, ChatGPT, Gemini', phase: '1',
-    outcome: 'Know the models your AI Brain can run on and why the Brain stays the same whichever you pick.',
+  { code: 'M03', title: 'One Brain, any model: your Claude toolkit', phase: '1',
+    outcome: 'Set up your Claude toolkit and know why your AI Brain stays the same whichever model you run it on later.',
     build: 'A working Claude Project and a completed setup checklist.' },
   { code: 'M09', title: 'How your Brain remembers: RAG & Memory', phase: '1',
     outcome: 'Give your AI Brain knowledge and memory using the Memory Ladder; pick the right rung.',
     build: 'Five grounded answers from a knowledge base and memory across two sessions.' },
   { code: 'M07', title: 'Hire your first AI Employee', phase: '2',
-    outcome: 'Build a real AI Employee with a Job Description, tools and a loop that completes a multi-step task and asks for your yes.',
+    outcome: 'Build a real AI Employee with a Job Description, a facts file and tools that complete a multi-step task and confirm before acting.',
     build: 'A demo of your AI Employee doing its real job for your business, end to end, plus its architecture on one page.' },
   { code: 'M08', title: 'Giving Employees hands: Integrate and Automate', phase: '2',
     outcome: 'Connect your AI Brain to your tools with APIs and MCP, then put your AI Employees on a schedule.',
-    build: 'A real action sent by email/Sheets from your agent, with a clean repo history.' },
+    build: 'A real action sent by email or Sheets from your Employee through a connector, on a schedule.' },
   { code: 'M10', title: 'Giving Employees hands: MCP', phase: '2',
-    outcome: 'Connect an AI Employee to real tools via MCP and explain what MCP standardises.',
+    outcome: 'Understand what MCP standardises and connect one real tool to your AI Employee with the setup guide.',
     build: 'An MCP tool executing from the agent, result visible in the external app.' },
   { code: 'M14', title: 'The AI Team: 18 Employees working together', phase: '2',
     outcome: 'Turn one Employee into a business system: one team, many clients, notifications, and when multi-agent is justified.',
@@ -55,14 +46,14 @@ export const MASTERY_CURRICULUM: readonly CurriculumModule[] = [
   { code: 'M04', title: 'Vibe Coding', phase: '3',
     outcome: 'Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.',
     build: 'Your AI Employee running locally, on video.' },
-  { code: 'M05', title: 'Your home base that AI reads: Websites', phase: '3',
-    outcome: 'Ship the website AI reads and cites, from a one-page spec, no hand-written code.',
+  { code: 'M05', title: 'Your home base online: Websites', phase: '3',
+    outcome: 'Ship your business website from a one-page spec with Claude Code, no hand-written code, live on the internet.',
     build: 'Your business\'s four pages, desktop and mobile screenshots.' },
   { code: 'M06', title: 'Git & GitHub', phase: '3',
-    outcome: 'Version-control every project: commit, push, branch, recover a mistake, fix permission errors.',
+    outcome: 'Version-control every project: commit and push with Claude Code, with the command card for branches, restores and permission fixes.',
     build: 'A public repo with ten meaningful commits.' },
   { code: 'M11', title: 'Testing & Observability', phase: '3',
-    outcome: 'Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.',
+    outcome: 'Test systematically with the DSP 10-Question Test Sheet and the Edge Case Bank, and keep a test log of every fix.',
     build: 'The completed sheet, three fixes with before/after, and a log.' },
   { code: 'M12', title: 'Security', phase: '3',
     outcome: 'Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.',
@@ -71,16 +62,16 @@ export const MASTERY_CURRICULUM: readonly CurriculumModule[] = [
     outcome: 'Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.',
     build: 'The live URL — share it in the group.' },
   { code: 'M16', title: 'Presence in AI', phase: '4',
-    outcome: 'When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.',
-    build: 'Your first Dominance page: one query → live URL → SEO Win Score. Open from day one, no prerequisites.' },
+    outcome: 'Build pages that Google and AI assistants can find, read and quote, for your own brand first, then for clients. No ranking or citation is promised; the method and its checklist are.',
+    build: 'Your first Presence page: one target query → research → live URL → scored against the pipeline checklist. Open from day one, no prerequisites.' },
   { code: 'M15', title: 'Get paid: Selling AI Solutions', phase: '5',
-    outcome: 'Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.',
+    outcome: 'Find clients, run discovery, then price and propose your AI Employee: proposal, statement of work and getting paid, with Presence in AI as a monthly retainer.',
     build: 'A discovery sheet and a proposal for a real business.' },
 ]
 
 /** The capstone — shown on /mastery and /mastery/curriculum, never a syllabus section. */
 export const MASTERY_CAPSTONE: CurriculumModule = {
   code: 'CAP', title: 'Capstone — your own agent', phase: '5',
-  outcome: 'Build, test, secure, deploy and pitch an original AI solution for a real business problem you chose — not the course\'s café worked example.',
-  build: 'Live URL, repo, 3-minute demo, 1-page proposal — reviewed by the DSP team. This earns the certificate.',
+  outcome: 'Build, test, secure, deploy, document and propose an original AI solution for a real business problem you chose: not the lecture\'s café demo and not a renamed AI Employee.',
+  build: 'Twelve deliverables, from requirements and a live URL to a priced proposal and a handover guide, marked by the DSP team against the public 100-mark rubric. This earns the certificate.',
 }

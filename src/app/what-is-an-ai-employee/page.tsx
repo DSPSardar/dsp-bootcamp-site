@@ -176,7 +176,7 @@ export default function WhatIsAnAiEmployeePage() {
               </tr>
             ))}
             <tr className="is-dsp">
-              <td><strong>The café ordering agent</strong><br /><span className="note">The worked demo in Mastery; each student builds the same for their own business</span></td>
+              <td><strong>The café ordering agent</strong><br /><span className="note">The lecture demo in Mastery; each student builds their own, for their own business</span></td>
               <td>AI Order-Taking Employee (WhatsApp / web)</td>
               <td>Takes a full order from the menu with sizes and quantities, confirms the total, sends the order to the kitchen by email or a Google Sheet, remembers a returning customer, and serves two cafés from one deployment.</td>
               <td>Learning: it is the project that grows through all {mastery.modules} modules, from an empty folder to a live URL.</td>

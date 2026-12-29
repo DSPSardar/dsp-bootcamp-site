@@ -27,7 +27,7 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'The DSP Agentic Lab — Our Live 7-Day AI Agents Bootcamp | DSP Academy',
+    absolute: 'The DSP Agentic Lab — Our Live 7-Day AI Agents Bootcamp | DSP',
   },
   description:
     'The Agentic Lab was DSP’s live 7-day AI agents bootcamp: five Zoom classes, a deployed agent, and four certificates. DSP now teaches this material as the self-paced DSP AI Agent Mastery program.',

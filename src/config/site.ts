@@ -105,6 +105,9 @@ export const mastery = {
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */
   refundPolicy: 'Full refund if you ask during Module 1, before you download the AI Brain.',
+  /** The ONE name of DSP's own certificate (owner QA pass, 30 Dec 2026): the site
+   *  carried "DSP Master certificate", "DSP Master Certificate" and this one. */
+  certificateName: 'DSP AI Agent Mastery certificate',
   /** The ONE definition of the final project (Graduation Challenge). Rendered on
    *  /mastery, /mastery/curriculum, /app/capstone and /verify so the site can
    *  never carry two definitions again (it carried three until Dec 2026). */
