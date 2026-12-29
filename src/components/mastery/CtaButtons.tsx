@@ -6,8 +6,8 @@ import { track } from '@/lib/track'
  *
  *  Every Enrol button fires `enrol_click` and every WhatsApp button fires
  *  `whatsapp_click`, each with `{section, location}`: `section` is the
- *  section number in MASTERY-CONVERSION-COPY.md (1 to 12), and 0 for the two
- *  that sit outside the sections, the in-page nav and the phone sticky bar.
+ *  section number on the 2027 page (1 to 16, docs/mastery-2027/K; before
+ *  30 Dec 2026 it was 1 to 12 of the 19 Dec copy), and 0 for the in-page nav.
  *  The older events fire alongside (`begin_enrol`, `whatsapp_cta_click`) so
  *  the GA4 history and any conversion built on them carry on unbroken. */
 type Common = { section: number; location: string; className?: string; style?: React.CSSProperties; children?: React.ReactNode }

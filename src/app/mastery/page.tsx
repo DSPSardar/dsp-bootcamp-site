@@ -1,32 +1,35 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { site, mastery, distribution, agency, socials, proofPeriod, founder } from '@/config/site'
+import { site, mastery, distribution, agency, socials, proofPeriod, founder, entity } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { EnrolButton as EnrolCta, WhatsAppButton as WhatsAppCta } from '@/components/mastery/CtaButtons'
-import AIEmployeesFeed from '@/components/mastery/AIEmployeesFeed'
 import EmployeeGrid from '@/components/mastery/EmployeeGrid'
-import BuildPath from '@/components/mastery/BuildPath'
-import IntegrationAutomation from '@/components/mastery/IntegrationAutomation'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import { breadcrumbLd } from '@/lib/schema'
 import { masterySchema } from './schema'
 import { CANONICAL, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import { STUDENT_BUILDS } from './students'
+import { LEVELS } from '@/content/mastery/levels'
 import brain from '@/content/mastery/ai-brain.json'
 import '@/app/site.css'
 import SiteHeader from '@/components/site/SiteHeader'
 import './mastery.css'
 import { ogImage } from '@/lib/og'
 
-// Conversion rewrite (owner copy, 19 Dec 2026, MASTERY-CONVERSION-COPY.md,
-// final two-part version of that evening): twelve sections, one action.
-// Mastery is a system in two parts, and the page keeps them apart everywhere:
-// Part 1, your AI workforce (section 3) and Part 2, build it yourself
-// (section 4). Never merge them into one sentence or one heading. "Enrol now" goes to /mastery/enrol; the second
-// action is WhatsApp, on Zara's number (the site's one published number).
-// The copy is used word for word: change it only on the owner's word.
-// `section` is the section number in that copy file (1 to 12).
+// 2027 sales page (owner decisions, 30 Dec 2026, from docs/mastery-2027/K):
+// sixteen sections in this order — hero · proof · demo · transformation ·
+// seven levels · portfolio · AI Brain + AI Employees · curriculum · students ·
+// founder · support · graduation · certificates · investment · FAQ · final.
+// The four rules the owner changed that day: (1) the hero carries text links
+// to the demo and the price, and one Enrol + WhatsApp pair sits after the
+// student stories; (2) the h1 is the largest line, the sitewide tagline sits
+// above it; (3) this order replaces the 27 Dec one, and the two-part story is
+// told once (Part 1 in section 7, Part 2 in sections 5 and 8), never merged
+// into one sentence; (4) the seven levels are always visible, the sixteen
+// modules sit under them in the accordion. Price only in section 14 and the
+// enrol page. Every figure comes from site.ts with its source and date.
+// `section` on a button is its number here (1 to 16), 0 for the top bar.
 const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
 const ENROL_HREF = mastery.checkoutUrl ?? '/mastery/enrol'
 // The employee count comes from the AI Brain pack students download.
@@ -36,62 +39,43 @@ type Cta = { section: number; location: string; small?: boolean; className?: str
 const EnrolButton = (p: Cta) => <EnrolCta href={ENROL_HREF} {...p} />
 const WhatsAppButton = (p: Cta) => <WhatsAppCta href={ZARA_HREF} {...p} />
 
-// V1 · the "AI Employees at work" panel in section 3 (Part 1). An example of
-// a working day, labelled as one: never a live feed and never a DSP figure.
-const FEED: readonly (readonly [string, string])[] = [
-  ['Zara · Sales', 'replied to a new WhatsApp lead'],
-  ['Content Creator', 'wrote today’s Facebook post'],
-  ['Poster Designer', 'made the poster'],
-  ['Follow-up Manager', 'sent the follow-ups'],
-  ['SEO & AI Search Specialist', 'updated the Google Business Profile'],
-  ['Personal Assistant', 'planned tomorrow'],
-]
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+// The twelve Graduation Challenge deliverables (docs/mastery-2027/J; the
+// brief and rubric live in the Module 16 vault inside the course).
+const DELIVERABLES = [
+  'Business requirements', 'Workflow diagram', 'System architecture', 'Working AI solution',
+  'Business tool integration', 'Testing and evaluation report', 'Security and privacy checklist', 'Live demonstration',
+  'Source repository', 'Client proposal', 'Operating cost estimate', 'Documentation and handover guide',
+] as const
+
+// Example projects for section 6. Illustrative, labelled as such on the card:
+// the student's own business replaces them (owner, 30 Dec 2026).
+const EXAMPLES = [
+  { k: 'Clinic', h: 'Appointment reminders that reschedule', p: 'Reads tomorrow\u2019s list from the sheet, messages each patient, offers two new slots to anyone who cancels, and asks the receptionist before moving anything.' },
+  { k: 'Tuition centre', h: 'A parent-query assistant', p: 'Answers fees, timings and syllabus questions from the centre\u2019s own documents, logs every unanswered question, and hands anything about a specific child to a teacher.' },
+  { k: 'Property agent', h: 'Lead follow-up that never forgets', p: 'Replies to new enquiries with matching listings, follows up on a schedule, and keeps a pipeline sheet the agent reads each morning.' },
+] as const
 
 // Structured data: one JSON-LD @graph (Organization · WebSite · WebPage ·
-// Person · Course · FAQPage) built in ./schema.ts, plus the sitewide
-// BreadcrumbList. The FAQ and curriculum text the graph carries is mirrored
-// from the sections below via ./faqs.ts and ./curriculum.ts:
+// Person · Course · FAQPage · VideoObject) built in ./schema.ts, plus the
+// sitewide BreadcrumbList. The FAQ and curriculum text the graph carries is
+// mirrored from the sections below via ./faqs.ts and ./curriculum.ts:
 // `npm run test:schema` keeps them in step, so edit copy in both places.
-
-// Structured data: one JSON-LD @graph (Organization · WebSite · WebPage ·
-// Person · Course · FAQPage) built in ./schema.ts, plus the sitewide
-// BreadcrumbList. The FAQ and curriculum text the graph carries is mirrored
-// from the sections below via ./faqs.ts and ./curriculum.ts —
-// `npm run test:schema` keeps them in step, so edit copy in both places.
-//
-// Section headings are questions (Tier A on-page spec, Sept 2026): each H2
-// is the query a beginner types, and the first paragraph under it (class
-// "answer") is a 40–60-word direct answer — the passage an answer engine
-// lifts. Everything that was on the page before the spec is still here;
-// the spec only added and rewrote.
-
-// Fonts cascade from the root layout's next/font trio (Instrument Serif /
-// Inter / JetBrains Mono) via the :root variable mapping — no local loads.
-// Embed tokens are no longer baked into this page: iframes point at
-// /api/video/[videoId], which signs a short-lived token per request.
 
 // Title, description and canonical live in ./seo.ts, shared with the
 // JSON-LD graph so <title>, Open Graph, Twitter and schema never drift.
-// hreflang alternates are deliberately absent until /mastery/urdu exists.
 export const metadata: Metadata = {
-  // `absolute` on purpose: the root layout applies a '%s | DSP' template to
-  // plain string titles, and SEO_TITLE already ends in '| DSP' — a string
-  // here would render the suffix twice.
   title: { absolute: SEO_TITLE },
   description: SEO_DESCRIPTION,
   alternates: { canonical: CANONICAL },
   robots: { index: true, follow: true },
-  // Next merges `openGraph` shallowly: once this page declares its own block,
-  // the root layout's siteName/type/images are NOT inherited. They are
-  // restated here; /mastery uses its own share image (the welcome-video thumbnail).
   openGraph: {
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
     url: CANONICAL,
     siteName: site.name,
     type: 'website',
-    // Per-page share card drawn by /og (src/lib/og.ts); og-mastery-ai-brain.jpg
-    // says "12 AI Employees" and stays unused.
     images: [ogImage(SEO_TITLE, '/mastery')],
   },
   twitter: {
@@ -104,8 +88,7 @@ export const metadata: Metadata = {
 
 export default function MasteryPage() {
   const welcomeSrc = welcomeEmbedPath
-  // Real student stories, in the order of the copy file. A card plays its
-  // video only when the recording is on Bunny; otherwise it is a text card.
+  // Real student stories; a card plays its video only when the recording is on Bunny.
   const stories = STUDENT_BUILDS.map((v) => ({ ...v, src: bunnyConfigured && v.guid ? `/api/video/${v.guid}` : null }))
   // DSP's own published figures come from config, never typed here by hand.
   const leads = agency.proof.leads.toLocaleString('en-US')
@@ -120,54 +103,48 @@ export default function MasteryPage() {
 <nav className="nav"><div className="wrap">
   <a className="logo" href="#top" aria-label="DSP AI Agent Mastery">DSP<i className="logo-rest"> <span>·</span> AI Agent Mastery</i></a>
   <div className="navlinks">
-    <a href="#part-1">Your AI team</a><a href="#part-2">What you build</a><a href="#students">Students</a><a href="#how-it-works">How it works</a><a href="#included">Price</a><a href="#faq">FAQ</a>
+    <a href="#levels">Levels</a><a href="#part-1">Your AI team</a><a href="#curriculum">Curriculum</a><a href="#students">Students</a><a href="#graduation">Graduation</a><a href="#included">Price</a><a href="#faq">FAQ</a>
   </div>
   <div className="nav-cta"><WhatsAppButton section={0} location="nav" className="btn btn-gold btn-sm">Talk to Zara</WhatsAppButton><EnrolButton section={0} location="nav" small /></div>
 </div></nav>
 
 <main>
-{/* 1. HERO. No price up here (owner rule). The two parts are introduced by
-    the block straight after the proof strip, not by cards in the hero. */}
-{/* READ FIRST (owner, 27 Dec 2026): Enrol and Talk to Zara sit in the top bar, in the
-    price box and in the final section only. No button inside the story in between. */}
+{/* 01. HERO. No price and no button here; two text links instead (rule 1). */}
 <header className="hero page-first"><div className="wrap">
   <div className="hero-copy">
-    <p className="hero-label">DSP AI AGENT MASTERY</p>
-    <p className="hero-tagline hero-tagline-xl">With AI, anyone can build. No code needed.</p>
-    <h1>Get an AI automation system working for your business. Then learn to build one yourself.</h1>
-    <p className="lead hero-sub">Start with an AI Brain and {N} AI Employees, ready to work. Then learn AI integration and AI automation step by step, from your first idea to a live system, in Urdu and English.</p>
-    <p className="hero-refund">No coding needed · Urdu and English · Full refund during Module 1</p>
+    <p className="hero-label">DSP AI AGENT MASTERY · 2027 EDITION</p>
+    <p className="hero-tagline">With AI, anyone can build. No code needed.</p>
+    <h1>Learn AI. Build AI. Run a business with AI.</h1>
+    <p className="lead hero-sub">One AI Brain. {N} AI Employees. {mastery.modules} practical modules in {LEVELS.length} levels. From your first AI instruction to your own deployed AI system, taught in Urdu and English, built for people who have never written code.</p>
+    <p className="hero-refund">No coding needed · Urdu and English · 30 days with a supervisor · Full refund during Module 1</p>
+    <p className="hero-soft"><a href="#welcome">Watch it working ↓</a><a href="#included">See what it costs ↓</a></p>
   </div>
 </div>
 
-{/* 2. PROOF STRIP, directly under the hero. It does not name Zara: a first
-    visitor does not know the name (owner, 19 Dec 2026). */}
+{/* 02. PROOF STRIP. Every cell names its source and date; a chip only where
+    the source period is six months (owner, 27 Dec 2026). */}
 <div className="wrap proofwrap" id="proof">
-  <h2 className="proof-h">THE SYSTEM OUR COMPANY, DSP, RUNS ON. THE RESULTS ARE REAL.</h2>
+  <h2 className="proof-h">WE RUN OUR OWN COMPANY ON THIS. THE NUMBERS ARE FROM OUR DASHBOARDS.</h2>
   <ul className="proofbar">
     <li className="wide"><b>{agency.revenue.headline}</b><em className="proof-time">{proofPeriod}</em><span>{agency.revenue.proofLabel}</span></li>
-    <li><b>{leads}</b><em className="proof-time">{proofPeriod}</em><span>leads handled by our own AI sales employee</span></li>
-    <li><b>{mastery.certifiedStudentsDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students certified by Anthropic and our company</span></li>
-    <li><b>{mastery.studentCompaniesDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students have started their own companies</span></li>
-    {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
+    <li><b>{entity.studentsEnrolled}</b><span>students enrolled, fee recorded (DSP Reports, {fmtDate(entity.studentsEnrolledAsOf)})</span></li>
+    <li><b>{leads}</b><span>leads handled by our own AI sales employee (Agent Hub Reports, 90-day view, {fmtDate(agency.proof.kpiAsOf)})</span></li>
+    {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a> (Page Insights, {attention.period})</span></li>}
   </ul>
-  <p className="proof-cred"><span className="proof-who">Led by our founder, <a href={founder.path}>{founder.name}</a></span><span className="proof-creds"><em className="proof-time">Harvard Online</em> Agentic AI Foundations · Teaching and consulting since 2002 · Google-certified AI Agentic Trainer</span></p>
+  <p className="proof-src">{agency.revenue.footnote}</p>
+  <p className="proof-cred"><span className="proof-who">Led by our founder, <a href={founder.path}>{founder.name}</a></span><span className="proof-creds"><em className="proof-time">Harvard Online</em> Agentic AI Foundations · Teaching and consulting since 2002 · <a className="il" href={founder.credentials[0].url} target="_blank" rel="noopener noreferrer">Gemini Certified Educator</a> · <a className="il" href={founder.credentials[1].url} target="_blank" rel="noopener noreferrer">Google/Kaggle AI Agents Intensive</a></span></p>
 </div></header>
 
-{/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026). Outside the numbered
-    copy, so it reports as section 0 in GA4. Shared with the homepage. */}
-<IntegrationAutomation />
-
-{/* THE DEMO VIDEO, straight after the overview: see it before reading on. */}
+{/* 03. THE DEMO VIDEO, straight under the proof. */}
 {welcomeSrc && (
 <section id="welcome" className="band"><div className="wrap">
-  <h2>Watch it working first.</h2>
-  <p className="lead wide">Before you read any further, see the AI Brain and the AI Employees doing real work.</p>
+  <h2>Watch it working before you read another word.</h2>
+  <p className="lead wide">Sardar shows the AI Brain, the {N} AI Employees doing real work, and the course inside the student dashboard. Recorded, in Urdu and English.</p>
   <div className="demo-video">
       <LazyEmbed
         src={welcomeSrc}
         title="Build your AI Brain and AI Employees with DSP AI Agent Mastery"
-        caption="Watch it working: the AI Brain and the AI Employees, live"
+        caption="Watch it working: the AI Brain and the AI Employees, recorded in our own workspace"
         poster={mastery.welcomePoster ?? undefined}
         load="click"
         style={{borderRadius:'20px',border:'1px solid var(--line)'}}
@@ -176,91 +153,94 @@ export default function MasteryPage() {
 </div></section>
 )}
 
-{/* 3. PART 1: YOUR AI WORKFORCE. Only Part 1 lives here. */}
-<section id="part-1"><div className="wrap">
-  <p className="part-label">PART 1 · YOUR AI AUTOMATION SYSTEM</p>
-  <h2>Your AI team, at work from tomorrow.</h2>
-  <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero, and you explain your business again and again.</em></p>
-  <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
-  <p className="lead wide">Together they are a complete AI automation system. Install your AI Brain and {N} AI Employees in under 25 minutes. From the next day, they write, design, sell and follow up for your business. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
-  <div className="p1-run">
-    <div>
-      <h3>Up and running in three steps</h3>
-      <div className="steps steps-3">
-        <div className="step"><div className="sn">1</div><p>Download your AI Brain after Module 1.</p></div>
-        <div className="step"><div className="sn">2</div><p>Install it in Claude in under 25 minutes. Your supervisor helps you.</p></div>
-        <div className="step"><div className="sn">3</div><p>Tomorrow, give your first task to an AI Employee by name.</p></div>
-      </div>
-    </div>
-    <AIEmployeesFeed lines={FEED} />
-  </div>
-  <h3 className="sub-h">Meet your {N} AI Employees</h3>
-  <EmployeeGrid />
-  <h3 className="sub-h">One day with your AI Employees</h3>
-  <div id="working-day">
-  <div className="grid3">
-    <div className="card"><div className="k">01 · Morning</div><h3>One page to start</h3><p>Personal Assistant: what worked, what is booked, what is next.</p></div>
-    <div className="card"><div className="k">02 · Research</div><h3>Know the market</h3><p>Competitor Analyst and SEO &amp; AI Search Specialist find what people are asking for.</p></div>
-    <div className="card"><div className="k">03 · Create</div><h3>Make the content</h3><p>Content Creator, Poster Designer and Video Editor draft the day&apos;s posts, posters and videos.</p></div>
-    <div className="card"><div className="k">04 · You</div><h3>Check and approve</h3><p>You read it, fix it and decide. Nothing goes out without you.</p></div>
-    <div className="card"><div className="k">05 · Sell</div><h3>Reach out and follow up</h3><p>Outreach Expert, Proposal Writer and Follow-up Manager work the leads.</p></div>
-    <div className="card"><div className="k">06 · Learn</div><h3>Feed it back</h3><p>What brought calls and sales goes into your AI Brain for next week.</p></div>
-  </div>
-  </div>
-  <p className="keyline">Every result goes back into your AI Brain, so next week is better than this week.</p>
-  <h3 className="sub-h">Build your brand with them</h3>
-  <p className="lead wide">The AI Branding System takes you through 15 steps in 4 stages: Foundation, Identity, Presence and Reputation.</p>
-  <h3 className="sub-h">You are never on your own.</h3>
-  <ul className="getlist">
-    <li>A supervisor with you for the first 30 days</li>
-    <li>Sardar Ghaffar on WhatsApp to debug your project</li>
-    <li>Live debugging sessions every weekend (recorded)</li>
-  </ul>
+{/* 04. THE TRANSFORMATION, in one paragraph. */}
+<section id="why"><div className="wrap">
+  <h2>From &ldquo;I use ChatGPT sometimes&rdquo; to &ldquo;I run my work on an AI team I built.&rdquo;</h2>
+  <p className="lead wide">Most people who join have used ChatGPT or Claude and felt the ceiling: every chat starts from zero, nothing remembers your business, nothing acts. In the first week you install an AI Brain that holds your business, your voice and your goals, and {N} AI Employees who read it before they work. In the first month, with a supervisor, they produce real posts, proposals, replies and plans for you, and you approve every one. After that you learn, level by level, how the system is made, until you can build, test, secure and deploy one for any business and hand it over like a professional.</p>
+  <p className="keyline">You describe the work. AI does the work. You give the final yes.</p>
 </div></section>
 
-{/* 4. PART 2: BUILD IT YOURSELF. Only Part 2 lives here. */}
-<section id="part-2" className="band"><div className="wrap">
-  <p className="part-label">PART 2 · BUILD IT YOURSELF</p>
-  <h2 className="h2-big">Learn AI integration and AI automation, from idea to live production.</h2>
-  <p className="lead wide">You have used the system. Now you learn how it is made. Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, connect them to real tools, put them on a schedule, then test, secure and deploy them as full production systems.</p>
-  <p className="lead wide"><b>You describe what you want. AI writes the code. You ship it.</b></p>
-  <h3 className="sub-h">Your build path</h3>
-  <BuildPath />
-  <h3 className="sub-h">What you finish with</h3>
-  <ul className="getlist">
-    <li>Your own capstone agent for a real use case, live on a real URL and reviewed by DSP</li>
-    <li>3 Claude Academy badges issued by Anthropic (Claude 101, Claude Code 101, Introduction to Claude Cowork)</li>
-    <li>The DSP Master certificate</li>
-    <li>Lifetime access, with updates included</li>
+{/* 05. THE SEVEN LEVELS, always visible (rule 4). Data: src/content/mastery/levels.ts */}
+<section id="levels" className="band"><div className="wrap">
+  <h2>Seven levels. One system you build from the first week to the last.</h2>
+  <p className="lead wide">Each level ends with something you made, checked against a published standard. Levels are learning milestones, not formal qualifications; the certificate at the end is proof of a working project, not of attendance.</p>
+  <ol className="levels">
+    {LEVELS.map((l) => (
+      <li key={l.n}>
+        <div className="lvl-n">Level {l.n}</div>
+        <h3>{l.name}</h3>
+        <p className="lvl-can"><b>After it you can</b> {l.promise}</p>
+        <p className="lvl-made"><b>You have made</b> {l.artefact}.</p>
+      </li>
+    ))}
+  </ol>
+  <p className="md"><a className="il" href="#curriculum">See all {mastery.modules} modules ↓</a></p>
+</div></section>
+
+{/* 06. PORTFOLIO. The twelve deliverables and three illustrative examples. */}
+<section id="portfolio"><div className="wrap">
+  <h2>Not a certificate of watching. A portfolio you can open in front of a client.</h2>
+  <p className="lead wide">Every module ends with one thing you submit. By graduation you have twelve. That is what a serious client or employer asks to see, and most graduates of most courses have none of it.</p>
+  <ul className="chips" aria-label="The twelve graduation deliverables">
+    {DELIVERABLES.map((d) => <li key={d}>{d}</li>)}
   </ul>
-  <details className="fullcur" id="curriculum">
-    <summary>See full curriculum</summary>
-    <div className="fullcur-body">
-  <div className="acc">
+  <div className="grid3" style={{marginTop:'28px'}}>
+    {EXAMPLES.map((e) => (
+      <div className="card" key={e.k}><div className="k">{e.k} · Example project</div><h3>{e.h}</h3><p>{e.p}</p><p className="muted" style={{marginTop:'10px',fontSize:'13px'}}>Illustrative. Your own business replaces it, from Module 1.</p></div>
+    ))}
+  </div>
+</div></section>
+
+{/* 07. PART 1: THE AI BRAIN AND THE AI EMPLOYEES. Only Part 1 lives here. */}
+<section id="part-1" className="band"><div className="wrap">
+  <p className="part-label">PART 1 · YOUR AI WORKFORCE</p>
+  <h2>Your AI team, at work from the first week.</h2>
+  <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero, and you explain your business again and again.</em></p>
+  <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
+  <p className="lead wide">Install your AI Brain and {N} AI Employees in Claude. The install itself takes under 25 minutes, with your supervisor on the call. From the next day, they write, design, sell and follow up for your business. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
+  <h3 className="sub-h">Meet your {N} AI Employees</h3>
+  <EmployeeGrid compact />
+  <h3 className="sub-h">Build your brand with them</h3>
+  <p className="lead wide">The AI Branding System takes you through 15 steps in 4 stages, Foundation, Identity, Presence and Reputation, with these Employees doing the work and you approving it.</p>
+  <p className="muted">The AI Employees run inside Claude on your account. Module 3 shows the free route; a paid Claude plan is optional.</p>
+</div></section>
+
+{/* 08. PART 2: THE CURRICULUM. Sixteen modules under their seven levels; the
+    titles and Outcome lines are mirrored in ./curriculum.ts (test:schema). */}
+<section id="part-2"><div className="wrap">
+  <p className="part-label">PART 2 · BUILD IT YOURSELF</p>
+  <h2 id="curriculum">Sixteen modules, in teaching order. Open any one.</h2>
+  <p className="lead wide">You have used the system. Now you learn how it is made: websites, web apps, AI agents and multi-agent systems, connected to real tools, on a schedule, then tested, secured and deployed as production systems. <b>You describe what you want. AI writes the code. You ship it.</b></p>
+  <div className="acc acc-levels">
+    <h3 className="lvl-h">Level 1 · AI Explorer</h3>
     <details><summary><span className="n">01</span>AI Foundations for your AI Brain<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Understand what an LLM and an AI Employee are, what each can&apos;t do, and why one AI Brain matters more than any single tool.</div><div><b>You build</b>5 ideas through the Agent Idea Filter, one chosen with a clear user and success condition.</div></div></details>
     <details><summary><span className="n">02</span>Feeding the Brain: Context Engineering<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Write the Context files your AI Brain runs on and explain why context, not prompts, decides whether an AI Employee works.</div><div><b>You build</b>Your JD v2 with three real test inputs and a note on what you changed.</div></div></details>
+    <h3 className="lvl-h">Level 2 · AI Operator</h3>
     <details><summary><span className="n">03</span>One Brain, any model: Claude, ChatGPT, Gemini<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Know the models your AI Brain can run on and why the Brain stays the same whichever you pick.</div><div><b>You build</b>A working Claude Project and a completed setup checklist.</div></div></details>
     <details><summary><span className="n">04</span>How your Brain remembers: RAG &amp; Memory<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Give your AI Brain knowledge and memory using the Memory Ladder; pick the right rung.</div><div><b>You build</b>Five grounded answers from a knowledge base and memory across two sessions.</div></div></details>
+    <h3 className="lvl-h">Level 3 · AI Agent Builder</h3>
     <details><summary><span className="n">05</span>Hire your first AI Employee<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Build a real AI Employee with a Job Description, tools and a loop that completes a multi-step task and asks for your yes.</div><div><b>You build</b>A demo of your AI Employee doing its real job for your business, end to end, plus its architecture on one page.</div></div></details>
     <details><summary><span className="n">06</span>Giving Employees hands: Integrate and Automate<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Connect your AI Brain to your tools with APIs and MCP, then put your AI Employees on a schedule.</div><div><b>You build</b>A real action sent by email/Sheets from your agent, with a clean repo history.</div></div></details>
+    <h3 className="lvl-h">Level 4 · AI Automation Specialist</h3>
     <details><summary><span className="n">07</span>Giving Employees hands: MCP<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Connect an AI Employee to real tools via MCP and explain what MCP standardises.</div><div><b>You build</b>An MCP tool executing from the agent, result visible in the external app.</div></div></details>
     <details><summary><span className="n">08</span>The AI Team: 18 Employees working together<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Turn one Employee into a business system: one team, many clients, notifications, and when multi-agent is justified.</div><div><b>You build</b>your AI Employee serving two businesses from one deployment.</div></div></details>
+    <h3 className="lvl-h">Level 5 · AI Application Developer</h3>
     <details><summary><span className="n">09</span>Vibe Coding<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.</div><div><b>You build</b>Your AI Employee running locally, on video.</div></div></details>
     <details><summary><span className="n">10</span>Your home base that AI reads: Websites<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Ship the website AI reads and cites, from a one-page spec, no hand-written code.</div><div><b>You build</b>your business&apos;s four pages, desktop and mobile screenshots.</div></div></details>
     <details><summary><span className="n">11</span>Git &amp; GitHub<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Version-control every project: commit, push, branch, recover a mistake, fix permission errors.</div><div><b>You build</b>A public repo with ten meaningful commits.</div></div></details>
+    <h3 className="lvl-h">Level 6 · AI Systems Engineer</h3>
     <details><summary><span className="n">12</span>Testing &amp; Observability<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.</div><div><b>You build</b>The completed sheet, three fixes with before/after, and a log.</div></div></details>
     <details><summary><span className="n">13</span>Security<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.</div><div><b>You build</b>A 15-point checklist signed off and ten injection attempts logged.</div></div></details>
     <details><summary><span className="n">14</span>Deployment<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.</div><div><b>You build</b>The live URL — share it in the group.</div></div></details>
+    <h3 className="lvl-h">Level 7 · AI Entrepreneur</h3>
     <details><summary><span className="n">15</span>Presence in AI<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.</div><div><b>You build</b>Your first Dominance page: one query → live URL → SEO Win Score. Open from day one, no prerequisites.</div></div></details>
     <details><summary><span className="n">16</span>Get paid: Selling AI Solutions<span className="plus">+</span></summary><div className="body"><div><b>Outcome</b>Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.</div><div><b>You build</b>A discovery sheet and a proposal for a real business.</div></div></details>
   </div>
-      <p className="md" style={{marginTop:'18px',color:'var(--muted)'}}>Every module, its outcome and what you build, on one page: <Link className="il" href="/mastery/curriculum">the full curriculum</Link>.</p>
-    </div>
-  </details>
+  <p className="md" style={{marginTop:'18px',color:'var(--muted)'}}>About {mastery.lectureHours} hours of lessons today, cut into short chapters, plus {mastery.bonusHours} hours of bonus classes; every new or re-recorded lesson is included. Every module, its outcome and what you build, on one page: <Link className="il" href="/mastery/curriculum">the full curriculum</Link>.</p>
 </div></section>
 
-{/* 5. STUDENT STORIES. Real students on camera; cards come from ./students.ts */}
-<section id="students"><div className="wrap">
+{/* 09. STUDENT STORIES, then the first in-flow action (rule 1). */}
+<section id="students" className="band"><div className="wrap">
   <h2>They started where you are.</h2>
   <div className="stories">
     {stories.map((v) => (
@@ -281,71 +261,62 @@ export default function MasteryPage() {
     ))}
   </div>
   <p className="muted" style={{marginTop:'22px'}}>Results depend on the work each student puts in.</p>
+  <div className="cta-row sec-cta" style={{marginTop:'28px'}}>
+    <EnrolButton section={9} location="students" />
+    <WhatsAppButton section={9} location="students" className="btn btn-ghost">Ask on WhatsApp</WhatsAppButton>
+  </div>
 </div></section>
 
-{/* 6. HOW IT WORKS */}
-<section id="how-it-works" className="band"><div className="wrap">
-  <h2>Your first 30 days, step by step.</h2>
-  <div className="steps">
-    <div className="step"><div className="sn">1</div><p><b>Day 1: Module 1 (under 25 minutes).</b> Learn how the AI Brain works.</p></div>
-    <div className="step"><div className="sn">2</div><p><b>Your AI Brain unlocks.</b> Download it and install it in Claude. Your supervisor helps you set it up.</p></div>
-    <div className="step"><div className="sn">3</div><p><b>Next day, your AI Employees start work.</b> You give tasks; they deliver; you approve.</p></div>
-    <div className="step"><div className="sn">4</div><p><b>30 days with a supervisor.</b> You build your brand with Part 1 and start Part 2 at your own pace.</p></div>
-  </div>
-  <div className="tscroll" tabIndex={0} role="region" aria-label="Your first 30 days" style={{maxWidth:'780px',marginTop:'32px'}}>
-    <table className="glance">
-      <thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Day 1</th><td>Enrol and start Module 1.</td></tr>
-        <tr><th scope="row">After Module 1 (under 25 minutes on how the AI Brain works)</th><td>Your AI Brain unlocks. Download it. Your supervisor contacts you.</td></tr>
-        <tr><th scope="row">Week 1</th><td>AI Brain filled. Mission, values, positioning, logo, brand guide, business card and company profile.</td></tr>
-        <tr><th scope="row">Week 2</th><td>First week of posts, posters and short videos.</td></tr>
-        <tr><th scope="row">Week 3</th><td>Website pages, Google profile, search and AI-search plan, review replies.</td></tr>
-        <tr><th scope="row">Week 4</th><td>Prospect list, first messages, first proposal, first brand audit.</td></tr>
-        <tr><th scope="row">After 30 days</th><td>Keep going through the 16 modules at your own pace, with lifetime access.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p className="keyline">About an hour a day is enough. Lifetime access means you can go slower.</p>
-</div></section>
-
-{/* 8. WHO IT'S FOR (live card text kept) */}
-<section id="who" className="band"><div className="wrap">
-  <h2>Built for people who have never written code.</h2>
-  <div className="grid3">
-    <div className="card"><div className="k">Students &amp; graduates</div><h3>Skills a job description asks for</h3><p>Leave with a live agent on GitHub and a certificate that verifies what you built — not what you watched.</p></div>
-    <div className="card"><div className="k">Teachers &amp; trainers</div><h3>Automate the admin, keep the teaching</h3><p>Build an agent that answers parent queries, grades against a rubric, or drafts lesson plans from your notes.</p></div>
-    <div className="card"><div className="k">Freelancers</div><h3>Add a paid service line</h3><p>Deliver agents to clients using the same discovery, proposal and pricing templates DSP uses. See <Link className="il" href="/agents/case-studies">real client results</Link>.</p></div>
-    <div className="card"><div className="k">Marketers</div><h3>Agents that run your pipeline</h3><p>Lead qualification, follow-up sequences, content research — built by you, connected to your tools.</p></div>
-    <div className="card"><div className="k">Business owners</div><h3>Your first AI employee</h3><p>A booking, ordering or support agent for your own business, running on WhatsApp, web or email — the way Zara, our sales AI Employee, runs DSP&apos;s admissions.</p></div>
-    <div className="card"><div className="k">Working abroad</div><h3>Learn in Urdu and English, on your own time</h3><p>Lectures are taught in an Urdu–English mix, with English materials. Study at 6 am in Dubai or midnight in Manchester. Nothing is live-only.</p></div>
-  </div>
-  <p className="keyline">If you can use WhatsApp, you can run your AI Employees.</p>
-  <p className="roman">Urdu aur English mein, bilkul shuru se.</p>
-</div></section>
-
-{/* 9. YOUR INSTRUCTOR: one section, with the badges and certificate images in one row */}
+{/* 10. FOUNDER AND INSTRUCTOR */}
 <section id="instructor"><div className="wrap">
   <h2>Learn from someone who runs his company this way.</h2>
   <div className="who">
     <div className="portrait"><Image src="/mastery/sardar.jpg" alt="Sardar Ghaffar, founder and lead instructor, Digital Services Program" width={640} height={800} /></div>
     <div>
       <h3><Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of DSP, an AI company</h3>
+      <p className="lead wide">I run DSP, an AI company in Islamabad, and the business runs on the same AI Employees you&apos;ll install: one of them answers our leads and recorded our sales. I&apos;ve taught technology since 2002 in London, the UAE and Pakistan, and for the last two years I&apos;ve taught Pakistanis to build AI agents in Urdu, with no code. I&apos;ll show you what works, where it breaks and what it costs, and I&apos;ll debug your project with you on the weekend sessions.</p>
       <ul className="getlist">
-        <li>Teaching, training and consulting since 2002, in London, the UAE and Pakistan</li>
         <li>Agentic AI Foundations, Harvard Online (2026)</li>
-        <li>Google-certified AI Agentic Trainer · Gemini Certified Educator</li>
+        <li><a className="il" href={founder.credentials[0].url} target="_blank" rel="noopener noreferrer">Gemini Certified Educator, Google for Education</a></li>
+        <li><a className="il" href={founder.credentials[1].url} target="_blank" rel="noopener noreferrer">Google/Kaggle AI Agents Intensive certification</a></li>
       </ul>
       <p className="keyline">Our company, DSP, sells this course with the same AI Employees it teaches you to run.</p>
     </div>
   </div>
-  <div className="certrow" id="certificates">
-  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:'18px',marginBottom:'44px'}}>
+</div></section>
+
+{/* 11. MENTORSHIP AND SUPPORT: exactly what is promised, and what ends after day 30. */}
+<section id="support" className="band"><div className="wrap">
+  <h2>You are never on your own. Here is exactly what that means.</h2>
+  <ul className="getlist">
+    <li><b>Days 1 to 30:</b> a personal supervisor, from the AI Brain install on day one to your first level badges.</li>
+    <li><b>Every weekend:</b> a live debugging session with Sardar, recorded.</li>
+    <li><b>Any hour:</b> Ustad, the AI tutor in your dashboard, trained on the course materials.</li>
+    <li><b>The group:</b> the DSP WhatsApp group of students and alumni, with Sardar in it.</li>
+    <li><b>After 30 days:</b> Levels 4 to 7 at your own pace with the sessions, the group and Ustad. The personal supervisor ends on day 30.</li>
+  </ul>
+</div></section>
+
+{/* 12. THE GRADUATION CHALLENGE: one definition, from site.ts */}
+<section id="graduation"><div className="wrap">
+  <h2>The final project: build something a real business could use, and prove it.</h2>
+  <p className="lead wide">{mastery.graduationDefinition}</p>
+  <ul className="chips" aria-label="Graduation deliverables">
+    {DELIVERABLES.map((d) => <li key={d}>{d}</li>)}
+  </ul>
+  <p className="md" style={{marginTop:'16px',color:'var(--muted)'}}>The brief and the 100-mark rubric are inside the course from day one, so you know the standard before you start.</p>
+</div></section>
+
+{/* 13. CERTIFICATES, described as what they are. */}
+<section id="certificates"><div className="wrap">
+  <h2>Four things you can show. One of them opens a live project.</h2>
+  <div className="certrow">
+  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:'18px'}}>
     {[
-      { img: '/mastery/cert-claude-101.jpg', name: 'Claude 101', by: 'Anthropic, USA', alt: 'Claude 101 completion badge from Claude Academy, Anthropic' },
-      { img: '/mastery/cert-claude-code-101.jpg', name: 'Claude Code 101', by: 'Anthropic, USA', alt: 'Claude Code 101 completion badge from Claude Academy, Anthropic' },
-      { img: '/mastery/cert-claude-cowork.jpg', name: 'Introduction to Claude Cowork', by: 'Anthropic, USA', alt: 'Introduction to Claude Cowork completion badge from Claude Academy, Anthropic' },
-      { img: '/mastery/cert-dsp-master.jpg', name: 'DSP AI Agent Mastery', by: 'Digital Services Program', alt: 'DSP AI Agent Mastery certificate with verifiable URL' },
+      { img: '/mastery/cert-dsp-master.jpg', name: 'DSP AI Agent Mastery certificate', by: 'Issued when you pass the Graduation Challenge. Its verification page shows your result, your live project and your repository. DSP\u2019s own certificate, not an accredited qualification.', alt: 'DSP AI Agent Mastery certificate with verifiable URL' },
+      { img: '/mastery/cert-claude-101.jpg', name: 'Claude 101', by: 'Completion badge issued by Anthropic (Claude Academy). Free and public; Module 3 walks you through it.', alt: 'Claude 101 completion badge from Claude Academy, Anthropic' },
+      { img: '/mastery/cert-claude-code-101.jpg', name: 'Claude Code 101', by: 'Completion badge issued by Anthropic (Claude Academy).', alt: 'Claude Code 101 completion badge from Claude Academy, Anthropic' },
+      { img: '/mastery/cert-claude-cowork.jpg', name: 'Introduction to Claude Cowork', by: 'Completion badge issued by Anthropic (Claude Academy).', alt: 'Introduction to Claude Cowork completion badge from Claude Academy, Anthropic' },
     ].map((c) => (
       <div className="card" key={c.name} style={{padding:'14px',display:'flex',flexDirection:'column'}}>
         <div style={{position:'relative',paddingTop:'66%',borderRadius:'10px',overflow:'hidden',background:'var(--ink)',border:'1px solid var(--line)'}}>
@@ -359,39 +330,40 @@ export default function MasteryPage() {
   </div>
 </div></section>
 
-{/* 10. PRICE */}
+{/* 14. INVESTMENT. The only place on this page the price appears. */}
 <section id="included" className="band"><div className="wrap">
-  <h2>One payment. Both parts. Lifetime access.</h2>
+  <h2>One payment. Everything. For as long as the programme exists.</h2>
   <div className="stack" id="pricing">
     <ul>
-      <li className="hi"><span>Part 1: your AI Brain with {N} AI Employees</span></li>
-      <li><span>Part 1: the AI Branding System, 15 steps</span></li>
-      <li className="hi"><span>Part 2: {mastery.modules} modules, from your first website to production-ready AI</span></li>
-      <li><span>A supervisor for 30 days, WhatsApp debugging, weekend live sessions</span></li>
-      <li><span>3 Claude Academy badges and the DSP Master certificate</span></li>
-      <li><span>Lifetime access and updates</span></li>
+      <li className="hi"><span>Your AI Brain with {N} AI Employees and the 15-step AI Branding System</span></li>
+      <li><span>{mastery.modules} modules in {LEVELS.length} levels, from your first AI instruction to a deployed system</span></li>
+      <li><span>30 days with a personal supervisor; weekend live sessions, the group and Ustad after that</span></li>
+      <li className="hi"><span>The Graduation Challenge, reviewed against the published rubric</span></li>
+      <li><span>Lifetime access: every new and re-recorded lesson included, for as long as DSP offers the programme</span></li>
     </ul>
     <aside className="pricebox">
       <div className="big">{mastery.priceDisplay}<small>one time</small></div>
-      <EnrolButton section={10} location="price" />
-      <WhatsAppButton section={10} location="price" style={{marginTop:'10px'}}>Ask on WhatsApp</WhatsAppButton>
-      <div className="guarantee">Full refund during Module 1, before you download the AI Brain.</div>
+      <EnrolButton section={14} location="price" />
+      <WhatsAppButton section={14} location="price" style={{marginTop:'10px'}}>Ask on WhatsApp</WhatsAppButton>
+      <div className="guarantee">{mastery.refundPolicy}</div>
       <div className="pay">Bank transfer · JazzCash · Easypaisa</div>
+      <p className="paynote">Paying from outside Pakistan? <WhatsAppCta href={ZARA_HREF} section={14} location="price-abroad" className="il">Message us on WhatsApp</WhatsAppCta> for the current options.</p>
     </aside>
   </div>
-  <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable comparison: a typical AI course and DSP Mastery" style={{marginTop:'40px'}}>
+  <div className="tscroll" tabIndex={0} role="region" aria-label="Scrollable comparison: a typical recorded AI course and DSP AI Agent Mastery" style={{marginTop:'40px'}}>
     <table className="cmp">
-      <thead><tr><th scope="col"><span style={{position:'absolute',left:'-9999px'}}>What you compare</span></th><th scope="col">Typical AI course</th><th scope="col">DSP Mastery</th></tr></thead>
+      <thead><tr><th scope="col"><span style={{position:'absolute',left:'-9999px'}}>What you compare</span></th><th scope="col">A typical recorded AI course</th><th scope="col">DSP AI Agent Mastery</th></tr></thead>
       <tbody>
-        <tr><th scope="row">You get</th><td>videos</td><td>an AI team working from tomorrow, plus the skills to build your own</td></tr>
-        <tr><th scope="row">Help</th><td>forum or none</td><td>a supervisor for 30 days and WhatsApp debugging</td></tr>
-        <tr><th scope="row">At the end</th><td>a certificate</td><td>a system running your business, a live agent, and 4 credentials</td></tr>
+        <tr><th scope="row">On day one</th><td>videos</td><td>an installed AI team working on your business, plus the course</td></tr>
+        <tr><th scope="row">Help</th><td>a forum, or none</td><td>a supervisor for 30 days, weekend live debugging, an AI tutor</td></tr>
+        <tr><th scope="row">How you finish</th><td>a certificate of completion</td><td>a live project reviewed against a public rubric, plus three Anthropic completion badges</td></tr>
+        <tr><th scope="row">Language</th><td>English</td><td>Urdu and English, with the English terms you need for clients</td></tr>
       </tbody>
     </table>
   </div>
 </div></section>
 
-{/* 11. FAQ: ten questions, mirrored word for word in ./faqs.ts */}
+{/* 15. FAQ: the owner's ten, word for word, plus three (30 Dec 2026). Mirrored in ./faqs.ts */}
 <section id="faq"><div className="wrap">
   <h2>Questions</h2>
   <div className="faq" style={{maxWidth:'820px'}}>
@@ -405,24 +377,27 @@ export default function MasteryPage() {
     <details><summary>What is the difference between Part 1 and Part 2?</summary><p>Part 1 gives you a working AI team from day one. Part 2 teaches you to build websites, apps and AI agents yourself. You get both.</p></details>
     <details><summary>How do I pay?</summary><p>Bank transfer, JazzCash or Easypaisa.</p></details>
     <details><summary>Can I get a refund?</summary><p>Yes. Full refund during Module 1, before you download the AI Brain.</p></details>
+    <details><summary>What does it cost to run the AI Employees each month?</summary><p>They run inside Claude on your account: the free tier is enough to start and a paid plan is optional. When you deploy your own agent in Level 6 you measure its real cost per conversation and set a spending cap; the cost estimate is one of the twelve graduation deliverables.</p></details>
+    <details><summary>Is the certificate recognised?</summary><p>It is DSP&apos;s own certificate, not an accredited qualification. Its value is that anyone can open its verification page and see your live project, your code and the rubric it was marked against, which is more than a certificate of attendance can offer.</p></details>
+    <details><summary>What happens after the 30 days?</summary><p>The personal supervisor ends. The weekend live sessions, the group, Ustad and every module stay, for as long as the programme exists.</p></details>
   </div>
 </div></section>
 
-{/* 12. FINAL CALL + FOOTER */}
+{/* 16. FINAL CALL + FOOTER */}
 <section className="final" id="checkout"><div className="wrap">
   <p className="hero-tagline">With AI, anyone can build. No code needed.</p>
-  <h2>Your AI Brain is waiting with {N} AI Employees.</h2>
-  <p className="lead final-sub">Your AI team starts tomorrow. Your skills grow every day after.</p>
+  <h2>Your AI Brain is waiting with {N} AI Employees. Your skills grow every level after.</h2>
+  <p className="lead final-sub">Install your AI team this week. Build your own by graduation. Show both to a client.</p>
   <div className="cta-row" style={{justifyContent:'center'}}>
-    <EnrolButton section={12} location="final" />
-    <WhatsAppButton section={12} location="final" />
+    <EnrolButton section={16} location="final" />
+    <WhatsAppButton section={16} location="final" />
   </div>
 </div></section>
 
 </main>
 
 <footer><div className="wrap">
-  <span>© 2026 <Link href="/">{site.companyLine}</Link> · WhatsApp <WhatsAppCta href={ZARA_HREF} section={12} location="footer" className="">{site.whatsappDisplay}</WhatsAppCta> · <a href={`mailto:${site.email}`}>{site.email}</a></span>
+  <span>© 2026 <Link href="/">{site.companyLine}</Link> · WhatsApp <WhatsAppCta href={ZARA_HREF} section={16} location="footer" className="">{site.whatsappDisplay}</WhatsAppCta> · <a href={`mailto:${site.email}`}>{site.email}</a></span>
   <span className="foot-social">
     <a href={socials.facebook} target="_blank" rel="noopener" aria-label="DSP on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.400H8.100v3h2.500V21z"/></svg></a>
     <a href={socials.youtube} target="_blank" rel="noopener" aria-label="DSP on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a>

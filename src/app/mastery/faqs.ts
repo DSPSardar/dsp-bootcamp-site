@@ -7,9 +7,9 @@
 // (the graph is JSON-LD, not HTML) — put a link near the FAQ, not in it.
 export type Faq = { q: string; a: string }
 
-// Ten questions (owner copy, 19 Dec 2026, final two-part version). The other
-// questions were removed from the page and from here on his instruction; do
-// not add them back.
+// The owner's ten questions (19 Dec 2026), word for word, plus three added on
+// 30 Dec 2026 (running cost, certificate recognition, after the 30 days). The
+// fifteen questions removed on 19 Dec must not come back.
 export const MASTERY_FAQS: readonly Faq[] = [
   { q: 'Do I need to know coding?',
     a: 'No. You describe what you want in plain words, and AI writes the code.' },
@@ -31,4 +31,10 @@ export const MASTERY_FAQS: readonly Faq[] = [
     a: 'Bank transfer, JazzCash or Easypaisa.' },
   { q: 'Can I get a refund?',
     a: 'Yes. Full refund during Module 1, before you download the AI Brain.' },
+  { q: 'What does it cost to run the AI Employees each month?',
+    a: 'They run inside Claude on your account: the free tier is enough to start and a paid plan is optional. When you deploy your own agent in Level 6 you measure its real cost per conversation and set a spending cap; the cost estimate is one of the twelve graduation deliverables.' },
+  { q: 'Is the certificate recognised?',
+    a: 'It is DSP\'s own certificate, not an accredited qualification. Its value is that anyone can open its verification page and see your live project, your code and the rubric it was marked against, which is more than a certificate of attendance can offer.' },
+  { q: 'What happens after the 30 days?',
+    a: 'The personal supervisor ends. The weekend live sessions, the group, Ustad and every module stay, for as long as the programme exists.' },
 ]
