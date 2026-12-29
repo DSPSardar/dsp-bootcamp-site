@@ -35,7 +35,7 @@ const ANSWER =
   `Yes. ${mastery.name} is an online AI agents course in Urdu and English for learners worldwide: ${mastery.modules} recorded modules where the explanations are in Urdu, the tools and code stay in English, and you build one real AI Employee from an empty folder to a live URL without a coding background. ${mastery.priceDisplay} one-time, lifetime access, ${mastery.supportText}.`
 
 const CERTIFICATE_ANSWER =
-  `Yes — ${mastery.name} is taught in Urdu and English and guides students toward Anthropic Academy certificates issued by Anthropic, not by DSP, plus the DSP Master Certificate whose public verification page shows the live AI agent the student built and deployed.`
+  `Yes — ${mastery.name} is taught in Urdu and English and guides students toward Anthropic Academy certificates issued by Anthropic, not by DSP, plus the ${mastery.certificateName} whose public verification page shows the live AI agent the student built and deployed.`
 
 const FAQS: Faq[] = [
   {
@@ -180,7 +180,7 @@ export default function AiAgentCourseInUrduPage() {
         Anthropic’s Academy training and its certificates are free. They are <strong>issued by Anthropic, not by DSP</strong>. DSP’s Module 3 walks students through earning them; the <Link href="/mastery/curriculum">curriculum</Link> shows where that fits into the course. The {mastery.certificateName} is earned through the Graduation Challenge reviewed by the DSP team.
       </p>
       <p>
-        Check the <Link href={`${mastery.url}#top`}>certificate examples and student certificate evidence on the Mastery page</Link>. These are course-completion credentials and proof of a project, rather than university accreditation. Before relying on a certificate, check its issuer and verification page; for the DSP Master Certificate, inspect the agent behind the link.
+        Check the <Link href={`${mastery.url}#top`}>certificate examples and student certificate evidence on the Mastery page</Link>. These are course-completion credentials and proof of a project, rather than university accreditation. Before relying on a certificate, check its issuer and verification page; for the {mastery.certificateName}, inspect the agent behind the link.
       </p>
 
       <h2>Who this course is for</h2>
