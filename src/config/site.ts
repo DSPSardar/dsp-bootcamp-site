@@ -98,6 +98,11 @@ export const mastery = {
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */
   refundPolicy: 'Full refund if you ask during Module 1, before you download the AI Brain.',
+  /** The ONE definition of the final project (Graduation Challenge). Rendered on
+   *  /mastery, /mastery/curriculum, /app/capstone and /verify so the site can
+   *  never carry two definitions again (it carried three until Dec 2026). */
+  graduationDefinition:
+    'The DSP Graduation Challenge: independently build, test, secure, deploy, document and propose an AI solution for a real business problem you chose, using the DSP BUILD Method. Not the course\u2019s worked example and not a renamed AI Employee. Reviewed against a published 100-mark rubric; the certificate\u2019s verification page links the live project and its repository.',
   /** Dodo Payments hosted checkout — null until the account is live; CTAs fall back to WhatsApp */
   checkoutUrl: null as string | null,
   /** Free Module 1 lead-magnet page — null until built */
@@ -555,7 +560,7 @@ export const entity = {
 
 /** Owner, 27 Dec 2026: every result in the proof strips happened within six
  *  months, and each one carries this time as a highlighted chip. The one place
- *  the wording lives. Credentials (since 2002, Harvard) never carry it. */
+ *  the wording lives. Credentials (since 2002, Harvard Online) never carry it. */
 export const proofPeriod = 'in 6 months'
 
 /** ─── Distribution engine (homepage §06) — owner dashboards, 15 Sep 2026 ───
@@ -646,7 +651,7 @@ export const founder = {
   path: '/sardar-ghaffar',
   /** One sentence, used verbatim on /sardar-ghaffar, /about, /mastery and off-site profiles. */
   description:
-    'Founder and CEO of Digital Services Program (DSP), an AI company in Islamabad, and its lead AI instructor. Agentic AI course, Harvard University; Google-certified AI Agentic Trainer, Gemini Certified Educator and Anthropic (Claude)-verified educator; teaching technology since 2002, with 24+ years in IT across London, the UAE and Pakistan.',
+    'Founder and CEO of Digital Services Program (DSP), an AI company in Islamabad, and its lead AI instructor. Agentic AI Foundations, Harvard Online (2026); Google-certified AI Agentic Trainer and Gemini Certified Educator; teaching technology since 2002, with 24+ years in IT across London, the UAE and Pakistan.',
   image: '/mastery/sardar.jpg',
   linkedin: 'https://www.linkedin.com/in/sardarghaffar/',
   /** Udemy instructor profile (live 2026-09-12). The slug is a legacy one

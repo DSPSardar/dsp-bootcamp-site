@@ -95,9 +95,8 @@ export default function SardarGhaffarPage() {
         <p className="lead wide">He teaches the DSP method himself: students describe an agent in plain words, Claude writes the code, and every student finishes with an AI Employee running at a live URL.</p>
         <ul className="getlist">
           <li>Founder &amp; Lead Instructor, Digital Services Program (DSP), Islamabad</li>
-          <li>Agentic AI course, Harvard University</li>
+          <li>Agentic AI Foundations, Harvard Online (2026)</li>
           <li>Google Certified AI Agentic Trainer · Gemini Certified Educator (2025–2028)</li>
-          <li>Anthropic (Claude)-verified educator</li>
           <li>24+ years in IT in London, the UAE and Pakistan; teaching since 2002</li>
           <li>Founder, {site.parentCompany}</li>
           <li>Teaches in Urdu and English to students in {entity.areaServed.length} countries</li>
@@ -132,7 +131,7 @@ export default function SardarGhaffarPage() {
       <section><div className="wrap">
         <p className="part-label">اردو میں</p>
         <p lang="ur" dir="rtl" className="lead wide" style={{ fontSize: '1.25rem', lineHeight: 1.9 }}>
-          سردار غفار ڈیجیٹل سروسز پروگرام (DSP) اسلام آباد کے بانی اور لیڈ انسٹرکٹر ہیں۔ وہ 2002 سے ٹیکنالوجی پڑھا رہے ہیں اور لندن، متحدہ عرب امارات اور پاکستان میں 24 سال سے زیادہ آئی ٹی کا تجربہ رکھتے ہیں۔ گوگل اور اینتھروپک (Claude) سے تصدیق شدہ AI ٹرینر ہیں اور DSP AI Agent Mastery میں اردو اور انگریزی میں سکھاتے ہیں کہ بغیر کوڈنگ سیکھے AI ایجنٹ کیسے بنائے، لانچ کیے اور بیچے جاتے ہیں۔
+          سردار غفار ڈیجیٹل سروسز پروگرام (DSP) اسلام آباد کے بانی اور لیڈ انسٹرکٹر ہیں۔ وہ 2002 سے ٹیکنالوجی پڑھا رہے ہیں اور لندن، متحدہ عرب امارات اور پاکستان میں 24 سال سے زیادہ آئی ٹی کا تجربہ رکھتے ہیں۔ گوگل سے تصدیق شدہ AI ٹرینر ہیں اور DSP AI Agent Mastery میں اردو اور انگریزی میں سکھاتے ہیں کہ بغیر کوڈنگ سیکھے AI ایجنٹ کیسے بنائے، لانچ کیے اور بیچے جاتے ہیں۔
         </p>
       </div></section>
 

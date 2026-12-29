@@ -1,7 +1,6 @@
 {
   "course": "DSP AI Agent Mastery — Zero to Master",
   "version": "2.1.0",
-  "price_usd": 100,
   "access": "lifetime",
   "support": "One month of supervised support: a personal supervisor for 30 days, the DSP WhatsApp group and the live weekend debugging session",
   "formula": "Agent = Claude + Job Description + Tools + Loop",
@@ -2719,7 +2718,8 @@
         "SOW-Contract-Template.md",
         "Outreach-Message-Pack.md",
         "Demo-Script.md",
-        "Getting-Paid-Guide.md"
+        "Getting-Paid-Guide.md",
+        "Graduation-Challenge-Brief-and-Rubric.md"
       ],
       "slides": [
         {
@@ -3284,16 +3284,24 @@
   ],
   "capstone": {
     "deliverables": [
-      "Live HTTPS URL",
-      "Public GitHub repo (20+ commits)",
-      "3-minute demo video",
-      "1-page proposal"
+      "Business requirements",
+      "Workflow diagram",
+      "System architecture",
+      "Working AI solution on a live HTTPS URL",
+      "Business tool integration",
+      "Testing and evaluation report (30+ cases)",
+      "Security and privacy checklist, second-person signed",
+      "Live demonstration (3–5 min) and Q&A",
+      "Source repository (20+ commits, README, no secrets)",
+      "Client proposal",
+      "Operating cost estimate",
+      "Documentation and handover guide"
     ],
     "badge": "Master",
-    "review": "DSP team; resubmit anytime",
+    "review": "DSP team, against the published 100-mark rubric; resubmit anytime",
     "brief_file": "Capstone-Brief-and-Rubric.md"
   },
-  "progression": "modules open in order as the student marks them complete; no quizzes, no grading",
+  "progression": "modules open in order as the student marks them complete; level badges and the certificate are earned at level gates (artefact + check), not by watch-time",
   "vault_path": "_BUILD/02-Resource-Vault",
   "slides_path": "_SLIDES"
 }

@@ -214,7 +214,7 @@ export default function AiEmployeesPage() {
     <div className="cta-row">
       <MainButton location="hero" />
     </div>
-    <p className="byline">Built and taught by <Link href={founder.path}>{founder.name}</Link> · Studied agentic AI at Harvard University · Google-verified AI Agentic Trainer · Anthropic-verified educator · Last updated {fmtDate(PAGE_LAST_MODIFIED)}</p>
+    <p className="byline">Built and taught by <Link href={founder.path}>{founder.name}</Link> · Agentic AI Foundations, Harvard Online · Google-certified AI Agentic Trainer · Last updated {fmtDate(PAGE_LAST_MODIFIED)}</p>
   </div>
   <div className="hero-video" id="welcome">
     {welcomeSrc ? (
@@ -235,7 +235,7 @@ export default function AiEmployeesPage() {
 </div>
 <div className="wrap proofwrap">
   <ul className="proofbar">
-    <li className="hl"><b>Harvard University</b><span>where Sardar studied agentic AI</span></li>
+    <li className="hl"><b>Harvard Online</b><span>Agentic AI Foundations, 2026</span></li>
     <li><b>Since 2002</b><span>24 years teaching in London, the UAE and Pakistan</span></li>
     <li><b>Thousands</b><span>of students taught, in person and online</span></li>
     {proof.map((p) => (<li key={p.id} className={p.id === 'revenue' ? 'wide' : undefined}><b>{p.display}</b>{p.highlight && <em className="proof-time">{p.highlight}</em>}<span>{p.metric}</span></li>))}
@@ -423,7 +423,7 @@ export default function AiEmployeesPage() {
       <h3><Link href={founder.path}>{founder.name}</Link></h3>
       <p className="lead">He built the AI Brain for his own company first, and recorded the lessons himself. What you install is the setup he works from every day.</p>
       <div className="creds">
-        <span>Founder, Digital Services Program</span><span>Agentic AI · Harvard University</span><Link href={founder.path}>Google-verified AI Agentic Trainer</Link><Link href={founder.path}>Anthropic (Claude)-verified educator</Link><span>Teaching since 2002</span>
+        <span>Founder, Digital Services Program</span><span>Agentic AI Foundations · Harvard Online</span><Link href={founder.path}>Google-certified AI Agentic Trainer</Link><span>Teaching since 2002</span>
       </div>
     </div>
   </div>

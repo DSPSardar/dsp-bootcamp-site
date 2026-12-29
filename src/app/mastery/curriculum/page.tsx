@@ -51,7 +51,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What do I actually build across the course?',
-    a: 'One system. You install your AI Brain (Part 1), put your 18 AI Employees to work on WhatsApp, APIs and MCP (Part 2), then build your website and put your work live, tested and secured (Part 3). Next comes Presence in AI for your own brand: corroboration across Google and directories, and the weekly work that keeps it running (Part 4). Part 5 turns it into a monthly retainer or the job you get hired for. The capstone is Presence in AI for one real business.',
+    a: 'One system. You install your AI Brain (Part 1), put your 18 AI Employees to work on WhatsApp, APIs and MCP (Part 2), then build your website and put your work live, tested and secured (Part 3). Next comes Presence in AI for your own brand: corroboration across Google and directories, and the weekly work that keeps it running (Part 4). Part 5 turns it into a monthly retainer or the job you get hired for. The capstone is your own AI solution for a real business problem, built with the DSP BUILD Method.',
   },
   {
     q: 'How long is each module?',
@@ -113,7 +113,7 @@ export default function MasteryCurriculumPage() {
     >
       <h2>How the curriculum is built</h2>
       <p>
-        One system, sixteen modules, five parts. Part 1 builds your AI Brain, Part 2 hires your 18 AI Employees, and Part 3 takes your work live: a website, tested, secured and deployed. Part 4 is Presence in AI — the main part, where ChatGPT, Gemini, Claude and Google AI learn to recommend your brand — and Part 5 gets you paid for it. Each part uses what the one before it produced. Every module keeps one short video and one full lecture. The capstone is Presence in AI for one real business, and it earns the certificate. Every module is taught in Urdu and English — this is the complete <Link href="/ai-agent-course-in-urdu">AI agent course in Urdu</Link> for learners worldwide.
+        One system, sixteen modules, five parts. Part 1 builds your AI Brain, Part 2 hires your 18 AI Employees, and Part 3 takes your work live: a website, tested, secured and deployed. Part 4 is Presence in AI — the main part, where ChatGPT, Gemini, Claude and Google AI learn to recommend your brand — and Part 5 gets you paid for it. Each part uses what the one before it produced. Every module keeps one short video and one full lecture. The capstone is your own AI solution for a real business problem, reviewed against a published rubric, and it earns the certificate. Every module is taught in Urdu and English — this is the complete <Link href="/ai-agent-course-in-urdu">AI agent course in Urdu</Link> for learners worldwide.
       </p>
       <p>
         Parts 1 and 2 open in order, one build at a time; Parts 3, 4 and 5 are open from day one. There are no tests and no grades: you watch, you build, you move on. The table below is the same curriculum the <Link href={mastery.url}>course page</Link> shows and the same one its Course schema carries; this page exists so the whole syllabus can be read — and cited — in one place.

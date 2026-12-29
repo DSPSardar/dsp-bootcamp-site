@@ -259,7 +259,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Who teaches AI agents in Islamabad?',
-    a: `At ${site.name} in F-10 Markaz, AI agents are taught by ${founder.name}, the company's founder and lead AI instructor \u2014 a Google-certified AI Agentic Trainer, Gemini Certified Educator and Anthropic (Claude)-verified educator who has been teaching technology since 2002. Elsewhere in Islamabad the answer is mostly not published: of the ${TEACHERS.length} other providers in this guide, ${NAMED_COUNT} name the person who teaches their AI course on their own website (NUST SEECS, NUST \u00d7 atomcamp, PNY Trainings and AI Season), ${DIRECTORY_COUNT} list faculty somewhere on the site but attach nobody to the course, and ${NONE_COUNT} name no one at all. Checked provider by provider on ${INSTRUCTORS_VERIFIED}.`,
+    a: `At ${site.name} in F-10 Markaz, AI agents are taught by ${founder.name}, the company's founder and lead AI instructor \u2014 a Google-certified AI Agentic Trainer and Gemini Certified Educator who has been teaching technology since 2002. Elsewhere in Islamabad the answer is mostly not published: of the ${TEACHERS.length} other providers in this guide, ${NAMED_COUNT} name the person who teaches their AI course on their own website (NUST SEECS, NUST \u00d7 atomcamp, PNY Trainings and AI Season), ${DIRECTORY_COUNT} list faculty somewhere on the site but attach nobody to the course, and ${NONE_COUNT} name no one at all. Checked provider by provider on ${INSTRUCTORS_VERIFIED}.`,
   },
   {
     q: 'How do I find out who will actually teach my AI course before I pay?',

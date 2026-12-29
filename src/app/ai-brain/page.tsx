@@ -253,8 +253,8 @@ export default function AiBrainPage() {
 <div className="wrap proofwrap">
   <ul className="proofbar">
     <li><b>Since 2002</b><span>Teaching and consulting</span></li>
-    <li className="hl"><b>Harvard University</b><span>Agentic AI course</span></li>
-    <li><b>Google and Claude</b><span>verified AI trainer</span></li>
+    <li className="hl"><b>Harvard Online</b><span>Agentic AI Foundations</span></li>
+    <li><b>Google</b><span>certified AI Agentic Trainer</span></li>
     <li><b>{mastery.certifiedStudentsDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students certified by Anthropic and our company, DSP</span></li>
     <li className="wide"><b>{agency.revenue.headline}</b><em className="proof-time">{proofPeriod}</em><span>{agency.revenue.proofLabel}</span></li>
     {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span>{attention.metric}</span></li>}
