@@ -14,7 +14,7 @@ Companion: **K1-sales-page-audit.md** (the measured audit, 29 scores, overall 6.
 
 If the owner keeps all four rules, the copy below still works section by section; only the placement notes change.
 
-**Facts flagged for the owner before publishing** (copy carries a placeholder, never a guess): `[HARVARD]` exact course title + link or remove; `[CERT-400]` the "400+ certified" figure needs a source and date or is dropped; `[LEADS-PERIOD]` the 4,377 leads figure is a 90-day reading as of 30 Nov 2026 — the chip must say "in 90 days" or the figure must be re-read for six months; `[COMPANIES]` "at least 10 companies" becomes stories with names and consent, not a statistic.
+**Facts flagged for the owner before publishing** (copy carries a placeholder, never a guess): `[HARVARD]` resolved 30 Dec 2026: "Agentic AI Foundations, Harvard Online (2026)", certificate link to follow; `[CERT-400]` the "400+ certified" figure needs a source and date or is dropped; `[LEADS-PERIOD]` the 4,377 leads figure is a 90-day reading as of 30 Nov 2026 — the chip must say "in 90 days" or the figure must be re-read for six months; `[COMPANIES]` "at least 10 companies" becomes stories with names and consent, not a statistic.
 
 ---
 
@@ -45,7 +45,7 @@ If the owner keeps all four rules, the copy below still works section by section
 | `agency.proof.leads` — 4,377 | leads handled by our AI sales employee (Agent Hub Reports, 90-day view) | `[LEADS-PERIOD]` in 90 days |
 | `distribution.attention` — 20 million+ | views on our Facebook Page (Page Insights, 1 Jul – 27 Dec 2026) | in 6 months — linked |
 
-**Under the strip:** Led by our founder, **Sardar Ghaffar** (link) · Teaching and consulting since 2002 · Gemini Certified Educator (Google for Education) (link) · Google/Kaggle AI Agents Intensive certified (link) · `[HARVARD]`
+**Under the strip:** Led by our founder, **Sardar Ghaffar** (link) · Teaching and consulting since 2002 · Gemini Certified Educator (Google for Education) (link) · Google/Kaggle AI Agents Intensive certified (link) · Agentic AI Foundations, Harvard Online (2026)
 
 *Every cell links to its source page or a dated screenshot page. One sentence under the strip: "DSP's own sales, recorded in the platform. Direct payments outside the system are not included."*
 
@@ -134,7 +134,7 @@ If the owner keeps all four rules, the copy below still works section by section
 
 **Body:** I'm Sardar Ghaffar. I run DSP, an AI company in Islamabad, and the business runs on the same AI Employees you'll install — one of them answers our leads and recorded our sales. I've taught technology since 2002 in London, the UAE and Pakistan, and for the last two years I've taught Pakistanis to build AI agents in Urdu, with no code. I'll show you what works, where it breaks and what it costs, and I'll debug your project with you on the weekend sessions.
 
-**Credentials (linked, verbatim):** Gemini Certified Educator, Google for Education · Google/Kaggle AI Agents Intensive certification · `[HARVARD]`
+**Credentials (linked, verbatim):** Gemini Certified Educator, Google for Education · Google/Kaggle AI Agents Intensive certification · Agentic AI Foundations, Harvard Online (2026)
 
 **Line:** Our company, DSP, sells this course with the same AI Employees it teaches you to run.
 

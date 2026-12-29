@@ -560,7 +560,7 @@ export const entity = {
 
 /** Owner, 27 Dec 2026: every result in the proof strips happened within six
  *  months, and each one carries this time as a highlighted chip. The one place
- *  the wording lives. Credentials (since 2002, Harvard) never carry it. */
+ *  the wording lives. Credentials (since 2002, Harvard Online) never carry it. */
 export const proofPeriod = 'in 6 months'
 
 /** ─── Distribution engine (homepage §06) — owner dashboards, 15 Sep 2026 ───
@@ -651,7 +651,7 @@ export const founder = {
   path: '/sardar-ghaffar',
   /** One sentence, used verbatim on /sardar-ghaffar, /about, /mastery and off-site profiles. */
   description:
-    'Founder and CEO of Digital Services Program (DSP), an AI company in Islamabad, and its lead AI instructor. Agentic AI course, Harvard University; Google-certified AI Agentic Trainer, Gemini Certified Educator and Anthropic (Claude)-verified educator; teaching technology since 2002, with 24+ years in IT across London, the UAE and Pakistan.',
+    'Founder and CEO of Digital Services Program (DSP), an AI company in Islamabad, and its lead AI instructor. Agentic AI Foundations, Harvard Online (2026); Google-certified AI Agentic Trainer and Gemini Certified Educator; teaching technology since 2002, with 24+ years in IT across London, the UAE and Pakistan.',
   image: '/mastery/sardar.jpg',
   linkedin: 'https://www.linkedin.com/in/sardarghaffar/',
   /** Udemy instructor profile (live 2026-09-12). The slug is a legacy one

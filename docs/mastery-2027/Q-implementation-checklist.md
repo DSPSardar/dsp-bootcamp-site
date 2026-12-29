@@ -23,7 +23,8 @@ Nothing below is published. The working copy is branch `audit/mastery-2027` in `
 - [ ] Decide A.3 items 1–5
 - [ ] Replace `lectureHours: '30+'` and the schema `PT30H` with a value derived from `course.json`; then add `test:hours --strict` to the gate list in `.github/workflows/deploy.yml`
 - [ ] Add `url` to the three Anthropic badge credentials in `schema.ts` (academy.claude.com) and change wording to "completion badge"
-- [ ] Add `[HARVARD]` credential with link to `founder.credentials` or remove the line from copy, poster and schema
+- [x] Harvard wording → "Agentic AI Foundations, Harvard Online (2026)" and "Claude verified" removed sitewide (owner decision, 30 Dec 2026)
+- [ ] Add the Harvard Online certificate URL to `founder.credentials` when issued; the welcome poster still says "Harvard" only (fine) — re-export if its small text names the old wording
 - [ ] Proof strip: remove the `proofPeriod` chip from entries whose `period` is not six months (leads), add the 537 cell, drop or source "400+" and "at least 10"
 - [ ] Re-export the M12 lecture without the private-number lower-third; cut the M16 ranking-guarantee segments; fix the M03 title
 - [ ] Capstone form: add the seven new URL fields (columns exist after the migration)
