@@ -59,11 +59,11 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What earns the certificate?',
-    a: 'The capstone: an original agent for a real use case — not the café project — built, tested, secured, deployed and pitched, submitted as a live URL, a repo, a three-minute demo and a one-page proposal, and reviewed by the DSP team. The certificate\'s verification page shows the live agent.',
+    a: 'The capstone: an original AI solution for a real business problem you chose — not the café worked example — built, tested, secured, deployed and pitched, submitted as a live URL, a repo, a three-minute demo and a one-page proposal, and reviewed by the DSP team. The certificate\'s verification page shows the live agent.',
   },
   {
     q: 'Is the curriculum the same as the old live bootcamp?',
-    a: `Same café AI Employee, same frameworks, same instructor — but the live DSP Agentic Lab (closed August 2026) covered the material in seven days of Zoom classes. Mastery is the self-paced, sixteen-module version with lifetime access and one month of supervised support.`,
+    a: `Same frameworks, same café worked example in the lectures, same instructor — but the live DSP Agentic Lab (closed August 2026) covered the material in seven days of Zoom classes. Mastery is the self-paced, sixteen-module version with lifetime access and one month of supervised support.`,
   },
 ]
 

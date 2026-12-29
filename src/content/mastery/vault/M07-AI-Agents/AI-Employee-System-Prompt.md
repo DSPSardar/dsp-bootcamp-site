@@ -1,4 +1,4 @@
-# AI Employee — Reference System Prompt (the course's café ordering agent)
+# AI Employee — Reference System Prompt (the café worked example; replace every café detail with your own business)
 This is the finished 7-Part JD for the AI Employee you build across M04-M14. Use it as a reference if you get stuck writing your own version in M07.
 
 ```

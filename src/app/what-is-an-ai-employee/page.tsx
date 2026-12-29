@@ -6,7 +6,7 @@
 // 40-word definition in a .definition block, emitted as a DefinedTerm; the
 // four parts; the named examples DSP actually runs (Zara, Adam, Maya, Emma —
 // every claim about them rephrases copy already published on /ai-employees,
-// from site.ts `agency`) plus the café project every student builds; and a
+// from site.ts `agency`) plus the café worked demo (each student builds the equivalent for their own business); and a
 // chatbot / agent / AI employee comparison.
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -93,7 +93,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can I build an AI employee myself without coding?',
-    a: `Yes. That is what ${mastery.name} teaches: you write the job description in plain English, Claude Code writes the code, and you build one AI employee — a café ordering agent — from an empty folder to a live URL across ${mastery.modules} modules, then your own.`,
+    a: `Yes. That is what ${mastery.name} teaches: you write the job description in plain English, Claude Code writes the code, and you build one AI employee for your own business from an empty folder to a live URL across ${mastery.modules} modules, with a café ordering agent as the worked demo, then an original one for the Graduation Challenge.`,
   },
   {
     q: 'Who coined the term "AI employee"?',
@@ -176,7 +176,7 @@ export default function WhatIsAnAiEmployeePage() {
               </tr>
             ))}
             <tr className="is-dsp">
-              <td><strong>The café ordering agent</strong><br /><span className="note">Built by every Mastery student</span></td>
+              <td><strong>The café ordering agent</strong><br /><span className="note">The worked demo in Mastery; each student builds the same for their own business</span></td>
               <td>AI Order-Taking Employee (WhatsApp / web)</td>
               <td>Takes a full order from the menu with sizes and quantities, confirms the total, sends the order to the kitchen by email or a Google Sheet, remembers a returning customer, and serves two cafés from one deployment.</td>
               <td>Learning: it is the project that grows through all {mastery.modules} modules, from an empty folder to a live URL.</td>

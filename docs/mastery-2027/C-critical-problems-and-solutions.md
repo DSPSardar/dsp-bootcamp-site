@@ -46,7 +46,7 @@ Format per item: what is wrong · why it matters · how to fix · what the fixed
 
 ### C10. Running project drift (P1)
 **Wrong (VERIFIED):** café in `course.json.project`, M04/M05/M06/M09/M14 builds and vault; "a real business" in M07's new lecture; capstone says "not the café".
-**Fix:** one rule — the student's own business from the Idea Filter; café only as the worked demo.
+**Fix:** one rule — the student's own business from the Idea Filter; café only as the worked demo. **Applied 30 Dec 2026** in data, pages and the M07 reference prompt header; the recorded lectures still demo the café, which is the intended use.
 
 ### C11. M10 (badge module) is 20 minutes of 2025 explainers, one duplicated (P1)
 **Fix:** re-record per D Level 4; move the badge to the level gate.

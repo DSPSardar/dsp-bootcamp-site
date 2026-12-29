@@ -34,7 +34,7 @@ The AI Brain and the 18 Employees as a shipped artefact · the five frameworks (
 2. **Make the certificate mean something**: gates and the Graduation Challenge rubric (J) — "no exams" becomes "no exams, real work".
 3. ~~Supply or drop the Harvard and "Claude verified" lines~~ **Decided 30 Dec 2026:** Harvard = "Agentic AI Foundations, Harvard Online (2026)" (owner dashboard, 100% complete); "Claude verified" removed everywhere. Applied in the working copy; certificate link to follow when issued.
 4. **Allow the four sales-page rule changes in K.0** (soft mid-page actions, h1 largest, new order, levels open) or accept the current page's measured conversion ceiling.
-5. **Pick one running project**: "your own business" (not the café) everywhere.
+5. ~~Pick one running project~~ **Decided 30 Dec 2026: "your own business" everywhere; café is the lecture demo only.** Applied in course.json, curriculum, /mastery, the curriculum FAQ and every marketing page that described the guided build.
 
 ## A.4 What was done in the working copy (nothing published)
 

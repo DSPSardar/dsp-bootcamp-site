@@ -4,7 +4,7 @@
   "access": "lifetime",
   "support": "One month of supervised support: a personal supervisor for 30 days, the DSP WhatsApp group and the live weekend debugging session",
   "formula": "Agent = Claude + Job Description + Tools + Loop",
-  "project": "AI Employee (café ordering agent)",
+  "project": "An AI Employee for your own business, chosen in Module 1 through the Agent Idea Filter. The café ordering agent is the worked demo in the lectures, never the student's project.",
   "phases": [
     {
       "id": "1",
@@ -931,7 +931,7 @@
           "title": "Lecture 1 — How your Brain remembers: the Memory Ladder"
         }
       ],
-      "build_project": "AI Employee: Knows the Menu, Remembers the Customer",
+      "build_project": "AI Employee: Knows Your Business, Remembers the Customer",
       "vault_files": [
         "Memory-Ladder-Diagram.md",
         "Knowledge-Base-Formatting-Guide.md",
@@ -1034,7 +1034,7 @@
         "7-layer multi-agent PDF",
         "Tool definition templates",
         "Zara + Concierge reference JDs",
-        "CafeBot system prompt"
+        "Reference system prompt (café worked example)"
       ],
       "badge_after": null,
       "lessons": [
@@ -1688,7 +1688,7 @@
           "title": "Lecture 1 — When one Employee is not enough: the AI Team"
         }
       ],
-      "build_project": "AI Employee for Two Cafés — multi-tenant + owner notification",
+      "build_project": "AI Employee for Two Clients — multi-tenant + owner notification",
       "vault_files": [
         "One-Agent-Many-Clients.md",
         "Automation-Blueprints-5-Industries.md",
@@ -1969,7 +1969,7 @@
           "master": "M05-L04_Golden-Rule-of-Building-Websites_mD-gzOE94Yg.mp4"
         }
       ],
-      "build_project": "AI Employee: The Café Website — 4 pages, desktop + mobile",
+      "build_project": "AI Employee: Your Business Website — 4 pages, desktop + mobile",
       "vault_files": [
         "Website-Spec-Template.md",
         "10-Landing-Page-Prompts.md",

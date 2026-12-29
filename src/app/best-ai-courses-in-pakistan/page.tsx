@@ -251,7 +251,7 @@ export default function BestAiCoursesInPakistanPage() {
         Ask a provider to show the project from the learner’s point of view: what did the learner build, what tools does it use, and what happens when it receives an unexpected request? A screenshot alone cannot show whether an agent works. A demonstration, test examples and an explanation of its limitations make the outcome easier to assess.
       </p>
       <p>
-        In DSP AI Agent Mastery, the guided build is a café ordering AI Employee: a website grows into an agent with tools and memory, then is tested and deployed. The final capstone is your own agent for a use case you choose. Read the <Link href="/mastery/curriculum">full curriculum</Link> and <Link href={`${mastery.url}#students`}>student stories</Link> to see how the course describes those outcomes.
+        In DSP AI Agent Mastery, the running build is an AI Employee for your own business, with a café ordering agent as the lecture demo: a website grows into an agent with tools and memory, then is tested and deployed. The Graduation Challenge is an original AI solution for a business problem you choose. Read the <Link href="/mastery/curriculum">full curriculum</Link> and <Link href={`${mastery.url}#students`}>student stories</Link> to see how the course describes those outcomes.
       </p>
 
       <h2>Check tuition, tools and support separately</h2>

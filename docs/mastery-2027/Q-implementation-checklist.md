@@ -50,7 +50,7 @@ Nothing below is published. The working copy is branch `audit/mastery-2027` in `
 - [ ] Record the ten P0 lessons (F.1)
 - [ ] Record P1 (15) and P2 (≈15) lessons
 - [ ] Reorder Level 5 to M04 → M06 → M05 in `course.json` (both copies), `curriculum.ts`, `BuildPath.tsx`, `page.tsx`
-- [ ] One running project ("your own business") across course.json, vault, slides
+- [x] One running project ("your own business") across course.json, curriculum, pages (30 Dec 2026); vault worked examples keep the café, labelled as such; slides unchanged
 - [ ] Fix F.2 items 5–12 (Git guide, M05 reference, missing downloads, decks, kit duplicates, docs URLs, Presence Score definition, transcripts into the tutor index)
 - [ ] Captions EN/UR for every live lesson (pipeline exists)
 - [ ] Vault headers (H.2.9) on all 71 files
