@@ -80,7 +80,7 @@ export default async function LevelsPage() {
         <div className="eyebrow">Seven levels</div>
         <h1>Your levels and badges</h1>
         <p className="md">Watching a lesson unlocks the next one. A level badge is earned at its <b>gate</b>: a ten-question check (pass {PASS_MARK}/10, retake any time), your level artefacts as links, and a short checklist. The DSP team reviews the artefacts and approves. Levels are learning milestones, not formal qualifications; the certificate comes at the end, from the <Link href="/app/capstone">Graduation Challenge</Link>.</p>
-        <p className="muted">Gates are live for Level 1 and Level 2. The other levels still award their badge when their modules are complete, until their gates open.</p>
+        <p className="muted">All seven gates are open, in order: finish a level’s modules and submit the previous gate, and its gate opens. Every check answer is in the module’s downloads.</p>
       </div>
 
       {LEVELS.map((l) => {
