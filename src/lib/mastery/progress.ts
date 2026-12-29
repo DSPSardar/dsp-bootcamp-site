@@ -42,7 +42,8 @@ export async function autoCompleteWatched(userId: string, email?: string | null)
       if (after[m.id].complete && !before[m.id].complete) {
         void postAsosEvent('module_complete', email, { module: m.id })
         const badge = badges.find((b) => b.after === m.id)
-        if (badge) void postAsosEvent('badge_earned', email, { badge: badge.name, module: m.id })
+        if (badge && !badge.gated) void postAsosEvent('badge_earned', email, { badge: badge.name, module: m.id })
+        if (badge?.gated) void postAsosEvent('module_complete', email, { module: m.id, gate_open: badge.level })
       }
     }
   }

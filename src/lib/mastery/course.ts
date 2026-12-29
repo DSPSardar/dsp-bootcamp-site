@@ -1,5 +1,6 @@
 import course from '@/content/mastery/course.json'
 import { LEVELS } from '@/content/mastery/levels'
+import { GATES } from '@/content/mastery/gates'
 
 export type Lesson = { file: string; title?: string; kind: 'core' | 'supplement'; order: string; minutes: number; youtube_id?: string | null; bunny?: { guid: string; status: string }; coming_soon?: boolean; required?: boolean }
 export type Module = { id: string; title: string; phase: string; phase_name: string; outcome: string; build_project: string; downloads: string[]; vault_files?: string[]; slides?: { file: string; title: string; type: string; bytes: number }[]; slides_zip?: string | null; badge_after?: string | null; lessons: Lesson[] }
@@ -72,7 +73,9 @@ export function unlockState(rawDone: Set<string>, unlockAll = false) {
 /** Seven level badges (docs/mastery-2027/D): earned when the LAST module of a level is complete.
  *  Interim rule until level gates (artefact + check) exist in the platform. `legacy` is the old
  *  phase-badge name a student may already hold; it maps onto the new name on the dashboard. */
-export const badges = LEVELS.map((l) => ({ after: l.modules[l.modules.length - 1], name: l.badge, legacy: l.legacyBadge ?? null }))
+export const badges = LEVELS.map((l) => ({ after: l.modules[l.modules.length - 1], name: l.badge, legacy: l.legacyBadge ?? null, level: l.n,
+  /** A gated level (src/content/mastery/gates.ts) awards its badge on gate approval, not here. */
+  gated: GATES.some((g) => g.level === l.n) }))
 
 /** Bunny metadata carried on a welcome lesson. `uploaded_at` / `length_sec`
  *  are written by scripts/bunny-upload.mjs (they would feed a VideoObject

@@ -57,11 +57,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </div>
           ))}
           <div className="ph">Finish</div>
+          <a href="/app/levels" className="mod"><span className="id">LVL</span><span className="t">Levels and badges</span><span className="c">→</span></a>
           <a href="/app/capstone" className={`mod ${modules.every((m) => state[m.id].complete) ? '' : 'locked'}`}><span className="id">CAP</span><span className="t">Capstone</span><span className="c">→</span></a>
           <a href="/app/certificate" className="mod"><span className="id">CERT</span><span className="t">Certificate</span><span className="c">→</span></a>
           <a href="/app/account" className="mod"><span className="id">ACC</span><span className="t">Password</span><span className="c">→</span></a>
           {isAdmin && <a href="/app/admin" className="mod"><span className="id">ADM</span><span className="t">Enrolments</span><span className="c">→</span></a>}
           {isAdmin && <a href="/app/admin/students" className="mod"><span className="id">STU</span><span className="t">Students</span><span className="c">→</span></a>}
+          {isAdmin && <a href="/app/admin/gates" className="mod"><span className="id">GTE</span><span className="t">Level gate reviews</span><span className="c">→</span></a>}
           {isAdmin && <a href="/app/admin/capstones" className="mod"><span className="id">GRD</span><span className="t">Graduation reviews</span><span className="c">→</span></a>}
           {isAdmin && <a href="/app/admin/tutor" className="mod"><span className="id">TUT</span><span className="t">Tutor activity</span><span className="c">→</span></a>}
         </nav>
