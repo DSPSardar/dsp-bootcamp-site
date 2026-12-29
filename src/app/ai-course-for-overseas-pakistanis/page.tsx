@@ -126,7 +126,7 @@ const FAQS: ReadonlyArray<Faq> = [
   },
   {
     q: 'Is there an AI course in Urdu with a certificate?',
-    a: 'Yes, and there are two worth separating. Anthropic — the American company that builds Claude — issues free completion certificates through Anthropic Academy in your own name: Claude 101, Claude Code 101 and Introduction to Claude Cowork. No institute issues those; DSP walks students through earning them in Module 3, and more than 300 DSP students already hold them. Separately, the DSP Master certificate has a public verification page showing the live agent you built. For an employer abroad, the working agent is what gets checked.',
+    a: `Yes, and there are two worth separating. Anthropic — the American company that builds Claude — issues free completion certificates through Anthropic Academy in your own name: Claude 101, Claude Code 101 and Introduction to Claude Cowork. No institute issues those; DSP walks students through earning them in Module 3, and more than 300 DSP students already hold them. Separately, the ${mastery.certificateName} has a public verification page showing the live agent you built. For an employer abroad, the working agent is what gets checked.`,
   },
   {
     q: 'Will this help me get freelance work from where I live?',
@@ -280,7 +280,7 @@ export default function AiCourseForOverseasPakistanisPage() {
           <strong>Anthropic&apos;s own certificates</strong> — Claude 101, Claude Code 101 and Introduction to Claude Cowork, issued free by Anthropic, the American company that builds Claude, in your own name through Anthropic Academy. No institute anywhere issues these; a course can only walk you through them, which Module 3 does. More than 300 DSP students already hold them. The full explanation is in the <Link href="/claude-code-course-pakistan">Claude Code course guide</Link>.
         </li>
         <li>
-          <strong>A working agent on a live URL</strong> — the DSP Master certificate&apos;s verification page shows the agent you actually built. A certificate says you attended; a link the client can open and message says you can build. Abroad, where nobody can place your institute, the link does the arguing for you.
+          <strong>A working agent on a live URL</strong> — the {mastery.certificateName}&apos;s verification page shows the agent you actually built. A certificate says you attended; a link the client can open and message says you can build. Abroad, where nobody can place your institute, the link does the arguing for you.
         </li>
       </ol>
 
