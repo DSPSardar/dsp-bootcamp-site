@@ -66,7 +66,8 @@ export default async function LessonPage({ params }: { params: Promise<{ moduleI
       if (st[moduleId_]?.complete && user.email) {
         void postAsosEvent('module_complete', user.email, { module: moduleId_ })
         const badge = badges.find((b) => b.after === moduleId_)
-        if (badge) void postAsosEvent('badge_earned', user.email, { badge: badge.name, module: moduleId_ })
+        if (badge && !badge.gated) void postAsosEvent('badge_earned', user.email, { badge: badge.name, module: moduleId_ })
+        if (badge?.gated) void postAsosEvent('module_complete', user.email, { module: moduleId_, gate_open: badge.level })
       }
     }
     revalidatePath('/app', 'layout')

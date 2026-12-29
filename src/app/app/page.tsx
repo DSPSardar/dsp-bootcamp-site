@@ -1,5 +1,6 @@
 import { requireStudent } from '@/lib/mastery/auth'
-import { modules, unlockState, badges, courseMeta, moduleNo } from '@/lib/mastery/course'
+import { modules, unlockState, courseMeta, moduleNo } from '@/lib/mastery/course'
+import { loadGates, levelBadges } from '@/lib/mastery/gates'
 import { unlockAllFor, aiBrainUnlocked } from '@/lib/mastery/access'
 import { autoCompleteWatched } from '@/lib/mastery/progress'
 import StartHere from './StartHere'
@@ -14,7 +15,9 @@ export default async function Dashboard() {
   const total = modules.reduce((n, m) => n + state[m.id].total, 0)
   const doneN = modules.reduce((n, m) => n + state[m.id].doneCount, 0)
   const next = modules.find((m) => state[m.id].unlocked && !state[m.id].complete) ?? null
-  const earned = badges.filter((b) => state[b.after].complete)
+  const lb = levelBadges(state, await loadGates(sb, user.id))
+  const earned = lb.filter((b) => b.status === 'earned')
+  const pending = lb.filter((b) => b.status === 'pending_gate')
   const brainOpen = await aiBrainUnlocked(sb, user)
 
   return (
@@ -26,7 +29,13 @@ export default async function Dashboard() {
         <div className="progress"><i style={{ width: `${total ? Math.round((doneN / total) * 100) : 0}%` }} /></div>
         <p className="muted">{doneN} of {total} core lessons complete. {courseMeta.formula}</p>
         {next && <a className="btn btn-gold" style={{ marginTop: 16 }} href={`/app/m/${next.id}`}>Open {moduleNo(next)}</a>}
-        {earned.length > 0 && <div style={{ marginTop: 18 }}>{earned.map((b) => <span className="badge" key={b.name}>{b.name}</span>)}</div>}
+        {(earned.length > 0 || pending.length > 0) && (
+          <div style={{ marginTop: 18 }}>
+            {earned.map((b) => <span className="badge" key={b.name}>{b.name}</span>)}
+            {pending.map((b) => <a className="badge" style={{ opacity: 0.6, textDecoration: 'none' }} href={`/app/levels#level-${b.n}`} key={b.name}>{b.name} · gate open →</a>)}
+          </div>
+        )}
+        <p className="muted" style={{ marginTop: 10, fontSize: 13 }}><a href="/app/levels">Your seven levels and gates →</a></p>
       </div>
       {/* Greyed with a lock until Module 1 is complete (admins always open). The page
           still opens: its first and last lessons are for every student. */}
