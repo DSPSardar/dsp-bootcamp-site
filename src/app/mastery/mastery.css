@@ -276,6 +276,10 @@
 .page-mastery .glance th{width:34%}
 .page-mastery .glance td{color:var(--cream)}
 .page-mastery .cmp{min-width:900px}
+.page-mastery .costs{min-width:860px}
+.page-mastery .costs th,.page-mastery .costs td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:14px}
+.page-mastery .costs tbody th{color:var(--cream);font-weight:600;white-space:normal}
+.page-mastery .costs thead th{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .page-mastery .cmp tbody th{color:var(--cream);white-space:normal}
 .page-mastery .cmp td:nth-child(2){color:var(--cream);background:rgba(217,123,82,.08)}
 .page-mastery .cmp thead th:nth-child(2){color:var(--gold2)}
@@ -796,6 +800,12 @@ html:has(.page-mastery){scroll-behavior:smooth;scroll-padding-top:76px}
   .page-mastery .tscroll{border:0;background:transparent}
   .page-mastery .cmp,.page-mastery .cmp thead,.page-mastery .cmp tbody,.page-mastery .cmp tr,.page-mastery .cmp th,.page-mastery .cmp td{display:block;width:100%}
   .page-mastery .cmp thead{position:absolute;left:-9999px}
+  .page-mastery .costs{min-width:0}
+  .page-mastery .costs,.page-mastery .costs thead,.page-mastery .costs tbody,.page-mastery .costs tr,.page-mastery .costs th,.page-mastery .costs td{display:block;width:100%}
+  .page-mastery .costs thead{position:absolute;left:-9999px}
+  .page-mastery .costs tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .page-mastery .costs th,.page-mastery .costs td{border:0;padding:4px 0}
+  .page-mastery .costs td:nth-child(3){color:var(--cream)}
   .page-mastery .cmp tr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
   .page-mastery .cmp tbody th{padding:0 0 6px;border:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--t-accent-text)}
   .page-mastery .cmp td{border:0;padding:4px 0}

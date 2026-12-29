@@ -28,7 +28,7 @@ export const RUNNING_COST_COMPONENTS: readonly CostComponent[] = [
     note: 'Orders are emailed and written to Sheets through MCP — Modules 6 and 7.' },
   { item: 'WhatsApp or voice channel',
     billedBy: 'Meta (per conversation) or a telephony provider',
-    free: 'Optional — the café agent in the course runs on a web URL',
+    free: 'Optional — the demo agent in the course runs on a web URL',
     note: 'Zero until you add a channel. Modules 8 and 16 cover when a client\'s use case justifies one.' },
 ]
 

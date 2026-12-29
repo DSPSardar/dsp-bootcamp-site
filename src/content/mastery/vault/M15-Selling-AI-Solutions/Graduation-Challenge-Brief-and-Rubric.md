@@ -2,7 +2,7 @@
 The final project. Independently build, test, secure, deploy, document and propose an AI solution for a real business problem you chose, using the DSP BUILD Method. It is not the course's worked example (the café agent) and it is not one of the 18 AI Employees with the name changed. This is what earns the DSP AI Agent Mastery certificate.
 
 ## Who can submit
-Every level gate passed (Levels 1–7). Until level gates exist in the dashboard: every core lesson complete and the artefacts of Levels 3, 5 and 6 (demo video, repository, live URL) ready.
+Every level gate approved (Levels 1–7) in the dashboard (Levels and badges). The same rubric is public at digitalservicesprogram.com/mastery/graduation.
 
 ## The twelve deliverables
 | # | Deliverable | Accepted when |

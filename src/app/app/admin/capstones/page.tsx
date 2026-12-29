@@ -6,28 +6,7 @@ import { postAsosEvent } from '@/lib/mastery/asos'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Graduation Challenge — admin', robots: { index: false } }
 
-/** The eleven rubric criteria and their marks (docs/mastery-2027/J, mirrored in the student brief
- *  Graduation-Challenge-Brief-and-Rubric.md). Change both together. */
-export const RUBRIC: readonly { n: number; name: string; max: number }[] = [
-  { n: 1, name: 'Problem and requirements', max: 8 },
-  { n: 2, name: 'Workflow understanding', max: 7 },
-  { n: 3, name: 'Architecture and design', max: 10 },
-  { n: 4, name: 'Working solution', max: 15 },
-  { n: 5, name: 'Integration', max: 8 },
-  { n: 6, name: 'Testing and evaluation', max: 12 },
-  { n: 7, name: 'Security and privacy', max: 10 },
-  { n: 8, name: 'Deployment and reliability', max: 8 },
-  { n: 9, name: 'Cost and ROI', max: 6 },
-  { n: 10, name: 'Proposal and communication', max: 8 },
-  { n: 11, name: 'Documentation and handover', max: 8 },
-]
-
-/** Mandatory pass rules (J.3): total ≥ 60, working solution ≥ 9/15, security ≥ 6/10. */
-export function bandFor(marks: Record<string, number>): { total: number; band: 'Pass' | 'Merit' | 'Distinction' | null } {
-  const total = RUBRIC.reduce((n, c) => n + Math.min(c.max, Math.max(0, marks[String(c.n)] ?? 0)), 0)
-  if (total < 60 || (marks['4'] ?? 0) < 9 || (marks['7'] ?? 0) < 6) return { total, band: null }
-  return { total, band: total >= 90 ? 'Distinction' : total >= 75 ? 'Merit' : 'Pass' }
-}
+import { RUBRIC, bandFor } from '@/content/mastery/rubric'
 
 const code = () => 'DSP-AM-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('')
 

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase/server'
-import { modules, phases, unlockState, hasFullAccess, moduleNo } from '@/lib/mastery/course'
+import { modules, unlockState, hasFullAccess, moduleNo } from '@/lib/mastery/course'
+import { LEVELS } from '@/content/mastery/levels'
 import { enrolledLongEnough, aiBrainModuleDone } from '@/lib/mastery/access'
 import brain from '@/content/mastery/ai-brain.json'
 import '../mastery/mastery.css'
@@ -42,10 +43,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           {brainOpen
             ? <a href="/app/ai-brain" className="mod"><span className="id">NEW</span><span className="t">AI Brain + {brain.pack.employees} AI Employees</span><span className="c">→</span></a>
             : <a href="/app/ai-brain" className="mod locked" aria-disabled="true"><span className="id">🔒</span><span className="t">AI Brain + {brain.pack.employees} AI Employees<br /><small>Unlocks after Module 1</small></span><span className="c" /></a>}
-          {phases.map((p) => (
-            <div key={p.id}>
-              <div className="ph">{p.name}</div>
-              {modules.filter((m) => m.phase === p.id).map((m) => {
+          {LEVELS.map((l) => (
+            <div key={l.n}>
+              <div className="ph">Level {l.n} · {l.name}</div>
+              {modules.filter((m) => l.modules.includes(m.id)).map((m) => {
                 const s = state[m.id]
                 return (
                   <a key={m.id} href={`/app/m/${m.id}`} className={`mod ${s.unlocked ? '' : 'locked'} ${s.complete ? 'done' : ''}`}>

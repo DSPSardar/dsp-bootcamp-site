@@ -26,3 +26,4 @@ Working copy only. Branch `audit/mastery-2027`; nothing is published. Start with
 | §15 | `X-premium-student-experience.md` | Dashboard, levels, gates, gallery, portfolios, verification, challenges |
 
 Verification: `npm run test:levels`, `npm run test:hours`, `npm run test:schema`, `npm run test:nav`, `npm run test:links`, `npx tsc --noEmit`.
+- [S. Final QA report](S-final-qa-report.md) — before/after of the 30 Dec QA pass: Part labels removed, public rubric, tools and costs, guarantees softened, outcomes verified

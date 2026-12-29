@@ -39,7 +39,7 @@ const faqs = [
   { q: 'What is Digital Services Program?',
     a: 'Digital Services Program (DSP) is an AI company based in Islamabad, Pakistan, founded by Sardar Ghaffar. DSP teaches people to build AI agents through DSP AI Agent Mastery.' },
   { q: 'What does DSP sell?',
-    a: `One product: AI Mastery. Part 1 is an AI Brain with ${N} AI Employees that work for your business from the next day. Part 2 teaches you to build websites, chatbots and AI agents yourself.` },
+    a: `One product: AI Mastery. An AI Brain with ${N} AI Employees that work for your business from the next day, and seven levels that teach you to build websites, chatbots and AI agents yourself.` },
   { q: 'What is AI integration?', a: AI_INTEGRATION_ANSWER },
   { q: 'What is AI automation?', a: AI_AUTOMATION_ANSWER },
   { q: 'Do I need to know coding?',
@@ -80,13 +80,13 @@ export default function HomePage() {
           <p className="lead hero-sub">Digital Services Program (DSP) is an AI company in Islamabad, Pakistan. DSP teaches beginners, non-coders and business owners to build AI agents through <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>, with an AI Brain and {N} AI Employees. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
           <div className="hero-parts">
             <a className="hero-part" href="#part-1">
-              <span className="hp-label">PART 1 · YOUR AI WORKFORCE</span>
+              <span className="hp-label">YOUR AI WORKFORCE</span>
               <span className="hp-h">Your AI team, at work from tomorrow.</span>
               <span className="hp-line">An AI Brain that remembers your business, and {N} AI Employees that work from it.</span>
               <span className="hp-go">See your AI team ↓</span>
             </a>
             <a className="hero-part" href="#part-2">
-              <span className="hp-label">PART 2 · BUILD IT YOURSELF</span>
+              <span className="hp-label">BUILD IT YOURSELF</span>
               <span className="hp-h">From your first website to production-ready AI.</span>
               <span className="hp-line">Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed.</span>
               <span className="hp-go">See what you&apos;ll build ↓</span>
@@ -121,7 +121,7 @@ export default function HomePage() {
 
       {/* 3. PART 1 */}
       <section id="part-1"><div className="wrap">
-        <p className="part-label">PART 1 · YOUR AI WORKFORCE</p>
+        <p className="part-label">YOUR AI WORKFORCE</p>
         <h2>Your AI team, at work from tomorrow.</h2>
         <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero.</em></p>
         <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
@@ -136,7 +136,7 @@ export default function HomePage() {
 
       {/* 4. PART 2 */}
       <section id="part-2" className="band"><div className="wrap">
-        <p className="part-label">PART 2 · BUILD IT YOURSELF</p>
+        <p className="part-label">BUILD IT YOURSELF</p>
         <h2 className="h2-big">Anyone can build now. No code needed.</h2>
         <p className="lead wide">Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, then test, secure and deploy them. You describe what you want. AI writes the code. You ship it.</p>
         <h3 className="sub-h">Your build path</h3>
@@ -173,7 +173,7 @@ export default function HomePage() {
               <li>Agentic AI Foundations, Harvard Online (2026)</li>
               <li>Google-certified AI Agentic Trainer · Gemini Certified Educator</li>
             </ul>
-            <p className="keyline">Our company, DSP, sells this course with the same AI Employees it teaches you to run.</p>
+            <p className="keyline">Our company, DSP, sells Mastery with the same AI Employees it teaches you to run.</p>
           </div>
         </div>
       </div></section>

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const FAQS = [
   { q: 'What is Digital Services Program?', a: ANSWER },
   { q: 'What does Digital Services Program do?',
-    a: `DSP teaches people to build AI agents. It sells one product, DSP AI Agent Mastery: Part 1 gives you an AI Brain with ${N} AI Employees that work for your business from the next day, and Part 2 teaches you to build websites, chatbots, AI agents and multi-agent systems yourself, with no coding needed.` },
+    a: `DSP teaches people to build AI agents. It sells one product, DSP AI Agent Mastery: an AI Brain with ${N} AI Employees that work for your business from the next day, and seven levels that teaches you to build websites, chatbots, AI agents and multi-agent systems yourself, with no coding needed.` },
   { q: 'Who is DSP for?',
     a: 'Beginners, non-coders and business owners, as well as students, teachers, freelancers and marketers. The program is self-paced and taught in Urdu and English, so people in Pakistan and Pakistanis working abroad study on their own time.' },
   { q: 'Who founded Digital Services Program?',
@@ -97,10 +97,10 @@ export default function AboutPage() {
       <section className="band"><div className="wrap">
         <p className="part-label">WHAT DSP DOES</p>
         <h2>One product: DSP AI Agent Mastery.</h2>
-        <p className="lead wide">DSP sells one thing, at one price. It comes in two parts, and you get both.</p>
+        <p className="lead wide">DSP sells one thing, at one price. You get the AI team and you learn to build it.</p>
         <div className="grid3">
-          <div className="card"><div className="k">Part 1 · Your AI workforce</div><h3>An AI Brain with {N} AI Employees</h3><p>The AI Brain holds your business, your voice and your goals. Your AI Employees read it before every job, and start work the day after you install it. <Link className="il" href="/ai-employees">See the {N} AI Employees</Link>.</p></div>
-          <div className="card"><div className="k">Part 2 · Build it yourself</div><h3>From your first website to production AI</h3><p>Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed. You describe it, AI writes the code.</p></div>
+          <div className="card"><div className="k">Your AI workforce</div><h3>An AI Brain with {N} AI Employees</h3><p>The AI Brain holds your business, your voice and your goals. Your AI Employees read it before every job, and start work the day after you install it. <Link className="il" href="/ai-employees">See the {N} AI Employees</Link>.</p></div>
+          <div className="card"><div className="k">Build it yourself</div><h3>From your first website to production AI</h3><p>Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed. You describe it, AI writes the code.</p></div>
           <div className="card"><div className="k">How it is taught</div><h3>Self-paced, in Urdu and English</h3><p>Lifetime access, a supervisor for the first 30 days, WhatsApp debugging and weekend live sessions. No coding background needed.</p></div>
         </div>
         <p className="keyline">DSP sells this program with the same AI Employees it teaches you to run.</p>

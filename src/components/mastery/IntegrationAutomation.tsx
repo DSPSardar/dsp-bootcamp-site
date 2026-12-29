@@ -59,7 +59,7 @@ export default function IntegrationAutomation({ children }: { children?: React.R
     <section id="ai-integration-automation" className="ia"><div className="wrap">
       <p className="ia-kicker">Looking for AI integration or AI automation?</p>
       <h2 className="ia-h"><span>AI Integration.</span> <span className="ia-accent">AI Automation.</span></h2>
-      <p className="ia-sub">The two skills every business is looking for. We have taught both from day one, as one system in two parts.</p>
+      <p className="ia-sub">The two skills every business is looking for. We have taught both from day one, as one system: the AI team you use, and the skill of building it.</p>
 
       <div className="ia-grid">
         <article className="ia-card">
@@ -69,7 +69,7 @@ export default function IntegrationAutomation({ children }: { children?: React.R
               {DAY.map(([time, job]) => <li key={time}><b>{time}</b><span>{job}</span></li>)}
             </ol>
           </div>
-          <p className="ia-label">PART 1 · YOUR AI AUTOMATION SYSTEM</p>
+          <p className="ia-label">YOUR AI AUTOMATION SYSTEM</p>
           <h3>Download it. Put it to work.</h3>
           <p className="ia-answer">Your AI Brain with {N} AI Employees is a complete AI automation system, already built. You do not start from zero. You download it, install it, and give your first task the next day.</p>
           <ol className="ia-steps">
@@ -87,7 +87,7 @@ export default function IntegrationAutomation({ children }: { children?: React.R
             <span className="ia-core">AI Brain</span>
             {TOOLS.map((t) => <span className="ia-tool" key={t}>{t}</span>)}
           </div>
-          <p className="ia-label">PART 2 · BUILD IT YOURSELF</p>
+          <p className="ia-label">BUILD IT YOURSELF</p>
           <h3>From idea to live production, step by step.</h3>
           <p className="ia-answer">Then you learn how this system is made, so you can build one for any business. AI integration and AI automation, in Urdu, with no code.</p>
           <ol className="ia-steps">

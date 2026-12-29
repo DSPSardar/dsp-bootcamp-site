@@ -13,7 +13,7 @@ const STEPS: readonly { name: string; line: string; modules: string; live?: bool
   { name: 'AI agent', line: 'An agent that remembers, searches your documents and uses tools.', modules: 'Modules 4, 7' },
   { name: 'Multi-agent system', line: 'Several agents working together to run a business process.', modules: 'Module 8' },
   { name: 'Website', line: 'Your first site, live on the internet.', modules: 'Modules 9–10' },
-  { name: 'Web app', line: 'Logins, data and dashboards, saved safely on GitHub.', modules: 'Module 11' },
+  { name: 'Web app', line: 'Real software from a description, every change saved on GitHub.', modules: 'Module 11' },
   { name: 'Tested, secured and deployed', line: 'Checked, protected and running live, like a real product.', modules: 'Modules 12–14', live: true },
 ]
 

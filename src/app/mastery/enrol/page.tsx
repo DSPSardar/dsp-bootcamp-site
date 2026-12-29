@@ -34,11 +34,11 @@ export default function EnrolPage() {
           <ul className="getlist">
             <li>Your AI Brain and {N} AI Employees (unlocks after Module 1)</li>
             <li>{mastery.modules} modules, from zero to a live AI agent</li>
-            <li>30 days with a supervisor, and Sardar on WhatsApp</li>
-            <li>Lifetime access and your certificates</li>
+            <li>30 days with a personal supervisor, then weekend live sessions, the group and Ustad for as long as the programme exists</li>
+            <li>Lifetime access, the {mastery.certificateName} after the Graduation Challenge, and three Anthropic badges</li>
           </ul>
           <p className="md" style={{ marginTop: 12 }}><b>{p.price}, one time.</b></p>
-          <p className="md">Refund during Module 1, before you download the AI Brain.</p>
+          <p className="md">{mastery.refundPolicy}</p>
         </div>
 
         <div className="panel" style={{ marginTop: 32 }}>

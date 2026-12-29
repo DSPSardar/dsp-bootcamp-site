@@ -203,7 +203,7 @@ export const GATES: readonly Gate[] = [
       { key: 'repo', required: true, label: 'Public GitHub repository',
         hint: 'At least 15 meaningful commits with described messages and a README that says what it is and how to run it. No API key anywhere in the history.' },
       { key: 'app_demo', required: true, label: 'Recording of the web app running',
-        hint: 'Up to three minutes: sign in, one database table in use, and the Employee\u2019s backend called from the app.' },
+        hint: 'Up to three minutes: the app running locally or live, one real feature working end to end, and the Employee\u2019s backend called from the app.' },
       { key: 'spec', required: true, label: 'Your Website Spec',
         hint: 'The Website Spec Template you filled before opening Claude Code: pages, brand and tone, the form and what happens after submit.' },
     ],

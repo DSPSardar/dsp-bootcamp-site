@@ -70,7 +70,7 @@ export default function Ustad({ moduleId, lessonFile, lessonTitle, variant = 'fl
         <div className="ust-head">
           <div>
             <strong>Ustad</strong>
-            <span className="ust-sub">{lessonTitle ? `asking about: ${lessonTitle}` : 'your AI tutor · 24/7'}</span>
+            <span className="ust-sub">{lessonTitle ? `asking about: ${lessonTitle}` : 'your AI tutor · any hour'}</span>
           </div>
           <button className="ust-x" onClick={() => setOpen(false)} aria-label="Close tutor">×</button>
         </div>

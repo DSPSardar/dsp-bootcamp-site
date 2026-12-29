@@ -43,13 +43,13 @@ export const LEVELS: readonly Level[] = [
     promise: 'use MCP properly, map a business workflow before automating it, decide when a second agent is justified, and serve several clients from one Employee.',
     artefact: 'Workflow map and architecture (automated prototype)', build: ['I', 'L'], badge: 'AI Automation Specialist', legacyBadge: 'Agent Engineer' },
   { n: 5, name: 'AI Application Developer', modules: ['M04', 'M05', 'M06'],
-    promise: 'rebuild my Employee as real software with Claude Code: a website, a web app with data and a login, every change on GitHub.',
+    promise: 'rebuild my Employee as real software with Claude Code: a website and a running app, every change on GitHub.',
     artefact: 'Source repository and a running web app', build: ['I'], badge: 'AI Application Developer', legacyBadge: 'Builder' },
   { n: 6, name: 'AI Systems Engineer', modules: ['M11', 'M12', 'M13'],
-    promise: 'test it against a written set, secure it against injection and runaway cost, deploy it to a public URL and monitor it after launch.',
+    promise: 'test it against a written set, secure it against injection and runaway cost, deploy it to a public URL and check it with the go-live QA list.',
     artefact: 'Production system on a live URL', build: ['L'], badge: 'AI Systems Engineer', legacyBadge: 'Production-Ready' },
   { n: 7, name: 'AI Entrepreneur', modules: ['M16', 'M15'],
-    promise: 'be found in AI answers, find and price clients, deliver with documentation and a handover, and get paid.',
+    promise: 'publish pages built to be found by AI assistants, find and price clients, deliver with a proposal and a handover guide, and get paid.',
     artefact: 'Priced proposal and handover guide, delivered to a client', build: ['D'], badge: 'AI Entrepreneur', legacyBadge: 'AI Solutions Seller' },
 ] as const
 

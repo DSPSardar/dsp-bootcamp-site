@@ -8,23 +8,23 @@
   "phases": [
     {
       "id": "1",
-      "name": "Part 1 — Build your AI Brain"
+      "name": "Build your AI Brain"
     },
     {
       "id": "2",
-      "name": "Part 2 — Hire your 18 AI Employees"
+      "name": "Hire your 18 AI Employees"
     },
     {
       "id": "3",
-      "name": "Part 3 — Build it and go live"
+      "name": "Build it and go live"
     },
     {
       "id": "4",
-      "name": "Part 4 — Presence in AI"
+      "name": "Presence in AI"
     },
     {
       "id": "5",
-      "name": "Part 5 — Get paid"
+      "name": "Get paid"
     }
   ],
   "modules": [
@@ -32,7 +32,7 @@
       "id": "M01",
       "title": "AI Foundations for your AI Brain",
       "phase": "1",
-      "phase_name": "Part 1 — Build your AI Brain",
+      "phase_name": "Build your AI Brain",
       "outcome": "Understand what an LLM and an AI Employee are, what each can't do, and why one AI Brain matters more than any single tool.",
       "downloads": [
         "Agent Idea Filter worksheet",
@@ -327,7 +327,7 @@
       "id": "M02",
       "title": "Feeding the Brain: Context Engineering",
       "phase": "1",
-      "phase_name": "Part 1 — Build your AI Brain",
+      "phase_name": "Build your AI Brain",
       "outcome": "Write the Context files your AI Brain runs on and explain why context, not prompts, decides whether an AI Employee works.",
       "downloads": [
         "7-Part JD template",
@@ -535,9 +535,9 @@
     },
     {
       "id": "M03",
-      "title": "One Brain, any model: Claude, ChatGPT, Gemini",
+      "title": "One Brain, any model: your Claude toolkit",
       "phase": "1",
-      "phase_name": "Part 1 — Build your AI Brain",
+      "phase_name": "Build your AI Brain",
       "outcome": "Know the models your AI Brain can run on and why the Brain stays the same whichever you pick.",
       "downloads": [
         "Setup checklist (Mac+Windows)",
@@ -876,7 +876,7 @@
       "id": "M09",
       "title": "How your Brain remembers: RAG & Memory",
       "phase": "1",
-      "phase_name": "Part 1 — Build your AI Brain",
+      "phase_name": "Build your AI Brain",
       "outcome": "Give your AI Brain knowledge and memory using the Memory Ladder; pick the right rung.",
       "downloads": [
         "Memory Ladder diagram",
@@ -1027,7 +1027,7 @@
       "id": "M07",
       "title": "Hire your first AI Employee",
       "phase": "2",
-      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "phase_name": "Hire your 18 AI Employees",
       "outcome": "Build a real AI Employee with a Job Description, tools and a loop that completes a multi-step task and asks for your yes.",
       "downloads": [
         "Agent architecture template",
@@ -1083,7 +1083,7 @@
           }
         }
       ],
-      "build_project": "Your first AI Employee for a real business — facts file, Job Description, one skill file, all five tests passed, and a three-minute demo",
+      "build_project": "Your first AI Employee for a real business — facts file, Job Description, one skill file, the first five rows of the 10-Question Test Sheet passed, and a three-minute demo",
       "vault_files": [
         "Agent-Architecture-Template.md",
         "7-Layer-Multi-Agent-Design.md",
@@ -1323,7 +1323,7 @@
       "id": "M08",
       "title": "Giving Employees hands: Integrate and Automate",
       "phase": "2",
-      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "phase_name": "Hire your 18 AI Employees",
       "outcome": "Connect your AI Brain to your tools with APIs and MCP, then put your AI Employees on a schedule.",
       "downloads": [
         "API integration prompt pack",
@@ -1556,7 +1556,7 @@
       "id": "M10",
       "title": "Giving Employees hands: MCP",
       "phase": "2",
-      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "phase_name": "Hire your 18 AI Employees",
       "outcome": "Connect an AI Employee to real tools via MCP and explain what MCP standardises.",
       "downloads": [
         "MCP setup guide",
@@ -1632,7 +1632,7 @@
       "id": "M14",
       "title": "The AI Team: 18 Employees working together",
       "phase": "2",
-      "phase_name": "Part 2 — Hire your 18 AI Employees",
+      "phase_name": "Hire your 18 AI Employees",
       "outcome": "Turn one Employee into a business system: one team, many clients, notifications, and when multi-agent is justified.",
       "downloads": [
         "One Agent Many Clients PDF",
@@ -1742,7 +1742,7 @@
       "id": "M04",
       "title": "Vibe Coding",
       "phase": "3",
-      "phase_name": "Part 3 — Build it and go live",
+      "phase_name": "Build it and go live",
       "outcome": "Build working software by describing it with Claude Code: PLAN → BUILD ONE FEATURE → TEST → COMMIT → NEXT.",
       "downloads": [
         "AI Employee build-prompts PDF",
@@ -1904,9 +1904,9 @@
     },
     {
       "id": "M05",
-      "title": "Your home base that AI reads: Websites",
+      "title": "Your home base online: Websites",
       "phase": "3",
-      "phase_name": "Part 3 — Build it and go live",
+      "phase_name": "Build it and go live",
       "outcome": "Ship the website AI reads and cites, from a one-page spec, no hand-written code.",
       "downloads": [
         "Website spec template",
@@ -2050,7 +2050,7 @@
       "id": "M06",
       "title": "Git & GitHub",
       "phase": "3",
-      "phase_name": "Part 3 — Build it and go live",
+      "phase_name": "Build it and go live",
       "outcome": "Version-control every project: commit, push, branch, recover a mistake, fix permission errors.",
       "downloads": [
         "Git command card",
@@ -2150,7 +2150,7 @@
       "id": "M11",
       "title": "Testing & Observability",
       "phase": "3",
-      "phase_name": "Part 3 — Build it and go live",
+      "phase_name": "Build it and go live",
       "outcome": "Test systematically with the DSP 10-Question Test Sheet and read logs to diagnose.",
       "downloads": [
         "10-Question Test Sheet",
@@ -2300,7 +2300,7 @@
       "id": "M12",
       "title": "Security",
       "phase": "3",
-      "phase_name": "Part 3 — Build it and go live",
+      "phase_name": "Build it and go live",
       "outcome": "Protect keys, block prompt injection, limit what the agent can do and spend, handle data responsibly.",
       "downloads": [
         "Security checklist (15)",
@@ -2433,7 +2433,7 @@
       "id": "M13",
       "title": "Deployment",
       "phase": "3",
-      "phase_name": "Part 3 — Build it and go live",
+      "phase_name": "Build it and go live",
       "outcome": "Put your AI Employee on a public HTTPS URL with hosted backend, env vars and go-live QA.",
       "downloads": [
         "Deploy checklist",
@@ -2555,7 +2555,7 @@
       "id": "M16",
       "title": "Presence in AI",
       "phase": "4",
-      "phase_name": "Part 4 — Presence in AI",
+      "phase_name": "Presence in AI",
       "outcome": "When someone asks ChatGPT, Gemini, Claude or Google AI for your service, your brand is the one it names. Build it for yourself, then run it for clients.",
       "downloads": [
         "Engine pipeline checklist",
@@ -2637,7 +2637,7 @@
       "id": "M15",
       "title": "Get paid: Selling AI Solutions",
       "phase": "5",
-      "phase_name": "Part 5 — Get paid",
+      "phase_name": "Get paid",
       "outcome": "Two paths, same system: sell Presence in AI as a monthly retainer, or be the person companies hire to run their AI team.",
       "downloads": [
         "Client Discovery Sheet",
@@ -2867,7 +2867,7 @@
     {
       "file": "00-W06_Meet-Your-12-AI-Employees.mp4",
       "folder": "00-Welcome",
-      "title": "Meet your 12 AI employees",
+      "title": "Meet your 18 AI Employees (recorded when the pack had 12)",
       "youtube_id": null,
       "minutes": 14,
       "source": "LOCAL",
@@ -2944,7 +2944,7 @@
     },
     {
       "file": "00-W10_AI-Mastery-Walkthrough-Dec-2026.mp4",
-      "title": "Your AI Brain, 18 AI Employees and the four-part course — walkthrough (16 Dec 2026)",
+      "title": "Your AI Brain, 18 AI Employees and the course — walkthrough (16 Dec 2026)",
       "minutes": 9,
       "source": "ZOOM",
       "status": "Recorded 16 Dec 2026, edited",

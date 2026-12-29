@@ -75,7 +75,7 @@ const RUNGS = [
     persists: 'Across agents and channels, for one business',
     what: 'One memory that several agents read and write — the sales agent on WhatsApp, the booking agent on the website, the phone agent — so a customer who booked on one channel is known on the others. It needs an owner (who may write what), rules for conflicts, and care about what one agent is allowed to see. This is how the agency\'s AI Sales Team runs Zara, Adam and Maya on one number.',
     use: 'More than one agent, or more than one channel, serving the same customers.',
-    example: 'Module 8: one deployment serving two cafés, each with its own memory, no leakage between them.',
+    example: 'Module 8: one deployment serving two businesses, each with its own memory, no leakage between them.',
   },
 ]
 
@@ -105,12 +105,12 @@ const FAQS: Faq[] = [
     a: 'Rung 3 plus a Rule in the job description: answer only from what was retrieved, and say "I will check with the owner" when the answer is not there. Retrieval gives the agent the facts; the rule tells it not to fill gaps with guesses.',
   },
   {
-    q: 'Which rung does the café AI Employee use?',
-    a: 'Rungs 3 and 4 by Module 4 — the menu and policies through retrieval, returning customers in a persistent store — and rung 5 in Module 8, when the same deployment serves two cafés.',
+    q: 'Which rungs does the demo café agent use?',
+    a: 'Rungs 3 and 4 by Module 4 — the menu and policies through retrieval, returning customers in a persistent store — and rung 5 in Module 8, when the same deployment serves two businesses. Your own agent, built for your business, climbs the same rungs.',
   },
   {
     q: 'Where is this taught?',
-    a: `Module 4 of ${mastery.name} (RAG & Memory), where you give the café agent a knowledge base and memory across two sessions. The Memory Ladder diagram, a knowledge-base formatting guide and a chunking prompt pack are the module's downloads.`,
+    a: `Module 4 of ${mastery.name} (RAG & Memory), where you give your own agent a knowledge base and memory across two sessions, with the café agent as the lecture demo. The Memory Ladder diagram, a knowledge-base formatting guide and a chunking prompt pack are the module's downloads.`,
   },
 ]
 
@@ -219,12 +219,12 @@ Rung 1  CONTEXT WINDOW    → what has been said in this conversation`}</pre>
         Write one line per thing the agent must remember, with <em>for how long</em> and <em>for whom</em>. The answer to those two questions is the rung. Then build that rung and nothing above it, and add one Rule to the <Link href="/frameworks/7-part-job-description">job description</Link>: answer only from what was retrieved or stored, and say so when the answer is not there. Climb a rung only when a real conversation fails for lack of memory — that failure names the rung to add next.
       </p>
 
-      <h2>The café agent, rung by rung</h2>
+      <h2>The demo café agent, rung by rung</h2>
       <ol>
         <li><strong>Module 2 — rung 2.</strong> A one-page menu in a Claude Project, so the job description can be tested.</li>
         <li><strong>Module 4 — rungs 3 and 4.</strong> The full menu and policies move into a knowledge base the agent searches; returning customers get a record. Five grounded answers, memory across two sessions.</li>
         <li><strong>Module 5 — rung 1.</strong> The agent holds an order in the conversation while the customer adds items.</li>
-        <li><strong>Module 8 — rung 5.</strong> One deployment serves two cafés; each café&apos;s memory is its own, and nothing leaks between them.</li>
+        <li><strong>Module 8 — rung 5.</strong> One deployment serves two businesses; each one&apos;s memory is its own, and nothing leaks between them.</li>
       </ol>
       <p>
         Notice that the agent reached a paying-customer standard at rungs 3 and 4. That is where most <Link href="/what-is-an-ai-employee">AI employees</Link> live, and it is what <Link href="/mastery/curriculum#m09">Module 4</Link> of {mastery.shortName} teaches you to build.

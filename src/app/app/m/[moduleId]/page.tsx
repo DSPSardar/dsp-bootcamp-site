@@ -1,3 +1,4 @@
+import { levelOf } from '@/content/mastery/levels'
 import { notFound, redirect } from 'next/navigation'
 import { requireStudent } from '@/lib/mastery/auth'
 import { moduleFor, unlockState, titleOf, lessonSlug, lessonLabel, isDone, moduleNo } from '@/lib/mastery/course'
@@ -17,7 +18,7 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleI
   return (
     <>
       <div className="panel">
-        <div className="eyebrow">{m.phase_name}</div>
+        <div className="eyebrow">{(() => { const l = levelOf(m.id); return l ? `Level ${l.n} · ${l.name}` : m.phase_name })()}</div>
         <h1>{moduleNo(m)} · {m.title}</h1>
         <p className="md" style={{ marginTop: 8 }}><b>Outcome:</b> {m.outcome}</p>
         <div className="progress"><i style={{ width: `${s.total ? Math.round((s.doneCount / s.total) * 100) : 0}%` }} /></div>
