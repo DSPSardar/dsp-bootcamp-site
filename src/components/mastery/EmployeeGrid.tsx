@@ -40,9 +40,28 @@ function jobOf(name: string) {
   return cap(d.job)
 }
 
-export default function EmployeeGrid() {
+/** `compact` (the 2027 /mastery page, owner 30 Dec 2026): the 18 names in
+ *  their three teams, one job line each, no software-team block. The ten
+ *  roles the Software Engineer runs are named in one line under its card. */
+export default function EmployeeGrid({ compact = false }: { compact?: boolean } = {}) {
   if (!brain.teams.some((t) => t.employees.includes(FEATURED))) {
     throw new Error(`/mastery: featured AI Employee "${FEATURED}" is not in ai-brain.json`)
+  }
+  if (compact) {
+    return (
+      <div className="empgrid empgrid-compact" id="employees">
+        {brain.teams.map((t) => (
+          <div className="empteam" key={t.name}>
+            <h3>{t.name} <span>({t.employees.length})</span></h3>
+            <ul>
+              {t.employees.map((name) => (
+                <Card key={name} name={name} job={name === FEATURED ? `${jobOf(name)} Runs ${DEV_TEAM.length} roles: ${DEV_TEAM.map(([r]) => r).join(', ')}.` : jobOf(name)} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
   }
   const teams = brain.teams.map((t) => ({ ...t, employees: t.employees.filter((n) => n !== FEATURED) }))
   return (

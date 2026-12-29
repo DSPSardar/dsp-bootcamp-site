@@ -762,3 +762,51 @@ html:has(.page-mastery){scroll-behavior:smooth;scroll-padding-top:76px}
 .page-mastery #welcome h2,.page-mastery #welcome .lead{margin-left:auto;margin-right:auto}
 .page-mastery #welcome .demo-video{margin-top:28px}
 .page-mastery .hero .hero-tagline-xl + h1{max-width:860px}
+
+/* ── 2027 page (owner decisions 30 Dec 2026, docs/mastery-2027/K + L) ──────
+   Hero: the h1 is the largest line, the tagline a small line above it.
+   Soft links replace buttons between the top bar and the student stories. */
+.page-mastery .hero .hero-tagline{font-size:clamp(17px,1.6vw,21px);color:var(--t-accent-text);margin:0 0 10px}
+.page-mastery .hero .hero-tagline + h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.page-mastery .hero-soft{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:16px}
+.page-mastery .hero-soft a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--t-accent);padding:4px 0;min-height:44px;display:inline-flex;align-items:center}
+.page-mastery .hero-soft a:hover{color:var(--t-accent-text)}
+.page-mastery .proof-src{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:720px}
+/* Seven levels, always visible */
+.page-mastery .levels{list-style:none;margin:28px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;counter-reset:lvl}
+.page-mastery .levels li{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:rgba(255,255,255,.025);min-width:0}
+.page-mastery .levels .lvl-n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-accent-text)}
+.page-mastery .levels h3{margin:6px 0 10px;font-size:22px}
+.page-mastery .levels p{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.page-mastery .levels p b{color:var(--cream);font-weight:600}
+/* Deliverable chips */
+.page-mastery .chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.page-mastery .chips li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--cream);background:rgba(255,255,255,.03)}
+/* Level headings inside the module accordion */
+.page-mastery .acc .lvl-h{margin:26px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-accent-text)}
+.page-mastery .acc .lvl-h:first-child{margin-top:8px}
+.page-mastery .sec-cta .btn-ghost{border-color:var(--line)}
+.page-mastery .paynote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.page-mastery .paynote .il{color:var(--cream)}
+/* 44 px tap targets on the FAQ rows (K1: 27 px before) */
+.page-mastery .faq summary{min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){
+  .page-mastery .hero .hero-tagline + h1{font-size:clamp(34px,10vw,44px)}
+  .page-mastery .cmp{min-width:0}
+  .page-mastery .tscroll{border:0;background:transparent}
+  .page-mastery .cmp,.page-mastery .cmp thead,.page-mastery .cmp tbody,.page-mastery .cmp tr,.page-mastery .cmp th,.page-mastery .cmp td{display:block;width:100%}
+  .page-mastery .cmp thead{position:absolute;left:-9999px}
+  .page-mastery .cmp tr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .page-mastery .cmp tbody th{padding:0 0 6px;border:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--t-accent-text)}
+  .page-mastery .cmp td{border:0;padding:4px 0}
+  .page-mastery .cmp td:nth-child(2)::before{content:'Typical course: ';color:var(--muted)}
+  .page-mastery .cmp td:nth-child(3)::before{content:'DSP Mastery: ';color:var(--muted)}
+}
+/* Tighter rhythm on the 2027 page: 14 sections, 64 px not 84 */
+.page-mastery main > section{padding-top:64px;padding-bottom:64px}
+.page-mastery .empgrid-compact{gap:18px}
+.page-mastery .empgrid-compact .empteam ul{gap:10px}
+.page-mastery .empgrid-compact .empteam li{padding:12px}
+.page-mastery .empgrid-compact .emp-live{display:none}
+@media(min-width:700px){.page-mastery .empgrid-compact .empteam ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.page-mastery .empgrid-compact .empteam ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
