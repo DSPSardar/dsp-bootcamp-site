@@ -35,7 +35,7 @@ const ANSWER =
   `Yes. ${mastery.name} is an online AI agents course in Urdu and English for learners worldwide: ${mastery.modules} recorded modules where the explanations are in Urdu, the tools and code stay in English, and you build one real AI Employee from an empty folder to a live URL without a coding background. ${mastery.priceDisplay} one-time, lifetime access, ${mastery.supportText}.`
 
 const CERTIFICATE_ANSWER =
-  `Yes — ${mastery.name} is taught in Urdu and English and guides students toward Anthropic Academy certificates issued by Anthropic, not by DSP, plus the DSP Master Certificate whose public verification page shows the live AI agent the student built and deployed.`
+  `Yes — ${mastery.name} is taught in Urdu and English and guides students toward Anthropic Academy certificates issued by Anthropic, not by DSP, plus the ${mastery.certificateName} whose public verification page shows the live AI agent the student built and deployed.`
 
 const FAQS: Faq[] = [
   {
@@ -72,7 +72,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is there a certificate?',
-    a: 'Two kinds: the DSP Master certificate, whose verification page shows the live agent you built, and three Anthropic (Claude Academy) course-completion badges — Claude 101, Claude Code 101 and Introduction to Claude Cowork — earned in Module 3 with your own name on them.',
+    a: `Two kinds: the ${mastery.certificateName}, whose verification page shows the live agent you built, and three Anthropic (Claude Academy) course-completion badges — Claude 101, Claude Code 101 and Introduction to Claude Cowork — earned in Module 3 with your own name on them.`,
   },
 ]
 
@@ -174,13 +174,13 @@ export default function AiAgentCourseInUrduPage() {
         <li><strong>Claude 101:</strong> an Anthropic Academy course-completion certificate in the student’s own name.</li>
         <li><strong>Claude Code 101:</strong> an Anthropic Academy course-completion certificate in the student’s own name.</li>
         <li><strong>Introduction to Claude Cowork:</strong> an Anthropic Academy course-completion certificate in the student’s own name.</li>
-        <li><strong>DSP Master Certificate:</strong> proof of work, not attendance. Its public verification page shows the live AI agent the student built and deployed.</li>
+        <li><strong>{mastery.certificateName}:</strong> proof of work, not attendance. Its public verification page shows the live AI agent the student built and deployed.</li>
       </ul>
       <p>
-        Anthropic’s Academy training and its certificates are free. They are <strong>issued by Anthropic, not by DSP</strong>. DSP’s Module 3 walks students through earning them; the <Link href="/mastery/curriculum">curriculum</Link> shows where that fits into the course. The DSP Master Certificate is earned through the capstone reviewed by the DSP team.
+        Anthropic’s Academy training and its certificates are free. They are <strong>issued by Anthropic, not by DSP</strong>. DSP’s Module 3 walks students through earning them; the <Link href="/mastery/curriculum">curriculum</Link> shows where that fits into the course. The {mastery.certificateName} is earned through the Graduation Challenge reviewed by the DSP team.
       </p>
       <p>
-        Check the <Link href={`${mastery.url}#top`}>certificate examples and student certificate evidence on the Mastery page</Link>. These are course-completion credentials and proof of a project, rather than university accreditation. Before relying on a certificate, check its issuer and verification page; for the DSP Master Certificate, inspect the agent behind the link.
+        Check the <Link href={`${mastery.url}#top`}>certificate examples and student certificate evidence on the Mastery page</Link>. These are course-completion credentials and proof of a project, rather than university accreditation. Before relying on a certificate, check its issuer and verification page; for the {mastery.certificateName}, inspect the agent behind the link.
       </p>
 
       <h2>Who this course is for</h2>

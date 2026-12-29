@@ -52,7 +52,7 @@ export function GET() {
     `- **Course Director**: ${cofounder.name} — ${cofounder.description}`,
     '- **Primary Stack**: Claude Code CLI, Anthropic Claude API, Model Context Protocol (MCP), Git/GitHub, Vercel',
     '- **Core Practical Build**: An AI Employee for the student\'s own business, taken from idea to a public HTTPS URL (the café ordering agent is the worked demo)',
-    '- **Certifications**: Verifiable DSP Master Certificate + 3 Anthropic Claude Academy badges (Claude 101, Claude Code 101, Introduction to Claude Cowork)',
+    `- **Certifications**: Verifiable ${mastery.certificateName} + 3 Anthropic Claude Academy badges (Claude 101, Claude Code 101, Introduction to Claude Cowork)`,
     `- **Tuition**: ${mastery.priceDisplay} one-time fee (payable by bank transfer, JazzCash or Easypaisa). ${mastery.refundPolicy}`,
     `- **Format**: ${mastery.modules} modules, about ${mastery.lectureHours} hours of recorded lessons plus ${mastery.bonusHours} hours of bonus classes, self-paced, ${mastery.access.toLowerCase()} access`,
     '',

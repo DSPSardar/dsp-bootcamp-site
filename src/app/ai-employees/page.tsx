@@ -401,7 +401,7 @@ export default function AiEmployeesPage() {
       <li className="hi"><span>One month of supervised support &mdash; a personal supervisor on every step</span><span>30 days</span></li>
       <li className="hi"><span>WhatsApp debugging &mdash; send your error, Sardar helps you fix your project</span><span>WhatsApp</span></li>
       <li className="hi"><span>Live weekend session &mdash; bring your build, we debug it on the call, recorded</span><span>every weekend</span></li>
-      <li><span>DSP Master certificate with a verifiable URL, plus three Claude Academy badges</span><span>on completion</span></li>
+      <li><span>{mastery.certificateName} with a verifiable URL, plus three Claude Academy badges</span><span>on completion</span></li>
       <li><span>Lifetime access and every future update to the AI Brain</span><span>lifetime</span></li>
     </ul>
   </div>
