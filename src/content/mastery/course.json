@@ -592,6 +592,28 @@
             "length_sec": 1743,
             "aspect": 1.7778
           }
+        },
+        {
+          "file": "M03-L06_Claude-Complete-Guide-2027.mp4",
+          "folder": "Phase-0-Zero/M03-Claude-ChatGPT-Gemini",
+          "youtube_id": null,
+          "minutes": 43,
+          "source": "ZOOM 2026-12-29 (edited)",
+          "status": "Added as Lecture 2",
+          "chapters": [],
+          "master": "M03-L06_Claude-Complete-Guide-2027_v1.mp4",
+          "kind": "core",
+          "required": false,
+          "order": "L06",
+          "title": "Lecture 2 — Claude Complete Guide for 2027: Zero to Master, Handled by Skydive",
+          "bunny": {
+            "guid": "77d02626-cdb0-4c15-964e-13825dab003b",
+            "status": "ready",
+            "version": 1,
+            "uploaded_at": "2026-12-29T16:30:26.638Z",
+            "length_sec": 2605,
+            "aspect": 1.7778
+          }
         }
       ],
       "build_project": "Your Toolkit — Claude Project + tool comparison + setup checklist",
@@ -621,6 +643,13 @@
           "type": "pdf",
           "bytes": 3677696,
           "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D03_From-ChatGPT-to-GPT-6-Astra.pdf"
+        },
+        {
+          "file": "M03-D05_Claude-Zero-to-Master.pdf",
+          "title": "Claude: Zero to Master",
+          "type": "pdf",
+          "bytes": 13643165,
+          "path": "_SLIDES/M03-Claude-ChatGPT-Gemini/M03-D05_Claude-Zero-to-Master.pdf"
         }
       ],
       "slides_zip": "_SLIDES/_ZIP/M03-slides.zip",
