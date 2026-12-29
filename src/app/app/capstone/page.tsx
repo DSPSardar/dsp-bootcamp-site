@@ -1,9 +1,11 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { supabaseServer } from '@/lib/supabase/server'
 import { requireStudent, isAdminUser } from '@/lib/mastery/auth'
 import { unlockState } from '@/lib/mastery/course'
 import { postAsosEvent } from '@/lib/mastery/asos'
+import { mastery } from '@/config/site'
 
 export default async function CapstonePage() {
   const { sb, user } = await requireStudent()
@@ -26,7 +28,8 @@ export default async function CapstonePage() {
       <div className="panel">
         <div className="eyebrow">Capstone</div>
         <h1>Your own AI solution</h1>
-        <p className="md">Build, test, secure, deploy and pitch an original agent of your own — not a copy of the AI Employee you built during the course. The DSP team reviews it; if something needs fixing you&apos;ll get specific feedback and can resubmit any time.</p>
+        <p className="md">{mastery.graduationDefinition}</p>
+        <p className="md">The DSP team reviews it against the rubric in <Link href="/app/m/M15/doc?f=Graduation-Challenge-Brief-and-Rubric.md">the Graduation Challenge brief</Link>; if something needs fixing you&apos;ll get feedback per criterion and can resubmit any time.</p>
         {latest && <p className="note">Latest submission: <b>{latest.status.replace('_', ' ')}</b>{latest.feedback ? ` — ${latest.feedback}` : ''}</p>}
       </div>
       <div className="panel">

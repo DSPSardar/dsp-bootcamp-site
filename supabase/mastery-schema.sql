@@ -8,7 +8,7 @@ create table if not exists public.mastery_profiles (
   status text not null default 'pending' check (status in ('pending','active','refunded','suspended')),
   source text,                       -- 'asos' | 'dodo' | 'manual' | 'beta'
   enrolled_at timestamptz,
-  support_until timestamptz,         -- enrolled_at + 12 months
+  support_until timestamptz,         -- enrolled_at + 1 month (one month of supervised support)
   created_at timestamptz not null default now()
 );
 

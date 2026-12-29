@@ -98,6 +98,11 @@ export const mastery = {
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */
   refundPolicy: 'Full refund if you ask during Module 1, before you download the AI Brain.',
+  /** The ONE definition of the final project (Graduation Challenge). Rendered on
+   *  /mastery, /mastery/curriculum, /app/capstone and /verify so the site can
+   *  never carry two definitions again (it carried three until Dec 2026). */
+  graduationDefinition:
+    'The DSP Graduation Challenge: independently build, test, secure, deploy, document and propose an AI solution for a real business problem you chose, using the DSP BUILD Method. Not the course\u2019s worked example and not a renamed AI Employee. Reviewed against a published 100-mark rubric; the certificate\u2019s verification page links the live project and its repository.',
   /** Dodo Payments hosted checkout — null until the account is live; CTAs fall back to WhatsApp */
   checkoutUrl: null as string | null,
   /** Free Module 1 lead-magnet page — null until built */

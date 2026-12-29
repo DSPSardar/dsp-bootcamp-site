@@ -62,6 +62,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <a href="/app/account" className="mod"><span className="id">ACC</span><span className="t">Password</span><span className="c">→</span></a>
           {isAdmin && <a href="/app/admin" className="mod"><span className="id">ADM</span><span className="t">Enrolments</span><span className="c">→</span></a>}
           {isAdmin && <a href="/app/admin/students" className="mod"><span className="id">STU</span><span className="t">Students</span><span className="c">→</span></a>}
+          {isAdmin && <a href="/app/admin/capstones" className="mod"><span className="id">GRD</span><span className="t">Graduation reviews</span><span className="c">→</span></a>}
           {isAdmin && <a href="/app/admin/tutor" className="mod"><span className="id">TUT</span><span className="t">Tutor activity</span><span className="c">→</span></a>}
         </nav>
         <section>{children}</section>
