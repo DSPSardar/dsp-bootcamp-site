@@ -120,7 +120,6 @@ export default function MasteryPage() {
     <h1>Learn AI. Build AI. Run a business with AI.</h1>
     <p className="lead hero-sub">One AI Brain. {N} AI Employees. {mastery.modules} practical modules in {LEVELS.length} levels. From your first AI instruction to your own deployed AI system, taught in Urdu and English, built for people who have never written code.</p>
     <p className="hero-refund">No coding needed · Urdu and English · 30 days with a supervisor · Full refund during Module 1</p>
-    <p className="hero-soft"><a href="#welcome">Watch it working ↓</a><a href="#included">See what it costs ↓</a></p>
   </div>
 </div>
 
