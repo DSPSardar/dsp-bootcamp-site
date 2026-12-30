@@ -11,7 +11,7 @@ const browser = await puppeteer.launch({
 })
 const page = await browser.newPage()
 await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 })
-await page.goto(process.env.URL ?? 'http://localhost:3417/mastery/os?stage=export', { waitUntil: 'load', timeout: 60000 })
+await page.goto(process.env.URL ?? 'http://localhost:3417/mastery?stage=export', { waitUntil: 'load', timeout: 60000 })
 await page.evaluate(() => window.dispatchEvent(new Event('pointerdown')))
 await page.waitForFunction(() => window.__os, { timeout: 20000 })
 const dir = 'public/mastery/os'

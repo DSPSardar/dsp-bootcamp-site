@@ -6,10 +6,9 @@
 //   node scripts/check-schema.mjs > graph.json
 //
 // What it asserts (exit 1 on any failure):
-//   1. the FAQ and syllabus text in the EMITTED graph mirrors the visible
-//      copy in page.tsx word for word (schema may only describe what a
-//      visitor can read) — checked on the graph itself, not on the
-//      intermediate faqs.ts / curriculum.ts modules;
+//   1. the FAQ and syllabus text in the graph matches the text of the BUILT
+//      page word for word (schema may only describe what a visitor can
+//      read), so run `npm run build` first; the page is not noindex;
 //   2. every `{ "@id": … }` reference points at a node defined in the graph;
 //   3. required fields per type — Course: name, description, provider ·
 //      Offer: price, priceCurrency · FAQPage: mainEntity non-empty ·
@@ -24,7 +23,7 @@
 // Imports the real graph module (TypeScript) through Node's built-in type
 // stripping plus ./lib/ts-resolve-hooks.mjs for the `@/` alias — needs
 // Node 22.18+ (or `node --experimental-strip-types` on 22.6–22.17).
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { register } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -46,7 +45,6 @@ if (!stripTypes) {
 
 register('./lib/ts-resolve-hooks.mjs', import.meta.url)
 const { masterySchema } = await import('../src/app/mastery/schema.ts')
-const { entity } = await import('../src/config/site.ts')
 const graph = masterySchema['@graph']
 const nodeOfType = (t) => (Array.isArray(graph) ? graph.find((n) => n && n['@type'] === t) : undefined)
 
@@ -55,44 +53,54 @@ const check = (ok, message) => { if (!ok) failures.push(message) }
 const pass = (message) => say(`  ✓ ${message}`)
 
 /* ── 1. Schema text mirrors the visible page ──────────────────────────── */
-const page = readFileSync(join(root, 'src/app/mastery/page.tsx'), 'utf8')
-const decode = (s) => s
-  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/\{'([^']*)'\}/g, '$1').replace(/\{"([^"]*)"\}/g, '$1')
-  .replace(/\{entity\.studentsEnrolled\}/g, String(entity.studentsEnrolled))
+// The page renders its FAQ and modules from faqs.ts / curriculum.ts, the same
+// modules the graph reads, so comparing source with source would prove nothing.
+// This reads the HTML the build produced: what a visitor and a crawler get.
+const htmlFile = join(root, '.next/server/app/mastery.html')
+if (!existsSync(htmlFile)) {
+  say('check-schema: no built page at .next/server/app/mastery.html — run `npm run build` first')
+  process.exit(2)
+}
+const html = readFileSync(htmlFile, 'utf8')
+const text = (s) => s.replace(/<!--.*?-->/g, '').replace(/<[^>]*>/g, '')
+  .replace(/&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+/** One section of the built page, up to the next top-level section id. */
+const section = (id, next) => {
+  const a = html.indexOf(`<section id="${id}"`), b = html.indexOf(`<section id="${next}"`)
+  check(a >= 0 && b > a, `built page: could not find section #${id} before #${next}`)
+  return a >= 0 && b > a ? html.slice(a, b) : ''
+}
 
-const faqSection = page.slice(page.indexOf('<section id="faq">'))
-const visibleFaqs = [...faqSection.slice(0, faqSection.indexOf('</section>')).matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)]
-  .map(([, q, a]) => ({ q: decode(q), a: decode(a) }))
+const visibleFaqs = [...section('faq', 'start').matchAll(/<details[^>]*><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)]
+  .map(([, q, a]) => ({ q: text(q), a: text(a) }))
 const emittedFaqs = (nodeOfType('FAQPage')?.mainEntity ?? []).map((q) => ({ q: q?.name, a: q?.acceptedAnswer?.text }))
-check(visibleFaqs.length > 0, 'FAQ section not found in page.tsx (expected <section id="faq"> with <details><summary>…</summary><p>…</p></details>)')
+check(visibleFaqs.length > 0, 'no FAQ found on the built page')
 check(visibleFaqs.length === emittedFaqs.length, `the graph's FAQPage has ${emittedFaqs.length} questions, the page shows ${visibleFaqs.length}`)
 visibleFaqs.forEach((v, i) => {
   const f = emittedFaqs[i]
   if (!f) return
   check(f.q === v.q, `FAQ ${i + 1} question differs from the page:\n      page:  ${v.q}\n      graph: ${f.q}`)
   check(f.a === v.a, `FAQ ${i + 1} answer differs from the page:\n      page:  ${v.a}\n      graph: ${f.a}`)
-  check(!/<[a-z][^>]*>/i.test(f.q ?? ''), `FAQ ${i + 1} question carries markup`)
-  check(!/<[a-z][^>]*>/i.test(f.a ?? ''), `FAQ ${i + 1} answer carries markup`)
 })
-if (visibleFaqs.length && visibleFaqs.length === emittedFaqs.length) pass(`FAQ: ${emittedFaqs.length} Q/A pairs in the graph mirror the visible FAQ verbatim`)
+if (visibleFaqs.length && visibleFaqs.length === emittedFaqs.length) pass(`FAQ: ${emittedFaqs.length} Q/A pairs compared with the built page`)
 
-const visibleModules = [...page.matchAll(/<details><summary><span className="n">(\w+)<\/span>(.*?)<span className="plus">\+<\/span><\/summary><div className="body"><div><b>Outcome<\/b>(.*?)<\/div>/gs)]
-  .filter(([, code]) => code !== 'CAP')
-  .map(([, code, title, outcome]) => ({ code, title: decode(title), outcome: decode(outcome) }))
+const visibleModules = [...section('curriculum', 'graduation').matchAll(/<article><span class="no">(.*?)<\/span><div><h3>(.*?)<\/h3><p>(.*?)<\/p>/gs)]
+  .map(([, code, title, outcome]) => ({ code: text(code), title: text(title), outcome: text(outcome) }))
 const emittedSyllabus = nodeOfType('Course')?.syllabusSections ?? []
+check(visibleModules.length > 0, 'no curriculum modules found on the built page')
 check(visibleModules.length === emittedSyllabus.length, `the graph's Course has ${emittedSyllabus.length} syllabusSections, the page shows ${visibleModules.length} modules`)
 visibleModules.forEach((v, i) => {
   const m = emittedSyllabus[i]
   if (!m) return
   check(m['@type'] === 'Syllabus', `syllabusSections[${i}] is not a Syllabus`)
   check(m.name === `${v.code} ${v.title}`, `Syllabus ${i + 1} name differs from the page: "${v.code} ${v.title}" vs "${m.name}"`)
-  check(m.description === v.outcome, `Syllabus ${v.code} description differs from the page's Outcome line:\n      page:  ${v.outcome}\n      graph: ${m.description}`)
-  check(!/<[a-z][^>]*>/i.test(`${m.name}${m.description}`), `Syllabus ${v.code} carries markup`)
+  check(m.description === v.outcome, `Syllabus ${v.code} description differs from the page's outcome line:\n      page:  ${v.outcome}\n      graph: ${m.description}`)
 })
-if (visibleModules.length && visibleModules.length === emittedSyllabus.length) pass(`Syllabus: ${emittedSyllabus.length} sections in the graph mirror the visible curriculum titles + Outcome lines`)
+if (visibleModules.length && visibleModules.length === emittedSyllabus.length) pass(`Syllabus: ${emittedSyllabus.length} modules compared with the built page`)
 
-check(/JSON\.stringify\(masterySchema\)/.test(page), 'page.tsx does not render masterySchema')
+const embedded = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => m[1])
+check(embedded.includes(JSON.stringify(masterySchema)), 'the built page does not carry this graph (stale build, or masterySchema is not rendered)')
+check(!/<meta name="robots" content="[^"]*noindex/.test(html), '/mastery is set to noindex')
 
 /* ── 2. Graph integrity: every @id reference resolves ─────────────────── */
 check(masterySchema['@context'] === 'https://schema.org', '@context must be https://schema.org')
