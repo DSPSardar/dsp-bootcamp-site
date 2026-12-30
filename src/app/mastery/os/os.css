@@ -323,6 +323,12 @@ html:has(.os),body:has(.os){overflow-x:clip}
 .os-foot .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
 .os-foot a{color:var(--soft);margin-right:14px;display:inline-block;padding-block:6px}
 
+/* Placed from the top, where centring would put it, instead of centred: a late
+   web font can then only move what is below it, not the whole block (CLS). */
+@media (min-width:901px){
+  .hero-copy{align-self:start;margin-top:max(0px,(min(100svh,980px) - 474px - 3.06*clamp(2.55rem,5.1vw,4.9rem))/2)}
+  .os h1{white-space:nowrap}
+}
 /* small laptops: keep the outer points clear of the paragraph */
 @media (min-width:901px) and (max-width:1320px){
   .hero-stage{width:54%}
