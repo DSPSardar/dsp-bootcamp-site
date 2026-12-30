@@ -54,3 +54,12 @@ export const PRODUCTION: readonly ToolCost[] = [
   { tool: 'Getting paid from abroad', use: 'Level 7: how a Pakistani freelancer receives international payment.',
     cost: 'Payoneer opens accounts for Pakistani freelancers and withdraws in PKR to a local bank or JazzCash; fees depend on the method. Wise does not open accounts for residents of Pakistan, but a client abroad can pay your Pakistani bank account through their own Wise account.', source: 'https://wise.com/pk/blog/receive-international-payments-in-pakistan' },
 ]
+
+/** The lines shown right beside the course fee (/mastery price block and
+ *  /mastery/enrol). A summary of the rows above: change them together. */
+export const AT_A_GLANCE = [
+  { when: 'Levels 1 to 4', cost: 'Free plans are enough', what: 'Your AI Brain and 18 AI Employees run in a free Claude Project.' },
+  { when: 'Level 5', cost: 'Claude Pro at $20 a month, or prepaid API credit from $5', what: 'Claude Code has no free plan.' },
+  { when: 'Level 6', cost: 'Prepaid API credit, minimum $5', what: 'Your own live agent runs on it, even if you have Claude Pro.' },
+  { when: 'A client\u2019s live system', cost: 'Paid by the client', what: 'You learn to estimate it at Level 6, before you quote.' },
+] as const

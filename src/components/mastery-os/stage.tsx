@@ -51,7 +51,7 @@ export function StageHost({ names, teams, children }: { names: string[]; teams: 
       try {
         const { BrainEngine } = await import('./engine/engine')
         if (dead) return
-        engine = new BrainEngine({ tier: t, names, teams, onPick: (i) => pickers.forEach((f) => f(i)) })
+        engine = new BrainEngine({ tier: t, fx: t === 'full' || ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) >= 6, names, teams, onPick: (i) => pickers.forEach((f) => f(i)) })
         engine.canvas.addEventListener('webglcontextlost', () => { failed = true; engine?.dispose(); engine = null }, { once: true })
         if (process.env.NODE_ENV !== 'production' || location.search.includes('stage=export')) (window as unknown as { __os: unknown }).__os = engine
         engine.set(pending); choose()

@@ -1,7 +1,16 @@
-// The brain as a still, sized by hand rather than by next/image: four sections
-// show it, so one URL per screen size means one download for the whole page.
-// Both files come out of scripts/export-os-stills.mjs.
-export default function HeroStill({ alt = '', first = false }: { alt?: string; first?: boolean }) {
+// Stills of the 3D stage, one per composition, all rendered by
+// scripts/export-os-stills.mjs. The hero is sized by hand because it is the
+// page's largest paint; the others are lazy.
+export default function Still({ name, w, h }: { name: string; w: number; h: number }) {
+  return (
+    <picture>
+      <source media="(max-width: 900px)" srcSet={`/mastery/os/${name}-480.webp`} />
+      <img src={`/mastery/os/${name}.webp`} alt="" width={w} height={h} className="os-still" loading="lazy" decoding="async" fetchPriority="low" />
+    </picture>
+  )
+}
+
+export function HeroStill({ alt = '', first = false }: { alt?: string; first?: boolean }) {
   return (
     <>
     {/* React does not preload an <img> inside <picture>; without this the browser queues it behind the scripts */}

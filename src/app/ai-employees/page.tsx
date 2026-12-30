@@ -452,7 +452,7 @@ export default function AiEmployeesPage() {
 </div></section>
 
 <div className="sticky" id="sticky"><div className="wrap">
-  <div className="l"><b>AI Brain + {COUNT} AI Employees</b> <span>· Module 1 money-back guarantee</span></div>
+  <div className="l"><b>AI Brain + {COUNT} AI Employees</b> <span>· {mastery.refundPolicy}</span></div>
   <div className="nav-cta"><MainButton location="sticky" small /></div>
 </div></div>
       <MasteryClient />

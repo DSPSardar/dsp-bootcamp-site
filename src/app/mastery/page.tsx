@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Mono, Sora } from 'next/font/google'
 import Image from 'next/image'
-import HeroStill from '@/components/mastery-os/Still'
+import { display, mono } from './fonts'
+import ToolsBeside from '@/components/mastery-os/ToolsBeside'
 import Link from 'next/link'
 import { site, mastery, distribution, agency, socials, proofPeriod, founder, entity } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
@@ -43,9 +43,6 @@ export const metadata: Metadata = {
   openGraph: { title: SEO_TITLE, description: SEO_DESCRIPTION, url: CANONICAL, siteName: site.name, type: 'website', images: [ogImage(SEO_TITLE, '/mastery')] },
   twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: [ogImage(SEO_TITLE, '/mastery').url] },
 }
-
-const display = Sora({ subsets: ['latin'], variable: '--f-display', display: 'swap', weight: ['600'] })
-const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--f-mono', display: 'swap', weight: '400', preload: false })
 
 const ZARA = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
 const ENROL = mastery.checkoutUrl ?? '/mastery/enrol'
@@ -111,7 +108,7 @@ export default function MasteryPage() {
               <a className="os-btn solid" href="#simulator">Experience My AI Team</a>
               <a className="os-btn line" href="#welcome">Watch the Demonstration</a>
             </div>
-            <p className="hero-facts">30 days with a personal supervisor. Full refund during Module 1.</p>
+            <p className="hero-facts">30 days with a personal supervisor. {mastery.refundPolicy}</p>
           </div>
           <HeroStage team={TEAMS.flatMap((t) => t.people).map(({ name, say }) => ({ name, say }))} />
         </header>
@@ -240,13 +237,15 @@ export default function MasteryPage() {
               <li>Lifetime access: every new and re-recorded lesson included, for as long as DSP offers the programme</li>
             </ul>
           </div>
-          <aside className="ticket">
+          <aside className="ticket" aria-label="Course fee">
             <p className="amount">{mastery.priceDisplay}<span>one time</span></p>
             {enrol(14, 'os_price')}
             {zara(14, 'os_price', 'Ask on WhatsApp', 'os-btn ink')}
             <p><b>{mastery.refundPolicy}</b></p>
+            <p>The download unlocks when you finish Module 1, so you see how the course works before you decide.</p>
             <p>Bank transfer, JazzCash or Easypaisa. Paying from outside Pakistan? <WhatsAppButton href={ZARA} section={14} location="os_price_abroad" className="">Message us on WhatsApp</WhatsAppButton> for the current options.</p>
           </aside>
+          <ToolsBeside />
         </section>
 
         <section id="costs" className="wrap costs" aria-labelledby="co-h">
@@ -269,7 +268,10 @@ export default function MasteryPage() {
         </section>
 
         <section id="start" className="end" aria-labelledby="en-h"><Was ids="checkout" />
-          <StageAnchor act="final"><HeroStill /></StageAnchor>
+          <StageAnchor act="final">
+            <picture><source media="(max-width: 900px)" srcSet="/mastery/os/final-phone.webp" />
+              <img src="/mastery/os/final.webp" alt="" width={1800} height={760} loading="lazy" decoding="async" className="os-still" /></picture>
+          </StageAnchor>
           <div className="wrap">
             <h2 id="en-h">Your AI Brain is waiting with {N} AI Employees.</h2>
             <p>Install your AI team this week. Build your own by graduation. Show both to a client.</p>

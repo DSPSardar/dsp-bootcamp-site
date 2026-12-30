@@ -118,7 +118,14 @@ export default function EnrolForm() {
         <label id="method-label">How did you pay?</label>
         <div className="ef-chips" role="radiogroup" aria-labelledby="method-label">
           {METHODS.map(m => (
-            <button key={m} type="button" role="radio" aria-checked={method === m}
+            <button key={m} type="button" role="radio" aria-checked={method === m} tabIndex={method === m ? 0 : -1}
+              onKeyDown={e => {
+                const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+                if (!d) return
+                e.preventDefault()
+                const next = (METHODS.indexOf(m) + d + METHODS.length) % METHODS.length
+                setMethod(METHODS[next]); (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()
+              }}
               className={`ef-chip${method === m ? ' on' : ''}`} onClick={() => setMethod(m)}>
               {m}
             </button>
@@ -141,7 +148,7 @@ export default function EnrolForm() {
             onDragOver={e => { e.preventDefault(); setDragOver(true) }}
             onDragLeave={() => setDragOver(false)}
             onDrop={e => { e.preventDefault(); setDragOver(false); acceptFile(e.dataTransfer.files?.[0]) }}
-            role="button" tabIndex={0} aria-label="Upload your payment screenshot"
+            role="button" tabIndex={0}
           >
             <div className="ef-drop-icon" aria-hidden>⬆</div>
             <b>Click to upload</b> or drag the screenshot here
@@ -166,7 +173,7 @@ export default function EnrolForm() {
 
       {err && <p className="ef-error" role="alert">{err}</p>}
 
-      <button className="btn btn-gold ef-submit" type="submit" disabled={state === 'sending'}>
+      <button className="os-btn solid ef-submit" type="submit" disabled={state === 'sending'}>
         {state === 'sending' ? <><span className="ef-spin" aria-hidden /> Sending your request…</> : 'Submit and get access'}
       </button>
       <p className="ef-hint" style={{ textAlign: 'center', marginTop: 10 }}>
