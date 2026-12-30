@@ -5,8 +5,11 @@
 // owner's own files. `who` must be a name from ai-brain.json (checked at build).
 export type Sheet =
   | { kind: 'ad'; title: string; headline: string; body: string; button: string }
-  | { kind: 'chat'; title: string; them: string; us: string; lang?: string }
-  | { kind: 'plan' | 'schedule' | 'proposal'; title: string; rows: [string, string][]; note?: string }
+  | { kind: 'chat'; title: string; them: string; us: string; lang?: string; channel?: 'review' }
+  | { kind: 'site'; title: string; url: string; brand: string; nav: string[]; headline: string; facts: [string, string][]; pick: string; slots: string[]; button: string; done: string }
+  | { kind: 'plan'; title: string; rows: [string, string][]; note?: string }
+  | { kind: 'schedule'; title: string; rows: [string, string][]; note?: string }
+  | { kind: 'proposal'; title: string; rows: [string, string][]; note?: string }
 export type Step = { who: string; does: string; sheet?: Sheet }
 export type Task = { id: string; ask: string; steps: Step[]; check: string; revise: { step: number; note: string; sheet: Sheet } }
 export type Business = { id: string; name: string; tasks: Task[] }
@@ -17,6 +20,7 @@ export const BUSINESSES: Business[] = [
       steps: [
         { who: 'Brand Strategist', does: 'Reads your brand file: calm, exact, no pressure' },
         { who: 'Content Creator', does: 'Writes the advert in your voice', sheet: { kind: 'ad', title: 'Facebook and Instagram advert', headline: 'Ten marla, corner, park-facing.', body: 'Three bedrooms, a sunny front lawn and a school within walking distance. See it this weekend, with no obligation.', button: 'Book a visit' } },
+        { who: 'Software Engineer', does: 'Puts the listing on a page people can book from', sheet: { kind: 'site', title: 'Listing page', url: '[your-site].com/corner-house', brand: '[Your agency]', nav: ['Homes', 'Visits', 'Contact'], headline: 'Ten marla, corner, park-facing.', facts: [['Plot', '10 marla'], ['Bedrooms', '3'], ['School', 'On foot']], pick: 'Choose a time', slots: ['Sat 11:00', 'Sat 4:00', 'Sun 11:00'], button: 'Book a visit', done: 'This is an example page. On a real one, the request comes to you first and you confirm it.' } },
         { who: 'Social Growth Strategist', does: 'Plans the week around the viewing days', sheet: { kind: 'plan', title: 'Five-day campaign', rows: [['Mon', 'Photo post: the front lawn at 5 pm'], ['Tue', 'Reel: gate to rooftop in 30 seconds'], ['Wed', 'Answer the three most-asked questions'], ['Thu', 'Story: two viewing slots still open'], ['Fri', 'Message everyone who asked for the location']] } },
         { who: 'Follow-up Manager', does: 'Drafts the message for people who asked before', sheet: { kind: 'chat', title: 'Follow-up on WhatsApp', them: 'Is there anything near the park?', us: 'Assalam o Alaikum [name], you asked about a home near the park. One has just come to us, on a corner. Would Saturday or Sunday suit you for a visit?' } },
       ],
@@ -39,17 +43,18 @@ export const BUSINESSES: Business[] = [
       revise: { step: 1, note: 'You said: write it in Roman Urdu.', sheet: { kind: 'chat', title: 'Message to the waiting list, version 2', them: '(waiting for an earlier appointment)', us: 'Assalam o Alaikum, [clinic] se. Kal 10:20 par aik jagah khali hui hai. Lena chahein to 1 likhein, apna purana waqt rakhna ho to 2.', lang: 'ur-Latn' } } },
     { id: 'reviews', ask: 'Reply to this week’s reviews and plan our posts', check: 'A review reply is public. Is it true, and is it kind?',
       steps: [
-        { who: 'PR & Reputation Manager', does: 'Drafts a reply to the hardest review first', sheet: { kind: 'chat', title: 'Reply to a two-star review', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are changing how we book the evening clinic. Please message us so that your next visit starts on time.' } },
+        { who: 'PR & Reputation Manager', does: 'Drafts a reply to the hardest review first', sheet: { kind: 'chat', channel: 'review', title: 'Reply to a two-star review', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are changing how we book the evening clinic. Please message us so that your next visit starts on time.' } },
         { who: 'Social Growth Strategist', does: 'Turns the week’s questions into posts', sheet: { kind: 'plan', title: 'This week’s posts', rows: [['Mon', 'Evening clinic: the quietest times to come'], ['Wed', 'What to bring to a first visit'], ['Fri', 'Meet the team at the front desk']], note: 'No medical advice in posts: that is a rule in your Brain.' } },
         { who: 'Content Creator', does: 'Writes the first post', sheet: { kind: 'ad', title: 'Monday’s post', headline: 'You told us the wait was too long.', body: 'Tell us before you come, and we will tell you the quietest time.', button: 'Message the clinic' } },
       ],
-      revise: { step: 0, note: 'You said: do not promise a change we have not made yet.', sheet: { kind: 'chat', title: 'Reply to a two-star review, version 2', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are sorry. Please message us before your next visit and we will tell you the quietest time to come.' } } },
+      revise: { step: 0, note: 'You said: do not promise a change we have not made yet.', sheet: { kind: 'chat', channel: 'review', title: 'Reply to a two-star review, version 2', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are sorry. Please message us before your next visit and we will tell you the quietest time to come.' } } },
   ] },
   { id: 'tuition', name: 'Tuition Centre', tasks: [
     { id: 'admissions', ask: 'Open admissions for the new term', check: 'Are the fee and the start date the same everywhere?',
       steps: [
         { who: 'Competitor Analyst', does: 'Compares what nearby centres promise' },
         { who: 'Content Creator', does: 'Writes an advert parents can check', sheet: { kind: 'ad', title: 'Admissions advert', headline: 'Sit in on a class before you pay.', body: 'Classes 8 to 10, evening batches, small groups. Bring your child to one lesson this week, then decide together.', button: 'Reserve a trial class' } },
+        { who: 'Software Engineer', does: 'Builds the page where parents reserve a seat', sheet: { kind: 'site', title: 'Admissions page', url: '[your-centre].com/trial', brand: '[Your centre]', nav: ['Classes', 'Timing', 'Contact'], headline: 'Sit in on a class before you pay.', facts: [['Classes', '8 to 10'], ['Batches', 'Evening'], ['Groups', 'Small']], pick: 'Choose a class', slots: ['Class 8', 'Class 9', 'Class 10'], button: 'Reserve a trial', done: 'This is an example page. On a real one, the reservation comes to you first and you confirm it.' } },
         { who: 'Social Growth Strategist', does: 'Builds the two-week plan', sheet: { kind: 'plan', title: 'Two-week admissions plan', rows: [['Days 1–3', 'Trial class invitation, every evening'], ['Days 4–7', 'One teacher, one topic, 60 seconds'], ['Days 8–11', 'Parents’ questions, answered'], ['Days 12–14', 'Last seats, only if it is true']] } },
         { who: 'Customer Support', does: 'Answers parents from your fee sheet', sheet: { kind: 'chat', title: 'Reply to a parent', them: 'Fees kitni hai aur timing?', us: 'Class 9 ki fee [fee sheet se] hai, timing 5 se 7 baje. Pehli class free hai. Kal bacha saath la sakte hain?', lang: 'ur-Latn' } },
       ],

@@ -1,14 +1,19 @@
 'use client'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { level, useLevel } from './level'
 
 /** Curriculum: pick a level, read its modules in full. Without JavaScript every level is open. */
 export function Curriculum({ levels }: { levels: { n: number; name: string; modules: { no: string; title: string; outcome: string; build: string }[] }[] }) {
-  const [on, setOn] = useState<number | null>(null)
-  const show = on ?? 0
+  const show = useLevel(), pick = useRef<HTMLDivElement>(null)
+  // on phones the levels are a sliding row: keep the chosen one in view
+  useEffect(() => {
+    const row = pick.current, b = row?.children[show] as HTMLElement | undefined
+    if (row && b && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - 20 })
+  }, [show])
   return (
     <div className="cur">
-      <div className="cur-pick" role="group" aria-label="Choose a level">
-        {levels.map((l, i) => <button type="button" key={l.n} aria-pressed={show === i} onClick={() => setOn(i)}><i>{l.n}</i>{l.name}<span>{l.modules.length} modules</span></button>)}
+      <div className="cur-pick" ref={pick} role="group" aria-label="Choose a level">
+        {levels.map((l, i) => <button type="button" key={l.n} aria-pressed={show === i} onClick={() => level.choose(i)}><i>{l.n}</i>{l.name}<span>{l.modules.length} modules</span></button>)}
       </div>
       <div className="cur-body">
         {levels.map((l, i) => (
@@ -19,6 +24,7 @@ export function Curriculum({ levels }: { levels: { n: number; name: string; modu
                 <div><h3>{m.title}</h3><p>{m.outcome}</p><p className="build"><b>You build</b> {m.build}</p></div>
               </article>
             ))}
+            <p className="cur-back"><a href={`#level-${l.n}`}>Watch Level {l.n} in the journey</a></p>
           </section>
         ))}
       </div>

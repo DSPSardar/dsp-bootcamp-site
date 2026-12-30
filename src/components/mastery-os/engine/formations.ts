@@ -78,6 +78,57 @@ const HIDE = (n: number) => Array.from({ length: n }, () => [0, 0, 0, 0])
 const FLOW: number[][] = [[-0.55, 0, 0], [0.3, 0.85, 0], [0.3, 0, 0.15], [0.3, -0.85, 0], [1.2, 0.45, 0.1], [1.2, -0.45, 0.1], [2.05, 0, 0]]
 const FLOW_EDGES = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [2, 5], [3, 5], [4, 6], [5, 6]]
 
+/** An artefact as drawing: line segments [x,y,z,x,y,z,…] and panes [four corners, shade]. */
+export type Drawing = { segs: number[][]; panes: { at: number[][]; shade: number }[] }
+const quad = (x0: number, y0: number, x1: number, y1: number, z: number, shade: number) => ({ at: [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], shade })
+
+const windowSegs = (k: number, cy: number, z: number) => [
+  ...rect(-1.95, -1.15, 1.95, 1.2, 0, 2.2), [-1.95, 0.92, 0, 1.95, 0.92, 0, 2],
+  ...rect(-1.2, 0.99, 1.0, 1.12, 0, 0.9), [-1.3, -1.15, 0, -1.3, 0.92, 0, 1.4],
+  ...block(-0.95, 0.5, 0.15, 0.62, 0, 3, 1), ...block(-0.95, 0.24, 0.35, 0.36, 0, 2, 0.7), ...block(-0.95, -0.02, -0.4, 0.13, 0, 5, 1.2),
+  ...rect(-0.95, -0.92, -0.12, -0.28, 0, 1), ...rect(0.0, -0.92, 0.83, -0.28, 0, 1), ...rect(0.95, -0.92, 1.78, -0.28, 0, 1),
+  ...block(-0.85, -0.82, -0.4, -0.7, 0, 2, 0.8), ...block(0.1, -0.82, 0.6, -0.7, 0, 2, 0.8), ...block(1.05, -0.82, 1.5, -0.7, 0, 2, 0.8),
+].map((s) => [s[0] * k, s[1] * k + cy, z, s[3] * k, s[4] * k + cy, z, s[6]])
+const windowPanes = (k: number, cy: number, z: number) => [
+  [-1.95, -1.15, 1.95, 1.2, 0.75], [-1.95, 0.92, 1.95, 1.2, 0.9], [-0.95, -0.92, -0.12, -0.28, 1], [0, -0.92, 0.83, -0.28, 1], [0.95, -0.92, 1.78, -0.28, 1], [-0.95, -0.02, -0.4, 0.13, 2],
+].map(([a, b, c, d, sh], i) => quad(a * k, b * k + cy, c * k, d * k + cy, z - 0.012 + i * 0.001, sh))
+export const drawWindow = (k = 1, cy = 0, z = 0): Drawing => ({ segs: windowSegs(k, cy, z), panes: windowPanes(k, cy, z) })
+
+const ZF = 0.5, ZB = -0.5
+const shopSegs = () => {
+  const o: number[][] = [...rect(-1.6, -1.3, 1.6, 1.15, ZF, 1.6), ...rect(-1.6, -1.3, 1.6, 1.15, ZB, 0.6)]
+  for (const [x, y] of [[-1.6, -1.3], [1.6, -1.3], [1.6, 1.15], [-1.6, 1.15]]) o.push([x, y, ZF, x, y, ZB, 1])
+  o.push([-1.95, -1.3, 0.9, 1.95, -1.3, 0.9, 0.9])
+  o.push(...rect(-0.95, 0.78, 0.95, 1.02, ZF + 0.02, 1.4), ...block(-0.7, 0.84, 0.7, 0.96, ZF + 0.02, 3, 0.9))
+  // the awning: scallops from the wall down to its front edge
+  for (let i = 0; i <= 12; i++) { const x = -1.6 + (i * 3.2) / 12; o.push([x, 0.66, ZF, x * 1.08, 0.3, ZF + 0.42, 1]) }
+  o.push([-1.6, 0.66, ZF, 1.6, 0.66, ZF, 1.5], [-1.73, 0.3, ZF + 0.42, 1.73, 0.3, ZF + 0.42, 2])
+  o.push(...rect(-1.4, -1.0, 0.5, 0.12, ZF, 1.5), ...rect(0.75, -1.3, 1.4, 0.12, ZF, 1.5), [1.27, -0.62, ZF, 1.27, -0.46, ZF, 3])
+  return o
+}
+export const drawShop = (): Drawing => ({
+  segs: shopSegs(),
+  panes: [quad(-1.6, -1.3, 1.6, 1.15, ZF - 0.02, 0.6), quad(0.75, -1.3, 1.4, 0.12, ZF, 1), quad(-0.95, 0.78, 0.95, 1.02, ZF + 0.01, 1),
+    ...Array.from({ length: 12 }, (_, i) => { const a = -1.6 + (i * 3.2) / 12, b = a + 3.2 / 12; return { at: [[a * 1.08, 0.3, ZF + 0.42], [b * 1.08, 0.3, ZF + 0.42], [b, 0.66, ZF], [a, 0.66, ZF]], shade: i % 2 ? 1 : 2 } })],
+})
+
+const TILT = (y: number, z: number) => [y * 0.94 - z * 0.34, y * 0.34 + z * 0.94]
+const tiltSeg = (s: number[]) => { const [y0, z0] = TILT(s[1], s[2]), [y1, z1] = TILT(s[4], s[5]); return [s[0], y0, z0, s[3], y1, z1, s[6]] }
+const SLABS = [[-0.62, 1.5, 0.62], [-1.02, 1.7, 0.72], [-1.42, 1.9, 0.82]]
+export const drawRack = (): Drawing => {
+  const segs = SLABS.flatMap(([y, w, d]) => slab(y, w, d, 0.12))
+  for (const x of [-1.1, -0.4, 0.4, 1.1]) segs.push([x, -1.3, 0.1, x, -0.1, 0.1, 0.9])
+  const t = (p: number[]) => [p[0], ...TILT(p[1], p[2])]
+  return {
+    segs: segs.map(tiltSeg),
+    panes: SLABS.slice().reverse().flatMap(([y, w, d]) => [
+      { at: [[-w, y + 0.12, d], [w, y + 0.12, d], [w, y + 0.12, -d], [-w, y + 0.12, -d]].map(t), shade: 0.9 },
+      { at: [[-w, y, d], [w, y, d], [w, y + 0.12, d], [-w, y + 0.12, d]].map(t), shade: 1 },
+    ]),
+  }
+}
+export const drawFlow = (): Drawing => ({ segs: [[-1.2, 0, 0, -0.55, 0, 0, 2], ...FLOW_EDGES.map(([i, j]) => [...FLOW[i], ...FLOW[j], 1])], panes: [] })
+
 export function buildLevels(n: number, count: number): { clouds: Float32Array[]; poses: Pose[] } {
   const part = (f: number) => Math.floor(n * f)
   const clouds: Float32Array[] = [], poses: Pose[] = []
@@ -122,13 +173,6 @@ export function buildLevels(n: number, count: number): { clouds: Float32Array[];
   }
 
   // 5 · Applications: the same system becomes software with a window round it
-  const windowSegs = (k: number, cy: number, z: number) => [
-    ...rect(-1.95, -1.15, 1.95, 1.2, 0, 2.2), [-1.95, 0.92, 0, 1.95, 0.92, 0, 2],
-    ...rect(-1.2, 0.99, 1.0, 1.12, 0, 0.9), [-1.3, -1.15, 0, -1.3, 0.92, 0, 1.4],
-    ...block(-0.95, 0.5, 0.15, 0.62, 0, 3, 1), ...block(-0.95, 0.24, 0.35, 0.36, 0, 2, 0.7), ...block(-0.95, -0.02, -0.4, 0.13, 0, 5, 1.2),
-    ...rect(-0.95, -0.92, -0.12, -0.28, 0, 1), ...rect(0.0, -0.92, 0.83, -0.28, 0, 1), ...rect(0.95, -0.92, 1.78, -0.28, 0, 1),
-    ...block(-0.85, -0.82, -0.4, -0.7, 0, 2, 0.8), ...block(0.1, -0.82, 0.6, -0.7, 0, 2, 0.8), ...block(1.05, -0.82, 1.5, -0.7, 0, 2, 0.8),
-  ].map((s) => [s[0] * k, s[1] * k + cy, z, s[3] * k, s[4] * k + cy, z, s[6]])
   {
     const a = segments(part(0.86), 41, windowSegs(1.08, 0, 0), 0.005)
     const b = brainCloud(n - part(0.86), 0.34, 1.35, 0.42, 0.12, 42)
@@ -139,32 +183,21 @@ export function buildLevels(n: number, count: number): { clouds: Float32Array[];
 
   // 6 · Systems: the app stands on infrastructure
   {
-    const tilt = (s: number[]) => { const f = (y: number, z: number) => [y * 0.94 - z * 0.34, y * 0.34 + z * 0.94]; const [y0, z0] = f(s[1], s[2]), [y1, z1] = f(s[4], s[5]); return [s[0], y0, z0, s[3], y1, z1, s[6]] }
-    const segs = [...slab(-0.62, 1.5, 0.62, 0.12), ...slab(-1.02, 1.7, 0.72, 0.12), ...slab(-1.42, 1.9, 0.82, 0.12)].map(tilt)
-    for (const x of [-1.1, -0.4, 0.4, 1.1]) segs.push(...[[x, -1.3, 0.1, x, -0.1, 0.1, 0.9]].map(tilt))
+    const segs = drawRack().segs
     const a = segments(part(0.5), 51, segs, 0.005), b = segments(part(0.4), 52, windowSegs(0.62, 0.72, 0), 0.004)
     const c = brainCloud(n - part(0.5) - part(0.4), 0.2, 0.78, 0.97, 0.08, 53)
     clouds.push(shuffle(concat([a, b, c]), 54))
     const nodes = HIDE(count)
-    for (let i = 0; i < 12; i++) { const row = Math.floor(i / 4), s = tilt([-1.05 + (i % 4) * 0.7, -0.5 - row * 0.4, 0.62 + row * 0.1, 0, 0, 0, 1]); nodes[i] = [s[0], s[1] - 0.06, s[2] + 0.02, 0.8] }
+    for (let i = 0; i < 12; i++) { const row = Math.floor(i / 4), s = tiltSeg([-1.05 + (i % 4) * 0.7, -0.5 - row * 0.4, 0.62 + row * 0.1, 0, 0, 0, 1]); nodes[i] = [s[0], s[1] - 0.06, s[2] + 0.02, 0.8] }
     poses.push({ brain: [0.9, 0.2, 0.78, 0.97, 0.08], wires: 0, nodes })
   }
 
   // 7 · Entrepreneur: a business a client can walk into, with the brain inside
   {
-    const segs: number[][] = []
-    const zf = 0.5, zb = -0.5
-    segs.push(...rect(-1.6, -1.3, 1.6, 1.15, zf, 1.6), ...rect(-1.6, -1.3, 1.6, 1.15, zb, 0.6))
-    for (const [x, y] of [[-1.6, -1.3], [1.6, -1.3], [1.6, 1.15], [-1.6, 1.15]]) segs.push([x, y, zf, x, y, zb, 1])
-    segs.push([-1.95, -1.3, 0.9, 1.95, -1.3, 0.9, 0.9])
-    segs.push(...rect(-0.95, 0.78, 0.95, 1.02, zf + 0.02, 1.4), ...block(-0.7, 0.84, 0.7, 0.96, zf + 0.02, 3, 0.9))
-    // the awning: scallops from the wall down to its front edge
-    for (let i = 0; i <= 12; i++) { const x = -1.6 + (i * 3.2) / 12; segs.push([x, 0.66, zf, x * 1.08, 0.3, zf + 0.42, 1]) }
-    segs.push([-1.6, 0.66, zf, 1.6, 0.66, zf, 1.5], [-1.73, 0.3, zf + 0.42, 1.73, 0.3, zf + 0.42, 2])
-    segs.push(...rect(-1.4, -1.0, 0.5, 0.12, zf, 1.5), ...rect(0.75, -1.3, 1.4, 0.12, zf, 1.5), [1.27, -0.62, zf, 1.27, -0.46, zf, 3])
+    const segs = shopSegs()
     const a = segments(part(0.8), 61, segs, 0.006), b = brainCloud(n - part(0.8), 0.46, -0.45, -0.42, 0.1, 62)
     clouds.push(shuffle(concat([a, b]), 63))
-    const nodes = HIDE(count); for (let i = 0; i < count; i++) nodes[i] = [-1.73 + (i * 3.46) / (count - 1), 0.23, zf + 0.43, 0.72]
+    const nodes = HIDE(count); for (let i = 0; i < count; i++) nodes[i] = [-1.73 + (i * 3.46) / (count - 1), 0.23, ZF + 0.43, 0.72]
     poses.push({ brain: [1, 0.46, -0.45, -0.42, 0.1], wires: 0.3, nodes })
   }
   return { clouds, poses }

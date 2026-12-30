@@ -1,5 +1,5 @@
 'use client'
-import HeroStill from './Still'
+import { HeroStill } from './Still'
 import { useEffect, useRef, useState } from 'react'
 import { StageAnchor, stage } from './stage'
 

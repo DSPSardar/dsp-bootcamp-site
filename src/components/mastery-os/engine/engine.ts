@@ -3,13 +3,13 @@
 // so it scrolls natively with the page, draws only its own box, and nothing
 // runs while a text section is on screen.
 import {
-  BackSide, BufferAttribute, BufferGeometry, CatmullRomCurve3, CustomBlending, FrontSide, Group, IcosahedronGeometry,
-  InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, OneFactor, OneMinusSrcAlphaFactor, PerspectiveCamera, Points, Scene,
-  ShaderMaterial, TubeGeometry, Vector3, WebGLRenderer, type Side,
+  BackSide, BufferAttribute, BufferGeometry, CatmullRomCurve3, CustomBlending, DoubleSide, FrontSide, Group, IcosahedronGeometry,
+  InstancedBufferAttribute, InstancedMesh, LineSegments, Matrix4, Mesh, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera,
+  PerspectiveCamera, Points, Scene, ShaderMaterial, TubeGeometry, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, UnsignedByteType, type Object3D, type Side,
 } from 'three'
 import { buildBrain, nodeLayout, pathway } from './brain'
-import { brainCloud, buildLevels, type Pose } from './formations'
-import { bead, dust, glass, halo, wire } from './shaders'
+import { brainCloud, buildLevels, drawFlow, drawRack, drawShop, drawWindow, type Drawing, type Pose } from './formations'
+import { bead, bloom, blur, dust, glass, halo, line, link, pane, wire } from './shaders'
 
 export type Act = 'hero' | 'sim' | 'team' | 'levels' | 'final'
 export type EngineState = {
@@ -24,6 +24,8 @@ export type EngineState = {
 }
 export type EngineOptions = {
   tier: 'full' | 'light'
+  /** refraction and bloom passes; dropped first when frames run long */
+  fx: boolean
   names: string[]
   teams: number[]
   onHover?: (i: number | null) => void
@@ -31,8 +33,19 @@ export type EngineOptions = {
 }
 
 const FOV = 26
-// half-width and half-height each act must keep in frame
-const FRAME: Record<Act, [number, number]> = { hero: [1.82, 1.56], sim: [1.82, 1.56], team: [1.82, 1.56], levels: [2.35, 1.66], final: [1.82, 1.56] }
+// One subject, five compositions. `frame` is the half-width and half-height the
+// act must keep in view, `pitch` how far above the subject the camera stands,
+// `calm` how much it drifts.
+type Shot = { frame: [number, number]; pitch: number; yaw: number; calm: number }
+const SHOT: Record<Act, Shot> = {
+  hero: { frame: [1.82, 1.52], pitch: 0, yaw: 0, calm: 1 },          // portrait: the object fills the frame
+  sim: { frame: [1.95, 1.62], pitch: 0.1, yaw: 0, calm: 0.4 },        // the floor: brain above, team on the bench under it
+  team: { frame: [2.4, 1.76], pitch: 0.38, yaw: 0, calm: 0.35 },        // from above: three orbits, one per team
+  levels: { frame: [2.35, 1.66], pitch: 0.05, yaw: 0, calm: 0.45 },
+  final: { frame: [3.15, 1.5], pitch: 0.13, yaw: 0, calm: 0.4 },      // the wide shot: everything the course builds, wired together
+}
+const LINKS = 21, TAU = Math.PI * 2
+const RING = [1.12, 1.68, 2.16]
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -74,9 +87,21 @@ export class BrainEngine {
   private b: BufferAttribute
   private u = {
     time: { value: 0 }, px: { value: 1 }, wave: { value: 0 }, warm: { value: 0 }, awake: { value: 0.3 }, brainO: { value: 1 }, wireO: { value: 1 },
-    grow: { value: 1 }, mix: { value: 1 }, dustO: { value: 1 }, flow: { value: 0 }, act: { value: this.act18 },
+    grow: { value: 1 }, glow: { value: 0 }, refr: { value: 0 }, res: { value: new Vector2(1, 1) }, inner: { value: null as unknown }, mix: { value: 1 }, dustO: { value: 1 }, flow: { value: 0 }, act: { value: this.act18 },
   }
   private at: number[][]
+  private set18: Pose
+  private linkOn = new Float32Array(LINKS)
+  private from = Array.from({ length: LINKS }, () => new Vector3())
+  private to = Array.from({ length: LINKS }, () => new Vector3())
+  private links: Mesh
+  private parts: { back: Mesh; front: Mesh; wires: Mesh; halos: Points }
+  private drawings: { o: { value: number }; g: Group; level: number }[] = []
+  private kit: { window: Group; shop: Group; rack: Group; orbits: Group; oo: { value: number } }
+  private spin = [0, 0, 0]
+  private arrive = 0
+  private fx: { inner: WebGLRenderTarget; a: WebGLRenderTarget; b: WebGLRenderTarget; c: WebGLRenderTarget; d: WebGLRenderTarget; scene: Scene; cam: OrthographicCamera; quad: Mesh; blur: ShaderMaterial; bloom: ShaderMaterial } | null = null
+  private bloomOn = false
   private hover: number | null = null
   private disposed = false
   private abort = new AbortController()
@@ -95,6 +120,7 @@ export class BrainEngine {
     this.labelBox.setAttribute('aria-hidden', 'true')
     const layout = nodeLayout(o.names.length)
     this.home = { brain: [1, 1, 0, 0, 0], wires: 1, nodes: layout.map((p) => [...p, 1]) }
+    this.set18 = { brain: [1, 1, 0, 0, 0], wires: 0, nodes: layout.map((p) => [...p, 1]) }
     this.homeCloud = brainCloud(this.n)
     this.at = this.home.nodes.map((p) => [...p])
 
@@ -107,12 +133,13 @@ export class BrainEngine {
     g.setAttribute('normal', new BufferAttribute(m.normal, 3))
     g.setAttribute('aFold', new BufferAttribute(m.fold, 1))
     g.setIndex(new BufferAttribute(m.index, 1))
-    const gu = (back: number) => ({ uOpacity: this.u.brainO, uWave: this.u.wave, uWarm: this.u.warm, uAwake: this.u.awake, uBack: { value: back } })
+    const ports = layout.map((p, i) => { const q = pathway(p, i + 1).port; return new Vector3(q[0], q[1], q[2]) })
+    const gu = (back: number) => ({ uOpacity: this.u.brainO, uWave: this.u.wave, uWarm: this.u.warm, uAwake: this.u.awake, uBack: { value: back }, uPort: { value: ports }, uAct: this.u.act, uTime: this.u.time, uRefr: back ? { value: 0 } : this.u.refr, uRes: this.u.res, tInner: back ? { value: null } : this.u.inner })
     const back = new Mesh(g, mat(glass, gu(1), false, BackSide)), front = new Mesh(g, mat(glass, gu(0), true))
     back.renderOrder = 0; front.renderOrder = 1
 
     // copper pathways, merged into one draw call
-    const wires = new Mesh(this.buildWires(layout, full), mat(wire, { uTime: this.u.time, uOpacity: this.u.wireO, uGrow: this.u.grow, uAct: this.u.act }, true))
+    const wires = new Mesh(this.buildWires(layout, full), mat(wire, { uTime: this.u.time, uOpacity: this.u.wireO, uGrow: this.u.grow, uGlow: this.u.glow, uAct: this.u.act }, true))
     wires.renderOrder = 2
     this.brain.add(back, front, wires)
 
@@ -120,7 +147,7 @@ export class BrainEngine {
     const bg = new IcosahedronGeometry(0.047, full ? 3 : 2)
     this.on = new InstancedBufferAttribute(new Float32Array(teams.length), 1)
     bg.setAttribute('aOn', this.on); bg.setAttribute('aTeam', new InstancedBufferAttribute(teams, 1))
-    this.beads = new InstancedMesh(bg, mat(bead, {}, true), teams.length)
+    this.beads = new InstancedMesh(bg, mat(bead, { uGlow: this.u.glow }, true), teams.length)
     this.beads.frustumCulled = false; this.beads.renderOrder = 3
     const hg = new BufferGeometry()
     this.haloPos = new BufferAttribute(new Float32Array(teams.length * 3), 3)
@@ -136,7 +163,39 @@ export class BrainEngine {
     this.dust = new Points(dg, mat(dust, { uMix: this.u.mix, uTime: this.u.time, uPx: this.u.px, uSize: { value: full ? 0.021 : 0.03 }, uOpacity: this.u.dustO, uFlow: this.u.flow }))
     this.dust.frustumCulled = false; this.dust.renderOrder = 5
 
-    this.world.add(this.brain, this.beads, halos, this.dust)
+    // cables from the brain to each Employee, used wherever they leave their home shell
+    this.links = new Mesh(this.buildLinks(full), mat(link, { uFrom: { value: this.from }, uTo: { value: this.to }, uOn: { value: this.linkOn }, uThick: { value: 0.0075 }, uTime: this.u.time, uGlow: this.u.glow }, true))
+    this.links.frustumCulled = false; this.links.renderOrder = 2
+    this.parts = { back, front, wires, halos }
+
+    // the drawn artefacts: Levels 4 to 7, and the same objects assembled at the end
+    const make = (d: Drawing, o: { value: number }) => {
+      const g = new Group(), lg = new BufferGeometry(), pg = new BufferGeometry(), pp: number[] = [], uv: number[] = [], sh: number[] = []
+      lg.setAttribute('position', new BufferAttribute(new Float32Array(d.segs.flatMap((s) => s.slice(0, 6))), 3))
+      for (const p of d.panes) for (const c of [0, 1, 2, 0, 2, 3]) { pp.push(...p.at[c]); uv.push(c === 1 || c === 2 ? 1 : 0, c > 1 ? 1 : 0); sh.push(p.shade) }
+      pg.setAttribute('position', new BufferAttribute(new Float32Array(pp), 3)); pg.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2)); pg.setAttribute('aShade', new BufferAttribute(new Float32Array(sh), 1))
+      const ps = new Mesh(pg, mat(pane, { uO: o }, false, DoubleSide)), ls = new LineSegments(lg, mat(line, { uO: o }))
+      ps.renderOrder = 2.4; ls.renderOrder = 2.5; g.add(ps, ls); g.visible = false; this.world.add(g)
+      return g
+    }
+    const lv = (level: number, d: Drawing) => { const o = { value: 0 }; this.drawings.push({ o, level, g: make(d, o) }) }
+    lv(3, drawFlow()); lv(4, drawWindow(1.08)); lv(5, drawRack()); lv(5, drawWindow(0.62, 0.72)); lv(6, drawShop())
+    const ko = { value: 1 }, oo = { value: 0.4 }
+    const orbit: number[][] = []
+    for (const r of RING) for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU, b = ((i + 1) / 96) * TAU; orbit.push([Math.cos(a) * r, 0, Math.sin(a) * r, Math.cos(b) * r, 0, Math.sin(b) * r]) }
+    this.kit = { window: make(drawWindow(), ko), shop: make(drawShop(), ko), rack: make(drawRack(), ko), orbits: make({ segs: orbit, panes: [] }, oo), oo }
+
+    if (o.fx) {
+      const rt = (depthBuffer: boolean) => new WebGLRenderTarget(4, 4, { depthBuffer, type: UnsignedByteType })
+      const bl = new ShaderMaterial({ vertexShader: blur.vertex, fragmentShader: blur.fragment, uniforms: { tIn: { value: null }, uDir: { value: new Vector2() } }, depthTest: false, depthWrite: false })
+      const bm = mat(bloom, { tA: { value: null }, tB: { value: null }, uStrength: { value: 0.95 } }); bm.depthTest = false
+      const tri = new BufferGeometry(); tri.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3))
+      const q = new Mesh(tri, bl), sc = new Scene(); q.frustumCulled = false; sc.add(q)
+      this.fx = { inner: rt(true), a: rt(true), b: rt(false), c: rt(false), d: rt(false), scene: sc, cam: new OrthographicCamera(-1, 1, 1, -1, 0, 1), quad: q, blur: bl, bloom: bm }
+      this.u.inner.value = this.fx.inner.texture; this.u.refr.value = 1; this.bloomOn = true
+    }
+
+    this.world.add(this.brain, this.beads, halos, this.links, this.dust)
     this.scene.add(this.world)
     this.ro = new ResizeObserver(() => this.resize())
     const s = { signal: this.abort.signal, passive: true }
@@ -146,6 +205,19 @@ export class BrainEngine {
     document.addEventListener('visibilitychange', () => (document.hidden ? this.stop() : this.start()), s)
   }
   private dust: Points
+
+  private buildLinks(full: boolean) {
+    const seg = full ? 44 : 24, rad = full ? 6 : 4, I: number[] = [], T: number[] = [], Q: number[] = [], idx: number[] = []
+    for (let k = 0; k < LINKS; k++) for (let s = 0; s <= seg; s++) for (let r = 0; r <= rad; r++) {
+      const at = I.length; I.push(k); T.push(s / seg); Q.push((r / rad) * TAU)
+      if (s < seg && r < rad) idx.push(at, at + 1, at + rad + 1, at + 1, at + rad + 2, at + rad + 1)
+    }
+    const g = new BufferGeometry()
+    g.setAttribute('position', new BufferAttribute(new Float32Array(I.length * 3), 3))
+    g.setAttribute('aI', new BufferAttribute(new Float32Array(I), 1)); g.setAttribute('aT', new BufferAttribute(new Float32Array(T), 1)); g.setAttribute('aQ', new BufferAttribute(new Float32Array(Q), 1))
+    g.setIndex(idx)
+    return g
+  }
 
   private buildWires(layout: number[][], full: boolean) {
     const pos: number[] = [], nor: number[] = [], t: number[] = [], path: number[] = [], idx: number[] = []
@@ -183,13 +255,13 @@ export class BrainEngine {
   attach(el: HTMLElement, act: Act) {
     if (this.host === el) return
     this.detach()
-    this.host = el; this.act = act
+    this.host = el; this.act = act; this.arrive = act === 'levels' ? 0 : 1
     if (act === 'levels') {
       this.levels ??= buildLevels(this.n, this.o.names.length)
       this.lv = this.state.level; this.seg = -1
     } else {
       this.a.set(this.homeCloud); this.b.set(this.homeCloud); this.a.needsUpdate = this.b.needsUpdate = true; this.seg = -1
-      this.at = this.home.nodes.map((p) => [...p])
+      if (act === 'team' && this.state.focus !== null) this.spin = this.spin.map((v, k) => (k === this.o.teams[this.state.focus!] ? this.facing(this.state.focus!) : v))
     }
     el.append(this.canvas, this.labelBox)
     this.ro.observe(el)
@@ -225,7 +297,10 @@ export class BrainEngine {
     const avg = this.frames.reduce((a, b) => a + b, 0) / this.frames.length
     this.frames.length = 0
     if (avg < 20) return
-    if (this.dpr > 0.85) { this.dpr = Math.max(0.8, this.dpr * 0.8); this.resize() } else this.dust.geometry.setDrawRange(0, Math.floor(this.n / 2))
+    if (this.dpr > 1.15) { this.dpr = Math.max(1, this.dpr * 0.8); this.resize() }
+    else if (this.bloomOn) this.bloomOn = false
+    else if (this.u.refr.value) this.u.refr.value = 0
+    else if (this.dpr > 0.85) { this.dpr = 0.8; this.resize() } else this.dust.geometry.setDrawRange(0, Math.floor(this.n / 2))
   }
   private resize() {
     if (!this.host) return
@@ -234,10 +309,61 @@ export class BrainEngine {
     this.size = [w, h]
     this.renderer.setPixelRatio(this.dpr); this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
-    const [fw, fh] = FRAME[this.act], tan = Math.tan((FOV * Math.PI) / 360)
-    this.camera.position.z = Math.max(fh / tan, fw / (tan * this.camera.aspect))
+    const tan = Math.tan((FOV * Math.PI) / 360), narrow = this.act === 'final' && w / h < 1.25
+    const [fw, fh] = narrow ? [1.86, 1.98] : SHOT[this.act].frame
+    this.narrow = narrow
+    this.dist = Math.max(fh / tan, fw / (tan * this.camera.aspect))
+    this.camera.position.z = this.dist
     this.camera.updateProjectionMatrix()
     this.u.px.value = (h * this.dpr) / (2 * tan)
+    if (this.fx) {
+      const W = Math.max(8, w * this.dpr), H = Math.max(8, h * this.dpr), { inner, a, b, c, d } = this.fx
+      this.u.res.value.set(W, H); inner.setSize(Math.round(W * 0.7), Math.round(H * 0.7))
+      for (const [t, k] of [[a, 3], [b, 3], [c, 7], [d, 7]] as const) t.setSize(Math.ceil(W / k), Math.ceil(H / k))
+    }
+  }
+
+  private narrow = false
+  private dist = 10
+
+  /** Ring angle that brings Employee i to the front of their orbit, by the shorter way round. */
+  private facing(i: number) {
+    const t = this.o.teams[i], mates = this.o.teams.filter((x) => x === t).length, k = i - this.o.teams.indexOf(t)
+    const goal = Math.PI / 2 - (k / mates) * TAU
+    return goal + Math.round((this.spin[t] - goal) / TAU) * TAU
+  }
+  /** Where everything stands in the acts that are not the home shell or a level. */
+  private stagePose(dt: number): Pose {
+    const p = this.set18, n = p.nodes, { teams } = this.o, k = this.kit
+    const put = (i: number, x: number, y: number, z: number, s: number) => { n[i][0] = x; n[i][1] = y; n[i][2] = z; n[i][3] = s }
+    if (this.act === 'sim') {
+      p.brain = [1, 1, 0, 0.55, 0]
+      for (let i = 0; i < n.length; i++) {
+        const row = i % 2, c = Math.floor(i / 2) - 4 + (row ? 0.5 : 0) - 0.25
+        put(i, c * 0.42, -0.78 - row * 0.32 + c * c * 0.012, 0.5 - c * c * 0.035 + row * 0.28, 1.25)
+      }
+    } else if (this.act === 'team') {
+      p.brain = [1, 0.82, 0, 0.62, 0]; k.oo.value = 0.42
+      const f = this.state.focus
+      for (let t = 0; t < 3; t++) {
+        if (f !== null && teams[f] === t) this.spin[t] = lerp(this.spin[t], this.facing(f), 1 - Math.exp(-4.5 * dt))
+        else this.spin[t] += dt * (t === 1 ? -0.035 : 0.045)
+      }
+      const seen = [0, 0, 0]
+      for (let i = 0; i < n.length; i++) {
+        const t = teams[i], a = (seen[t]++ / teams.filter((x) => x === t).length) * TAU + this.spin[t], r = RING[t]
+        put(i, Math.cos(a) * r, -0.34, Math.sin(a) * r, 1.35)
+      }
+    } else {
+      const s = this.narrow, a0 = this.t * 0.05
+      p.brain = s ? [1, 0.84, 0, 0.92, 0] : [1, 0.84, 0, 0.5, 0]
+      const cy = p.brain[3] - 0.62, rx = s ? 1.42 : 1.5
+      for (let i = 0; i < n.length; i++) { const a = (i / n.length) * TAU + a0; put(i, Math.cos(a) * rx, cy + Math.sin(a) * -0.1, Math.sin(a) * rx * 0.72, 0.95) }
+      const place = (g: Group, x: number, y: number, z: number, sc: number, yaw: number) => { g.position.set(x, y, z); g.scale.setScalar(sc); g.rotation.y = yaw }
+      if (s) { place(k.window, -0.98, -0.72, 0.1, 0.42, 0.24); place(k.shop, 0.98, -0.72, 0.1, 0.44, -0.24); place(k.rack, 0, -1.2, 0.2, 0.46, 0) }
+      else { place(k.window, -2.3, 0.12, -0.1, 0.5, 0.34); place(k.shop, 2.3, 0.12, -0.1, 0.52, -0.34); place(k.rack, 0, -0.5, 0, 0.5, 0) }
+    }
+    return p
   }
 
   private onMove(e: PointerEvent) {
@@ -269,7 +395,8 @@ export class BrainEngine {
     const { state: s, u } = this, ease = (k: number) => 1 - Math.exp(-k * dt)
     u.time.value = this.t
     // pose: home, or a blend of two levels
-    let from = this.home, to = this.home, k = 1
+    const stand = this.act === 'sim' || this.act === 'team' || this.act === 'final'
+    let from = stand ? this.stagePose(dt) : this.home, to = from, k = 1
     if (this.act === 'levels' && this.levels) {
       this.lv = dt ? lerp(this.lv, s.level, ease(7)) : s.level
       const seg = Math.min(5, Math.floor(this.lv))
@@ -284,12 +411,17 @@ export class BrainEngine {
     u.brainO.value = bp[0]; this.brain.visible = bp[0] > 0.01
     this.brain.scale.setScalar(bp[1]); this.brain.position.set(bp[2], bp[3], bp[4])
     const wires = lerp(from.wires, to.wires, e)
-    u.wireO.value = clamp(bp[0]); u.grow.value = this.act === 'levels' ? (wires < 0.02 ? -1 : 0.69) : 1
+    u.wireO.value = clamp(bp[0]); u.grow.value = this.act === 'levels' ? (wires < 0.02 ? -1 : 0.69) : stand ? 0.69 : 1
     u.flow.value = this.act === 'levels' ? clamp(1 - this.lv * 1.6) : 0
-    u.dustO.value = this.act === 'levels' ? 1.4 : 0.95
+    // on the drawn levels the points settle back and let the line-work carry the shape
+    const settled = this.act === 'levels' ? clamp(1 - Math.abs(this.lv - Math.round(this.lv)) * 2.6) * clamp(this.lv - 2) : 0
+    u.dustO.value = this.act === 'levels' ? 1.4 - settled * 0.7 : stand ? 0.42 : 0.62
+    this.dust.scale.setScalar(stand ? bp[1] : 1); this.dust.position.set(stand ? bp[2] : 0, stand ? bp[3] : 0, stand ? bp[4] : 0)
+    for (const d of this.drawings) { const v = this.act === 'levels' ? clamp(1.25 - Math.abs(this.lv - d.level) * 2.6) : 0; d.o.value = Math.min(1, v); d.g.visible = v > 0.01 }
+    const K = this.kit; K.window.visible = K.shop.visible = K.rack.visible = this.act === 'final'; K.orbits.visible = this.act === 'team'; K.orbits.position.y = -0.34
 
     // the brain wakes when Employees are working
-    u.awake.value = lerp(u.awake.value, s.active.length ? 1 : 0.3, ease(3))
+    u.awake.value = lerp(u.awake.value, this.act === 'final' || (this.act === 'sim' && s.active.length) ? 1 : 0.3, ease(3))
     if (this.waveOn) { this.wave += dt * 0.62; if (this.wave >= 1) { this.wave = 0; this.waveOn = false } }
     u.wave.value = this.wave
 
@@ -297,9 +429,12 @@ export class BrainEngine {
     const p = this.pointer
     p.x = lerp(p.x, p.tx, ease(3)); p.y = lerp(p.y, p.ty, ease(3))
     const leave = this.act === 'hero' ? s.leave : 0
-    const calm = this.act === 'levels' ? 0.45 : 1
-    this.world.rotation.y = (Math.sin(this.t * 0.17) * 0.2 + p.x * 0.24) * calm + leave * 0.9
-    this.world.rotation.x = (Math.sin(this.t * 0.13) * 0.035 + p.y * 0.11) * calm + (this.act === 'levels' ? 0.05 : 0)
+    const shot = SHOT[this.act], calm = shot.calm
+    // each stage opens slightly wide and settles, once
+    this.arrive *= Math.exp(-2.4 * dt); const ar = this.act === 'hero' && !dt ? 0 : this.arrive
+    this.camera.position.z = this.dist * (1 + ar * 0.1)
+    this.world.rotation.y = (Math.sin(this.t * 0.17) * 0.2 + p.x * 0.24) * calm + leave * 0.9 + shot.yaw - ar * 0.22
+    this.world.rotation.x = (Math.sin(this.t * 0.13) * 0.035 + p.y * 0.11) * calm + shot.pitch + ar * 0.06
     this.world.scale.setScalar(1 + leave * 0.16)
 
     const spread = 1 + leave * 0.1, talks = this.act === 'hero' || this.act === 'team'
@@ -308,16 +443,67 @@ export class BrainEngine {
       for (let c = 0; c < 3; c++) cur[c] = (A[3] < 0.01 ? B[c] : B[3] < 0.01 ? A[c] : lerp(A[c], B[c], e)) * spread
       // Level 3 is the one moment a node is lit by the story itself
       const story = this.act === 'levels' && i === 0 ? clamp(1 - Math.abs(this.lv - 2) * 1.5) : 0
-      const lit = s.active.includes(i) || (talks && s.focus === i) || this.hover === i ? 1 : story
+      const busy = this.act === 'sim' && s.active.includes(i)
+      const lit = busy || (talks && s.focus === i) || this.hover === i ? 1 : story
       const on = lerp(this.on.getX(i), lit, ease(8)), sc = lerp(A[3], B[3], e) * (1 + on * 0.45)
-      this.on.setX(i, on); this.haloOn.setX(i, on); this.act18[i] = lerp(this.act18[i], s.active.includes(i) ? 1 : lit * 0.7, ease(6))
+      this.on.setX(i, on); this.haloOn.setX(i, on); this.act18[i] = lerp(this.act18[i], busy ? 1 : lit * 0.7, ease(6))
       this.m4.makeScale(sc, sc, sc).setPosition(cur[0], cur[1], cur[2]); this.beads.setMatrixAt(i, this.m4)
       this.haloPos.setXYZ(i, cur[0], cur[1], cur[2]); this.haloSize.setX(i, sc < 0.05 ? 0 : 0.3 * sc)
     }
     this.on.needsUpdate = this.haloOn.needsUpdate = this.haloPos.needsUpdate = this.haloSize.needsUpdate = this.beads.instanceMatrix.needsUpdate = true
+    this.links.visible = stand
+    if (stand) this.wireUp(bp)
     this.world.updateMatrixWorld()
-    this.renderer.render(this.scene, this.camera)
+    this.paint()
     this.placeLabels()
+  }
+
+  private wireUp(b: number[]) {
+    const { active, focus } = this.state, [, s, bx, by, bz] = b
+    for (let i = 0; i < LINKS; i++) {
+      const F = this.from[i], T = this.to[i], node = this.at[i]
+      if (node) {
+        T.set(node[0], node[1] + 0.05, node[2])
+        const l = Math.hypot(node[0] - bx, node[2] - bz) || 1, sim = this.act === 'sim'
+        F.set(bx + (sim ? (node[0] - bx) * 0.34 : ((node[0] - bx) / l) * 0.5) * s, by - 0.42 * s, bz + (sim ? 0.1 : ((node[2] - bz) / l) * 0.6) * s)
+        const lit = active.includes(i) || this.hover === i || (this.act === 'team' && focus === i)
+        this.linkOn[i] = lerp(this.linkOn[i], lit ? 1 : this.act === 'final' ? 0.3 : this.act === 'sim' ? 0.2 : 0.09, 0.12)
+      } else {
+        // the last three run to the artefacts, and only exist in the closing shot
+        const g = [this.kit.window, this.kit.shop, this.kit.rack][i - this.at.length], on = this.act === 'final' && g
+        this.linkOn[i] = on ? 1 : 0
+        if (!on) continue
+        T.set(g.position.x, g.position.y + (g === this.kit.rack ? -0.5 : 1.15) * g.scale.x, g.position.z + (g === this.kit.rack ? 0.2 : 0))
+        F.set(bx + Math.sign(g.position.x) * 0.55 * s, by - 0.3 * s, bz + 0.1)
+      }
+    }
+  }
+
+  /** Inside first, then the glass that bends it, then the light that spills. */
+  private paint() {
+    const { fx, u, parts: p, renderer: r } = this, glassy = this.brain.visible
+    if (!fx) { r.render(this.scene, this.camera); return }
+    const refr = u.refr.value > 0 && glassy
+    if (refr) {
+      p.front.visible = this.dust.visible = p.halos.visible = false; r.setRenderTarget(fx.inner); r.render(this.scene, this.camera); p.front.visible = this.dust.visible = p.halos.visible = true; p.back.visible = false
+    }
+    if (this.bloomOn) {
+      const hidden: Object3D[] = [p.back, p.front, p.halos, this.dust, ...this.world.children.filter((c) => c instanceof Group && c !== this.brain)].filter((o) => o.visible)
+      hidden.forEach((o) => { o.visible = false }); u.glow.value = 1
+      r.setRenderTarget(fx.a); r.render(this.scene, this.camera)
+      hidden.forEach((o) => { o.visible = true }); u.glow.value = 0
+      const pass = (from: WebGLRenderTarget, to: WebGLRenderTarget, x: number, y: number) => {
+        fx.quad.material = fx.blur; fx.blur.uniforms.tIn.value = from.texture; (fx.blur.uniforms.uDir.value as Vector2).set(x / from.width, y / from.height)
+        r.setRenderTarget(to); r.render(fx.scene, fx.cam)
+      }
+      pass(fx.a, fx.b, 1, 0); pass(fx.b, fx.a, 0, 1)
+      pass(fx.a, fx.c, 1.6, 0); pass(fx.c, fx.d, 0, 1.6); pass(fx.d, fx.c, 1.6, 0); pass(fx.c, fx.d, 0, 1.6)
+    }
+    r.setRenderTarget(null); r.render(this.scene, this.camera); p.back.visible = true
+    if (this.bloomOn) {
+      fx.bloom.uniforms.tA.value = fx.a.texture; fx.bloom.uniforms.tB.value = fx.d.texture; fx.quad.material = fx.bloom
+      r.autoClear = false; r.render(fx.scene, fx.cam); r.autoClear = true
+    }
   }
 
   /** Names are HTML, not textures: sharp, translatable, and free. */
@@ -336,11 +522,12 @@ export class BrainEngine {
   }
 
   /** For the poster export script only: draw one exact frame. */
-  still(level: number, time: number) { this.stop(); this.state.level = level; this.t = time; this.pointer.x = this.pointer.y = 0; this.draw(0); this.draw(0) }
+  still(level: number, time: number) { this.stop(); this.state.level = level; this.t = time; this.arrive = 0; this.pointer.x = this.pointer.y = 0; this.draw(0); this.draw(0) }
 
   dispose() {
     this.disposed = true; this.detach(); this.abort.abort(); this.ro.disconnect()
     this.scene.traverse((o) => { const m = o as Mesh; m.geometry?.dispose(); (m.material as ShaderMaterial | undefined)?.dispose?.() })
+    if (this.fx) for (const t of [this.fx.inner, this.fx.a, this.fx.b, this.fx.c, this.fx.d]) t.dispose()
     this.renderer.dispose()
   }
 }

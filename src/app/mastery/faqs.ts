@@ -4,6 +4,8 @@
 // ./schema.ts; edit it here only. `npm run test:schema` compares the graph with
 // the built page. Answers are plain text: no links, no markup
 // (the graph is JSON-LD, not HTML) — put a link near the FAQ, not in it.
+import { mastery } from '@/config/site'
+
 export type Faq = { q: string; a: string }
 
 // The owner's ten questions (19 Dec 2026), plus three added on 30 Dec 2026
@@ -32,7 +34,7 @@ export const MASTERY_FAQS: readonly Faq[] = [
   { q: 'How do I pay?',
     a: 'Bank transfer, JazzCash or Easypaisa.' },
   { q: 'Can I get a refund?',
-    a: 'Yes. Full refund if you ask during Module 1, before you download the AI Brain.' },
+    a: `Yes. ${mastery.refundPolicy}` },
   { q: 'What does it cost to run the AI Employees each month?',
     a: 'They run inside Claude on your account: the free tier is enough to start and a paid plan is optional. When you deploy your own agent in Level 6 you measure its real cost per conversation and set a spending cap; the cost estimate is one of the twelve graduation deliverables.' },
   { q: 'Is the certificate recognised?',

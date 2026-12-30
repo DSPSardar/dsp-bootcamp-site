@@ -94,7 +94,7 @@ export default function MasteryPage() {
     <p className="hero-tagline">With AI, anyone can build. No code needed.</p>
     <h1>Learn AI. Build AI. Run a business with AI.</h1>
     <p className="lead hero-sub">One AI Brain. {N} AI Employees. {mastery.modules} practical modules in {LEVELS.length} levels. From your first AI instruction to your own deployed AI system, taught in Urdu and English, built for people who have never written code.</p>
-    <p className="hero-refund">No coding needed · Urdu and English · 30 days with a supervisor · Full refund during Module 1</p>
+    <p className="hero-refund">No coding needed · Urdu and English · 30 days with a supervisor · {mastery.refundPolicy}</p>
   </div>
 </div>
 
@@ -382,7 +382,7 @@ export default function MasteryPage() {
     <details><summary>What if I get stuck?</summary><p>A supervisor helps you for the first 30 days, Sardar debugs your project on WhatsApp, and you can bring any problem to the weekend live session.</p></details>
     <details><summary>Do I use the AI Employees, or learn to build them?</summary><p>Both. Your AI Brain and 18 AI Employees work for you from the first week. The seven levels then teach you to build websites, apps and AI agents yourself.</p></details>
     <details><summary>How do I pay?</summary><p>Bank transfer, JazzCash or Easypaisa.</p></details>
-    <details><summary>Can I get a refund?</summary><p>Yes. Full refund if you ask during Module 1, before you download the AI Brain.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes. {mastery.refundPolicy}</p></details>
     <details><summary>What does it cost to run the AI Employees each month?</summary><p>They run inside Claude on your account: the free tier is enough to start and a paid plan is optional. When you deploy your own agent in Level 6 you measure its real cost per conversation and set a spending cap; the cost estimate is one of the twelve graduation deliverables.</p></details>
     <details><summary>Is the certificate recognised?</summary><p>It is DSP&apos;s own certificate, not an accredited qualification. Its value is that anyone can open its verification page and see your live project, your code and the rubric it was marked against, which is more than a certificate of attendance can offer.</p></details>
     <details><summary>What happens after the 30 days?</summary><p>The personal supervisor ends. The weekend live sessions, the group, Ustad and every module stay, for as long as the programme exists.</p></details>

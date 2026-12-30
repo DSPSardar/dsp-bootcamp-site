@@ -1,5 +1,5 @@
 'use client'
-import HeroStill from './Still'
+import Still from './Still'
 import { useEffect, useState } from 'react'
 import { StageAnchor, stage } from './stage'
 
@@ -33,7 +33,7 @@ export default function TeamMap({ teams }: { teams: { name: string; people: (Per
         ))}
       </div>
       <div className="team-stage">
-        <StageAnchor act="team"><HeroStill /></StageAnchor>
+        <StageAnchor act="team"><Still name="team" w={1132} h={760} /></StageAnchor>
         <div className="team-card" aria-live="polite">
           <h4>{p.name}</h4>
           <p>{p.job}{p.more ? ` ${p.more}` : ''}</p>
