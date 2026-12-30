@@ -2,16 +2,14 @@
 //
 // Feeds `syllabusSections` on the Course node in ./schema.ts, the module
 // table on /ai-agent-course-in-urdu, the full curriculum page at
-// /mastery/curriculum and /llms.txt. Each entry MUST mirror the module's
-// <summary> title and its "Outcome" line in the #curriculum accordion of
-// ./page.tsx (schema may only describe what a visitor can read) — the
-// outcomes here are the page's, not course.json's, which is worded
-// differently. `build` mirrors the accordion's "You build" line; `phase` is the
+// /mastery/curriculum and /llms.txt. It also feeds
+// #curriculum in ./page.tsx, so edit it here only. The outcomes are the
+// page's, not course.json's, which is worded differently. `phase` is the
 // internal five-group unlock order of course.json (public grouping is the seven
 // LEVELS in src/content/mastery/levels.ts). The capstone (CAP) is
 // deliberately not a syllabus section — it is exported separately for
-// /mastery/curriculum. `npm run test:schema` diffs this file against the
-// page, so edit both together. Lesson counts and minutes are NOT published
+// /mastery/curriculum. `npm run test:schema` compares the graph with
+// the built page. Lesson counts and minutes are NOT published
 // here or anywhere on the site.
 /** Student-facing number in teaching order ('01'…'16'); `code` stays the internal id used in URLs and progress. */
 export const moduleLabel = (code: string) => { const i = MASTERY_CURRICULUM.findIndex((m) => m.code === code); return i < 0 ? code : String(i + 1).padStart(2, '0') }

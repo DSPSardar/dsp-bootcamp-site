@@ -1,9 +1,8 @@
 // src/app/mastery/faqs.ts — the /mastery FAQ, as data.
 //
-// This array feeds the FAQPage node in ./schema.ts and MUST mirror the
-// visible <section id="faq"> in ./page.tsx word for word (schema may only
-// describe what a visitor can read). `npm run test:schema` diffs the
-// two, so edit both together. Answers are plain text: no links, no markup
+// This array feeds both the visible FAQ in ./page.tsx and the FAQPage node in
+// ./schema.ts; edit it here only. `npm run test:schema` compares the graph with
+// the built page. Answers are plain text: no links, no markup
 // (the graph is JSON-LD, not HTML) — put a link near the FAQ, not in it.
 export type Faq = { q: string; a: string }
 

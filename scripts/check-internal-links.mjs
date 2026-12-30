@@ -84,29 +84,27 @@ for (const file of walk(join(root, 'src')).concat(join(root, 'next.config.ts')))
   }
 }
 
-// 4 · Every /mastery free-lesson slug must be a live post. This list renders
-//     the post's own title and is keyed by slug, so a dead entry disappears
-//     and a repeated one duplicates a card.
+// 4 · Every link to a section of /mastery must land on one. `#course` and the
+//     other '@id' values are JSON-LD names, not places on the page. The names
+//     in OLD_ANCHORS are in links people already shared, so they stay too.
 const mastery = readFileSync(join(root, 'src/app/mastery/page.tsx'), 'utf8')
-const block = mastery.slice(mastery.indexOf('const FREE_LESSONS = ['))
-const lessons = [...block.slice(0, block.indexOf(']')).matchAll(/slug: '([^']+)'/g)].map((m) => m[1])
-// The list was removed from the page on 19 Dec 2026 (conversion rewrite); the
-// check stays for the day a free-lessons list comes back.
-if (mastery.includes('const FREE_LESSONS = [') && lessons.length === 0) {
-  console.error('src/app/mastery/page.tsx: could not read FREE_LESSONS — this check needs updating')
+const anchors = new Set([...mastery.matchAll(/ ids?="([^"]+)"/g)].flatMap((m) => m[1].split(' ')))
+const OLD_ANCHORS = ['why', 'modules', 'portfolio', 'pricing', 'included', 'checkout', 'welcome', 'costs', 'instructor']
+for (const id of OLD_ANCHORS) if (!anchors.has(id)) {
+  console.error(`src/app/mastery/page.tsx: #${id} is gone, and old links point at it`)
   failed = true
 }
-for (const slug of lessons) {
-  if (!liveSlugs.has(slug)) {
-    console.error(`src/app/mastery/page.tsx: FREE_LESSONS names /blog/${slug}, which is not a published post`)
-    failed = true
+let sectionLinks = 0
+for (const file of readdirSync(join(root, 'src'), { recursive: true }).filter((n) => /\.tsx?$/.test(n))) {
+  for (const line of readFileSync(join(root, 'src', file), 'utf8').split('\n')) {
+    if (/@id'|_ID\b/.test(line)) continue
+    for (const [, id] of line.matchAll(/(?:mastery\.url\}|\/mastery)#([a-z0-9-]+)/g)) {
+      sectionLinks++
+      if (!anchors.has(id)) { console.error(`src/${file}: links to /mastery#${id}, which is not on the page`); failed = true }
+    }
   }
 }
-const dupes = lessons.filter((s, i) => lessons.indexOf(s) !== i)
-if (dupes.length > 0) {
-  console.error(`src/app/mastery/page.tsx: FREE_LESSONS repeats ${dupes.join(', ')} — duplicate React key and duplicate card`)
-  failed = true
-}
+if (sectionLinks === 0) { console.error('no /mastery#section links found — this check needs updating'); failed = true }
 
 // 5 · Both footers' pillar rows and the homepage reading block read from
 //     site.ts `pillars`. Every pillar must be a live post.
@@ -148,5 +146,5 @@ if (failed) {
 
 console.log(
   `Internal links OK: ${liveSlugs.size} live posts, ${redirectSources.size} redirected slugs, ` +
-  `${lessons.length} free lessons, ${pillars.length} pillars, ${refitKeys.size} refits — no link points at a 301.`,
+  `${sectionLinks} links to /mastery sections, ${pillars.length} pillars, ${refitKeys.size} refits — no link points at a 301.`,
 )
