@@ -163,7 +163,7 @@ export default function MasteryOs() {
         <section id="certificates" className="wrap cert" aria-labelledby="ce-h">
           <figure><Image src="/mastery/cert-dsp-master.jpg" alt="DSP AI Agent Mastery certificate with its verification address" width={1366} height={928} sizes="(max-width: 900px) 100vw, 660px" /></figure>
           <div>
-            <h2 id="ce-h">A certificate that opens your live project.</h2>
+            <h2 id="ce-h">A certificate that links to your live project.</h2>
             <p>Issued when you pass the Graduation Challenge. Its verification page shows your result, your live project and your repository. DSP&apos;s own certificate, not an accredited qualification.</p>
             <h3>Along the way, three completion badges issued by Anthropic (Claude Academy)</h3>
             <ul>

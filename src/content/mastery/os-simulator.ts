@@ -13,7 +13,7 @@ export type Business = { id: string; name: string; tasks: Task[] }
 
 export const BUSINESSES: Business[] = [
   { id: 'property', name: 'Property Agency', tasks: [
-    { id: 'listing', ask: 'Launch my new listing this week', check: 'Is the plot size right, and may we publish the price?',
+    { id: 'listing', ask: 'Launch my new listing this week', check: 'Is the plot size right, and is the school really within walking distance?',
       steps: [
         { who: 'Brand Strategist', does: 'Reads your brand file: calm, exact, no pressure' },
         { who: 'Content Creator', does: 'Writes the advert in your voice', sheet: { kind: 'ad', title: 'Facebook and Instagram advert', headline: 'Ten marla, corner, park-facing.', body: 'Three bedrooms, a sunny front lawn and a school within walking distance. See it this weekend, with no obligation.', button: 'Book a visit' } },
@@ -27,7 +27,7 @@ export const BUSINESSES: Business[] = [
         { who: 'Personal Assistant', does: 'Fits the visits into your day, by area', sheet: { kind: 'schedule', title: 'Tomorrow’s visits', rows: [['4:00', 'Visit 1, 5 marla, Street 12'], ['4:40', 'Visit 2, 5 marla, Street 19'], ['5:15', 'Travel'], ['6:00', 'Second family, same two houses']], note: 'Nothing is in your calendar until you approve.' } },
         { who: 'Follow-up Manager', does: 'Prepares the message for after the visit', sheet: { kind: 'chat', title: 'Follow-up for the next morning', them: '(no reply since the visit)', us: 'Thank you for coming yesterday. Which of the two suited your family better? If neither did, tell me why and I will look again.' } },
       ],
-      revise: { step: 1, note: 'You said: keep 5 pm free for prayers and tea.', sheet: { kind: 'schedule', title: 'Tomorrow’s visits, version 2', rows: [['3:45', 'Visit 1, 5 marla, Street 12'], ['4:20', 'Visit 2, 5 marla, Street 19'], ['5:00', 'Kept free'], ['6:00', 'Second family, same two houses']] } } },
+      revise: { step: 1, note: 'You said: keep 5 pm free for prayers and tea.', sheet: { kind: 'schedule', title: 'Tomorrow’s visits, version 2', rows: [['4:00', 'Visit 1, 5 marla, Street 12'], ['4:30', 'Visit 2, 5 marla, Street 19'], ['5:00', 'Kept free'], ['6:00', 'Second family, same two houses']] } } },
   ] },
   { id: 'clinic', name: 'Medical Clinic', tasks: [
     { id: 'slots', ask: 'Fill the two slots that were cancelled tomorrow', check: 'Appointment times only. Does any message mention a condition? It must not.',
@@ -40,8 +40,8 @@ export const BUSINESSES: Business[] = [
     { id: 'reviews', ask: 'Reply to this week’s reviews and plan our posts', check: 'A review reply is public. Is it true, and is it kind?',
       steps: [
         { who: 'PR & Reputation Manager', does: 'Drafts a reply to the hardest review first', sheet: { kind: 'chat', title: 'Reply to a two-star review', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are changing how we book the evening clinic. Please message us so that your next visit starts on time.' } },
-        { who: 'Social Growth Strategist', does: 'Turns the week’s questions into posts', sheet: { kind: 'plan', title: 'This week’s posts', rows: [['Mon', 'Evening clinic: how booking now works'], ['Wed', 'What to bring to a first visit'], ['Fri', 'Meet the team at the front desk']], note: 'No medical advice in posts: that is a rule in your Brain.' } },
-        { who: 'Content Creator', does: 'Writes the first post', sheet: { kind: 'ad', title: 'Monday’s post', headline: 'You told us the wait was too long.', body: 'From this week the evening clinic runs on fixed times. Message us for a slot, and come at that time, not an hour before.', button: 'Message the clinic' } },
+        { who: 'Social Growth Strategist', does: 'Turns the week’s questions into posts', sheet: { kind: 'plan', title: 'This week’s posts', rows: [['Mon', 'Evening clinic: the quietest times to come'], ['Wed', 'What to bring to a first visit'], ['Fri', 'Meet the team at the front desk']], note: 'No medical advice in posts: that is a rule in your Brain.' } },
+        { who: 'Content Creator', does: 'Writes the first post', sheet: { kind: 'ad', title: 'Monday’s post', headline: 'You told us the wait was too long.', body: 'Tell us before you come, and we will tell you the quietest time.', button: 'Message the clinic' } },
       ],
       revise: { step: 0, note: 'You said: do not promise a change we have not made yet.', sheet: { kind: 'chat', title: 'Reply to a two-star review, version 2', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are sorry. Please message us before your next visit and we will tell you the quietest time to come.' } } },
   ] },
