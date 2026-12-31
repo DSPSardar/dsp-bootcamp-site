@@ -84,9 +84,15 @@
 .hero-copy{position:relative;z-index:1;pointer-events:none}
 .hero-copy>*{pointer-events:auto;width:fit-content}
 .os h1{font-size:clamp(2.55rem,5.1vw,4.9rem);letter-spacing:-.05em;line-height:1.02;margin:18px 0 24px}
+.os .hero h1{font-size:clamp(2.1rem,3.7vw,3.5rem);letter-spacing:-.045em;line-height:1.05;margin:12px 0 16px;max-width:17ch}
 .os h1 em{font-style:normal;color:var(--text-accent)}
 .hero-tag{color:var(--text-accent);font-weight:600}
-.hero-sub{max-width:44ch;font-size:1.125rem;margin-bottom:32px}
+.hero-eye{color:var(--white);font:500 .875rem/1.4 var(--mono);margin-top:18px}
+.hero-line{font-family:var(--display);font-weight:600;color:var(--text-accent);font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.03em;line-height:1.2;margin-bottom:18px}
+.hero-sub{max-width:44ch;font-size:1.0625rem;margin-bottom:20px}
+.hero-sols{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;max-width:600px;margin-bottom:28px;color:var(--white);font-size:.9375rem;line-height:1.4}
+.hero-sols li{position:relative;padding-left:16px}
+.hero-sols li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--copper)}
 .hero-facts{max-width:46ch;font-size:.9375rem;margin-top:22px}
 .hero-say{position:absolute;right:max(24px,4vw);bottom:34px;display:flex;gap:22px;align-items:end;text-align:right}
 .hero-say p{min-height:3.4em;display:flex;flex-direction:column;justify-content:end}
@@ -99,13 +105,30 @@
 /* proof: a readout, not cards */
 .os .proof{padding-block:0 clamp(48px,5vw,72px)}
 .os .proof h2{font-size:1.125rem;letter-spacing:-.01em;max-width:none;font-family:inherit;color:var(--soft);font-weight:500;padding-block:26px;border-top:1px solid var(--rule)}
-.proof dl{display:grid;grid-template-columns:1.75fr .8fr 1fr 1.35fr;gap:32px}
+.proof dl{display:grid;grid-template-columns:.95fr 1.5fr .8fr 1fr 1.25fr;gap:28px}
 .proof dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .proof dl>div>.src{order:-1;font:400 .8125rem/1.5 var(--mono);margin-top:12px;color:var(--soft)}
 .proof dt{max-width:27ch;font-size:.9875rem}
 .proof dd:not(.src){font-family:var(--display);font-weight:600;color:var(--white);font-size:clamp(1.9rem,3.1vw,2.85rem);letter-spacing:-.045em;line-height:1.1;margin-bottom:12px}
 .proof .big dd:not(.src){color:var(--tint)}
 .proof em{display:table;margin-top:12px;font:600 .8125rem/1 var(--font-inter),sans-serif;letter-spacing:0;padding:6px 10px;border-radius:999px;background:var(--copper);color:#fff;white-space:nowrap}
+
+/* one example client project, and what clients buy every month */
+.proj-top{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start;margin-bottom:40px}
+.proj-video figcaption{font-size:.875rem;line-height:1.5;margin-top:12px}
+.brief{max-width:760px;padding:24px 28px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);color:var(--white)}
+.brief p+p{margin-top:10px}
+.brief .tag{font:400 .8125rem/1.5 var(--mono);color:var(--tint)}
+.brief q{font-style:normal}
+.cur.roles{grid-template-columns:1fr 1fr;gap:0 64px}
+.os .cur.roles article h3{font-size:1.375rem;margin-bottom:8px}
+.cur.roles li{display:flex}.cur.roles article{flex:1}
+.gets{margin:28px 0}
+.gets h3{margin-bottom:14px}
+.gets ul{display:flex;flex-wrap:wrap;gap:10px}
+.gets li{padding:8px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:var(--white);font-size:.9375rem}
+.monthly .notes{margin-top:0}
+.sample{margin-top:40px;max-width:760px}
 
 /* simulator */
 .os .head.slim{grid-template-columns:auto minmax(0,1fr);margin-bottom:36px;align-items:baseline}
@@ -183,11 +206,12 @@
 /* team */
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
 .team-lists{display:grid;grid-template-columns:1fr 1fr;gap:36px 32px;align-content:start}
-.team-lists>div:nth-child(2){grid-row:1/3;grid-column:2}
+.team-lists>div:nth-child(3){grid-row:1/4;grid-column:2}
 .os .team h3{font-size:1rem;font-family:inherit;letter-spacing:0;color:var(--soft);font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:9px}
 .team h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tint)}
 .team [data-team="1"] h3::before{background:var(--copper)}
 .team [data-team="2"] h3::before{background:var(--cool)}
+.team [data-team="3"] h3::before{background:var(--white)}
 .team li button{width:100%;padding:10px 0;min-height:44px;color:var(--soft);font-size:1.0625rem;line-height:1.35;transition:color .15s,padding .2s}
 .team li button[aria-pressed=true]{color:var(--white);font-weight:600;padding-left:12px;box-shadow:inset 2px 0 var(--copper)}
 .team-stage{position:relative;min-height:600px}
@@ -249,7 +273,7 @@ html:has(.os),body:has(.os){overflow-x:clip}
 .cert li img{width:100%;height:auto;border-radius:3px}
 .cert li span{display:block;font-size:.875rem;line-height:1.4;margin-top:8px;color:var(--white)}
 
-/* students */
+/* stories */
 .reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .reel-v{border-radius:10px;background:var(--panel)!important;border:1px solid var(--rule)}
 .reel li[data-wide] .reel-v{padding-top:150%!important}
@@ -331,8 +355,9 @@ html:has(.os),body:has(.os){overflow-x:clip}
 /* Placed from the top, where centring would put it, instead of centred: a late
    web font can then only move what is below it, not the whole block (CLS). */
 @media (min-width:901px){
-  .hero-copy{align-self:start;margin-top:max(0px,(min(100svh,900px) - 474px - 3.06*clamp(2.55rem,5.1vw,4.9rem))/2)}
+  .hero-copy{align-self:start}
   .os h1{white-space:nowrap}
+  .os .hero h1{white-space:normal}
   .sim-stage{align-self:start} /* the team stays put when the approval buttons arrive */
 }
 /* small laptops: keep the outer points clear of the paragraph */
@@ -358,6 +383,8 @@ html:has(.os),body:has(.os){overflow-x:clip}
   .os{font-size:1rem}
   .os .wrap{width:calc(100% - 40px)}
   .os .head,.os .head.slim,.team,.cur,.file,.cert,.teacher,.price,.faq,.notes{grid-template-columns:minmax(0,1fr);gap:32px}
+  .cur.roles{grid-template-columns:minmax(0,1fr);gap:0}.brief{padding:20px}
+  .proj-top{grid-template-columns:minmax(0,1fr);gap:28px}.proj-video{max-width:280px}
   .os section{padding-block:52px}
   .os .head{gap:14px;margin-bottom:28px}
   .price .ticket{grid-column:auto;grid-row:auto}
@@ -417,7 +444,8 @@ html:has(.os),body:has(.os){overflow-x:clip}
 }
 @media (max-width:620px){
   .proof dl{grid-template-columns:1fr 1fr;gap:28px 20px}
-  .proof .big{grid-column:1/-1}.proof dl>div:last-child{grid-column:1/-1}
+  .proof .big,.proof dl>div:first-child,.proof dl>div:last-child{grid-column:1/-1}
+  .hero-sols{grid-template-columns:1fr}
   .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;gap:16px}
   .reel li{flex:0 0 74%;scroll-snap-align:center}
   .os-logo span{display:none}

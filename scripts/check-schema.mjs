@@ -84,7 +84,8 @@ visibleFaqs.forEach((v, i) => {
 })
 if (visibleFaqs.length && visibleFaqs.length === emittedFaqs.length) pass(`FAQ: ${emittedFaqs.length} Q/A pairs compared with the built page`)
 
-const visibleModules = [...section('curriculum', 'graduation').matchAll(/<article><span class="no">(.*?)<\/span><div><h3>(.*?)<\/h3><p>(.*?)<\/p>/gs)]
+// #certificates follows #curriculum since 1 Jan 2027 (the graduation section moved up the page).
+const visibleModules = [...section('curriculum', 'certificates').matchAll(/<article><span class="no">(.*?)<\/span><div><h3>(.*?)<\/h3><p>(.*?)<\/p>/gs)]
   .map(([, code, title, outcome]) => ({ code: text(code), title: text(title), outcome: text(outcome) }))
 const emittedSyllabus = nodeOfType('Course')?.syllabusSections ?? []
 check(visibleModules.length > 0, 'no curriculum modules found on the built page')
