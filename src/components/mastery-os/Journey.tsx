@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { actions, finished, labels, notes, start, update, type Change, type Demo } from './agency'
+import { actions, fee, finished, labels, outcomes, usd, scope, start, stages, testSlot, update, type Change, type Demo } from './agency'
+import { report } from './report'
 import { HouseArt, LevelArt } from './LevelArt'
 import { level } from './level'
 import ViewingStory from './ViewingStory'
@@ -9,19 +10,45 @@ import ViewingStory from './ViewingStory'
 // push the pressed control under the sticky level bar. Nothing else moves the page.
 function keepResultVisible(event: React.MouseEvent<HTMLDivElement>) {
   const button = event.target instanceof Element && event.target.closest('button')
-  if (!button) return
+  // A tab change positions the new heading. A second scroll here would hide it under the index.
+  if (!button || button.closest('.vs-modules, .vs-foot')) return
   const panel = event.currentTarget
   requestAnimationFrame(() => requestAnimationFrame(() => {
     // A pressed button that has gone hands its focus to the next step.
     if (!button.isConnected && document.activeElement === document.body) panel.querySelector<HTMLElement>('.vs-main,.vs-alt')?.focus({ preventScroll: true })
     const surface = panel.querySelector('.vs-surface')
     if (!surface) return
-    const top = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0
+    const top = clearTop(panel)
     const over = surface.getBoundingClientRect().bottom - ((window.visualViewport?.height ?? innerHeight) - 12)
-    const room = (button.isConnected ? button : surface).getBoundingClientRect().top - top
-    const by = Math.min(over, room)
-    if (by > 1) scrollBy({ top: by, behavior: 'instant' })
+    // While most of the row of choices is on screen it stays clear of the bars, whichever button was pressed.
+    const row = panel.querySelector('.vs-actions'), box = row?.getBoundingClientRect()
+    const shown = !!row && !!box && box.bottom - top > box.height / 2
+    const keep = shown ? row : button.isConnected ? button : surface
+    const room = keep.getBoundingClientRect().top - top
+    // Text above the row can get shorter and pull it under a bar: bring it back.
+    const by = shown && room < -1 ? room : Math.min(over, room)
+    if (by > 1 || (shown && by < -1)) scrollBy({ top: by, behavior: 'instant' })
   }))
+}
+
+/** Where usable space starts: under the site bar, and under the level bar while it is stuck. */
+function clearTop(panel: Element) {
+  const bar = panel.closest('.vs-journey')?.querySelector('.vs-index')
+  const stuck = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom : 0
+  const site = document.querySelector('.os-nav')?.getBoundingClientRect().bottom ?? 0
+  return Math.max(stuck, site, 0) + 10
+}
+/** When a delayed result arrives (a build finishing), show it, but only if the visitor is still looking at that panel. */
+function reveal(panel: Element | null | undefined) {
+  // on a phone the app itself is the result; beside the workspace, the whole surface is
+  const surface = panel?.querySelector('.vs-surface')
+  if (!panel || !surface) return
+  const view = window.visualViewport?.height ?? innerHeight, box = panel.getBoundingClientRect()
+  if (box.bottom < 80 || box.top > view - 80) return
+  const whole = surface.getBoundingClientRect()
+  const r = whole.height > view - clearTop(panel) - 12 ? (panel.querySelector('.phone') ?? surface).getBoundingClientRect() : whole
+  const by = Math.min(r.bottom - (view - 12), r.top - clearTop(panel))
+  if (by > 1) scrollBy({ top: by, behavior: 'instant' })
 }
 
 export type LevelStory = { n: number; name: string; promise: string; artefact: string; modules: string[] }
@@ -38,7 +65,7 @@ function Station({ l, d, change }: { l: LevelStory; d: Demo; change: Change }) {
     button?.focus({ preventScroll: true })
     // Stay put when the tabs are already near the top of the screen.
     const y = group.current?.getBoundingClientRect().top ?? 0
-    if (y < 130 || y > innerHeight * 0.4) group.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    if (group.current && (y < clearTop(group.current) || y > innerHeight * 0.4)) group.current.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
   return <article className="vs-station" id={'level-' + l.n} aria-labelledby={'vs-title-' + l.n}>
     <div className="vs-intro">
@@ -72,11 +99,11 @@ function Station({ l, d, change }: { l: LevelStory; d: Demo; change: Change }) {
     </details>
   </article>
 }
-function download(d: Demo, names: string[]) {
-  const url = URL.createObjectURL(new Blob([notes(d, names)], { type: 'text/plain;charset=utf-8' }))
+function download(d: Demo, names: string[], who: string) {
+  const url = URL.createObjectURL(new Blob([report(d, names, who)], { type: 'text/html;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'DSP-Mastery-practice-notes.txt'
+  link.download = 'DSP-Mastery-practice-report.html'
   document.body.appendChild(link)
   link.click()
   link.remove()
@@ -85,9 +112,22 @@ function download(d: Demo, names: string[]) {
 export default function Journey({ levels }: { levels: LevelStory[] }) {
   const [cur, setCur] = useState(0)
   const [demo, setDemo] = useState(start)
+  const [who, setWho] = useState('')
   const root = useRef<HTMLDivElement>(null)
   const done = finished(demo), count = done.filter(Boolean).length
   const change: Change = patch => setDemo(previous => update(previous, patch))
+  // The build belongs to the app, not to the tab that started it, so it runs here and survives a module change.
+  const stage = demo.build
+  useEffect(() => {
+    if (stage < 0) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const last = stage >= stages.length - 1
+    const t = setTimeout(() => {
+      setDemo((d) => (d.build < 0 ? d : last || still ? update(d, { build: -1, version: 'new' }) : update(d, { build: d.build + 1 })))
+      if (last || still) requestAnimationFrame(() => requestAnimationFrame(() => reveal(root.current?.querySelector('#level-5 .vs-panel'))))
+    }, still ? 60 : last ? 520 : 640)
+    return () => clearTimeout(t)
+  }, [stage])
   useEffect(() => {
     const items = Array.from(root.current?.querySelectorAll<HTMLElement>('.vs-station') ?? [])
     let raf = 0
@@ -131,13 +171,20 @@ export default function Journey({ levels }: { levels: LevelStory[] }) {
     </nav>
     {levels.map(l => <Station key={l.n} l={l} d={demo} change={change} />)}
     <div className="vs-finish" id="project-notes" data-done={count === 7}>
-      <HouseArt share={count / 7} />
+      <HouseArt count={count} />
       <div className="vs-close">
-        <h3>{count === 7 ? 'One message became a working app' : count ? `Your house is ${count} of 7 levels built` : 'Finish a level and the house goes up'}</h3>
-        <p>{count === 7 ? 'You chose the job, grounded it, approved it, connected it, built it, tested it and priced it.' : 'Each finished demo adds a floor. Your choices are kept while this page is open.'}</p>
-        <ol>{levels.map((l, i) => <li key={l.n} className={done[i] ? 'done' : undefined}><a href={'#level-' + l.n} onClick={() => level.choose(i)}><i aria-hidden="true">{done[i] ? '✓' : l.n}</i>{l.name}<span className="sr">{done[i] ? ', finished' : ', not finished'}</span></a></li>)}</ol>
-        <button className="os-btn solid" type="button" onClick={() => download(demo, levels.map((l) => l.name))}>Save my practice notes</button>
-        <p className="vs-small">A text file with your choices, your test results and what is left to do. <a href="#curriculum" onClick={() => level.choose(0)} data-level="0">See all 16 modules</a></p>
+        <h3>{count === 7 ? 'One message became a client-ready app' : count ? `Your house is ${count} of 7 levels built` : 'Finish a level and the house goes up'}</h3>
+        <p>{count === 7 ? 'The lights are on. You found the job, grounded it, approved it, connected it, built it, tested it and priced it.' : 'Each finished level adds a part of the house. Your choices are kept while this page is open.'}</p>
+        <ol className="vs-chain">{levels.map((l, i) => <li key={l.n} className={done[i] ? 'done' : undefined}><a href={'#level-' + l.n} onClick={() => level.choose(i)}><i aria-hidden="true">{done[i] ? '✓' : l.n}</i><span><b>{outcomes[i]}</b><small>{l.name}</small></span><span className="sr">{done[i] ? ', finished' : ', not finished'}</span></a></li>)}</ol>
+        {count === 7 && <dl className="vs-summary">
+          <div><dt>The app</dt><dd>Juniper Realty · Austin, TX</dd></div>
+          <div><dt>The test</dt><dd>Two requests for {testSlot(demo)}, one booking</dd></div>
+          <div><dt>The proposal</dt><dd>{scope(demo).length} {scope(demo).length === 1 ? 'item' : 'items'}, {usd(fee(demo))} example price</dd></div>
+          <div><dt>The handover</dt><dd>Guide read for this scope</dd></div>
+        </dl>}
+        <label className="vs-name"><span>Name for your report, optional</span><input type="text" autoComplete="off" maxLength={40} value={who} onChange={(e) => setWho(e.target.value)} placeholder="Your name" /></label>
+        <button className="os-btn solid" type="button" onClick={() => download(demo, levels.map((l) => l.name), who)}>Download my practice report</button>
+        <p className="vs-small">One page with your results and what is left to do. It is made in your browser and stays on your device. It is a record of this demo, not a certificate. <a href="#curriculum" onClick={() => level.choose(0)} data-level="0">See all 16 modules</a></p>
       </div>
     </div>
   </div>

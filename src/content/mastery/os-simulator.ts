@@ -1,70 +1,198 @@
 // The simulator on the Mastery OS page. Everything here is written in advance
-// and labelled so on screen: no model is called, nothing is sent, and no line
-// may look like a DSP result. Names, phone numbers and prices are left as
-// blanks in [brackets], because in real work the AI Brain fills them from the
-// owner's own files. `who` must be a name from ai-brain.json (checked at build).
+// and labeled on screen. No model is called and nothing is sent. The three
+// businesses, their people, listings, phone numbers and prices are fictional,
+// and the photographs are AI-generated for these examples (public/mastery/os).
+// `who` must be a name from ai-brain.json.
+const pic = (name: string) => `/mastery/os/sim/${name}.webp`
+const thumb = (name: string) => pic(name + '-thumb')
+
+export type Post = { day: string; time: string; on: string[]; img: string; text: string }
+export type Slide = { kicker: string; head: string; points?: string[]; rows?: [string, string][]; img?: string; alt?: string; big?: string; foot?: string }
 export type Sheet =
-  | { kind: 'ad'; title: string; headline: string; body: string; button: string }
-  | { kind: 'chat'; title: string; them: string; us: string; lang?: string; channel?: 'review' }
-  | { kind: 'site'; title: string; url: string; brand: string; nav: string[]; headline: string; facts: [string, string][]; pick: string; slots: string[]; button: string; done: string }
-  | { kind: 'plan'; title: string; rows: [string, string][]; note?: string }
-  | { kind: 'schedule'; title: string; rows: [string, string][]; note?: string }
-  | { kind: 'proposal'; title: string; rows: [string, string][]; note?: string }
-export type Step = { who: string; does: string; sheet?: Sheet }
+  | { kind: 'ad'; title: string; where: string; poster: string; size: [number, number]; alt: string; file: string; body: string }
+  | { kind: 'chat'; title: string; with: string; via: string; time: string; them: string; us: string; card?: { img: string; title: string; sub: string } }
+  | { kind: 'review'; title: string; where: string; stars: number; them: string; us: string }
+  | { kind: 'email'; title: string; from: string; to: string; subject: string; lines: string[]; sign: string }
+  | { kind: 'site'; title: string; url: string; nav: string[]; img: string; alt: string; name: string; sub: string; facts: [string, string][]; pick: string; slots: string[]; button: string; done: string }
+  | { kind: 'calendar'; title: string; span: string; posts: Post[]; note?: string }
+  | { kind: 'schedule'; title: string; day: string; rows: [string, string][]; note?: string }
+  | { kind: 'proposal'; title: string; to: string; ref: string; rows: [string, string][]; fee: [string, string]; note?: string }
+  | { kind: 'slides'; title: string; slides: Slide[] }
+/** `tab` names the draft in the simulator's tab row; within one task every tab must be different. */
+export type Step = { who: string; does: string; tab?: string; sheet?: Sheet }
 export type Task = { id: string; ask: string; steps: Step[]; check: string; revise: { step: number; note: string; sheet: Sheet } }
-export type Business = { id: string; name: string; tasks: Task[] }
+export type Business = { id: 'property' | 'clinic' | 'tuition'; name: string; brand: string; where: string; tasks: Task[] }
+
+const maple = { img: thumb('maple-house'), title: 'Maple House', sub: '3 beds · 2 baths · 1,850 sq ft' }
+const mapleAlt = 'Juniper Realty. Maple House, 214 Maple Bend, Austin, TX. 3 beds, 2 baths, 1,850 sq ft. Saturday tours at 11 am and 4 pm Central.'
 
 export const BUSINESSES: Business[] = [
-  { id: 'property', name: 'Property Agency', tasks: [
-    { id: 'listing', ask: 'Launch my new listing this week', check: 'Is the plot size right, and is the school really within walking distance?',
+  { id: 'property', name: 'Real Estate Agency', brand: 'Juniper Realty', where: 'Austin, TX', tasks: [
+    { id: 'listing', ask: 'Launch my Austin listing this week', check: 'Do the square footage and Saturday tour times match the listing?',
       steps: [
-        { who: 'Brand Strategist', does: 'Reads your brand file: calm, exact, no pressure' },
-        { who: 'Content Creator', does: 'Writes the advert in your voice', sheet: { kind: 'ad', title: 'Facebook and Instagram advert', headline: 'Ten marla, corner, park-facing.', body: 'Three bedrooms, a sunny front lawn and a school within walking distance. See it this weekend, with no obligation.', button: 'Book a visit' } },
-        { who: 'Software Engineer', does: 'Puts the listing on a page people can book from', sheet: { kind: 'site', title: 'Listing page', url: '[your-site].com/corner-house', brand: '[Your agency]', nav: ['Homes', 'Visits', 'Contact'], headline: 'Ten marla, corner, park-facing.', facts: [['Plot', '10 marla'], ['Bedrooms', '3'], ['School', 'On foot']], pick: 'Choose a time', slots: ['Sat 11:00', 'Sat 4:00', 'Sun 11:00'], button: 'Book a visit', done: 'This is an example page. On a real one, the request comes to you first and you confirm it.' } },
-        { who: 'Social Growth Strategist', does: 'Plans the week around the viewing days', sheet: { kind: 'plan', title: 'Five-day campaign', rows: [['Mon', 'Photo post: the front lawn at 5 pm'], ['Tue', 'Reel: gate to rooftop in 30 seconds'], ['Wed', 'Answer the three most-asked questions'], ['Thu', 'Story: two viewing slots still open'], ['Fri', 'Message everyone who asked for the location']] } },
-        { who: 'Follow-up Manager', does: 'Drafts the message for people who asked before', sheet: { kind: 'chat', title: 'Follow-up on WhatsApp', them: 'Is there anything near the park?', us: 'Assalam o Alaikum [name], you asked about a home near the park. One has just come to us, on a corner. Would Saturday or Sunday suit you for a visit?' } },
+        { who: 'Brand Strategist', does: 'Checks the Juniper Realty brief and the Austin listing' },
+        { who: 'Content Creator', does: 'Designs the ad for Maple House', tab: 'Ad', sheet: {
+          kind: 'ad', title: 'Facebook and Instagram ad', where: 'Facebook · Instagram', poster: '/mastery/os/maple-poster.webp', size: [1122, 1402], alt: mapleAlt, file: 'Maple-House-Austin.webp',
+          body: 'Three bedrooms, two baths and 1,850 sq ft near a park. Tour 214 Maple Bend this Saturday at 11 am or 4 pm Central.',
+        } },
+        { who: 'Software Engineer', does: 'Adds a tour request form to the listing', tab: 'Page', sheet: {
+          kind: 'site', title: 'Austin listing page', url: 'juniper.example/maple-house', nav: ['Homes', 'Tours'],
+          img: '/mastery/os/maple-house.webp', alt: 'Maple House, a limestone home with a shaded front porch under an Austin live oak', name: 'Maple House', sub: '214 Maple Bend, Austin, TX',
+          facts: [['Beds', '3'], ['Baths', '2'], ['Sq ft', '1,850']],
+          pick: 'Choose a tour time', slots: ['Sat 11 am CT', 'Sat 4 pm CT'], button: 'Request tour',
+          done: 'A Juniper Realty agent would confirm your tour of 214 Maple Bend. This is a sample request.',
+        } },
+        { who: 'Social Growth Strategist', does: 'Plans five posts before the Saturday tours', tab: 'Week plan', sheet: {
+          kind: 'calendar', title: 'Maple House launch week', span: 'Mon to Fri', posts: [
+            { day: 'Mon', time: '9:00 am', on: ['Instagram', 'Facebook'], img: thumb('maple-house'), text: 'Introduce 214 Maple Bend in Austin, TX' },
+            { day: 'Tue', time: '12:30 pm', on: ['Instagram'], img: thumb('maple-bedroom'), text: 'Walk through all three bedrooms in 30 seconds' },
+            { day: 'Wed', time: '9:00 am', on: ['Facebook'], img: thumb('maple-living'), text: 'Show the 1,850 sq ft layout, room by room' },
+            { day: 'Thu', time: '5:30 pm', on: ['Instagram'], img: thumb('maple-park'), text: 'Share a photo of the nearby park' },
+            { day: 'Fri', time: '9:00 am', on: ['Instagram', 'Facebook'], img: thumb('maple-house'), text: 'Post the remaining Saturday times in Central Time' },
+          ], note: 'Drafts only. Nothing is scheduled until you approve.',
+        } },
+        { who: 'Follow-up Manager', does: 'Drafts a reply for an interested buyer', tab: 'Follow-up', sheet: {
+          kind: 'chat', title: 'Follow-up with a buyer', with: 'Sara', via: 'Instagram message', time: 'Thu 6:42 pm', them: 'Do you have a three-bedroom home near a park?',
+          us: 'Yes. Maple House in Austin is near a park. Would you like to tour it Saturday at 11 am or 4 pm Central?', card: maple,
+        } },
       ],
-      revise: { step: 1, note: 'You said: shorter, and mention the school first.', sheet: { kind: 'ad', title: 'Facebook and Instagram advert, version 2', headline: 'Walk to school. Come home to a park.', body: 'Ten marla corner house, three bedrooms. Visits this weekend.', button: 'Book a visit' } } },
-    { id: 'enquiries', ask: 'Answer tonight’s enquiries and book the visits', check: 'Are you free at these times tomorrow?',
+      revise: { step: 1, note: 'Revised: the park comes first, with fewer words.', sheet: {
+        kind: 'ad', title: 'Revised listing ad', where: 'Facebook · Instagram', poster: pic('maple-poster-park'), size: [1080, 1350], file: 'Maple-House-Park.webp',
+        alt: 'Juniper Realty. The park is around the corner. Tour Maple House, 214 Maple Bend, Austin, TX. 3 beds, 2 baths. Saturday tours at 11 am and 4 pm Central.',
+        body: 'Near the park in Austin, TX. Three beds, two baths. Saturday tours at 11 am or 4 pm Central.',
+      } },
+    },
+    { id: 'enquiries', ask: 'Answer buyers and schedule Saturday tours', check: 'Are both Saturday times still available in the Austin calendar?',
       steps: [
-        { who: 'Customer Support', does: 'Answers from your listings file, in the customer’s own language', sheet: { kind: 'chat', title: 'Reply to a new enquiry', them: 'Bhai 5 marla ka ghar chahiye, budget thora tight hai', us: 'Ji bilkul. Do ghar aap ke budget ke qareeb hain, dono 5 marla. Kal 4 baje ya 6 baje dekhna munasib rahega?', lang: 'ur-Latn' } },
-        { who: 'Personal Assistant', does: 'Fits the visits into your day, by area', sheet: { kind: 'schedule', title: 'Tomorrow’s visits', rows: [['4:00', 'Visit 1, 5 marla, Street 12'], ['4:40', 'Visit 2, 5 marla, Street 19'], ['5:15', 'Travel'], ['6:00', 'Second family, same two houses']], note: 'Nothing is in your calendar until you approve.' } },
-        { who: 'Follow-up Manager', does: 'Prepares the message for after the visit', sheet: { kind: 'chat', title: 'Follow-up for the next morning', them: '(no reply since the visit)', us: 'Thank you for coming yesterday. Which of the two suited your family better? If neither did, tell me why and I will look again.' } },
+        { who: 'Customer Support', does: 'Checks the property details and local tour times', tab: 'First reply', sheet: {
+          kind: 'chat', title: 'Reply to a buyer', with: 'Sara', via: 'Text message', time: 'Wed 8:05 pm', them: 'Can I tour Maple House this Saturday? Where is it?',
+          us: 'It’s at 214 Maple Bend in Austin, TX. We have 11 am and 4 pm Central. Which should I ask the agent to confirm?', card: maple,
+        } },
+        { who: 'Personal Assistant', does: 'Sets aside time for each tour and follow-up', tab: 'Day plan', sheet: {
+          kind: 'schedule', title: 'Saturday in Austin', day: 'Saturday · Central Time', rows: [
+            ['11 am', 'First tour at 214 Maple Bend'], ['Noon', 'Send the floor plan'], ['4 pm', 'Second tour at Maple House'], ['5 pm', 'Call both buyers'],
+          ], note: 'Draft only. The agent confirms each tour.',
+        } },
+        { who: 'Follow-up Manager', does: 'Prepares a text for the day after the tour', tab: 'Follow-up', sheet: {
+          kind: 'chat', title: 'Sunday follow-up', with: 'Sara', via: 'Text message', time: 'Sun 10:00 am', them: '(after the Saturday tour)',
+          us: 'Thanks for touring Maple House yesterday. How did the layout work for you? I can arrange a second visit if that helps.',
+        } },
       ],
-      revise: { step: 1, note: 'You said: keep 5 pm free for prayers and tea.', sheet: { kind: 'schedule', title: 'Tomorrow’s visits, version 2', rows: [['4:00', 'Visit 1, 5 marla, Street 12'], ['4:30', 'Visit 2, 5 marla, Street 19'], ['5:00', 'Kept free'], ['6:00', 'Second family, same two houses']] } } },
+      revise: { step: 1, note: 'Revised: 5 pm is kept free and the calls move to Monday.', sheet: {
+        kind: 'schedule', title: 'Revised Saturday', day: 'Saturday · Central Time', rows: [
+          ['11 am', 'First tour at 214 Maple Bend'], ['Noon', 'Send the floor plan'], ['4 pm', 'Second tour at Maple House'], ['5 pm', 'Kept free'],
+        ], note: 'Call both buyers on Monday. The agent still confirms each tour.',
+      } },
+    },
   ] },
-  { id: 'clinic', name: 'Medical Clinic', tasks: [
-    { id: 'slots', ask: 'Fill the two slots that were cancelled tomorrow', check: 'Appointment times only. Does any message mention a condition? It must not.',
+  { id: 'clinic', name: 'Medical Clinic', brand: 'Lantern Hill Family Clinic', where: 'Boston, MA', tasks: [
+    { id: 'slots', ask: 'Offer tomorrow’s two openings to the waitlist', check: 'Do the messages contain only appointment details?',
       steps: [
-        { who: 'Personal Assistant', does: 'Reads tomorrow’s list and finds the gaps', sheet: { kind: 'schedule', title: 'Tomorrow, Dr [name]', rows: [['10:00', 'Booked'], ['10:20', 'Open: offered to patient on waiting list'], ['10:40', 'Booked'], ['11:00', 'Open: offered to patient on waiting list'], ['11:20', 'Booked']], note: 'Names stay in your own sheet.' } },
-        { who: 'Customer Support', does: 'Writes to the waiting list, one person per slot', sheet: { kind: 'chat', title: 'Message to the waiting list', them: '(waiting for an earlier appointment)', us: 'Assalam o Alaikum, this is [clinic]. A place has opened tomorrow at 10:20. Reply 1 to take it, or 2 to keep your present appointment.' } },
-        { who: 'Follow-up Manager', does: 'Prepares reminders for everyone who confirms', sheet: { kind: 'chat', title: 'Reminder, two hours before', them: '1', us: 'Confirmed for 10:20 tomorrow. Please bring your previous reports. To change the time, reply here.' } },
+        { who: 'Personal Assistant', does: 'Checks the Boston office calendar for openings', tab: 'Tomorrow', sheet: {
+          kind: 'schedule', title: 'Tomorrow morning', day: 'Tomorrow · Eastern Time', rows: [
+            ['10:00', 'Booked'], ['10:20', 'Open for waitlist'], ['10:40', 'Booked'], ['11:00', 'Open for waitlist'], ['11:20', 'Booked'],
+          ], note: 'Patient names stay in the clinic system.',
+        } },
+        { who: 'Customer Support', does: 'Drafts one private invitation per opening', tab: 'Waitlist', sheet: {
+          kind: 'chat', title: 'Offer an earlier time', with: 'Waitlist patient', via: 'Text message', time: 'Today 4:30 pm', them: '(waiting for an earlier appointment)',
+          us: 'Hi, this is Lantern Hill Family Clinic. We have an opening tomorrow at 10:20 am Eastern in our Boston office. Reply 1 to accept or 2 to keep your current time.',
+        } },
+        { who: 'Follow-up Manager', does: 'Prepares a reminder for patients who accept', tab: 'Reminder', sheet: {
+          kind: 'chat', title: 'Confirmation text', with: 'Waitlist patient', via: 'Text message', time: 'Today 4:36 pm', them: '1',
+          us: 'Your appointment is set for tomorrow at 10:20 am Eastern. Reply here if you need to reschedule.',
+        } },
       ],
-      revise: { step: 1, note: 'You said: write it in Roman Urdu.', sheet: { kind: 'chat', title: 'Message to the waiting list, version 2', them: '(waiting for an earlier appointment)', us: 'Assalam o Alaikum, [clinic] se. Kal 10:20 par aik jagah khali hui hai. Lena chahein to 1 likhein, apna purana waqt rakhna ho to 2.', lang: 'ur-Latn' } } },
-    { id: 'reviews', ask: 'Reply to this week’s reviews and plan our posts', check: 'A review reply is public. Is it true, and is it kind?',
+      revise: { step: 1, note: 'Revised: shorter, with both choices kept.', sheet: {
+        kind: 'chat', title: 'Shorter waitlist text', with: 'Waitlist patient', via: 'Text message', time: 'Today 4:30 pm', them: '(waiting for an earlier appointment)',
+        us: 'Lantern Hill Family Clinic, Boston. Tomorrow at 10:20 am ET is open. Reply 1 to switch or 2 to keep your time.',
+      } },
+    },
+    { id: 'reviews', ask: 'Reply to reviews and plan this week’s posts', check: 'Does the public reply protect privacy and avoid promises?',
       steps: [
-        { who: 'PR & Reputation Manager', does: 'Drafts a reply to the hardest review first', sheet: { kind: 'chat', channel: 'review', title: 'Reply to a two-star review', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are changing how we book the evening clinic. Please message us so that your next visit starts on time.' } },
-        { who: 'Social Growth Strategist', does: 'Turns the week’s questions into posts', sheet: { kind: 'plan', title: 'This week’s posts', rows: [['Mon', 'Evening clinic: the quietest times to come'], ['Wed', 'What to bring to a first visit'], ['Fri', 'Meet the team at the front desk']], note: 'No medical advice in posts: that is a rule in your Brain.' } },
-        { who: 'Content Creator', does: 'Writes the first post', sheet: { kind: 'ad', title: 'Monday’s post', headline: 'You told us the wait was too long.', body: 'Tell us before you come, and we will tell you the quietest time.', button: 'Message the clinic' } },
+        { who: 'PR & Reputation Manager', does: 'Drafts a public response to a long wait', tab: 'Review reply', sheet: {
+          kind: 'review', title: 'Reply to a two-star review', where: 'Public review', stars: 2, them: 'Good doctor but we waited over an hour.',
+          us: 'We’re sorry for the long wait. Thank you for raising this. Please call our front desk if you’d like to speak with the office manager.',
+        } },
+        { who: 'Social Growth Strategist', does: 'Turns common questions into three posts', tab: 'Week plan', sheet: {
+          kind: 'calendar', title: 'This week’s posts', span: 'Mon, Wed, Fri', posts: [
+            { day: 'Mon', time: '8:00 am', on: ['Facebook', 'Instagram'], img: thumb('clinic-desk'), text: 'How to check for delays before you leave' },
+            { day: 'Wed', time: '12:00 pm', on: ['Facebook'], img: thumb('clinic-waiting'), text: 'What to bring to a first visit' },
+            { day: 'Fri', time: '8:00 am', on: ['Instagram'], img: thumb('clinic-reception'), text: 'Meet the front desk team' },
+          ], note: 'Keep medical advice and patient details out of public posts.',
+        } },
+        { who: 'Content Creator', does: 'Designs Monday’s post', tab: 'First post', sheet: {
+          kind: 'ad', title: 'Monday’s post', where: 'Facebook · Instagram', poster: pic('clinic-poster'), size: [1080, 1350], file: 'Lantern-Hill-Call-First.webp',
+          alt: 'Lantern Hill Family Clinic. Before you head out, call us. We’ll tell you if the day is running late, so you can plan your trip. Front desk, Boston, MA, 617 555 0142.',
+          body: 'Coming to our Boston office today? Call the front desk before you leave to check for delays.',
+        } },
       ],
-      revise: { step: 0, note: 'You said: do not promise a change we have not made yet.', sheet: { kind: 'chat', channel: 'review', title: 'Reply to a two-star review, version 2', them: 'Good doctor but we waited over an hour.', us: 'You are right, and an hour is too long. We are sorry. Please message us before your next visit and we will tell you the quietest time to come.' } } },
+      revise: { step: 0, note: 'Revised: the apology stays, and the conversation moves to a private call.', sheet: {
+        kind: 'review', title: 'Shorter public reply', where: 'Public review', stars: 2, them: 'Good doctor but we waited over an hour.',
+        us: 'We’re sorry for the wait. Our office manager is available by phone to hear more.',
+      } },
+    },
   ] },
-  { id: 'tuition', name: 'Tuition Centre', tasks: [
-    { id: 'admissions', ask: 'Open admissions for the new term', check: 'Are the fee and the start date the same everywhere?',
+  { id: 'tuition', name: 'Tutoring Center', brand: 'Seattle Math', where: 'Seattle, WA', tasks: [
+    { id: 'admissions', ask: 'Open enrollment for the new term', check: 'Do the grade levels and class times match the schedule?',
       steps: [
-        { who: 'Competitor Analyst', does: 'Compares what nearby centres promise' },
-        { who: 'Content Creator', does: 'Writes an advert parents can check', sheet: { kind: 'ad', title: 'Admissions advert', headline: 'Sit in on a class before you pay.', body: 'Classes 8 to 10, evening batches, small groups. Bring your child to one lesson this week, then decide together.', button: 'Reserve a trial class' } },
-        { who: 'Software Engineer', does: 'Builds the page where parents reserve a seat', sheet: { kind: 'site', title: 'Admissions page', url: '[your-centre].com/trial', brand: '[Your centre]', nav: ['Classes', 'Timing', 'Contact'], headline: 'Sit in on a class before you pay.', facts: [['Classes', '8 to 10'], ['Batches', 'Evening'], ['Groups', 'Small']], pick: 'Choose a class', slots: ['Class 8', 'Class 9', 'Class 10'], button: 'Reserve a trial', done: 'This is an example page. On a real one, the reservation comes to you first and you confirm it.' } },
-        { who: 'Social Growth Strategist', does: 'Builds the two-week plan', sheet: { kind: 'plan', title: 'Two-week admissions plan', rows: [['Days 1–3', 'Trial class invitation, every evening'], ['Days 4–7', 'One teacher, one topic, 60 seconds'], ['Days 8–11', 'Parents’ questions, answered'], ['Days 12–14', 'Last seats, only if it is true']] } },
-        { who: 'Customer Support', does: 'Answers parents from your fee sheet', sheet: { kind: 'chat', title: 'Reply to a parent', them: 'Fees kitni hai aur timing?', us: 'Class 9 ki fee [fee sheet se] hai, timing 5 se 7 baje. Pehli class free hai. Kal bacha saath la sakte hain?', lang: 'ur-Latn' } },
+        { who: 'Competitor Analyst', does: 'Compares trial classes at nearby tutoring centers' },
+        { who: 'Content Creator', does: 'Designs a trial class poster for parents', tab: 'Ad', sheet: {
+          kind: 'ad', title: 'Enrollment ad', where: 'Facebook · Instagram', poster: pic('math-poster'), size: [1080, 1350], file: 'Seattle-Math-Trial-Class.webp',
+          alt: 'Seattle Math. Enrollment open. Try a class first. Grades 8 to 10. Free trial this week. Starts 5 pm Pacific.',
+          body: 'Small math groups for grades 8–10 in Seattle. Join us for a free class this week at 5 pm Pacific.',
+        } },
+        { who: 'Software Engineer', does: 'Builds a trial class signup page', tab: 'Page', sheet: {
+          kind: 'site', title: 'Trial class signup', url: 'seattlemath.example/trial', nav: ['Classes', 'Contact'],
+          img: pic('math-class'), alt: 'Four students and a tutor working at one table in a bright classroom', name: 'Try a class first', sub: 'Small math groups in Seattle, WA',
+          facts: [['Grades', '8–10'], ['Starts', '5 pm PT'], ['Trial', 'Free']],
+          pick: 'Choose a grade', slots: ['Grade 8', 'Grade 9', 'Grade 10'], button: 'Request a trial', done: 'Seattle Math would confirm a class time with you. This is a sample request.',
+        } },
+        { who: 'Social Growth Strategist', does: 'Plans two weeks of enrollment posts', tab: 'Two weeks', sheet: {
+          kind: 'calendar', title: 'Enrollment calendar', span: 'Two weeks', posts: [
+            { day: 'Days 1–3', time: '4:00 pm', on: ['Instagram', 'Facebook'], img: thumb('math-class'), text: 'Invite families to a free class' },
+            { day: 'Days 4–7', time: '7:00 pm', on: ['Instagram'], img: thumb('math-tutor'), text: 'Show a tutor solving one math problem' },
+            { day: 'Days 8–11', time: '12:00 pm', on: ['Facebook'], img: thumb('math-hands'), text: 'Answer parents’ questions' },
+            { day: 'Days 12–14', time: '4:00 pm', on: ['Instagram', 'Facebook'], img: thumb('math-class'), text: 'Share the next available classes' },
+          ], note: 'Drafts only. Nothing is scheduled until you approve.',
+        } },
+        { who: 'Customer Support', does: 'Checks tuition and times before replying', tab: 'Parent reply', sheet: {
+          kind: 'chat', title: 'Reply to a parent', with: 'Parent of a 9th grader', via: 'Text message', time: 'Tue 7:18 pm', them: 'How much is ninth-grade math? When does it start?',
+          us: 'We start at 5 pm Pacific. The trial class is free, then it’s $35 per session. Would you like a spot this week?',
+        } },
       ],
-      revise: { step: 1, note: 'You said: speak to the student, not only the parent.', sheet: { kind: 'ad', title: 'Admissions advert, version 2', headline: 'One class. Then you decide.', body: 'Classes 8 to 10. Come to a lesson, ask the question you never asked at school, and see if it makes sense here.', button: 'Reserve a trial class' } } },
-    { id: 'proposal', ask: 'Write a proposal to a school for exam coaching', check: 'Can your teachers really cover these hours?',
+      revise: { step: 1, note: 'Revised: the poster now speaks to the student.', sheet: {
+        kind: 'ad', title: 'Revised enrollment ad', where: 'Facebook · Instagram', poster: pic('math-poster-question'), size: [1080, 1350], file: 'Seattle-Math-Bring-A-Question.webp',
+        alt: 'Seattle Math. Bring a math question. In grades 8 to 10? Bring one tricky problem. We’ll work through it together. Free trial class this week at 5 pm Pacific.',
+        body: 'In grades 8–10? Bring one tricky problem to a free trial class in Seattle this week at 5 pm Pacific.',
+      } },
+    },
+    { id: 'proposal', ask: 'Pitch an exam prep program to a school', check: 'Can your tutors cover the proposed hours and subjects?',
       steps: [
-        { who: 'Proposal Writer', does: 'Turns your call notes into a scoped offer', sheet: { kind: 'proposal', title: 'Proposal: exam coaching for [school]', rows: [['Need', 'Class 10 results in maths and physics'], ['Offer', 'Two sessions a week for ten weeks, on site'], ['Measured by', 'A test in week 1 and the same test in week 10'], ['Not included', 'Printing, transport, Sunday classes'], ['Fee', '[from your price list]']] } },
-        { who: 'Presentation Designer', does: 'Outlines the slides for the meeting', sheet: { kind: 'plan', title: 'Six slides for the principal', rows: [['1', 'What you told us'], ['2', 'Ten weeks on one page'], ['3', 'Who will teach'], ['4', 'How we will both know it worked'], ['5', 'Fee and what is not included'], ['6', 'A start date']] } },
-        { who: 'Follow-up Manager', does: 'Writes the message for three days later', sheet: { kind: 'chat', title: 'Follow-up to the principal', them: '(proposal opened, no reply yet)', us: 'Respected [name], did the proposal answer your question about timing? If mornings suit the school better, we can move both sessions.' } },
+        { who: 'Proposal Writer', does: 'Turns the school’s request into a proposal', tab: 'Proposal', sheet: {
+          kind: 'proposal', title: 'Exam prep pilot', to: 'Alder Creek School, Seattle', ref: 'Draft 1',
+          rows: [['Need', 'Tenth-grade math and physics practice'], ['Offer', 'Two sessions a week for ten weeks at school'], ['Measure', 'Compare quizzes in weeks 1 and 10'], ['Not included', 'Printing, travel and weekend classes']],
+          fee: ['Example fee', '$2,400 for 20 sessions'],
+        } },
+        { who: 'Presentation Designer', does: 'Designs six slides for the school', tab: 'Slides', sheet: {
+          kind: 'slides', title: 'Six slides for the principal', slides: [
+            { kicker: 'Exam prep pilot · Alder Creek School', head: 'What students need', img: pic('math-class'), alt: 'Students and a tutor at one table', points: ['Steady practice on exam-style problems', 'Feedback in the same session', 'Small groups, so every student is heard'] },
+            { kicker: 'Ten weeks, at school', head: 'The weekly plan', rows: [['Session 1', 'Math practice'], ['Session 2', 'Physics practice'], ['Each week', 'One short quiz']] },
+            { kicker: 'Your tutors', head: 'Who will teach', img: pic('math-tutor'), alt: 'A tutor helping one student with a worksheet', points: ['Seattle Math tutors, on site', 'Topics agreed with your teachers'] },
+            { kicker: 'No promised scores', head: 'How we measure progress', big: 'Week 1 → Week 10', foot: 'The same quiz format, compared student by student.' },
+            { kicker: 'Example fee', head: 'Price and exclusions', big: '$2,400', foot: '20 sessions. Printing, travel and weekend classes are not included.' },
+            { kicker: 'Next step', head: 'A proposed start date', points: ['Start the week after you approve', 'A 20-minute call to set the two days'] },
+          ],
+        } },
+        { who: 'Follow-up Manager', does: 'Drafts an email for three days later', tab: 'Follow-up', sheet: {
+          kind: 'email', title: 'Follow-up to the principal', from: 'Seattle Math', to: 'Principal Bennett, Alder Creek School', subject: 'Morning or afternoon sessions?',
+          lines: ['Hi Principal Bennett,', 'Thank you for reading our exam prep proposal. Would a morning or an afternoon session work better for your students?', 'I can send a sample schedule for either one.'], sign: 'The Seattle Math team',
+        } },
       ],
-      revise: { step: 0, note: 'You said: start smaller, with one subject.', sheet: { kind: 'proposal', title: 'Proposal: a four-week trial for [school]', rows: [['Need', 'Class 10 results in maths'], ['Offer', 'Two sessions a week for four weeks, on site'], ['Measured by', 'The same test before and after'], ['Then', 'Continue, add physics, or stop'], ['Fee', '[from your price list]']] } } },
+      revise: { step: 0, note: 'Revised: a smaller first step, four weeks of math only.', sheet: {
+        kind: 'proposal', title: 'Four-week math pilot', to: 'Alder Creek School, Seattle', ref: 'Draft 2',
+        rows: [['Need', 'Tenth-grade math practice'], ['Offer', 'Two sessions a week for four weeks at school'], ['Measure', 'Compare the first and last quizzes'], ['Next step', 'Extend, add physics or stop']],
+        fee: ['Example fee', '$960 for 8 sessions'],
+      } },
+    },
   ] },
 ]

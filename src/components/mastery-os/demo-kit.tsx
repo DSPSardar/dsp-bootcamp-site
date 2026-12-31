@@ -7,7 +7,7 @@ import type { Change, Demo } from './agency'
 export type DemoProps = { d: Demo; change: Change; go: (i: number) => void }
 
 export function Task({ title, say, why, children }: { title: string; say?: ReactNode; why: ReactNode; children: ReactNode }) {
-  return <div className="vs-task"><h4>{title}</h4>{say && <p className="vs-say">{say}</p>}{children}<p className="vs-why">{why}</p></div>
+  return <div className="vs-task"><div className="vs-head"><h4>{title}</h4>{say && <p className="vs-say">{say}</p>}</div>{children}<p className="vs-why">{why}</p></div>
 }
 export function Row({ children, label }: { children: ReactNode; label?: string }) {
   return <div className="vs-actions" role={label ? 'group' : undefined} aria-label={label}>{children}</div>

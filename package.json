@@ -14,6 +14,7 @@
     "test:schema": "node scripts/check-schema.mjs",
     "test:levels": "node scripts/check-levels.mjs",
     "test:demos": "node scripts/check-level-demos.mjs",
+    "test:demos:ui": "node scripts/check-mastery-demos.mjs",
     "test:hours": "node scripts/check-hours.mjs",
     "test:hours:report": "node scripts/check-hours.mjs --report",
     "test:guide-dates": "node scripts/check-guide-dates.mjs",
