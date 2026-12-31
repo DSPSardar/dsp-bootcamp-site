@@ -110,6 +110,7 @@
 /* simulator */
 .os .head.slim{grid-template-columns:auto minmax(0,1fr);margin-bottom:36px;align-items:baseline}
 .os .head.slim h2{max-width:none;font-size:clamp(2rem,3.6vw,3rem)}
+.sim-ask{scroll-margin-top:84px}.sim-ask:focus{outline:none}
 .os .sim-sec{padding-block:clamp(56px,6vw,84px)}
 .sim{display:grid;grid-template-columns:minmax(210px,240px) minmax(0,1fr) minmax(310px,370px);gap:32px;align-items:stretch}
 .sim fieldset{border:0;margin-bottom:26px}
@@ -286,24 +287,7 @@
    a scroll container and kills position:sticky. clip does the same job without that. */
 html:has(.os),body:has(.os){overflow-x:clip}
 .os #levels{padding-bottom:0}
-.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);width:min(1440px,100% - 48px);margin-inline:auto;gap:24px}
-.journey-stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh}
-.journey-stage .os-stage{inset:70px 64px 40px 0}
-.journey-stage nav{position:absolute;right:0;top:50%;translate:0 -50%}
-.journey-stage nav a{display:grid;place-content:center;width:44px;height:44px;border-radius:50%;color:var(--soft);text-decoration:none;font:400 .9375rem var(--mono)}
-.journey-stage nav a:hover{color:var(--white)}
-.journey-stage nav a[aria-current]{background:var(--copper);color:#fff}
-.journey-text{grid-column:1;grid-row:1;padding-left:max(0px,calc((min(1440px,100vw - 48px) - 1240px)/2));padding-block:0 16vh}
-.journey-text li{min-height:min(72vh,680px);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.72;transition:opacity .4s}
-.journey-text li[data-on]{opacity:1}
-.journey-text .lv{color:var(--tint);display:flex;gap:14px;align-items:baseline;font-weight:600}
-.journey-text .lv span{font:400 .8125rem var(--mono);color:var(--soft)}
-.os .journey-text h3{font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.04em}
-.journey-text .becomes{color:var(--white);font-size:1.1875rem;line-height:1.5}
-.journey-text .made{border-top:1px solid var(--rule);padding-top:14px;color:var(--white)}
-.journey-text .made span{display:block;font-size:.875rem;color:var(--soft)}
-
-.journey-text .more a,.cur-back a{display:inline-block;padding-block:8px;font-size:.9375rem}
+.cur-back a{display:inline-block;padding-block:8px;font-size:.9375rem}
 
 /* curriculum */
 .cur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:64px}
@@ -433,6 +417,7 @@ html:has(.os),body:has(.os){overflow-x:clip}
 @media (min-width:901px){
   .hero-copy{align-self:start;margin-top:max(0px,(min(100svh,900px) - 474px - 3.06*clamp(2.55rem,5.1vw,4.9rem))/2)}
   .os h1{white-space:nowrap}
+  .sim-stage{align-self:start} /* the team stays put when the approval buttons arrive */
 }
 /* small laptops: keep the outer points clear of the paragraph */
 @media (min-width:901px) and (max-width:1320px){
@@ -441,17 +426,17 @@ html:has(.os),body:has(.os){overflow-x:clip}
 }
 @media (max-width:1100px){
   .os-nav>ul{display:none}.os-nav{justify-content:space-between}
-  .sim{grid-template-columns:240px minmax(0,1fr)}.sim-out{grid-column:1/-1;min-height:0}
   .proof dl{grid-template-columns:1fr 1fr}
   .reel{grid-template-columns:1fr 1fr}
 }
-/* tablets on their side: the work on the left, the decision beside it */
-@media (min-width:621px) and (max-width:1100px){
-  .sim-out{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 36px;align-items:start}
-  .sim-status,.sim-tabs{grid-column:1/-1}
-  .sheet-empty{height:260px}
-  .os .sim .gate{position:sticky;top:110px;bottom:auto;margin:34px 0 0;padding:0;background:none;border:0}
-  .os .sim .gate .gate-row{flex-wrap:wrap}
+/* tablets on their side: still three columns, so every draft is on screen
+   while the team works; the status line says what each one is doing */
+@media (min-width:901px) and (max-width:1100px){
+  .sim{grid-template-columns:196px minmax(0,1fr) 340px;gap:24px}
+  .sim-steps{gap:8px;min-height:84px}
+  .sim-steps li{font-size:.8125rem}
+  .sim-steps li:not([data-st=idle]) span{display:none}
+  .sim-stage .os-stage{inset:-10px -10px 100px}
 }
 @media (max-width:900px){
   .os{font-size:1rem}
@@ -500,15 +485,6 @@ html:has(.os),body:has(.os){overflow-x:clip}
   .teacher-img img{aspect-ratio:1/1;object-fit:cover;object-position:50% 8%}
   .file-tabs button{padding-block:10px;min-height:48px}
   .cur-back{padding-left:44px}
-  .journey{display:block;width:100%}
-  .journey-stage{height:44svh;z-index:2}
-  .journey-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--t-bg-top) 94%,transparent);opacity:0;transition:opacity .25s}
-  .journey-stage[data-pinned]::before{opacity:1}
-  .journey-stage .os-stage{inset:64px 0 52px}
-  .journey-stage nav{top:auto;bottom:4px;right:0;left:0;translate:none}
-  .journey-stage nav ol{display:flex;justify-content:center}
-  .journey-text{padding:0 20px 6vh}
-  .journey-text li{min-height:47svh;gap:10px;scroll-margin-top:44svh;justify-content:flex-start;padding-top:28px}
   .cur-pick{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
   .cur-pick button{width:auto;flex:none;display:flex;gap:10px;padding:10px 16px;border:1px solid var(--rule);border-radius:999px;font-size:.9375rem;white-space:nowrap}
   .cur-pick button[aria-pressed=true]{background:var(--copper);color:#fff;box-shadow:none}

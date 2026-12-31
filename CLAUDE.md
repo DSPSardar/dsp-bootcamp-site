@@ -20,6 +20,7 @@ npm run test:mobile-layout
 npm run test:blog-cta
 npm run test:links          # /blog internal-link integrity: no slug both resolves and 301s, every redirect lands on a live post and never on another redirect, nothing in src/ links a redirected slug, and every live post has a refit. Also guards /mastery's FREE_LESSONS list and site.ts `pillars`
 npm run test:schema         # (after a build) /mastery JSON-LD graph: FAQ + curriculum text matches the built page, every @id resolves, required fields, locked-facts guards; prints the graph for Rich Results Test (needs Node 22.18+)
+npm run test:demos          # /mastery seven-level demos: one per module in teaching order, no release before every check passes, example prices never equal the real fee (needs Node 22.18+)
 ```
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`: build + deploy to Vercel production (www.digitalservicesprogram.com).

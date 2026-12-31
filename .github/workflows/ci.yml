@@ -65,3 +65,5 @@ jobs:
         run: npm run test:schema
       - name: Hours claim never exceeds the live lessons (test:hours)
         run: npm run test:hours
+      - name: Seven-level demos stay honest (test:demos)
+        run: npm run test:demos

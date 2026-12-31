@@ -1,0 +1,77 @@
+/* One compact row for the animated brain and the live status. The draft stays
+   in the same place while work progresses and remains fully readable. */
+.os .sim .sim-summary { display: contents }
+.os .sim .sim-count, .os .sim .sim-review { display: none }
+.os .sim .sim-status b { font-weight: inherit }
+@media (max-width: 900px) {
+  .os .sim-ask, .os .sim-out, .os .sim-out :focus-visible { scroll-margin-top: 88px }
+  .os .sim {
+    --thumb: clamp(68px, 21vw, 92px);
+    --header-height: 6.5rem;
+    max-width: 500px;
+    margin-inline: auto;
+  }
+  .os .sim:not([data-phase=ready]) .sim-stage,
+  .os .sim:not([data-phase=ready]) .sim-out {
+    grid-area: 2 / 1;
+    min-width: 0;
+  }
+  .os .sim:not([data-phase=ready]) .sim-stage {
+    align-self: start;
+    width: var(--thumb);
+    min-height: var(--header-height);
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .os .sim:not([data-phase=ready]) .sim-stage .os-stage { height: 4.25rem }
+  .os .sim:not([data-phase=ready]) .sim-steps,
+  .os .sim:not([data-phase=ready]) .os-labels { display: none }
+  .os .sim .sim-count {
+    display: block;
+    text-align: center;
+    font: 400 .8125rem/1.5 var(--mono);
+    color: var(--tint);
+  }
+  .os .sim:not([data-phase=ready]) .sim-out { display: flex; align-items: stretch }
+  .os .sim:not([data-phase=ready]) .sim-summary {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: var(--header-height);
+    padding-left: calc(var(--thumb) + 12px);
+  }
+  .os .sim .sim-status { margin: 0; font-size: .9375rem; line-height: 1.35; color: var(--soft) }
+  .os .sim .sim-status b { display: block; color: var(--white); font-weight: 600 }
+  .os .sim .sim-colon { display: none }
+  .os .sim .sim-review {
+    display: block;
+    min-height: 44px;
+    padding: 0;
+    color: var(--tint);
+    font-size: .9375rem;
+    font-weight: 600;
+  }
+  .os .sim .sim-tabs { margin-bottom: 12px; gap: 2px }
+  /* Keep each button's hit area still while the next drafts arrive. */
+  .os .sim .sim-tabs button { padding-inline: 6px; min-width: 44px; justify-content: center; gap: 4px }
+  .os .sim .sheet header { line-height: 1.35; margin-bottom: 10px }
+  .os .sim .sheet header h3, .os .sim .sheet header p { margin: 0 }
+  .os .sim .sheet { animation-duration: .25s }
+  /* The approval row follows the complete draft. A sticky footer would cover
+     the buttons of the booking page and the last lines of longer proposals. */
+  .os .sim[data-phase=review] .sim-out .gate {
+    position: static;
+    margin: 14px 0 0;
+    padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+    background: none;
+    border-top: 1px solid var(--rule);
+    scroll-margin-block: 88px 12px;
+  }
+  .os .sim[data-phase=review] .sim-out .gate-row { flex-wrap: wrap }
+  .os .sim[data-phase=review] .sim-out .gate-row .os-btn { white-space: normal }
+}
+@media (max-width: 380px) {
+  .os .sim .sim-tabs button { font-size: .875rem; padding-inline: 2px }
+  .os .sim .sim-tabs i { display: none }
+}

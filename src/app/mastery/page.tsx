@@ -63,19 +63,10 @@ const TEAMS = brain.teams.map((t) => ({
 }))
 for (const b of BUSINESSES) for (const t of b.tasks) for (const s of t.steps) if (!NAMES.includes(s.who)) throw new Error(`/mastery: simulator names "${s.who}", who is not in the AI Brain pack`)
 
-const BECOMES = [
-  'One instruction becomes a signal a model can follow.',
-  'The signal finds a home. Your AI Brain assembles, and it remembers.',
-  'The first AI Employee switches on and starts taking work.',
-  'Employees pass work to each other. A job becomes a workflow.',
-  'The same system gets a window: a website and an app people can open.',
-  'The app stands on real infrastructure: tested, secured, online.',
-  'A business a client can walk into, with your brain running inside it.',
-]
-const JOURNEY = LEVELS.map((l, i) => ({
-  n: l.n, name: l.name, becomes: BECOMES[i],
+const JOURNEY = LEVELS.map((l) => ({
+  n: l.n, name: l.name,
   promise: l.promise, artefact: l.artefact,
-  modules: `Modules ${l.modules.map(moduleLabel).join(', ')}`,
+  modules: l.modules.map(moduleLabel),
 }))
 const CURRICULUM = LEVELS.map((l) => ({
   n: l.n, name: l.name,
@@ -152,8 +143,8 @@ export default function MasteryPage() {
         </section>
 
         <section id="levels" aria-labelledby="lev-h">
-          <div className="wrap head"><h2 id="lev-h">Seven levels. One system that keeps becoming more.</h2>
-            <p>Each level ends with something you made, checked against a published standard. Levels are learning milestones, not formal qualifications. <a href="#curriculum">Skip to the modules</a></p></div>
+          <div className="wrap head"><h2 id="lev-h">Build a booking app, one decision at a time.</h2>
+            <p>Help Sara book a viewing. Try one short simulation per module, then take your notes with you. These seven levels are learning milestones. You’ll build your own project in the course. <a href="#curriculum">Skip to the modules</a></p></div>
           <Journey levels={JOURNEY} />
         </section>
 
