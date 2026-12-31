@@ -4,7 +4,7 @@
 // product's promise ("You give the final yes") is a thing you do with a finger.
 import Still from './Still'
 import Deliverable from './Deliverable'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { BUSINESSES, type Sheet } from '@/content/mastery/os-simulator'
 import { track } from '@/lib/track'
 import { StageAnchor, stage } from './stage'
@@ -17,7 +17,6 @@ const bring = (el: HTMLElement | null, block: ScrollLogicalPosition = 'start', f
   if (focus) el?.focus({ preventScroll: true })
   el?.scrollIntoView({ block, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
 }
-const TAB: Record<Sheet['kind'], string> = { ad: 'Post', chat: 'Message', plan: 'Plan', schedule: 'Day', proposal: 'Proposal', site: 'Page' }
 
 export default function Simulator({ names, enrolHref }: { names: string[]; enrolHref: string }) {
   const [biz, setBiz] = useState(0)
@@ -29,6 +28,13 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
   const [revised, setRevised] = useState(false)
   const [holding, setHolding] = useState(false)
   const [hint, setHint] = useState(false)
+  // A long draft shows as a preview, so the yes/no stays on the same screen.
+  const [fullFor, setFullFor] = useState<string | null>(null)
+  const [long, setLong] = useState(false)
+  const well = useRef<HTMLDivElement>(null)
+  // The full-screen viewer shows one draft and nothing else; the page behind it does not move.
+  const [viewing, setViewing] = useState(false)
+  const view = useRef<HTMLDialogElement>(null)
   const holdT = useRef(0)
   const presses = useRef(0)
   const ask = useRef<HTMLDivElement>(null)
@@ -40,7 +46,7 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
     clearTimeout(holdT.current); holdT.current = 0; presses.current = 0; setHolding(false); setHint(false)
   }
   const reset = (b: number, t: number) => {
-    clearPress(); setSelected(null); setBiz(b); setTask(t); setPhase('ready'); setStep(-1); setRevised(false)
+    clearPress(); setViewing(false); setFullFor(null); setSelected(null); setBiz(b); setTask(t); setPhase('ready'); setStep(-1); setRevised(false)
     stage.set({ active: [], focus: null })
   }
   // On phones the live status and the work share one location. Go there once
@@ -54,10 +60,10 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
     // Run was pressed with the drafts column behind the bar or low on screen.
     if (phase !== 'running') return
     const top = out.current?.getBoundingClientRect().top ?? 84
-    if (top < 70 || top > innerHeight * 0.35) bring(out.current, 'start', false)
+    if (top < 70 || top > 120) bring(out.current, 'start', false)
   }, [phase])
   const run = () => {
-    clearPress(); setSelected(null); setRevised(false); setStep(0); setPhase('running')
+    clearPress(); setFullFor(null); setSelected(null); setRevised(false); setStep(0); setPhase('running')
     stage.pulse(false)
     track('os_sim_run', { business: BUSINESSES[biz].id, task: task.id })
   }
@@ -68,7 +74,8 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
     const t = setTimeout(() => {
       if (step + 1 < steps.length) setStep(step + 1)
       else {
-        if (!compact()) setSelected((prev) => prev ?? steps.findIndex((s) => s.sheet))
+        // Review starts on the first draft unless the visitor picked another one.
+        setSelected((prev) => prev ?? steps.findIndex((s) => s.sheet))
         setPhase('review')
       }
     }, steps[step].sheet ? 2800 : 1500)
@@ -97,11 +104,32 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
     if ((phase === 'approved' || revised) && document.activeElement === document.body) gate.current?.focus({ preventScroll: true })
   }, [phase, revised])
 
+  const showing = `${biz}-${taskI}-${selected ?? step}-${revised}`
+  const full = fullFor === showing, setFull = (on: boolean) => setFullFor(on ? showing : null)
+  useEffect(() => {
+    const el = well.current
+    if (!el) return
+    const read = () => setLong(el.scrollHeight > el.clientHeight + 6)
+    const ro = new ResizeObserver(read)
+    ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild)
+    read()
+    return () => ro.disconnect()
+  }, [showing, phase, full])
+
+  useEffect(() => {
+    const d = view.current
+    if (viewing && d && !d.open) d.showModal()
+  }, [viewing])
+
   const sheetOf = (i: number): Sheet | undefined => (revised && i === task.revise.step ? task.revise.sheet : steps[i]?.sheet)
   const made = steps.map((s, i) => ({ s, i })).filter(({ s, i }) => s.sheet && (phase === 'review' || phase === 'approved' || i <= step))
   const open = selected ?? made.at(-1)?.i ?? 0
   const current = sheetOf(open)
+  // A poster or a page with a photograph previews as the whole picture, never a cut one.
+  const show = current?.kind === 'ad' || current?.kind === 'site' ? current.kind : undefined
+  const expandLabel = show === 'ad' ? 'Caption and download' : show === 'site' ? 'Open the page' : 'View full draft'
   const keepDraft = () => { if (phase === 'running' && made.length) setSelected(open) }
+  const zoom = () => { keepDraft(); setViewing(true) }
   const status = phase === 'ready' ? 'Your team is waiting for an instruction.'
     : phase === 'running' ? <><b>{steps[step].who}</b><span className="sim-colon">: </span>{steps[step].does}.</>
     : phase === 'review' ? 'Drafts ready. You decide what goes out.'
@@ -144,21 +172,23 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
         </div>
         {made.length > 0 && (
           <div className="sim-tabs" role="group" aria-label="Work produced">
-            {made.map(({ i }, n) => <button type="button" key={i} aria-pressed={open === i} onClick={() => setSelected(i)}><i>{n + 1}</i>{TAB[sheetOf(i)!.kind]}<span className="sr">: {sheetOf(i)!.title}</span></button>)}
+            {made.map(({ i }, n) => <button type="button" key={i} aria-pressed={open === i} onClick={() => setSelected(i)}><i>{n + 1}</i>{steps[i].tab}<span className="sr">: {sheetOf(i)!.title}</span></button>)}
           </div>
         )}
-        <div className="sheet-well" onFocusCapture={keepDraft} onPointerDownCapture={keepDraft}>
+        <div className="sheet-well" ref={well} data-show={show} style={current?.kind === 'ad' ? { '--ar': current.size[0] / current.size[1] } as CSSProperties : undefined} data-full={full} data-long={long || undefined}
+          onFocusCapture={(e) => { keepDraft(); if (!full && e.target instanceof Element && e.target.matches(':focus-visible')) setFull(true) }} onPointerDownCapture={keepDraft}>
           {made.length > 0 && current ? (
             <>
               {revised && open === task.revise.step && <p className="revnote">{task.revise.note}</p>}
-              <Deliverable key={`${task.id}-${open}-${revised}`} sheet={current} by={steps[open].who} approved={phase === 'approved'} biz={BUSINESSES[biz].id} bizName={BUSINESSES[biz].name} />
+              <Deliverable key={`${task.id}-${open}-${revised}`} sheet={current} by={steps[open].who} approved={phase === 'approved'} biz={BUSINESSES[biz]} zoom={zoom} />
             </>
           ) : <div className="sheet-empty"><i /><i /><i /><p>{phase === 'running' ? 'Preparing your first draft…' : 'Finished work lands here, as drafts for you to read.'}</p></div>}
         </div>
+        {(show || long || full) && made.length > 0 && <button type="button" className="sim-more" aria-expanded={full} onClick={() => { keepDraft(); setFull(!full); if (full && (out.current?.getBoundingClientRect().top ?? 0) < 0) bring(out.current, 'start', false) }}>{full ? 'Show less' : expandLabel}<span aria-hidden="true">{full ? ' ↑' : ' ↓'}</span></button>}
         {phase === 'review' && (
-          <div className="gate" ref={gate} tabIndex={-1}>
+          <div className="sim-gate" ref={gate} tabIndex={-1}>
             <p><b>Before you say yes:</b> {task.check}</p>
-            <div className="gate-row">
+            <div className="sim-gate-row">
               <button type="button" className="os-btn solid hold" data-holding={holding || undefined}
                 onPointerDown={(e) => { if (e.button === 0) press() }} onPointerUp={release} onPointerLeave={release} onPointerCancel={release}
                 onContextMenu={(e) => e.preventDefault()}
@@ -170,9 +200,9 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
           </div>
         )}
         {phase === 'approved' && (
-          <div className="gate done" ref={gate} tabIndex={-1}>
+          <div className="sim-gate done" ref={gate} tabIndex={-1}>
             <p><b>That was the whole job.</b> You described the work, your AI team did it, and you decided. With your own AI Brain the drafts use your prices, your voice and your customers.</p>
-            <div className="gate-row">
+            <div className="sim-gate-row">
               <a className="os-btn solid" href={enrolHref} onClick={() => { track('enrol_click', { section: 3, location: 'os_simulator' }); track('begin_enrol', { cta: 'enrol_now', location: 'os_simulator' }) }}>Enrol now</a>
               <button type="button" className="os-btn line" onClick={() => {
                 reset((biz + 1) % BUSINESSES.length, 0)
@@ -182,6 +212,21 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
           </div>
         )}
       </div>
+      {viewing && current && (
+        <dialog className="sim-view" ref={view} data-kind={current.kind} aria-label={current.title} onClose={() => setViewing(false)}
+          onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+          <div className="sim-view-bar">
+            <p>{current.title}</p>
+            <div>
+              {current.kind === 'ad' && <a href={current.poster} download={current.file}>Download <span aria-hidden="true">↓</span></a>}
+              <button type="button" autoFocus onClick={() => view.current?.close()}>Close <span aria-hidden="true">✕</span></button>
+            </div>
+          </div>
+          <div className="sim-view-body">
+            <Deliverable key={`view-${task.id}-${open}-${revised}`} sheet={current} by={steps[open].who} approved={phase === 'approved'} biz={BUSINESSES[biz]} />
+          </div>
+        </dialog>
+      )}
     </div>
   )
 }

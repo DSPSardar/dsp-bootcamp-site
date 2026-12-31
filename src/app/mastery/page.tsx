@@ -143,8 +143,8 @@ export default function MasteryPage() {
         </section>
 
         <section id="levels" aria-labelledby="lev-h">
-          <div className="wrap head"><h2 id="lev-h">Build a booking app, one decision at a time.</h2>
-            <p>Help Sara book a viewing. Try one short simulation per module, then take your notes with you. These seven levels are learning milestones. You’ll build your own project in the course. <a href="#curriculum">Skip to the modules</a></p></div>
+          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
+            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. <a href="#curriculum">Skip to the modules</a></p></div>
           <Journey levels={JOURNEY} />
         </section>
 

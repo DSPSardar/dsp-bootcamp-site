@@ -5,7 +5,7 @@ import { Act, cx, Mark, Row, Surface, Task, Toggle, type DemoProps } from './dem
 
 export function Job({ d, change }: DemoProps) {
   const j = d.job && jobs[d.job], avg = j ? average(j.scores) : null
-  return <Task title="“Can I see the house on Saturday?”" say="Sara messages Cedar Homes. Which job would you give an AI Employee?"
+  return <Task title="“Can I tour Maple House on Saturday?”" say="Sara asks Juniper Realty in Austin. Which job can you test?"
     why={d.job === 'broad' ? 'You can’t say what goes in or what should come out. Try the smaller job.' : 'The Agent Idea Filter asks five questions. An average of 4 or more is worth building.'}>
     <Row label="Choose a job">{(['broad', 'clear'] as const).map((k) => <Toggle key={k} one on={d.job === k} onClick={() => change({ job: k })}>{jobs[k].name}</Toggle>)}</Row>
     <Surface kind="paper" label="Agent Idea Filter" state={j ? (d.job === 'clear' ? 'ok' : 'bad') : undefined}
@@ -20,7 +20,7 @@ export function Brief({ d, change }: DemoProps) {
   return <Task title="What if Sara forgets the date?" say={d.brief ? 'All seven parts are written. Same three messages, tested again.' : 'Your instruction is one line: “Help people book a visit.”'}
     why="Test the same three messages before and after. The AI Employee must never invent a booking.">
     <Row>{d.brief ? <Act quiet onClick={() => change({ brief: false })}>Go back to one line</Act> : <Act onClick={() => change({ brief: true })}>Write all 7 parts and retest</Act>}</Row>
-    <Surface kind="paper" label="Job Description" state={d.brief ? 'ok' : 'bad'} say={d.brief ? '3 of 3 tests pass' : '0 of 3 tests pass'}>
+    <Surface kind="paper" label="Job Description" state={d.brief ? 'ok' : 'bad'} say={d.brief ? '7 parts, 3 of 3 tests pass' : '6 parts missing, 0 of 3 pass'}>
       <div className="split">
         <dl className="jd">{jd.map(([k, v], i) => <div key={k} className={cx(d.brief || k === 'Goal' ? 'has' : 'gap')} style={{ '--i': i } as React.CSSProperties}><dt>{k}</dt>
           <dd>{d.brief ? v : k === 'Goal' ? 'Help people book a visit' : 'Missing'}</dd></div>)}</dl>
@@ -32,21 +32,23 @@ export function Brief({ d, change }: DemoProps) {
 
 export function Files({ d, change }: DemoProps) {
   const n = Number(d.listing) + Number(d.hours)
-  return <Task title="Where does each answer come from?" say="Attach a file to the Claude Project. Sara’s answers change with it."
+  return <Task title="Where does each answer come from?" say={n === 2 ? 'Both files are in. Every answer now names its source.' : n ? 'One file is in. Its answer changed, and it names the file.' : 'The AI Brain is empty. Attach a file and watch the answers.'}
     why="A grounded answer names its source. With no source, the right answer is “I don’t know yet”.">
-    <Row label="Project files"><Toggle on={d.listing} onClick={() => change({ listing: !d.listing })}>Listing.pdf</Toggle><Toggle on={d.hours} onClick={() => change({ hours: !d.hours })}>Hours.csv</Toggle></Row>
+    <Row>{!d.listing ? <Act onClick={() => change({ listing: true })}>Attach Listing.pdf</Act> : !d.hours ? <Act onClick={() => change({ hours: true })}>Attach Hours.csv</Act> : null}
+      {n > 0 && <Act quiet onClick={() => change({ listing: false, hours: false })}>Remove the files</Act>}</Row>
     <Surface kind="chat" label="Claude Project" state={n === 2 ? 'ok' : 'wait'} say={`${n} of 2 have a source`}>
-      <p className="me">Does the Corner house have a courtyard?</p>
-      <p className="ai" key={'l' + d.listing}>{d.listing ? 'Yes. It has three bedrooms and a courtyard.' : 'I don’t know yet. I’ll ask the office.'}<cite className={cx(!d.listing && 'none')}>{d.listing ? 'From Listing.pdf' : 'No source'}</cite></p>
+      <div className="shelf"><span className={cx(d.listing && 'in')}>Listing.pdf</span><span className={cx(d.hours && 'in')}>Hours.csv</span></div>
+      <p className="me">How big is Maple House?</p>
+      <p className="ai" key={'l' + d.listing}>{d.listing ? '1,850 sq ft, with three bedrooms and two baths.' : 'I don’t know yet. I’ll ask the office.'}<cite className={cx(!d.listing && 'none')}>{d.listing ? 'From Listing.pdf' : 'No source'}</cite></p>
       <p className="me">When can I visit on Saturday?</p>
-      <p className="ai" key={'h' + d.hours}>{d.hours ? '11 am or 4 pm.' : 'I don’t know yet. I’ll ask the office.'}<cite className={cx(!d.hours && 'none')}>{d.hours ? 'From Hours.csv' : 'No source'}</cite></p>
+      <p className="ai" key={'h' + d.hours}>{d.hours ? '11 am or 4 pm Central.' : 'I don’t know yet. I’ll ask the office.'}<cite className={cx(!d.hours && 'none')}>{d.hours ? 'From Hours.csv' : 'No source'}</cite></p>
     </Surface>
   </Task>
 }
 
 export function Memory({ d, change }: DemoProps) {
   const two = d.session === 2
-  return <Task title="What survives a new chat?" say={two ? 'It’s a new chat. Someone else has taken 11 am since.' : 'Sara says: “I prefer afternoons.”'}
+  return <Task title="What survives a new chat?" say={two ? 'In this chat, another buyer has 11 am on hold.' : 'Sara says: “I prefer afternoons.”'}
     why="Save a preference, with permission. Look up open times again every time, because they change.">
     <Row>{two ? <Act quiet onClick={() => change({ session: 1 })}>Back to the first chat</Act> : <>
       <Toggle on={d.saved} onClick={() => change({ saved: !d.saved })}>Remember it</Toggle>
@@ -69,8 +71,8 @@ export function Approval({ d, change }: DemoProps) {
       : d.draft === 'back' ? <Act onClick={() => change({ draft: 'waiting', draftNo: 2 })}>See the new draft</Act>
         : <Act quiet onClick={() => change({ draft: 'waiting', draftNo: 1 })}>Undo and start again</Act>}</Row>
     <Surface kind="paper" label={`Reply, draft ${d.draftNo}`} state={d.draft === 'approved' ? 'ok' : d.draft === 'back' ? 'bad' : 'wait'} say={{ waiting: 'Waiting for you', approved: 'Approved by you', back: 'Not sent' }[d.draft]}>
-      <div className={cx('letter', d.draft)}><p>Hello Sara,</p><p>The Corner house is open on Saturday at 4 pm. Shall I request that time for you?</p>
-        <p className={cx('added', d.draftNo === 2 && 'on')}>{d.draftNo === 2 ? 'The address is 12 Garden Street, Lahore.' : d.draft === 'back' ? 'Missing: the address' : '\u00a0'}</p><p>Cedar Homes</p>
+      <div className={cx('letter', d.draft)}><p>Hello Sara,</p><p>Maple House is available Saturday at 4 pm Central. Would you like a tour?</p>
+        <p className={cx('added', d.draftNo === 2 && 'on')}>{d.draftNo === 2 ? 'The address is 214 Maple Bend, Austin, TX.' : d.draft === 'back' ? 'Missing: the address' : '\u00a0'}</p><p>Juniper Realty</p>
         {d.draft !== 'waiting' && <span className="seal" aria-hidden="true">{d.draft === 'approved' ? 'Approved' : 'Sent back'}</span>}</div>
     </Surface>
   </Task>
@@ -97,26 +99,27 @@ function Calendar({ open, seen }: { open: readonly string[]; seen?: boolean }) {
   return <ol className="cal" aria-label="Saturday">{hours.map((h) => { const o = open.includes(h); return <li key={h} className={cx(o ? 'open' : 'busy', o && seen && 'match')}><span>{h}</span><b>{o ? 'Open' : 'Busy'}</b></li> })}</ol>
 }
 export function Mcp({ d, change }: DemoProps) {
-  return <Task title="Give AI one tool: the calendar" say="MCP is the standard way to plug a tool into AI. The AI asks, the tool answers."
+  return <Task title="Give AI one tool: the calendar" say={d.session === 2 ? "The 11 am hold expired. Use MCP to check the calendar again." : "MCP connects AI to tools. Ask the calendar which tour times are open."}
     why="Check it like this in real life too: compare the tool’s answer with the calendar itself.">
     <Row>{d.lookup ? <Act quiet onClick={() => change({ lookup: false })}>Clear and run again</Act> : <Act onClick={() => change({ lookup: true })}>Run check_calendar</Act>}</Row>
     <Surface kind="code" label="MCP tool" state={d.lookup ? 'ok' : undefined} say={d.lookup ? 'Matches the calendar' : 'Ready to run'}>
       <div className="split">
-        <div className="wire"><pre><b>AI asks</b>{'check_calendar(\n  client: "cedar",\n  day: "Saturday"\n)'}</pre>
+        <div className="wire"><pre><b>AI asks</b>{'check_calendar(\n  client: "juniper",\n  day: "Saturday"\n)'}</pre>
           <pre className={cx('back', d.lookup && 'on')}><b>Tool answers</b>{d.lookup ? 'open: [\n  "11 am",\n  "4 pm"\n]' : 'Not run yet\n\n\n\u00a0'}</pre></div>
         <Calendar open={agencies[0].open} seen={d.lookup} />
       </div>
+      <p className={cx('receipt', d.lookup && 'on')} key={String(d.lookup)}>{d.lookup ? <><Mark ok /><b>Tool receipt</b> Juniper Realty · 2 open times in Austin. Lead sheet: Sara, Saturday.</> : <><b>Tool receipt</b> None yet. Every tool call leaves one.</>}</p>
     </Surface>
   </Task>
 }
 
 export function Clients({ d, change }: DemoProps) {
   const a = agencies[d.agency], other = agencies[d.agency ? 0 : 1]
-  return <Task title="One system, two businesses" say="Switch client. The code stays the same. The data never mixes."
+  return <Task title="One app, separate clients" say="Pick a city. Each agency has its own calendar and private buyer records."
     why="Build it once, then set it up for each client. That is how one project becomes a service.">
-    <Row label="Client">{agencies.map((x, i) => <Toggle key={x.name} one on={d.agency === i} onClick={() => change({ agency: i })}>{x.name}</Toggle>)}</Row>
+    <Row label="Client">{agencies.map((x, i) => <Toggle key={x.name} one on={d.agency === i} onClick={() => change({ agency: i })}>{x.city}</Toggle>)}</Row>
     <Surface kind="code" label={a.name} state={d.cross ? 'ok' : undefined} say={d.cross ? `${other.buyer}’s record stayed private` : 'Only this client’s data'}>
-      <p className="shared"><b>Shared by both</b> Code, tools, tests</p>
+      <p className="shared"><b>{a.city}</b> · {a.clock}</p>
       <div className="split tenant" key={a.name}><Calendar open={a.open} />
         <dl><div><dt>Home</dt><dd>{a.home}</dd></div><div><dt>Customer</dt><dd>{a.buyer}</dd></div><div><dt>Record</dt><dd>{a.record}</dd></div></dl></div>
       <div className="ask"><button type="button" className="vs-alt" onClick={() => change({ cross: !d.cross })}>{d.cross ? 'Clear' : `Ask for ${other.buyer}’s record`}</button>

@@ -3,6 +3,19 @@
 .os .sim .sim-summary { display: contents }
 .os .sim .sim-count, .os .sim .sim-review { display: none }
 .os .sim .sim-status b { font-weight: inherit }
+/* These two receive focus from script, to hand the keyboard on. They are regions, not controls. */
+.os .sim :is(.sim-out, .sim-gate):focus { outline: none }
+/* A long draft opens as a preview, so the draft, its tabs and the yes/no fit on one
+   screen. "View full draft" opens all of it; nothing is cut from the document. */
+.os .sim { --peek: clamp(200px, 100dvh - 480px, 640px) }
+.os .sim:not([data-phase=ready]) .sheet-well { flex: none; position: relative }
+.os .sim .sheet-well[data-full=false] { max-height: var(--peek); overflow: hidden }
+.os .sim .sheet-well[data-full=false][data-long] { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent) }
+.os .sim .sim-more {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  min-height: 44px; margin-top: 6px; border: 1px solid rgba(255,255,255,.3); border-radius: 10px;
+  color: var(--white); font-size: .9375rem; font-weight: 600;
+}
 @media (max-width: 900px) {
   .os .sim-ask, .os .sim-out, .os .sim-out :focus-visible { scroll-margin-top: 88px }
   .os .sim {
@@ -58,20 +71,42 @@
   .os .sim .sheet header { line-height: 1.35; margin-bottom: 10px }
   .os .sim .sheet header h3, .os .sim .sheet header p { margin: 0 }
   .os .sim .sheet { animation-duration: .25s }
+  .os .sim { --peek: clamp(260px, 100dvh - 480px, 520px) }
+  .os .sim:not([data-phase=ready]) .sim-out { min-height: 0 }
   /* The approval row follows the complete draft. A sticky footer would cover
      the buttons of the booking page and the last lines of longer proposals. */
-  .os .sim[data-phase=review] .sim-out .gate {
+  .os .sim[data-phase=review] .sim-out .sim-gate {
     position: static;
-    margin: 14px 0 0;
-    padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+    margin: 10px 0 0;
+    padding: 12px 0 max(12px, env(safe-area-inset-bottom));
     background: none;
     border-top: 1px solid var(--rule);
     scroll-margin-block: 88px 12px;
   }
-  .os .sim[data-phase=review] .sim-out .gate-row { flex-wrap: wrap }
-  .os .sim[data-phase=review] .sim-out .gate-row .os-btn { white-space: normal }
+  .os .sim[data-phase=review] .sim-out .sim-gate-row { flex-wrap: wrap }
+  .os .sim[data-phase=review] .sim-out .sim-gate-row .os-btn { white-space: normal }
 }
 @media (max-width: 380px) {
   .os .sim .sim-tabs button { font-size: .875rem; padding-inline: 2px }
   .os .sim .sim-tabs i { display: none }
 }
+
+/* A poster or a page's photograph is never cut or faded: the preview is the
+   whole picture, sized to fit the room there is. The caption, the details and
+   the form open with the same draft. */
+.os .sim .sheet-well[data-show][data-full=false] { max-height:none; overflow:visible; -webkit-mask-image:none; mask-image:none }
+/* Every preview gives its room to the work itself: the tab already names the draft. */
+.os .sim [data-full=false] .sheet > header, .os .sim [data-full=false] .dv-type, .os .sim [data-full=false] .dv-time { display:none }
+.os .sim [data-full=false] .dv-cal li { grid-template-columns:44px 1fr; padding-block:8px }
+.os .sim [data-full=false] .dv-cal img { width:44px; height:44px }
+.os .sim [data-full=false] .dv-cal .dv-on { display:none }
+.os .sim [data-full=false] .dv-cal .dv-dots { display:inline-flex }
+.os .sim [data-full=false] .dv-cal li > div > p:nth-child(2) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.os .sim [data-full=false] .dv-cal li > div { min-width:0 }
+.os .sim [data-full=false] .stamp { top:14px }
+.os .sim [data-show][data-full=false] :is(.dv-caption,.note,.dv-bar,.dv-mast),
+.os .sim [data-show][data-full=false] .dv-page > :not(.dv-photo,.dv-title) { display:none }
+.os .sim [data-show=ad][data-full=false] .dv-poster { width:min(100%, calc((var(--peek) - 2px) * var(--ar))); margin-inline:auto }
+.os .sim [data-show=site][data-full=false] .dv-site { width:min(100%, calc((var(--peek) - 76px) * 16 / 9)); margin-inline:auto }
+.os .sim [data-show=site][data-full=false] .dv-title { padding:10px 14px 12px }
+.os .sim [data-show=site][data-full=false] .dv-title strong { font-size:clamp(1.2rem, 5.5vw, 1.5rem) }

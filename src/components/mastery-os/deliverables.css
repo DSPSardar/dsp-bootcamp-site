@@ -1,0 +1,209 @@
+/* The simulator's deliverables. Each example business brings its own identity,
+   as a client's work would: these colours live only inside a deliverable and
+   never touch the page around it. */
+.os .sheet[data-biz=property] { --b-bg:#fbf4e8; --b-ink:#092e20; --b-soft:#486152; --b-line:#ddd5c3; --b-brand:#0a392a; --b-tint:#f1e8d6; --b-accent:#8a3a17; --b-head:Georgia,"Times New Roman",serif; --b-weight:400; --b-track:-.03em }
+.os .sheet[data-biz=clinic] { --b-bg:#fff; --b-ink:#0d3b46; --b-soft:#48686f; --b-line:#d5e4e6; --b-brand:#0f5f6e; --b-tint:#eaf3f4; --b-accent:#0f6475; --b-head:var(--display); --b-weight:600; --b-track:-.03em }
+.os .sheet[data-biz=tuition] { --b-bg:#f7f3ea; --b-ink:#18214f; --b-soft:#4a5180; --b-line:#ddd6c6; --b-brand:#18214f; --b-tint:#ece6d8; --b-accent:#8a5a0b; --b-head:var(--display); --b-weight:700; --b-track:-.035em }
+
+.os .sheet header > div { min-width:0 }
+.os .sheet header p { margin-top:2px }
+.os .sheet .dv-full { flex:none; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 12px; margin:-6px -6px -6px 0; border-radius:8px; color:var(--white); font-size:.875rem; font-weight:600; white-space:nowrap }
+.os .sheet .dv-full:hover { background:rgba(255,255,255,.08) }
+.os .sheet .dv-credit { margin-top:8px; font-size:.8125rem }
+.os .sheet .note + .dv-credit { margin-top:2px }
+
+.os .sheet .dv { position:relative; overflow:hidden; border-radius:10px; background:var(--b-bg); color:var(--b-ink); font-size:.9375rem; line-height:1.45; box-shadow:0 34px 60px -34px rgba(0,0,0,.75) }
+.os .sheet .dv :is(i,em) { font-style:normal }
+.os .sheet .dv :is(h4,b,strong,dd,dt,p,small,li) { color:inherit }
+.os .sheet .dv small { display:block; font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv img { display:block; max-width:100% }
+.os .sheet .dv button:focus-visible, .os .sheet .dv a:focus-visible { outline:2px solid var(--b-accent); outline-offset:2px }
+.os .sheet .dv-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 12px; min-height:52px; padding:10px 16px; border-bottom:1px solid var(--b-line) }
+.os .sheet .dv-bar > small { margin-left:auto }
+.os .sheet .dv-brand { flex:none; display:inline-flex; align-items:center; gap:8px; min-width:0; color:var(--b-brand); white-space:nowrap }
+.os .sheet .dv-brand b { font:var(--b-weight) .9375rem/1.2 var(--b-head); letter-spacing:var(--b-track) }
+.os .sheet[data-biz=property] .dv-brand b { font:600 .75rem/1.2 var(--font-inter),system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase }
+.os .sheet .dv-mark { flex:none; width:22px; height:22px }
+.os .sheet[data-biz=property] .dv-mark { width:30px; height:18px }
+.os .sheet .dv-kicker { font-size:.75rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--b-accent) }
+.os .sheet .dv-state { font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv-av { flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-content:center; background:var(--b-tint); color:var(--b-brand); font:600 .9375rem var(--display) }
+
+/* poster: the finished picture, whole */
+.os .sheet .dv-poster { background:var(--b-bg) }
+.os .sheet .dv-photo { width:100%; height:auto }
+.os .sheet .dv-open { display:block; width:100%; cursor:zoom-in }
+.os .sheet .dv-caption { padding:12px 16px 6px }
+.os .sheet .dv-caption small { margin-bottom:4px }
+.os .sheet .dv-caption a { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--b-brand); font-weight:600; text-underline-offset:3px }
+
+/* a page in a browser */
+.os .sheet .dv-site .dv-bar { justify-content:flex-start; min-height:44px; padding-block:8px; background:var(--b-tint) }
+.os .sheet .dv-lights { flex:none; width:44px; height:10px; background:radial-gradient(circle at 5px 5px,#d9897a 5px,transparent 5.5px),radial-gradient(circle at 21px 5px,#dcb869 5px,transparent 5.5px),radial-gradient(circle at 37px 5px,#8db98f 5px,transparent 5.5px) }
+.os .sheet .dv-url { flex:1; min-width:0; padding:4px 12px; border-radius:999px; background:var(--b-bg); font:400 .8125rem/1.5 var(--mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.os .sheet .dv-mast { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 16px; font-size:.8125rem; white-space:pre; color:var(--b-soft) }
+.os .sheet .dv-title { padding:14px 16px 0 }
+.os .sheet .dv-title strong { display:block; font:var(--b-weight) 1.75rem/1.08 var(--b-head); letter-spacing:var(--b-track) }
+.os .sheet .dv-title span { display:block; margin-top:4px; font-size:.875rem; color:var(--b-soft) }
+.os .sheet .dv-facts { display:grid; grid-template-columns:repeat(3,1fr); margin:14px 16px 0; border-block:1px solid var(--b-line) }
+.os .sheet .dv-facts div { padding:10px 0 10px 12px }
+.os .sheet .dv-facts div:first-child { padding-left:0 }
+.os .sheet .dv-facts div + div { border-left:1px solid var(--b-line) }
+.os .sheet .dv-facts dt { font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv-facts dd { font-weight:600; font-size:1.0625rem }
+.os .sheet .dv-slots { display:flex; gap:6px; padding:12px 16px 0 }
+.os .sheet .dv-slots button { flex:1; min-height:44px; padding:0 4px; border:1px solid var(--b-soft); border-radius:6px; text-align:center; font-size:.875rem; color:var(--b-ink); white-space:nowrap; transition:background .2s,color .2s }
+.os .sheet .dv-slots button:hover { background:var(--b-tint) }
+.os .sheet .dv-slots button[aria-pressed=true] { background:var(--b-brand); border-color:var(--b-brand); color:#fff }
+.os .sheet .dv-go { display:block; width:calc(100% - 32px); margin:8px 16px 16px; min-height:46px; border-radius:6px; background:var(--b-brand); color:#fff; font-weight:600; font-size:.9375rem; text-align:center; transition:opacity .2s }
+.os .sheet .dv-go:hover { opacity:.88 }
+.os .sheet .dv-done { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; margin:12px 16px 16px; padding:14px; border-radius:8px; background:var(--b-tint); color:var(--b-brand) }
+.os .sheet .dv-done svg { margin-top:1px }
+.os .sheet .dv-done p { color:var(--b-ink); font-size:.875rem }
+.os .sheet .dv-done p b { display:block; font-size:.9375rem }
+.os .sheet .dv-done button { grid-column:2; justify-self:start; min-height:44px; font-weight:600; font-size:.875rem; text-decoration:underline; text-underline-offset:3px; color:var(--b-brand) }
+
+/* content calendar */
+.os .sheet .dv-cal li { display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:start; padding:12px 16px; border-bottom:1px solid var(--b-line) }
+.os .sheet .dv-cal li:last-child { border:0 }
+.os .sheet .dv-cal img { width:64px; height:64px; border-radius:8px; object-fit:cover }
+.os .sheet .dv-when { display:flex; align-items:baseline; gap:8px; font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv-when b { font-size:.9375rem; color:var(--b-ink) }
+.os .sheet .dv-when em { margin-left:auto; padding:1px 8px; border:1px solid var(--b-line); border-radius:999px }
+.os .sheet .dv-on { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px }
+.os .sheet .dv-on span { display:inline-flex; align-items:center; gap:6px; padding:2px 9px 2px 7px; border-radius:999px; background:var(--b-tint); font-size:.8125rem; color:var(--b-ink) }
+.os .sheet .dv-on span::before { content:""; width:8px; height:8px; border-radius:50%; background:#2f66d0 }
+.os .sheet .dv-dots { display:none; gap:4px; align-self:center }
+.os .sheet .dv-dots i { width:8px; height:8px; border-radius:50%; background:#2f66d0 }
+.os .sheet .dv-dots [data-on=Instagram], .os .sheet .dv-on [data-on=Instagram]::before { background:linear-gradient(45deg,#e7a23b,#d2386c 55%,#7b3fc4); border-radius:3px }
+
+/* a conversation */
+.os .sheet .dv-chat { --c-bg:#f4f5f7; background:#fff; color:#111b2e }
+.os .sheet .dv-chat .dv-bar { justify-content:flex-start; border-color:#e3e6eb }
+.os .sheet .dv-chat small, .os .sheet .dv-chat .dv-state { color:#56607a }
+.os .sheet .dv-thread { display:grid; gap:8px; padding:14px 14px 10px; background:var(--c-bg) }
+.os .sheet .dv-time { justify-self:center; font-size:.8125rem; color:#56607a }
+.os .sheet .dv-thread :is(.them,.us) { max-width:86%; padding:9px 13px; border-radius:18px }
+.os .sheet .dv-thread .them { justify-self:start; background:#fff; border:1px solid #e3e6eb; border-bottom-left-radius:5px }
+.os .sheet .dv-thread .us { justify-self:end; background:var(--b-brand); color:#fff; border-bottom-right-radius:5px }
+.os .sheet .dv-thread .sys { justify-self:center; padding:4px 12px; border-radius:999px; background:#e7eaef; font-size:.8125rem; color:#3c465e; text-align:center }
+.os .sheet .dv-thread .dv-state { justify-self:end }
+.os .sheet .dv-card { justify-self:end; display:grid; grid-template-columns:56px 1fr; align-items:center; gap:10px; width:min(86%,260px); padding:6px 12px 6px 6px; border-radius:14px; background:#fff; border:1px solid #e3e6eb }
+.os .sheet .dv-card img { width:56px; height:56px; border-radius:9px; object-fit:cover }
+.os .sheet .dv-card p { font-size:.8125rem; color:#56607a; line-height:1.35 }
+.os .sheet .dv-card b { display:block; font-size:.9375rem; color:#111b2e }
+.os .sheet .dv-type { display:flex; align-items:center; gap:10px; padding:10px 12px; font-size:.875rem; color:#56607a; border-top:1px solid #e3e6eb }
+.os .sheet .dv-type span { flex:1; padding:8px 14px; border-radius:999px; background:var(--c-bg) }
+.os .sheet .dv-type i { width:34px; height:34px; border-radius:50%; display:grid; place-content:center; background:#c9ced8; color:#fff; font-weight:700 }
+
+/* a public review and the owner's reply */
+.os .sheet .dv-review { padding:16px }
+.os .sheet .dv-rev { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center }
+.os .sheet .dv-stars { color:#c98a12; letter-spacing:2px; font-size:1.0625rem; white-space:nowrap }
+.os .sheet .dv-stars i { color:var(--b-line) }
+.os .sheet .dv-quote { margin-top:12px; font-size:1.0625rem }
+.os .sheet .dv-reply { margin-top:14px; padding:14px; border-radius:8px; background:var(--b-tint) }
+.os .sheet .dv-from { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 10px; margin-bottom:8px }
+.os .sheet .dv-reply .dv-state { margin-top:8px }
+
+/* an email */
+.os .sheet .dv-email .dv-bar b { font-weight:600 }
+.os .sheet .dv-head { padding:4px 16px }
+.os .sheet .dv-head div { display:grid; grid-template-columns:62px 1fr; gap:8px; padding:8px 0; border-bottom:1px solid var(--b-line) }
+.os .sheet .dv-head dt { font-size:.8125rem; color:var(--b-soft); padding-top:1px }
+.os .sheet .dv-letter { display:grid; gap:12px; padding:16px 16px 18px }
+.os .sheet .dv-signoff { display:grid; gap:8px; margin-top:4px; color:var(--b-soft) }
+
+/* a day */
+.os .sheet .dv-count { padding:12px 16px 0; font-size:.875rem; color:var(--b-soft) }
+.os .sheet .dv-count b { color:var(--b-ink) }
+.os .sheet .dv-day dl { padding:10px 16px 14px }
+.os .sheet .dv-day dl div { display:grid; grid-template-columns:52px 1fr; gap:10px; align-items:start }
+.os .sheet .dv-day dt { font:400 .8125rem/1 var(--mono); color:var(--b-soft); padding-top:13px }
+.os .sheet .dv-day dd { min-height:42px; margin-bottom:6px; padding:9px 12px; border-left:3px solid var(--b-brand); border-radius:4px; background:var(--b-tint) }
+.os .sheet .dv-day [data-free] dd { border-left:3px dashed var(--b-soft); background:none; color:var(--b-soft) }
+.os .sheet .dv-day dd:has(button) { padding-block:0 }
+.os .sheet .dv-day dd button { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; color:inherit }
+.os .sheet .dv-day dd button b { flex:none; padding:4px 12px; border:1px solid var(--b-brand); border-radius:999px; font-size:.8125rem; font-weight:600; color:var(--b-brand) }
+.os .sheet .dv-day [data-held] dd { border-left:3px solid #1f7a4d; background:#e2f3e8; color:#0f3d26 }
+
+/* a proposal, as a consultancy would send it */
+.os .sheet .dv-paper { padding:22px 22px 16px; border-radius:4px }
+.os .sheet .dv-letterhead { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:2px solid var(--b-brand); font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv-paper .dv-kicker { margin-top:22px }
+.os .sheet .dv-paper h4 { margin-top:6px; font:var(--b-weight) 1.75rem/1.1 var(--b-head); letter-spacing:var(--b-track); color:var(--b-ink) }
+.os .sheet .dv-meta { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; padding:12px 14px; border-radius:6px; background:var(--b-tint) }
+.os .sheet .dv-meta dt { font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv-meta dd { font-weight:600; font-size:.875rem }
+.os .sheet .dv-sections { margin-top:8px }
+.os .sheet .dv-sections li { display:grid; grid-template-columns:30px 1fr; gap:8px; padding:12px 0; border-bottom:1px solid var(--b-line) }
+.os .sheet .dv-sections i { font:400 .8125rem/1.7 var(--mono); color:var(--b-accent) }
+.os .sheet .dv-sections b { font-size:.8125rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--b-soft) }
+.os .sheet .dv-fee { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; margin-top:16px; padding:14px 16px; border-radius:6px; background:var(--b-brand); color:#fff }
+.os .sheet .dv-fee span { font-size:.875rem; color:#fff }
+.os .sheet .dv-fee b { font-size:1.125rem; color:#fff }
+.os .sheet .dv-sign { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:44px; font-size:.8125rem; color:var(--b-soft) }
+.os .sheet .dv-sign span { padding-top:6px; border-top:1px solid var(--b-ink) }
+.os .sheet .dv-foot { display:flex; justify-content:space-between; gap:12px; margin-top:22px; font-size:.75rem; color:var(--b-soft) }
+
+/* a slide deck */
+.os .sheet .dv-slides { background:#10152f; container-type:inline-size }
+.os .sheet .dv-slide { position:relative; aspect-ratio:16/9; display:grid; grid-template-columns:1fr; background:var(--b-bg); color:var(--b-ink); container-type:inline-size; animation:dv-slide .35s cubic-bezier(.2,.8,.2,1) both }
+@keyframes dv-slide { from { opacity:0; transform:translateX(10px) } }
+.os .sheet .dv-slide[data-photo] { grid-template-columns:1.15fr 1fr }
+.os .sheet .dv-slide[data-big] { background:var(--b-brand); color:#fff }
+.os .sheet .dv-slide-text { align-self:center; padding:5cqi 6cqi 9cqi; min-width:0 }
+.os .sheet .dv-slide .dv-kicker { font-size:max(.75rem,2.1cqi); letter-spacing:.06em }
+.os .sheet .dv-slide[data-big] .dv-kicker { color:#f6b93b }
+.os .sheet .dv-slide h4 { margin-top:1.4cqi; font:700 max(1rem,5.6cqi)/1.05 var(--b-head); letter-spacing:-.035em; color:inherit }
+.os .sheet .dv-slide ul { margin-top:3cqi; display:grid; gap:1.6cqi }
+.os .sheet .dv-slide li { position:relative; padding-left:3.4cqi; font-size:max(.75rem,2.9cqi); line-height:1.3 }
+.os .sheet .dv-slide li::before { content:""; position:absolute; left:0; top:.5em; width:1.6cqi; height:1.6cqi; border-radius:50%; background:#f6b93b }
+.os .sheet .dv-slide dl { margin-top:3cqi; display:grid; gap:1.2cqi }
+.os .sheet .dv-slide dl div { display:grid; grid-template-columns:26cqi 1fr; gap:2cqi; padding:1.6cqi 2.4cqi; border-radius:1.2cqi; background:var(--b-tint); font-size:max(.75rem,2.9cqi) }
+.os .sheet .dv-slide dt { font-weight:600 }
+.os .sheet .dv-big { margin-top:2cqi; font:700 max(1.5rem,11cqi)/1 var(--b-head); letter-spacing:-.05em; color:#fff }
+.os .sheet .dv-slide-foot { margin-top:2.4cqi; max-width:34ch; font-size:max(.75rem,2.9cqi); line-height:1.35 }
+.os .sheet .dv-slide > img { width:100%; height:100%; object-fit:cover; min-height:0 }
+.os .sheet .dv-slide-brand { position:absolute; left:6cqi; right:4cqi; bottom:3cqi; display:flex; align-items:center; justify-content:space-between; font-size:max(.75rem,2cqi) }
+.os .sheet .dv-slide-brand .dv-brand b { font-size:max(.75rem,2.5cqi) }
+.os .sheet .dv-slide-brand .dv-mark { width:max(12px,3.4cqi); height:max(12px,3.4cqi) }
+.os .sheet .dv-slide[data-big] .dv-brand { color:#fff }
+.os .sheet .dv-slide[data-photo] .dv-slide-brand { right:auto }
+.os .sheet .dv-slide[data-photo] .dv-slide-brand > span { display:none }
+/* a phone gives a slide less width, so it gets more height: the words stay readable */
+@container (max-width:460px) {
+  .os .sheet .dv-slide { aspect-ratio:5/4 }
+  .os .sheet .dv-slide[data-photo] { grid-template-columns:1.35fr 1fr }
+  .os .sheet .dv-slide-text { padding:5cqi 5cqi 11cqi }
+}
+@container (max-width:300px) { .os .sheet .dv-slide { aspect-ratio:1 } }
+.os .sheet .dv-deck { display:flex; align-items:center; gap:6px; padding:8px; color:#fff }
+.os .sheet .dv-deck ol { flex:1; min-width:0; display:flex; justify-content:center; gap:4px }
+.os .sheet .dv-deck button { min-width:44px; min-height:44px; border-radius:8px; text-align:center; font-size:.9375rem; color:#c9d0f2 }
+.os .sheet .dv-deck ol li { flex:1 1 0; min-width:0; max-width:44px }
+.os .sheet .dv-deck ol button { min-width:0; width:100% }
+.os .sheet .dv-deck button:hover:not(:disabled) { background:rgba(255,255,255,.1); color:#fff }
+.os .sheet .dv-deck button[aria-pressed=true] { background:#f6b93b; color:#18214f; font-weight:700 }
+.os .sheet .dv-deck button:disabled { opacity:.35; cursor:default }
+.os .sheet .dv-deck button:focus-visible { outline-color:#f6b93b }
+
+/* the stamp sits on the deliverable, not across its title */
+.os .sheet[data-approved] .stamp { top:58px }
+
+/* full-screen viewer: one deliverable, nothing else. Closing it leaves the page where it was. */
+.os dialog.sim-view { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:rgba(7,18,33,.97); color:var(--soft); overflow:auto; overscroll-behavior:contain }
+.os dialog.sim-view::backdrop { background:rgba(7,18,33,.9) }
+.os .sim-view-bar { position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:max(10px,env(safe-area-inset-top)) 14px 10px 18px; background:rgba(7,18,33,.96); border-bottom:1px solid var(--rule); font-size:.9375rem; color:var(--white) }
+.os .sim-view-bar p { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600 }
+.os .sim-view-bar div { flex:none; display:flex; gap:8px }
+.os .sim-view-bar :is(a,button) { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid rgba(255,255,255,.34); color:var(--white); font-size:.9375rem; font-weight:600; text-decoration:none }
+.os .sim-view-bar button { background:var(--white); border-color:var(--white); color:var(--t-bg) }
+.os .sim-view-body { width:min(100% - 24px,680px); margin:18px auto max(28px,env(safe-area-inset-bottom)) }
+.os .sim-view[data-kind=ad] .sim-view-body { width:fit-content; max-width:calc(100% - 24px) }
+.os .sim-view[data-kind=ad] .dv-photo { width:auto; max-width:100%; max-height:calc(100dvh - 96px) }
+.os .sim-view .sheet > header, .os .sim-view[data-kind=ad] :is(.dv-caption,.note) { display:none }
+.os .sim-view[data-kind=slides] .sim-view-body { width:min(100% - 24px,960px) }
+.os .sim-view .sheet { animation:none }
+.os .sim-view .stamp { display:none }
+@media (prefers-reduced-motion:reduce) { .os .sheet .dv-slide { animation:none } }
