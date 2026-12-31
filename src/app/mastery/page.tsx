@@ -64,13 +64,13 @@ const TEAMS = brain.teams.map((t) => ({
 for (const b of BUSINESSES) for (const t of b.tasks) for (const s of t.steps) if (!NAMES.includes(s.who)) throw new Error(`/mastery: simulator names "${s.who}", who is not in the AI Brain pack`)
 
 const BECOMES = [
-  'One instruction becomes a signal a model can follow.',
-  'The signal finds a home. Your AI Brain assembles, and it remembers.',
-  'The first AI Employee switches on and starts taking work.',
-  'Employees pass work to each other. A job becomes a workflow.',
-  'The same system gets a window: a website and an app people can open.',
-  'The app stands on real infrastructure: tested, secured, online.',
-  'A business a client can walk into, with your brain running inside it.',
+  'A buyer wants to see a house. What should your assistant do, and when must it ask you?',
+  'Give the AI Brain the listing and your calendar so it can offer times that are actually free.',
+  'Your AI Employee drafts a reply. You decide whether it is ready.',
+  'One approval updates both the viewing calendar and the lead sheet.',
+  'Turn the conversation into a booking page. Try a Saturday viewing time.',
+  'What if two buyers pick the same time? Try the duplicate booking test before launch.',
+  'Show the agency what it will pay for and how its staff will run the app.',
 ]
 const JOURNEY = LEVELS.map((l, i) => ({
   n: l.n, name: l.name, becomes: BECOMES[i],
@@ -152,8 +152,8 @@ export default function MasteryPage() {
         </section>
 
         <section id="levels" aria-labelledby="lev-h">
-          <div className="wrap head"><h2 id="lev-h">Seven levels. One system that keeps becoming more.</h2>
-            <p>Each level ends with something you made, checked against a published standard. Levels are learning milestones, not formal qualifications. <a href="#curriculum">Skip to the modules</a></p></div>
+          <div className="wrap head"><h2 id="lev-h">From a buyer’s question to a booking app.</h2>
+            <p>Follow one property agency example through seven levels. You’ll build your own project. Each level is a learning milestone, not a formal qualification. <a href="#curriculum">Skip to the modules</a></p></div>
           <Journey levels={JOURNEY} />
         </section>
 

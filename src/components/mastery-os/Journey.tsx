@@ -1,10 +1,10 @@
 'use client'
 // Seven levels, native scroll. The text scrolls as text; the stage beside it
-// stays put and shows the same points becoming the next thing.
-import Image from 'next/image'
+// stays put and follows a property enquiry through delivery.
+import ViewingStory from './ViewingStory'
 import { useEffect, useRef, useState } from 'react'
 import { level } from './level'
-import { StageAnchor, stage } from './stage'
+import { stage } from './stage'
 
 export type LevelStory = { n: number; name: string; becomes: string; promise: string; artefact: string; modules: string }
 export default function Journey({ levels }: { levels: LevelStory[] }) {
@@ -18,15 +18,18 @@ export default function Journey({ levels }: { levels: LevelStory[] }) {
       raf = 0
       // phones: the backing appears only once the stage is pinned over the text
       box.current?.toggleAttribute('data-pinned', box.current.getBoundingClientRect().top <= 1)
-      const phone = innerWidth <= 900, line = innerHeight * (phone ? 0.72 : 0.5)
-      const mids = items.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height * (phone ? 0.3 : 0.5) })
-      if (mids[mids.length - 1] < -innerHeight || mids[0] > innerHeight * 2) return
-      let k = 0
-      while (k < mids.length - 1 && mids[k + 1] < line) k++
-      const gap = k < mids.length - 1 ? (line - mids[k]) / (mids[k + 1] - mids[k]) : 0
-      // rest on each level, change in the middle third
-      const f = Math.min(1, Math.max(0, (gap - 0.3) / 0.45))
-      stage.set({ level: k + f }); level.showing = Math.round(k + f); setCur(level.showing)
+      const phone = matchMedia('(max-width: 900px) and (min-height: 531px), (max-width: 639px)').matches
+      const pinned = phone ? box.current?.offsetHeight ?? 0 : 0
+      const line = pinned + (innerHeight - pinned) * 0.42
+      // Treat each item's top as its boundary. Its height can change with
+      // zoom, translated text or a landscape viewport.
+      const bounds = items.map(e => e.getBoundingClientRect())
+      if (!bounds.length || bounds[0].top > innerHeight || bounds.at(-1)!.bottom < 0) return
+      const current = bounds.findIndex(b => b.bottom > line)
+      const i = current < 0 ? bounds.length - 1 : current
+      if (i < 3) stage.set({ level: i })
+      level.showing = i
+      setCur(i)
     }
     const on = () => { raf ||= requestAnimationFrame(read) }
     addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); read()
@@ -46,7 +49,7 @@ export default function Journey({ levels }: { levels: LevelStory[] }) {
   return (
     <div className="journey">
       <div className="journey-stage" ref={box}>
-        <StageAnchor act="levels"><Image src={`/mastery/os/level-${cur + 1}.webp`} alt="" width={1132} height={800} sizes="(max-width: 900px) 100vw, 760px" className="os-still" /></StageAnchor>
+        <ViewingStory n={levels[cur].n} />
         <nav aria-label="Jump to a level"><ol>{levels.map((l, i) => (
           <li key={l.n}><a href={`#level-${l.n}`} onClick={() => level.choose(i)} aria-current={cur === i ? 'step' : undefined} aria-label={`Level ${l.n}, ${l.name}`}>{l.n}</a></li>
         ))}</ol></nav>

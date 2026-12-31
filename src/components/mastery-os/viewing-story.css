@@ -1,0 +1,165 @@
+/* The stage is a viewport onto one small application. Use real text and
+   controls on the front face so the scene stays legible without WebGL. */
+.os .viewing-story {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  container-type: size;
+  perspective: 1100px;
+  color: var(--white);
+  line-height: 1.38;
+  text-wrap: pretty;
+  --case-edge: rgba(255,255,255,.24);
+  --case-depth: 0 1px 0 var(--case-edge) inset, 0 3px 0 #0e2039, 0 5px 0 #213e60, 0 18px 42px -15px #050f20;
+}
+.vs-scene {
+  position: relative;
+  width: min(100%, 550px);
+  height: min(100%, 416px);
+  display: grid;
+  place-items: center;
+  font-size: clamp(.94rem, 3.95cqw, 1.32rem);
+  animation: vs-arrive .44s var(--t-ease);
+}
+@keyframes vs-arrive {
+  from { opacity: .15; transform: translateZ(-78px) rotateX(9deg) translateY(12px) }
+}
+.vs-scene small { font: 500 max(.75rem,.83em)/1.3 var(--mono); letter-spacing: .02em }
+.vs-scene b,.vs-scene strong { font-family: var(--display); font-weight: 600; letter-spacing: -.025em }
+.os .vs-scene button {
+  min-height: 44px;
+  padding: .48em .85em;
+  border-radius: .65em;
+  background: var(--copper);
+  color: white;
+  font-size: .94em;
+  font-weight: 600;
+  text-align: center;
+}
+.os .vs-scene button:hover { filter: brightness(1.09) }
+.os .vs-scene button:focus-visible { outline: 3px solid var(--tint); box-shadow: 0 0 0 4px var(--bg) }
+.vs-scene svg:not(.dv-art) { width: 1.25em; height: 1.25em; flex-shrink: 0; color: var(--tint) }
+.vs-question,.vs-memory>div,.vs-chat,.vs-console,.vs-flow>div {
+  background: linear-gradient(135deg,var(--t-surface-2),var(--bg));
+  border: 1px solid var(--case-edge);
+  border-radius: 1em;
+  box-shadow: var(--case-depth);
+}
+.vs-scene .os-stage { pointer-events:none; }
+.vs-scene[data-scene="1"] .os-stage { inset: 16% 0 36% }
+.vs-question { position: absolute; top: 2%; display:flex; align-items:center; gap:.55em; padding:.65em .9em; border-bottom-left-radius:.15em }
+.vs-paper {
+  position: relative;
+  color: var(--t-bg);
+  border-radius: .65em;
+  background: var(--t-paper);
+  padding: 1.12em 1.35em;
+  box-shadow: 0 3px 0 var(--t-line), 0 6px 0 var(--t-paper), 0 16px 28px #030c1a55;
+}
+.vs-paper small { color: var(--copper-deep); display:block }
+.vs-paper>b { display:block; margin:.3em 0 .1em; font-size:1.25em }
+.vs-scene[data-scene="1"] .vs-paper { position:absolute; bottom:4%; width:94%; border-left:.35em solid var(--copper) }
+
+/* Source files feed the same animated Brain that visitors just tried. */
+.vs-scene[data-scene="2"] .os-stage { inset: 0 -4% 17% 43% }
+.vs-memory { position:absolute; inset: 0 46% 18% 1%; display:grid; gap:.75em; align-content:center }
+.vs-memory>div { padding:.7em .9em; position:relative; line-height:1.4 }
+.vs-memory>div::after { content:""; position:absolute; width:15%; height:2px; left:100%; top:50%; background: linear-gradient(90deg,var(--tint),transparent) }
+.vs-memory svg { display:inline-block; vertical-align:middle; margin-right:.45em }
+.vs-memory span { font-size:.9em; color:var(--soft) }
+.vs-memory b { display:block; margin-top:.15em }
+.vs-caption { position:absolute; bottom:3%; font-weight:600; color:var(--tint) }
+.vs-scene[data-scene="3"] .os-stage { inset: -4% 4% 58% }
+.vs-chat { width:94%; position:absolute; bottom:3%; padding:1em 1.25em; border-bottom-right-radius:.2em }
+.vs-chat small { color:var(--tint) }
+.vs-chat p { margin:.45em 0 .8em }
+.os .vs-chat button { width:100% }
+.os .vs-chat button[aria-pressed=true] { color:var(--white);background:var(--t-surface-2); box-shadow:inset 0 0 0 1px var(--case-edge) }
+
+/* One decision fans out to two named tools. */
+.vs-flow { display:grid; width:100%; height:96%; grid-template-columns:1fr 1fr; gap:10% .75em; grid-template-rows:1fr 1fr 1.3fr }
+.vs-flow>div { position:relative; display:flex; justify-content:center; align-items:center; gap:.6em; padding:0 .5em; font-size:.98em }
+.vs-flow>div:nth-child(-n+2) { grid-column:1/-1; width:68%; justify-self:center }
+.vs-flow>div:nth-child(2) { background:var(--copper) }
+.vs-flow>div:nth-child(2) svg { color:white }
+.vs-flow>div:nth-child(1)::after,.vs-flow>div:nth-child(2)::after,.vs-flow>div:nth-child(n+3)::before {
+  content:""; position:absolute; width:2px; height:60%; top:100%; left:50%; background:var(--tint); z-index:-1
+}
+.vs-flow>div:nth-child(2)::after { height:9% }
+.vs-flow>div:nth-child(n+3)::before { width:60%; height:25%; left:50%; top:-25%; border:2px solid var(--tint); border-width:2px 0 0 2px; border-radius:12px 0 0; background:none }
+.vs-flow>div:nth-child(4)::before { right:50%; left:auto; transform:scaleX(-1) }
+.vs-flow>div:nth-child(n+3) { background:var(--t-paper); color:var(--t-bg); animation:vs-land .75s var(--t-ease) }
+.vs-flow>div:nth-child(n+3) svg { color:var(--copper-deep) }
+.vs-flow>div:nth-child(n+3) b { display:block }
+@keyframes vs-land { from { opacity:.5; transform: translateY(-4px) } }
+
+/* The last three scenes use full surfaces instead of particle outlines. */
+.vs-browser,.vs-console { width:96%; max-width:490px; background:var(--t-paper); color:var(--t-bg); box-shadow:var(--case-depth); border-radius:.95em; overflow:hidden }
+.vs-bar { display:flex; align-items:center; gap:.8em; padding:.65em 1em; color:white; background:var(--t-surface-2) }
+.vs-browser .vs-bar { font: 400 .85em/1.25 var(--mono); padding-block:.7em }
+.vs-bar i { width:.5em; height:.5em; border-radius:50%; background:var(--tint); box-shadow:.85em 0 var(--cool),1.7em 0 var(--cool); margin-right:1.9em }
+.vs-listing { height:clamp(78px,37cqh,184px); position:relative; overflow:hidden }
+.vs-listing .dv-art { position:absolute; width:100%; height:100%; top:0; left:0 }
+.vs-listing b { position:absolute; inset:0; padding:.5em .8em; color:#fff; font-size:1.23em; background:linear-gradient(#0b1f36dd, transparent 75%) }
+.vs-browser [role=group] { display:flex; gap:.5em; align-items:center; padding:.8em 1em .5em }
+.vs-browser [role=group] b { margin-right:auto }
+.os .vs-browser button { color:var(--copper-deep); border:1px solid var(--copper); background:white }
+.os .vs-browser button[aria-pressed=true] { background:var(--copper); color:white }
+.vs-browser p { padding:0 1em .92em; font-size:.94em }
+.vs-console { background:var(--bg); color:white; padding-bottom:1em }
+.vs-console .vs-bar { justify-content:space-between }
+.vs-console small { color:var(--tint) }
+.vs-console>div:not(.vs-bar) { padding:.77em 0; margin:0 1em; display:flex; align-items:center; gap:.56em; border-bottom:1px solid var(--rule) }
+.vs-console strong { margin-left:auto; font-size:.91em; color:var(--tint) }
+.os .vs-console button { display:block; width:calc(100% - 2em); margin:1em auto 0 }
+.vs-folder { width:93%; position:relative; padding:.72em; background:var(--copper); box-shadow: var(--case-depth); border-radius:0 .8em .8em .8em; margin-top:48px }
+.vs-folder [role=group] { position:absolute; bottom:calc(100% - 1px); left:0; display:flex; gap:4px; align-items:flex-end }
+.os .vs-folder button { border-radius:.72em .72em 0 0; background:var(--t-surface-2); border:1px solid var(--case-edge); border-bottom:0; color:var(--soft); padding-inline:1.25em }
+.os .vs-folder button[aria-pressed=true] { background:var(--copper); color:white; box-shadow:inset 0 2px 0 var(--tint) }
+.vs-folder .vs-paper { min-height:10em; animation:vs-page .35s var(--t-ease); transform-origin:top center }
+@keyframes vs-page { from { transform:perspective(650px) rotateX(-15deg);opacity:.4 } }
+.vs-paper>div { margin-top:.7em; padding-top:.65em; display:flex; align-items:center; justify-content:space-between; border-top:1px dashed var(--t-muted); gap:.25em }
+.vs-paper strong { color:var(--copper-deep) }
+.os .vs-paper ol { list-style:decimal; margin:.42em 0 0 1.2em; line-height:1.55 }
+@container (max-height: 310px) {
+  .vs-scene { font-size:clamp(.88rem,4cqw,1rem) }
+  .vs-question { padding:.55em }
+  .vs-paper,.vs-chat { padding:.75em .9em }
+  .vs-chat p { margin:.3em 0 .5em }
+  .vs-scene[data-scene="1"] .os-stage { inset:12% 0 32% }
+  .vs-scene[data-scene="3"] .os-stage { inset:-2% 0 61% }
+  .vs-memory>div { padding:.6em }
+  .vs-bar { padding:.55em .9em }
+  .vs-console { padding-bottom:.6em }
+  .vs-console>div:not(.vs-bar) { padding:.45em 0 }
+  .os .vs-console button { margin-top:.6em }
+  .vs-browser .vs-bar { padding-block:.55em }
+  .vs-browser [role=group] { padding:.6em .8em .35em }
+  .vs-browser p { padding:0 .8em .6em }
+  .vs-folder { margin-top:42px; padding:.55em }
+  .vs-folder .vs-paper { min-height:9em }
+}
+@container (max-width: 350px) {
+  .vs-scene { font-size:.875rem }
+  .vs-paper>b { font-size:1.12em }
+  .vs-paper>div { font-size:.935em }
+  .vs-memory { right:43% }
+  .vs-flow>div { gap:.3em }
+  .vs-console>div:not(.vs-bar) { gap:.4em; margin-inline:.66em }
+}
+/* Landscape phones have enough width to keep the example beside the text. */
+@media (min-width:640px) and (max-width:900px) and (max-height:530px) {
+  .os .journey { display:grid; grid-template-columns:1fr 1.15fr; gap:0 }
+  .os .journey-stage { height:100svh }
+  .os .journey-stage::before { display:none }
+  .os .journey-stage .viewing-story { inset:78px 10px 51px 4px }
+  .os .journey-text li { scroll-margin-top:72px; padding-bottom:30px }
+}
+@media (max-width:639px) and (max-height:530px) {
+  .os .journey { --story-height:338px }
+  .os .journey-stage { position:relative }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vs-scene,.vs-scene * { animation:none!important }
+}

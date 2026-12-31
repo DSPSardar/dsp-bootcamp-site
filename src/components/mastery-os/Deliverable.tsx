@@ -2,7 +2,7 @@
 // The simulator's outputs, each drawn as the thing it would really be: a post,
 // a chat, a week, a day, a document, a page you can use. Words come from
 // os-simulator.ts; nothing here sends, saves or calls anything.
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import type { Sheet } from '@/content/mastery/os-simulator'
 
 type Of<K extends Sheet['kind']> = Extract<Sheet, { kind: K }>
@@ -11,13 +11,14 @@ const Shell = ({ bar, children, kind }: { bar: ReactNode; children: ReactNode; k
 )
 
 /** One drawing per business, in the site's own colours, so no stock photo pretends to be a client's. */
-function Art({ biz }: { biz: string }) {
+export function Art({ biz }: { biz: string }) {
+  const sky = useId()
   return (
     <svg viewBox="0 0 360 190" aria-hidden="true" className="dv-art" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id={`sky-${biz}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#15355A" /><stop offset=".62" stopColor="#B0522F" /><stop offset="1" stopColor="#E5A488" /></linearGradient>
+        <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#15355A" /><stop offset=".62" stopColor="#B0522F" /><stop offset="1" stopColor="#E5A488" /></linearGradient>
       </defs>
-      <rect width="360" height="190" fill={`url(#sky-${biz})`} />
+      <rect width="360" height="190" fill={`url(#${sky})`} />
       {biz === 'property' && <>
         <circle cx="292" cy="96" r="24" fill="#FAF8F5" opacity=".9" />
         <path d="M0 150c60-16 130-14 190-6s120 6 170-4v50H0z" fill="#0E2A47" />
