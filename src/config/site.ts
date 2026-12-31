@@ -101,6 +101,11 @@ export const mastery = {
   /** DSP students who have started their own companies: figure given by the
    *  owner, 19 Dec 2026 ("At least 10"). Update only on his word. */
   studentCompaniesDisplay: 'At least 10',
+  /** Professionals who already run the AI Brain with its AI Employees: figure
+   *  given by the owner, 1 Jan 2027 ("more than 300 professionals from
+   *  different fields worldwide"). No dashboard date was given with it, so the
+   *  page prints no source line under it. Update only on his word. */
+  professionalsRunningDisplay: '300+',
   /** The refund rule, as Sardar set it on 13 Oct 2026. The seven-day window
    *  it replaced is retired: do not reintroduce a day count. /llms.txt reads
    *  this string; the /mastery FAQ gives the same rule at answer length. */

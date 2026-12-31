@@ -1,0 +1,63 @@
+// src/app/mastery/client-project.ts: the copy for the international-clients
+// sections of /mastery (owner, 1 Jan 2027), as data.
+//
+// Everything in the example project is an EXAMPLE and is labelled so on the
+// page: there is no London taxi client, and no output shown was delivered to
+// anyone. Never put a DSP figure, a real client name or a real person here.
+//
+// The ten roles and what each hands over follow the dev-team skill in the AI
+// Brain pack (Skills/dev-team/SKILL.md), in the pack's own order, which is
+// also the order of the Software Engineer's card on this page. Change the
+// three together.
+
+/** The six kinds of solution named under the hero. */
+export const SOLUTIONS: readonly string[] = [
+  'WhatsApp AI agent that books and sells',
+  'Voice agent that answers the phone and takes orders',
+  'Website with admin dashboard and CRM',
+  'AI customer support',
+  'Lead generation and follow-up system',
+  'Presence in AI, so ChatGPT and Google recommend the client',
+]
+
+export type Role = { name: string; does: string; hands: string }
+
+/** The Software Engineer leads; these are the ten roles it plays, in order. */
+export const LEAD = 'Software Engineer'
+export const ROLES: readonly Role[] = [
+  { name: 'Requirements', does: 'Turns the request into a written spec: who books, what the agent asks, what counts as done.', hands: 'The spec, to the Architect, after your approval.' },
+  { name: 'Architect', does: 'Decides how the booking agent fits together and splits the work into tasks.', hands: 'The plan and task list, to Database.' },
+  { name: 'Database', does: 'Sets up where bookings and customers are stored, with sample data.', hands: 'The tables, to Backend.' },
+  { name: 'Backend', does: 'Builds and tests the booking logic behind the WhatsApp conversation.', hands: 'A working, tested service, to Frontend.' },
+  { name: 'Frontend', does: 'Builds the screens the company’s staff use to see and manage bookings.', hands: 'Working screens with screenshots, to QA.' },
+  { name: 'QA', does: 'Tests the whole booking flow and sends failures back until every test passes.', hands: 'The testing report, to Code Review.' },
+  { name: 'Code Review', does: 'Reads the code and marks what must be fixed.', hands: 'Its review, to Security.' },
+  { name: 'Security', does: 'Checks keys, permissions and customer data.', hands: 'The security checklist, to you, with the preview link.' },
+  { name: 'Deploy', does: 'After your go, puts the agent live.', hands: 'The live link, to Docs.' },
+  { name: 'Docs', does: 'Writes the handover guide for the taxi company.', hands: 'The guide and support notes, to Customer Support.' },
+]
+
+/** What the example client ends up holding. */
+export const RECEIVES: readonly string[] = ['Working solution', 'Testing report', 'Security checklist', 'Live demo', 'Handover guide']
+
+/** "What clients buy every month": the three AI Employees, Video Editor first. */
+export const MONTHLY: readonly { name: string; label?: string; line: string }[] = [
+  { name: 'Video Editor', line: 'Turns the client’s raw recordings into clean videos and short clips, every month.' },
+  { name: 'Content Creator', line: 'Posts, scripts, captions and emails in the client’s voice.' },
+  { name: 'SEO & AI Search Specialist', label: 'Presence in AI', line: 'Helps the client get found on Google, Google Maps and in answers from ChatGPT, Gemini and Perplexity. No ranking or citation is promised.' },
+]
+
+/** A real sample made by the Video Editor, as a Bunny video GUID. null until
+ *  the owner supplies one: the page then shows a marked, empty slot. Never
+ *  point this at a generated or invented sample. */
+export const SAMPLE_VIDEO_GUID: string | null = null
+
+/** The 18 AI Employees under the four client-work headings. Names only: the
+ *  job lines stay in ai-employees.ts, and the page stops the build if these
+ *  eighteen are not exactly the pack's eighteen. */
+export const GROUPS: readonly { name: string; employees: readonly string[] }[] = [
+  { name: 'Win the client', employees: ['Outreach Expert', 'Competitor Analyst', 'Proposal Writer', 'Follow-up Manager', 'Presentation Designer'] },
+  { name: 'Build the solution', employees: ['Software Engineer', 'Brand Strategist', 'Brand Designer'] },
+  { name: 'Grow the client', employees: ['Content Creator', 'Social Growth Strategist', 'YouTube Growth Strategist', 'Ads Reviewer', 'SEO & AI Search Specialist', 'PR & Reputation Manager', 'Poster Designer', 'Video Editor'] },
+  { name: 'Run and retain', employees: ['Personal Assistant', 'Customer Support'] },
+]

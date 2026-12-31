@@ -129,7 +129,7 @@ const course: JsonLd = {
       credentialCategory: 'Certificate',
       // Mirrors the FAQ: "a public verification page showing the live agent
       // you built — that is proof of work, not attendance."
-      description: 'Verifiable proof-of-work certificate: its public verification page shows the live AI agent the student built and deployed.',
+      description: 'Verifiable proof-of-work certificate: its public verification page shows the live AI agent its holder built and deployed.',
       recognizedBy: ref(ORGANIZATION_ID),
       url: CANONICAL,
     },
@@ -210,7 +210,7 @@ const welcomeVideo: JsonLd | null =
         '@id': WELCOME_VIDEO_ID,
         name: 'Your AI Brain, 18 AI Employees and the course: DSP AI Agent Mastery walkthrough',
         description:
-          'A nine-minute walkthrough by Sardar Ghaffar: your AI Brain, the 18 AI Employees, and a tour of the DSP AI Agent Mastery course inside the student dashboard, in Urdu and English.',
+          'A nine-minute walkthrough by Sardar Ghaffar: your AI Brain, the 18 AI Employees, and a tour of the DSP AI Agent Mastery course inside your dashboard, in Urdu and English.',
         thumbnailUrl: `${site.url}${mastery.welcomePoster}`,
         uploadDate: welcomeVideoId.uploaded_at,
         ...(welcomeVideoId.length_sec ? { duration: isoDuration(welcomeVideoId.length_sec) } : {}),
