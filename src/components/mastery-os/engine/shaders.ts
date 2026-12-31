@@ -97,7 +97,7 @@ export const bead = {
     ${STUDIO}
     void main(){
       vec3 N=normalize(vN),V=normalize(vV); float F=pow(1.-abs(dot(N,V)),2.);
-      vec3 team=vTeam<.5?vec3(.93,.68,.57):vTeam<1.5?vec3(.76,.36,.21):vec3(.62,.69,.81);
+      vec3 team=vTeam<.5?vec3(.93,.68,.57):vTeam<1.5?vec3(.76,.36,.21):vTeam<2.5?vec3(.62,.69,.81):vec3(.96,.9,.82);
       vec3 col=studio(reflect(-V,N))*team*1.3+team*(.16+F*.45)+mix(team,vec3(1.,.72,.56),.5)*vOn*.62;
       gl_FragColor=uGlow>.5?vec4(team*vec3(1.,.8,.7)*vOn*.8,1.):vec4(col,1.);
     }`,
@@ -111,7 +111,7 @@ export const halo = {
     precision highp float; varying float vOn,vTeam;
     void main(){
       float r=length(gl_PointCoord-.5)*2.; if(r>1.) discard;
-      vec3 team=vTeam<.5?vec3(.93,.68,.57):vTeam<1.5?vec3(.85,.48,.32):vec3(.62,.69,.81);
+      vec3 team=vTeam<.5?vec3(.93,.68,.57):vTeam<1.5?vec3(.85,.48,.32):vTeam<2.5?vec3(.62,.69,.81):vec3(.96,.9,.82);
       float glow=pow(1.-r,2.6)*(.20+vOn*.75), ring=smoothstep(.05,.0,abs(r-.62))*(.30+vOn*.6);
       vec3 c=team*(glow+ring); gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));
     }`,

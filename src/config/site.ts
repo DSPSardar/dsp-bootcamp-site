@@ -826,3 +826,22 @@ export const indexNow = {
   key: 'ef9f1cb9f2f84334b3d952b0d3f8cb05',
   endpoint: 'https://api.indexnow.org/indexnow',
 } as const
+
+/** /mastery proof block (owner brief, 31 Dec 2026). Three results and nothing
+ *  else. Owner figures from two screenshots he holds: DSP Reports (Rs. 10,144,000
+ *  recorded revenue, all time; 541 enrolled) and Facebook Page Insights (21M
+ *  views, 1 Jul to 31 Dec 2026, the Digital Services Program Page). The revenue
+ *  is a cumulative total, so never call it a 90-day or six-month sales figure.
+ *  Other pages still read `agency.revenue`, `entity.studentsEnrolled` and
+ *  `distribution` (27 Dec readings) until the owner asks to move them. */
+export const masteryProof = {
+  asOf: '2026-12-31',
+  revenue: { display: 'Rs. 1 Crore+', label: 'Recorded DSP Revenue', exact: 'Rs. 10,144,000', source: 'DSP business report, all-time total' },
+  students: { display: '541', label: 'Students Enrolled', source: 'DSP business report, all-time total' },
+  views: { display: '21 Million', label: 'Views on One Facebook Page', source: 'Facebook Page Insights, 1 Jul to 31 Dec 2026' },
+  /** Cropped, privacy-safe copies. The block shows a screenshot only when its file exists. */
+  shots: [
+    { key: 'report', file: '/mastery/proof/dsp-report.webp', full: '/mastery/proof/dsp-report-full.webp', title: 'DSP business report', alt: 'DSP business report showing Rs. 10,144,000 recorded revenue and 541 students enrolled', w: 1088, h: 400 },
+    { key: 'facebook', file: '/mastery/proof/facebook-views.webp', full: '/mastery/proof/facebook-views-full.webp', title: 'Facebook Page Insights', alt: 'Facebook Page Insights for the Digital Services Program Page showing 21M views, 1 July to 31 December 2026', w: 948, h: 376 },
+  ],
+} as const

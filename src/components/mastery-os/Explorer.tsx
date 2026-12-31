@@ -3,8 +3,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { level, useLevel } from './level'
 
 /** Curriculum: pick a level, read its modules in full. Without JavaScript every level is open. */
-export function Curriculum({ levels }: { levels: { n: number; name: string; modules: { no: string; title: string; outcome: string; build: string }[] }[] }) {
+export function Curriculum({ levels }: { levels: { n: number; name: string; modules: { no: string; title: string; line: string; client: string; outcome: string; build: string }[] }[] }) {
   const show = useLevel(), pick = useRef<HTMLDivElement>(null)
+  // One module open at a time keeps the list short; without JavaScript every module is open (CSS).
+  const [open, setOpen] = useState<string | null>(null)
   // on phones the levels are a sliding row: keep the chosen one in view
   useEffect(() => {
     const row = pick.current, b = row?.children[show] as HTMLElement | undefined
@@ -19,9 +21,13 @@ export function Curriculum({ levels }: { levels: { n: number; name: string; modu
         {levels.map((l, i) => (
           <section key={l.n} data-hide={show !== i || undefined} aria-label={`Level ${l.n}, ${l.name}`}>
             {l.modules.map((m) => (
-              <article key={m.no}>
+              <article key={m.no} data-open={open === m.no || undefined}>
                 <span className="no">{m.no}</span>
-                <div><h3>{m.title}</h3><p>{m.outcome}</p><p className="build"><b>You build</b> {m.build}</p></div>
+                <div><h3><button type="button" aria-expanded={open === m.no} onClick={() => setOpen(open === m.no ? null : m.no)}>{m.title}</button></h3><p>{m.outcome}</p>
+                  <dl className="cur-three">
+                    <div><dt>What you build</dt><dd>{m.build}</dd></div>
+                    <div className="client"><dt>How a business can use it</dt><dd><b>{m.line}</b> {m.client}</dd></div>
+                  </dl></div>
               </article>
             ))}
             <p className="cur-back"><a href={`#level-${l.n}`}>Try the Level {l.n} demo</a></p>

@@ -45,7 +45,8 @@ const SHOT: Record<Act, Shot> = {
   final: { frame: [3.15, 1.5], pitch: 0.13, yaw: 0, calm: 0.4 },      // the wide shot: everything the course builds, wired together
 }
 const LINKS = 21, TAU = Math.PI * 2
-const RING = [1.12, 1.68, 2.16]
+// One ring per team. /mastery has four teams (largest outside); other callers pass three.
+const RING = [2.16, 1.74, 1.36, 1.0]
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -98,7 +99,7 @@ export class BrainEngine {
   private parts: { back: Mesh; front: Mesh; wires: Mesh; halos: Points }
   private drawings: { o: { value: number }; g: Group; level: number }[] = []
   private kit: { window: Group; shop: Group; rack: Group; orbits: Group; oo: { value: number } }
-  private spin = [0, 0, 0]
+  private spin = [0, 0, 0, 0]
   private arrive = 0
   private fx: { inner: WebGLRenderTarget; a: WebGLRenderTarget; b: WebGLRenderTarget; c: WebGLRenderTarget; d: WebGLRenderTarget; scene: Scene; cam: OrthographicCamera; quad: Mesh; blur: ShaderMaterial; bloom: ShaderMaterial } | null = null
   private bloomOn = false
