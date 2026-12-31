@@ -24,7 +24,7 @@ export function Curriculum({ levels }: { levels: { n: number; name: string; modu
                 <div><h3>{m.title}</h3><p>{m.outcome}</p><p className="build"><b>You build</b> {m.build}</p></div>
               </article>
             ))}
-            <p className="cur-back"><a href={`#level-${l.n}`}>Watch Level {l.n} in the journey</a></p>
+            <p className="cur-back"><a href={`#level-${l.n}`}>Try the Level {l.n} demo</a></p>
           </section>
         ))}
       </div>

@@ -63,19 +63,10 @@ const TEAMS = brain.teams.map((t) => ({
 }))
 for (const b of BUSINESSES) for (const t of b.tasks) for (const s of t.steps) if (!NAMES.includes(s.who)) throw new Error(`/mastery: simulator names "${s.who}", who is not in the AI Brain pack`)
 
-const BECOMES = [
-  'A buyer wants to see a house. What should your assistant do, and when must it ask you?',
-  'Give the AI Brain the listing and your calendar so it can offer times that are actually free.',
-  'Your AI Employee drafts a reply. You decide whether it is ready.',
-  'One approval updates both the viewing calendar and the lead sheet.',
-  'Turn the conversation into a booking page. Try a Saturday viewing time.',
-  'What if two buyers pick the same time? Try the duplicate booking test before launch.',
-  'Show the agency what it will pay for and how its staff will run the app.',
-]
-const JOURNEY = LEVELS.map((l, i) => ({
-  n: l.n, name: l.name, becomes: BECOMES[i],
+const JOURNEY = LEVELS.map((l) => ({
+  n: l.n, name: l.name,
   promise: l.promise, artefact: l.artefact,
-  modules: `Modules ${l.modules.map(moduleLabel).join(', ')}`,
+  modules: l.modules.map(moduleLabel),
 }))
 const CURRICULUM = LEVELS.map((l) => ({
   n: l.n, name: l.name,
@@ -152,8 +143,8 @@ export default function MasteryPage() {
         </section>
 
         <section id="levels" aria-labelledby="lev-h">
-          <div className="wrap head"><h2 id="lev-h">From a buyer’s question to a booking app.</h2>
-            <p>Follow one property agency example through seven levels. You’ll build your own project. Each level is a learning milestone, not a formal qualification. <a href="#curriculum">Skip to the modules</a></p></div>
+          <div className="wrap head"><h2 id="lev-h">Build a booking app, one decision at a time.</h2>
+            <p>Help Sara book a viewing. Try one short simulation per module, then take your notes with you. These seven levels are learning milestones. You’ll build your own project in the course. <a href="#curriculum">Skip to the modules</a></p></div>
           <Journey levels={JOURNEY} />
         </section>
 

@@ -287,24 +287,7 @@
    a scroll container and kills position:sticky. clip does the same job without that. */
 html:has(.os),body:has(.os){overflow-x:clip}
 .os #levels{padding-bottom:0}
-.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);width:min(1440px,100% - 48px);margin-inline:auto;gap:24px}
-.journey-stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh}
-.journey-stage .viewing-story{inset:86px 64px 42px 0}
-.journey-stage nav{position:absolute;right:0;top:50%;translate:0 -50%}
-.journey-stage nav a{display:grid;place-content:center;width:44px;height:44px;border-radius:50%;color:var(--soft);text-decoration:none;font:400 .9375rem var(--mono)}
-.journey-stage nav a:hover{color:var(--white)}
-.journey-stage nav a[aria-current]{background:var(--copper);color:#fff}
-.journey-text{grid-column:1;grid-row:1;padding-left:max(0px,calc((min(1440px,100vw - 48px) - 1240px)/2));padding-block:0 16vh}
-.journey-text li{min-height:min(72vh,680px);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.72;transition:opacity .4s}
-.journey-text li[data-on]{opacity:1}
-.journey-text .lv{color:var(--tint);display:flex;gap:14px;align-items:baseline;font-weight:600}
-.journey-text .lv span{font:400 .8125rem var(--mono);color:var(--soft)}
-.os .journey-text h3{font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.04em}
-.journey-text .becomes{color:var(--white);font-size:1.1875rem;line-height:1.5}
-.journey-text .made{border-top:1px solid var(--rule);padding-top:14px;color:var(--white)}
-.journey-text .made span{display:block;font-size:.875rem;color:var(--soft)}
-
-.journey-text .more a,.cur-back a{display:inline-block;padding-block:8px;font-size:.9375rem}
+.cur-back a{display:inline-block;padding-block:8px;font-size:.9375rem}
 
 /* curriculum */
 .cur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:64px}
@@ -502,15 +485,6 @@ html:has(.os),body:has(.os){overflow-x:clip}
   .teacher-img img{aspect-ratio:1/1;object-fit:cover;object-position:50% 8%}
   .file-tabs button{padding-block:10px;min-height:48px}
   .cur-back{padding-left:44px}
-  .journey{display:block;width:100%;--story-height:clamp(370px,47svh,476px)}
-  .journey-stage{height:var(--story-height);z-index:2}
-  .journey-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--t-bg-top) 94%,transparent);opacity:0;transition:opacity .25s}
-  .journey-stage[data-pinned]::before{opacity:1}
-  .journey-stage .viewing-story{inset:84px 16px 56px}
-  .journey-stage nav{top:auto;bottom:4px;right:0;left:0;translate:none}
-  .journey-stage nav ol{display:flex;justify-content:center}
-  .journey-text{padding:0 20px 6vh}
-  .journey-text li{min-height:47svh;gap:10px;scroll-margin-top:var(--story-height);justify-content:flex-start;padding-top:24px}
   .cur-pick{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
   .cur-pick button{width:auto;flex:none;display:flex;gap:10px;padding:10px 16px;border:1px solid var(--rule);border-radius:999px;font-size:.9375rem;white-space:nowrap}
   .cur-pick button[aria-pressed=true]{background:var(--copper);color:#fff;box-shadow:none}
