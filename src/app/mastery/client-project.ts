@@ -37,6 +37,14 @@ export const ROLES: readonly Role[] = [
   { name: 'Docs', does: 'Writes the handover guide for the taxi company.', hands: 'The guide and support notes, to Customer Support.' },
 ]
 
+/** The Software Engineer building a booking app, on video (owner's own
+ *  recording, "Clinic App Live Build", chosen 1 Jan 2027). It is a demo build
+ *  of a different example (a clinic in Canada), in Urdu, and the page says so.
+ *  The copy on Bunny is cut at 48 seconds: the original's end card carries a
+ *  private phone number and a retired tagline, and must never be uploaded
+ *  whole. The GUID is also in PUBLIC_EMBED_GUIDS (src/lib/mastery/bunny.ts). */
+export const BUILD_VIDEO = { guid: 'd21afe70-a96f-4e2e-9ef3-b7490a160997', poster: '/mastery/os/clinic-build-poster.jpg' } as const
+
 /** What the example client ends up holding. */
 export const RECEIVES: readonly string[] = ['Working solution', 'Testing report', 'Security checklist', 'Live demo', 'Handover guide']
 

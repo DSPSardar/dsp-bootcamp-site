@@ -20,7 +20,7 @@ import { CANONICAL, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import { STUDENT_BUILDS } from './students'
 import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
-import { GROUPS, LEAD, MONTHLY, RECEIVES, ROLES, SAMPLE_VIDEO_GUID, SOLUTIONS } from './client-project'
+import { BUILD_VIDEO, GROUPS, LEAD, MONTHLY, RECEIVES, ROLES, SAMPLE_VIDEO_GUID, SOLUTIONS } from './client-project'
 import { LEVELS } from '@/content/mastery/levels'
 import { DELIVERABLES } from '@/content/mastery/rubric'
 import { CHECKED, OPTIONAL, PRODUCTION, REQUIRED } from '@/content/mastery/tools-costs'
@@ -129,10 +129,18 @@ export default function MasteryPage() {
         <section id="client-project" className="wrap project" aria-labelledby="cp-h"><Was ids="simulator" />
           <div className="head"><h2 id="cp-h">One client. One project. {N} AI Employees.</h2>
             <p>Here is how the team handles one client project.</p></div>
-          <div className="brief">
-            <p className="tag">Example project</p>
-            <p><b>The client:</b> a taxi company in London. <b>The request:</b> <q>We want customers to book a taxi on WhatsApp.</q></p>
-            <p>You give the brief to your {LEAD}, the team lead. It plays ten roles in turn and never skips one. You approve at three points: the spec, the preview and the go-live.</p>
+          <div className="proj-top">
+            <div className="brief">
+              <p className="tag">Example project</p>
+              <p><b>The client:</b> a taxi company in London. <b>The request:</b> <q>We want customers to book a taxi on WhatsApp.</q></p>
+              <p>You give the brief to your {LEAD}, the team lead. It plays ten roles in turn and never skips one. You approve at three points: the spec, the preview and the go-live.</p>
+            </div>
+            {bunnyConfigured && (
+              <figure className="proj-video">
+                <LazyEmbed src={`/api/video/${BUILD_VIDEO.guid}`} title="The Software Engineer builds a clinic booking app" caption="Watch a build" poster={BUILD_VIDEO.poster} portrait load="click" className="reel-v" style={{ paddingTop: '177.78%' }} />
+                <figcaption>Watch the {LEAD} build a booking app for a clinic, in 48 seconds. A demo build, in Urdu: the names are fictional and the time is speeded up.</figcaption>
+              </figure>
+            )}
           </div>
           <ol className="cur roles">
             {ROLES.map((r, i) => (
