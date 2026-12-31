@@ -132,13 +132,13 @@ export default function MasteryPage() {
           <div className="proj-top">
             <div className="brief">
               <p className="tag">Example project</p>
-              <p><b>The client:</b> a taxi company in London. <b>The request:</b> <q>We want customers to book a taxi on WhatsApp.</q></p>
+              <p><b>The client:</b> a clinic in Canada. <b>The request:</b> <q>We want patients to book a visit from their phone.</q></p>
               <p>You give the brief to your {LEAD}, the team lead. It plays ten roles in turn and never skips one. You approve at three points: the spec, the preview and the go-live.</p>
             </div>
             {bunnyConfigured && (
               <figure className="proj-video">
                 <LazyEmbed src={`/api/video/${BUILD_VIDEO.guid}`} title="The Software Engineer builds a clinic booking app" caption="Watch a build" poster={BUILD_VIDEO.poster} portrait load="click" className="reel-v" style={{ paddingTop: '177.78%' }} />
-                <figcaption>Watch the {LEAD} build a booking app for a clinic, in 48 seconds. A demo build, in Urdu: the names are fictional and the time is speeded up.</figcaption>
+                <figcaption>Watch the {LEAD} build this booking app, in 48 seconds. A demo build, in Urdu: the names are fictional and the time is speeded up.</figcaption>
               </figure>
             )}
           </div>
@@ -155,7 +155,7 @@ export default function MasteryPage() {
             <ul>{RECEIVES.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
           <p>The other {N - 1} AI Employees win the client before the build and keep them after it. <a href="#ai-team">Meet all {N}</a></p>
-          <p className="fine">Example project. The taxi company and every output named here are examples, not a DSP client.</p>
+          <p className="fine">Example project. The clinic and every output named here are examples, not a DSP client.</p>
         </section>
 
         {welcomeEmbedPath && (
