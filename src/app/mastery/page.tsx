@@ -106,7 +106,7 @@ export default function MasteryPage() {
             <p className="hero-sub">The same AI Brain + {N} AI Employees our company, DSP, runs on. Already used by more than 300 professionals from different fields worldwide.</p>
             <ul className="hero-sols" aria-label="Solutions you build for clients">{SOLUTIONS.map((x) => <li key={x}>{x}</li>)}</ul>
             <div className="btns">
-              <a className="os-btn solid" href="#client-project">Experience My AI Team</a>
+              <a className="os-btn solid" href="#client-project">See One Client Project</a>
               <a className="os-btn line" href="#welcome">Watch the Demonstration</a>
             </div>
             <p className="hero-facts">30 days with a personal supervisor. {mastery.refundPolicy}</p>
@@ -128,7 +128,7 @@ export default function MasteryPage() {
 
         <section id="client-project" className="wrap project" aria-labelledby="cp-h"><Was ids="simulator" />
           <div className="head"><h2 id="cp-h">One client. One project. {N} AI Employees.</h2>
-            <p>This is not a demo. More than 300 professionals from different fields are running it right now.</p></div>
+            <p>Here is how the team handles one client project.</p></div>
           <div className="brief">
             <p className="tag">Example project</p>
             <p><b>The client:</b> a taxi company in London. <b>The request:</b> <q>We want customers to book a taxi on WhatsApp.</q></p>
@@ -165,14 +165,13 @@ export default function MasteryPage() {
           <div className="notes">
             {MONTHLY.map((m) => <p key={m.name}><b>{m.name}{m.label ? ` (${m.label})` : ''}</b>{m.line}</p>)}
           </div>
-          {SAMPLE_VIDEO_GUID && bunnyConfigured
-            ? <div className="sample"><LazyEmbed src={`/api/video/${SAMPLE_VIDEO_GUID}`} title="A sample video made with the Video Editor" load="click" /></div>
-            : <div className="sample empty" role="note"><p><b>Sample video</b>A real video made with the Video Editor goes here. Not added yet.</p></div>}
+          {/* The slot for a real sample video: nothing is shown until the owner supplies one. */}
+          {SAMPLE_VIDEO_GUID && bunnyConfigured && <div className="sample"><LazyEmbed src={`/api/video/${SAMPLE_VIDEO_GUID}`} title="A sample video made with the Video Editor" load="click" /></div>}
         </section>
 
         <section id="ai-team" className="wrap" aria-labelledby="team-h"><Was ids="why" />
           <div className="head"><h2 id="team-h">Meet your {N} AI Employees.</h2>
-            <p>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</p></div>
+            <p>This is not a demo. More than 300 professionals from different fields are running it right now. Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</p></div>
           <TeamMap teams={TEAMS} />
           <div className="notes">
             <p><b>Installed in under 25 minutes.</b> In Claude, with your supervisor on the call. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>

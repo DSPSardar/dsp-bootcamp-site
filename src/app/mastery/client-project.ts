@@ -48,7 +48,7 @@ export const MONTHLY: readonly { name: string; label?: string; line: string }[] 
 ]
 
 /** A real sample made by the Video Editor, as a Bunny video GUID. null until
- *  the owner supplies one: the page then shows a marked, empty slot. Never
+ *  the owner supplies one: the page then shows nothing in its place. Never
  *  point this at a generated or invented sample. */
 export const SAMPLE_VIDEO_GUID: string | null = null
 
