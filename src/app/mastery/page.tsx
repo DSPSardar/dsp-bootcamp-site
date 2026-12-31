@@ -159,6 +159,22 @@ export default function MasteryPage() {
           </section>
         )}
 
+        <section id="stories" className="stories" aria-labelledby="st-h"><Was ids="students" />
+          <div className="wrap">
+            <div className="head"><h2 id="st-h">They started where you are.</h2></div>
+            <ul className="reel">
+              {stories.map((v) => (
+                <li key={v.name} data-wide={!v.portrait || undefined}>
+                  {v.src && <LazyEmbed src={v.src} title={`${v.built}. ${v.name}, DSP story`} caption={v.built} portrait={Boolean(v.portrait)} load="click" className="reel-v" />}
+                  <h3>{v.name}<span>{v.where}</span></h3>
+                  <p>{v.line}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="fine">Results depend on the work each person puts in.</p>
+          </div>
+        </section>
+
         <section id="monthly" className="wrap monthly" aria-labelledby="mo-h">
           <div className="head"><h2 id="mo-h">What clients buy every month</h2>
             <p>A solution is built once. Video and content are bought every month. They open the door, and they keep the client.</p></div>
@@ -209,22 +225,6 @@ export default function MasteryPage() {
                 <li key={f}><Image src={`/mastery/${f}.jpg`} alt="" width={150} height={101} sizes="150px" /><span>{t}</span></li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section id="stories" className="stories" aria-labelledby="st-h"><Was ids="students" />
-          <div className="wrap">
-            <div className="head"><h2 id="st-h">They started where you are.</h2></div>
-            <ul className="reel">
-              {stories.map((v) => (
-                <li key={v.name} data-wide={!v.portrait || undefined}>
-                  {v.src && <LazyEmbed src={v.src} title={`${v.built}. ${v.name}, DSP story`} caption={v.built} portrait={Boolean(v.portrait)} load="click" className="reel-v" />}
-                  <h3>{v.name}<span>{v.where}</span></h3>
-                  <p>{v.line}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="fine">Results depend on the work each person puts in.</p>
           </div>
         </section>
 
