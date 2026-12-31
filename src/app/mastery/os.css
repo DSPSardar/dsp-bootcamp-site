@@ -113,20 +113,7 @@
 .proof .big dd:not(.src){color:var(--tint)}
 .proof em{display:table;margin-top:12px;font:600 .8125rem/1 var(--font-inter),sans-serif;letter-spacing:0;padding:6px 10px;border-radius:999px;background:var(--copper);color:#fff;white-space:nowrap}
 
-/* one example client project, and what clients buy every month */
-.proj-top{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start;margin-bottom:40px}
-.proj-video figcaption{font-size:.875rem;line-height:1.5;margin-top:12px}
-.brief{max-width:760px;padding:24px 28px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);color:var(--white)}
-.brief p+p{margin-top:10px}
-.brief .tag{font:400 .8125rem/1.5 var(--mono);color:var(--tint)}
-.brief q{font-style:normal}
-.cur.roles{grid-template-columns:1fr 1fr;gap:0 64px}
-.os .cur.roles article h3{font-size:1.375rem;margin-bottom:8px}
-.cur.roles li{display:flex}.cur.roles article{flex:1}
-.gets{margin:28px 0}
-.gets h3{margin-bottom:14px}
-.gets ul{display:flex;flex-wrap:wrap;gap:10px}
-.gets li{padding:8px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:var(--white);font-size:.9375rem}
+/* what clients buy every month */
 .monthly .notes{margin-top:0}
 .sample{margin-top:40px;max-width:760px}
 
@@ -383,8 +370,6 @@ html:has(.os),body:has(.os){overflow-x:clip}
   .os{font-size:1rem}
   .os .wrap{width:calc(100% - 40px)}
   .os .head,.os .head.slim,.team,.cur,.file,.cert,.teacher,.price,.faq,.notes{grid-template-columns:minmax(0,1fr);gap:32px}
-  .cur.roles{grid-template-columns:minmax(0,1fr);gap:0}.brief{padding:20px}
-  .proj-top{grid-template-columns:minmax(0,1fr);gap:28px}.proj-video{max-width:280px}
   .os section{padding-block:52px}
   .os .head{gap:14px;margin-bottom:28px}
   .price .ticket{grid-column:auto;grid-row:auto}

@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
 
-const LINKS = [['client-project', 'One project'], ['stories', 'Stories'], ['ai-team', 'AI team'], ['levels', 'Levels'], ['curriculum', 'Curriculum'], ['price', 'Price'], ['faq', 'FAQ']] as const
+const LINKS = [['levels', 'One project'], ['stories', 'Stories'], ['ai-team', 'AI team'], ['curriculum', 'Curriculum'], ['price', 'Price'], ['faq', 'FAQ']] as const
 const SITE = [['/', 'Home'], ['/ai-brain', 'AI Brain'], ['/ai-employees', 'AI Employees'], ['/pricing', 'Pricing'], ['/agents/case-studies', 'Case Studies'], ['/about', 'About'], ['/blog', 'Blog']] as const
 
 /** One bar. It knows where you are, and the menu holds the rest of the site. */
