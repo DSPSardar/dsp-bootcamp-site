@@ -28,6 +28,7 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
   const [revised, setRevised] = useState(false)
   const [holding, setHolding] = useState(false)
   const [hint, setHint] = useState(false)
+  const [paused, setPaused] = useState(false)
   // A long draft shows as a preview, so the yes/no stays on the same screen.
   const [fullFor, setFullFor] = useState<string | null>(null)
   const [long, setLong] = useState(false)
@@ -46,7 +47,7 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
     clearTimeout(holdT.current); holdT.current = 0; presses.current = 0; setHolding(false); setHint(false)
   }
   const reset = (b: number, t: number) => {
-    clearPress(); setViewing(false); setFullFor(null); setSelected(null); setBiz(b); setTask(t); setPhase('ready'); setStep(-1); setRevised(false)
+    clearPress(); setViewing(false); setFullFor(null); setSelected(null); setBiz(b); setTask(t); setPhase('ready'); setStep(-1); setRevised(false); setPaused(false)
     stage.set({ active: [], focus: null })
   }
   // On phones the live status and the work share one location. Go there once
@@ -63,13 +64,13 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
     if (top < 70 || top > 120) bring(out.current, 'start', false)
   }, [phase])
   const run = () => {
-    clearPress(); setFullFor(null); setSelected(null); setRevised(false); setStep(0); setPhase('running')
+    clearPress(); setFullFor(null); setSelected(null); setRevised(false); setPaused(false); setStep(0); setPhase('running')
     stage.pulse(false)
     track('os_sim_run', { business: BUSINESSES[biz].id, task: task.id })
   }
   // one Employee at a time; whoever has worked stays lit, so the team adds up
   useEffect(() => {
-    if (phase !== 'running') return
+    if (phase !== 'running' || paused) return
     stage.set({ active: steps.slice(0, step + 1).map((s) => idx(s.who)) })
     const t = setTimeout(() => {
       if (step + 1 < steps.length) setStep(step + 1)
@@ -80,7 +81,7 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
       }
     }, steps[step].sheet ? 2800 : 1500)
     return () => clearTimeout(t)
-  }, [phase, step, steps, idx])
+  }, [phase, step, steps, idx, paused])
   useEffect(() => () => { clearTimeout(holdT.current); stage.set({ active: [] }) }, [])
 
   const approve = () => {
@@ -131,7 +132,7 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
   const keepDraft = () => { if (phase === 'running' && made.length) setSelected(open) }
   const zoom = () => { keepDraft(); setViewing(true) }
   const status = phase === 'ready' ? 'Your team is waiting for an instruction.'
-    : phase === 'running' ? <><b>{steps[step].who}</b><span className="sim-colon">: </span>{steps[step].does}.</>
+    : phase === 'running' ? <>{paused && <em>Paused. </em>}<b>{steps[step].who}</b><span className="sim-colon">: </span>{steps[step].does}.</>
     : phase === 'review' ? 'Drafts ready. You decide what goes out.'
     : 'Approved by you. In this simulation, nothing was sent.'
 
@@ -175,6 +176,19 @@ export default function Simulator({ names, enrolHref }: { names: string[]; enrol
             {made.map(({ i }, n) => <button type="button" key={i} aria-pressed={open === i} onClick={() => setSelected(i)}><i>{n + 1}</i>{steps[i].tab}<span className="sr">: {sheetOf(i)!.title}</span></button>)}
           </div>
         )}
+        {phase !== 'ready' && (() => {
+          const at = made.findIndex((m) => m.i === open)
+          return (
+            <div className="sim-ctl" role="group" aria-label="Simulation controls">
+              <button type="button" onClick={() => setSelected(made[at - 1].i)} disabled={at <= 0}><span aria-hidden="true">←</span> Previous</button>
+              <button type="button" onClick={() => setSelected(made[at + 1].i)} disabled={at < 0 || at >= made.length - 1}>Next <span aria-hidden="true">→</span></button>
+              {phase === 'running'
+                ? <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Resume' : 'Pause'}</button>
+                : <button type="button" onClick={run}>Replay</button>}
+              <button type="button" onClick={() => reset(biz, taskI)}>Restart</button>
+            </div>
+          )
+        })()}
         <div className="sheet-well" ref={well} data-show={show} style={current?.kind === 'ad' ? { '--ar': current.size[0] / current.size[1] } as CSSProperties : undefined} data-full={full} data-long={long || undefined}
           onFocusCapture={(e) => { keepDraft(); if (!full && e.target instanceof Element && e.target.matches(':focus-visible')) setFull(true) }} onPointerDownCapture={keepDraft}>
           {made.length > 0 && current ? (

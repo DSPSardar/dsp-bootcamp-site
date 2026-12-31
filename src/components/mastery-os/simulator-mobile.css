@@ -7,7 +7,7 @@
 .os .sim :is(.sim-out, .sim-gate):focus { outline: none }
 /* A long draft opens as a preview, so the draft, its tabs and the yes/no fit on one
    screen. "View full draft" opens all of it; nothing is cut from the document. */
-.os .sim { --peek: clamp(200px, 100dvh - 480px, 640px) }
+.os .sim { --peek: clamp(200px, 100dvh - 536px, 640px) }
 .os .sim:not([data-phase=ready]) .sheet-well { flex: none; position: relative }
 .os .sim .sheet-well[data-full=false] { max-height: var(--peek); overflow: hidden }
 .os .sim .sheet-well[data-full=false][data-long] { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent) }
@@ -71,7 +71,7 @@
   .os .sim .sheet header { line-height: 1.35; margin-bottom: 10px }
   .os .sim .sheet header h3, .os .sim .sheet header p { margin: 0 }
   .os .sim .sheet { animation-duration: .25s }
-  .os .sim { --peek: clamp(260px, 100dvh - 480px, 520px) }
+  .os .sim { --peek: clamp(260px, 100dvh - 536px, 520px) }
   .os .sim:not([data-phase=ready]) .sim-out { min-height: 0 }
   /* The approval row follows the complete draft. A sticky footer would cover
      the buttons of the booking page and the last lines of longer proposals. */

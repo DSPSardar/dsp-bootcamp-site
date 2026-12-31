@@ -242,14 +242,17 @@ export function Proposal({ d, change }: DemoProps) {
       {tab === 'proposal' && <div className="offer" key="p">
         <h5>Need</h5><p>Buyers ask at night, and staff lose track of requests.</p>
         <h5>Scope of work</h5>
-        <ul>{work.map((w) => { const on = s.includes(w); return <li key={w.key} className={cx(!on && 'off')}><span>{w.name}</span><b>{on ? usd(w.fee) : 'Not included'}</b></li> })}</ul>
+        <ul>{work.map((w) => { const on = s.includes(w); return <li key={w.key} className={cx(!on && 'off')}><span>{w.name}{w.key !== 'site' && <small> Optional extra</small>}</span><b>{on ? usd(w.fee) : 'Not included'}</b></li> })}</ul>
         <p className="total"><span>Example total</span><b key={fee(d)}>{usd(fee(d))}</b></p>
         <dl className="terms">
+          <div><dt>AI services</dt><dd>An AI property inquiry assistant that answers from approved listing information, asks the buyer for a day and time, takes viewing requests, notifies staff and sends a follow-up.</dd></div>
+          <div><dt>Ordinary app features</dt><dd>Four pages, the Saturday time picker and the staff request inbox. No AI is needed for these.</dd></div>
           <div><dt>Deliverables</dt><dd>{s.map((w) => w.gives).join('. ')}.</dd></div>
           <div><dt>Not included</dt><dd>{out}.</dd></div>
           <div><dt>Example timeline</dt><dd>{days(d)} working days, then one week of fixes.</dd></div>
           <div><dt>Hosting and AI usage</dt><dd>Paid by Juniper Realty to the providers each month, by use. Not part of this fee.</dd></div>
           <div><dt>Handover</dt><dd>A written guide{d.training ? ', one training session' : ''} and every login, in the client’s own accounts.</dd></div>
+          <div><dt>After launch</dt><dd>Ongoing maintenance is optional and quoted separately as a monthly retainer.</dd></div>
         </dl>
         <p className="vs-fine">Illustrative project prices for this demo. They are not the course fee.</p></div>}
       {tab === 'handover' && <div className="hand" key={'h' + scopeKey(d)}>

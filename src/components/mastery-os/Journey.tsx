@@ -51,7 +51,7 @@ function reveal(panel: Element | null | undefined) {
   if (by > 1) scrollBy({ top: by, behavior: 'instant' })
 }
 
-export type LevelStory = { n: number; name: string; promise: string; artefact: string; modules: string[] }
+export type LevelStory = { n: number; name: string; outcome: string; promise: string; artefact: string; modules: string[] }
 
 function Station({ l, d, change }: { l: LevelStory; d: Demo; change: Change }) {
   const [index, setIndex] = useState(0)
@@ -73,6 +73,7 @@ function Station({ l, d, change }: { l: LevelStory; d: Demo; change: Change }) {
       <div>
         <div className="vs-tag">Level 0{l.n} <span>/</span> {actions[i]}</div>
         <h3 id={'vs-title-' + l.n}>{l.name}</h3>
+        <p className="vs-outcome">{l.outcome}</p>
       </div>
     </div>
     <div className="vs-panel" onClickCapture={keepResultVisible}>

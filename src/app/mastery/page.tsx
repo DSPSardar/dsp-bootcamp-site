@@ -3,16 +3,18 @@ import Image from 'next/image'
 import { display, mono } from './fonts'
 import ToolsBeside from '@/components/mastery-os/ToolsBeside'
 import Link from 'next/link'
-import { site, mastery, distribution, agency, socials, proofPeriod, founder, entity } from '@/config/site'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { site, mastery, agency, socials, founder, masteryProof } from '@/config/site'
 import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
 import { EnrolButton, WhatsAppButton } from '@/components/mastery/CtaButtons'
 import LazyEmbed from '@/components/site/LazyEmbed'
-import HeroStage from '@/components/mastery-os/Hero'
 import Simulator from '@/components/mastery-os/Simulator'
-import TeamMap from '@/components/mastery-os/TeamMap'
 import Journey from '@/components/mastery-os/Journey'
 import Nav from '@/components/mastery-os/Nav'
 import { CaseFile, Curriculum } from '@/components/mastery-os/Explorer'
+import { BeforeAfter, ContextDemo, Gallery, HeroBrain, ProofShots, SaraStory, SellPath, Workforce, type Solution } from '@/components/mastery-os/solutions'
+import { DEV_ROLES, TEAMS4 } from '@/content/mastery/teams'
 import { StageAnchor, StageHost } from '@/components/mastery-os/stage'
 import { breadcrumbLd } from '@/lib/schema'
 import { ogImage } from '@/lib/og'
@@ -22,12 +24,13 @@ import { STUDENT_BUILDS } from './students'
 import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
 import { LEVELS } from '@/content/mastery/levels'
-import { DELIVERABLES } from '@/content/mastery/rubric'
+import { BANDS, DELIVERABLES, RUBRIC, RUBRIC_TOTAL } from '@/content/mastery/rubric'
 import { CHECKED, OPTIONAL, PRODUCTION, REQUIRED } from '@/content/mastery/tools-costs'
 import { EMPLOYEE_DETAIL, cap } from '@/content/mastery/ai-employees'
 import { BUSINESSES } from '@/content/mastery/os-simulator'
 import brain from '@/content/mastery/ai-brain.json'
 import './os.css'
+import './solutions.css'
 
 // /mastery, the redesign the owner approved on 30 Dec 2026. One 3D stage (the
 // AI Brain) travels down the page, and a visitor runs a labelled simulation of
@@ -47,38 +50,111 @@ export const metadata: Metadata = {
 const ZARA = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
 const ENROL = mastery.checkoutUrl ?? '/mastery/enrol'
 const N = brain.pack.employees
-const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
-// One order for everyone: the 3D nodes, the simulator and the map share it.
-const NAMES = brain.teams.flatMap((t) => t.employees)
-const TEAM_OF = brain.teams.flatMap((t, i) => t.employees.map(() => i))
-const DEV_ROLES = 'Runs 10 roles: Requirements, Architect, Database, Backend, Frontend, QA, Code Review, Security, Deploy, Docs.'
-const TEAMS = brain.teams.map((t) => ({
-  name: t.name,
+// One order for everyone: the 3D nodes, the simulator and the team selectors share it.
+// The four teams are the AI Brain's own (TEAMS.md); the pack in ai-brain.json must hold the same names.
+const NAMES = TEAMS4.flatMap((t) => t.employees)
+const TEAM_OF = TEAMS4.flatMap((t, i) => t.employees.map(() => i))
+const PACK = brain.teams.flatMap((t) => t.employees)
+if (NAMES.length !== N || NAMES.some((n) => !PACK.includes(n)) || new Set(NAMES).size !== N) throw new Error('/mastery: the four teams do not match the AI Brain pack')
+const TEAMS = TEAMS4.map((t) => ({
+  key: t.key, name: t.name, outcome: t.outcome,
   people: t.employees.map((name) => {
     const d = EMPLOYEE_DETAIL[name]
     if (!d) throw new Error(`/mastery: no EMPLOYEE_DETAIL for "${name}"`)
-    return { name, i: NAMES.indexOf(name), job: cap(d.job), say: d.say, more: name === 'Software Engineer' ? DEV_ROLES : undefined }
+    return { name, i: NAMES.indexOf(name), job: d.job, say: d.say }
   }),
 }))
 for (const b of BUSINESSES) for (const t of b.tasks) for (const s of t.steps) if (!NAMES.includes(s.who)) throw new Error(`/mastery: simulator names "${s.who}", who is not in the AI Brain pack`)
 
-const JOURNEY = LEVELS.map((l) => ({
-  n: l.n, name: l.name,
+// The business outcome of each level and the client-side reading of each module
+// (owner brief, 31 Dec 2026). Names, order and module mapping stay those of
+// levels.ts and curriculum.ts; these lines only say why a client cares.
+const OUTCOMES = [
+  'Understand the Business Problem',
+  'Give AI the Right Context',
+  'Build an AI Assistant',
+  'Connect and Automate',
+  'Build the Application',
+  'Test, Secure and Prepare for Launch',
+  'Present, Price and Deliver',
+]
+const FOR_CLIENT: Record<string, [string, string]> = {
+  M01: ['Identify a business problem worth solving.', 'The client pays for one clear problem solved, not for a vague AI project.'],
+  M02: ['Teach AI how a client’s business operates.', 'The assistant follows the client’s rules and tone instead of guessing.'],
+  M03: ['Set up a professional AI development environment.', 'The client’s work lives in one organised project that you can hand over.'],
+  M09: ['Build AI that understands business information and customer preferences.', 'Answers come from the client’s own documents, and the assistant says so when it does not know.'],
+  M07: ['Create an intelligent assistant for a real business task.', 'One real task is done from start to finish, and a person approves before anything goes out.'],
+  M08: ['Connect AI to everyday business operations.', 'Routine emails and sheet updates happen on schedule, without someone having to remember.'],
+  M10: ['Connect AI agents to external business tools.', 'The assistant works inside the tools the client already uses, such as the office calendar.'],
+  M14: ['Create connected AI teams and serve multiple businesses.', 'Each client’s data stays separate, even when one system serves several clients.'],
+  M04: ['Turn a business idea into a working application.', 'The client sees a working app early and reacts to it, instead of reading a specification.'],
+  M05: ['Build a professional online presence for a business.', 'Customers get a site they can open on a phone and act on.'],
+  M06: ['Manage software professionally and recover changes safely.', 'Every change is recorded, and a bad one can be undone.'],
+  M11: ['Find and fix problems before client delivery.', 'A problem like a double booking is caught by you, not by the client’s customers.'],
+  M12: ['Protect customer information, access and operating expenses.', 'Customer details stay private, and the monthly bill has a ceiling.'],
+  M13: ['Launch a tested application online.', 'The system runs on a public address that the client’s customers can use.'],
+  M16: ['Help businesses improve their visibility in AI-powered search.', 'Pages are written so AI assistants can read and quote the business. No ranking is promised.'],
+  M15: ['Learn to find prospects, conduct discovery, price projects and prepare proposals.', 'The client gets the scope, the price and the handover in writing before work begins.'],
+}
+const JOURNEY = LEVELS.map((l, i) => ({
+  n: l.n, name: l.name, outcome: OUTCOMES[i],
   promise: l.promise, artefact: l.artefact,
   modules: l.modules.map(moduleLabel),
 }))
 const CURRICULUM = LEVELS.map((l) => ({
   n: l.n, name: l.name,
-  modules: l.modules.map((c) => { const m = MASTERY_CURRICULUM.find((x) => x.code === c)!; return { no: moduleLabel(c), title: m.title, outcome: m.outcome, build: m.build } }),
+  modules: l.modules.map((c) => {
+    const m = MASTERY_CURRICULUM.find((x) => x.code === c)!, f = FOR_CLIENT[c]
+    if (!f) throw new Error(`/mastery: no client line for ${c}`)
+    return { no: moduleLabel(c), title: m.title, line: f[0], client: f[1], outcome: m.outcome, build: m.build }
+  }),
 }))
+
+// Where the same skills apply. Fictional businesses: illustrations of
+// transferable skills, not projects in the curriculum (only the first is the
+// worked example of the seven levels).
+const g = (n: string) => `/mastery/os/gallery/${n}.webp`
+const GALLERY: Solution[] = [
+  { flag: 'US', where: 'USA', kind: 'Real estate', name: 'Home Tour App', img: '/mastery/os/maple-house.webp', alt: 'Maple House, a home in Austin, Texas', flagship: true,
+    problem: 'Inquiries arrive after office hours, and two buyers are sometimes given the same tour time.',
+    solution: 'An assistant that answers from the approved listing, takes a tour request and sends it to staff to confirm.',
+    customer: '', business: 'A listing site with a tour request form, and a staff inbox with duplicate checks.',
+    skills: ['Job Description', 'Knowledge and memory', 'MCP calendar tool', 'Testing', 'Deployment'] },
+  { flag: 'UK', where: 'UK', kind: 'Dental practice', name: 'Appointment Management System', img: g('dental'), alt: 'A bright dental practice reception in London',
+    problem: 'The front desk spends the day on the phone moving, confirming and reminding.',
+    solution: 'An assistant that offers free slots from the practice calendar and sends reminders. It gives no clinical advice.',
+    customer: '', business: 'A booking page and a calendar where every change is logged for the practice manager.',
+    skills: ['Approval loop', 'Scheduling', 'MCP calendar tool', 'Security and privacy'] },
+  { flag: 'AE', where: 'UAE', kind: 'Property developer', name: 'Property Lead Management System', img: g('marina'), alt: 'A waterfront apartment tower in Dubai Marina at sunset',
+    problem: 'Leads arrive in several languages and wait hours for a first answer.',
+    solution: 'An assistant that replies in the buyer’s language and asks budget, timeline and unit type before a consultant calls.',
+    customer: '', business: 'A lead dashboard with qualified records, sorted for the sales team.',
+    skills: ['Context engineering', 'Knowledge base', 'Lead records', 'One agent, many clients'] },
+  { flag: 'US', where: 'USA', kind: 'Online shop', name: 'AI Customer Support Assistant', img: g('shop'), alt: 'An online shop owner packing customer orders',
+    problem: 'The same order, delivery and returns questions take up the owner’s evenings.',
+    solution: 'An assistant that answers from the shop’s policies and order records, and hands anything unusual to a person.',
+    customer: '', business: 'A support inbox with drafted replies, and a log of what customers keep asking.',
+    skills: ['RAG and memory', 'Tool integration', 'Test sheet', 'Spending limits'] },
+]
+
+// The seven resources that ship with the selling module (src/content/mastery/vault).
+const KIT: [string, string, string[]][] = [
+  ['Client Discovery Sheet', 'Questions to ask before you propose anything', ['The pain', 'The current process', 'The volume']],
+  ['Pricing Calculator', 'A way to think a price through', ['Base build price', 'Add for complexity', 'Ongoing costs', 'The retainer decision']],
+  ['Proposal Template', 'Six sections on one or two pages', ['The problem', 'The solution', 'Scope']],
+  ['Statement of Work', 'A starting point, not legal advice', ['Scope of work', 'Timeline', 'Price and payment', 'Included and excluded']],
+  ['Outreach Message Pack', 'Under 80 words, one clear ask', ['WhatsApp', 'LinkedIn', 'Email', 'Follow-up']],
+  ['Demonstration Script', 'A structure for a live or recorded demo', ['Frame it', 'The normal path', 'One edge case', 'The ask']],
+  ['Getting Paid Guide', 'Receiving payment from clients abroad', ['Local clients', 'International clients', 'What to avoid']],
+]
 
 /** Anchors the previous page had, kept so old links still land. */
 const Was = ({ ids }: { ids: string }) => ids.split(' ').map((id) => <span key={id} id={id} className="was" />)
 
 export default function MasteryPage() {
   const stories = STUDENT_BUILDS.map((v) => ({ ...v, src: bunnyConfigured && v.guid ? `/api/video/${v.guid}` : null }))
-  const attention = distribution.find((d) => d.id === 'attention')
+  const shots = masteryProof.shots.filter((x) => existsSync(join(process.cwd(), 'public', x.file)) && existsSync(join(process.cwd(), 'public', x.full)))
   const enrol = (section: number, location: string, cls = 'os-btn solid') => <EnrolButton href={ENROL} section={section} location={location} className={cls} />
   const zara = (section: number, location: string, text: string, cls = 'os-btn line') => <WhatsAppButton href={ZARA} section={section} location={location} className={cls}>{text}</WhatsAppButton>
   return (
@@ -90,36 +166,127 @@ export default function MasteryPage() {
       <StageHost names={NAMES} teams={TEAM_OF}>
       <main id="main">
 
-        <header id="hero" className="hero">
+        <header id="hero" className="hero hero-x">
           <div className="wrap hero-copy">
-            <p className="hero-tag">With AI, anyone can build. No code needed.</p>
-            <h1>One AI Brain. <br />{N} AI Employees. <br /><em>Your Business.</em></h1>
-            <p className="hero-sub">DSP AI Agent Mastery 2027 gives you a working AI team in week one, then teaches you to build it yourself: {mastery.modules} practical modules in {LEVELS.length} levels, in Urdu and English.</p>
+            <p className="hero-id">AI Brain + {N} AI Employees</p>
+            <h1><span>Build AI-Powered</span> <span>Business Solutions for</span> <span>International Clients.</span></h1>
+            <p className="hero-hl">Let Your AI Employees Do the Work.</p>
+            <p className="hero-sub"><span>You provide the right context.</span> <span>Your AI agents execute the tasks.</span> <span>You review and deliver.</span></p>
             <div className="btns">
-              <a className="os-btn solid" href="#simulator">Experience My AI Team</a>
-              <a className="os-btn line" href="#welcome">Watch the Demonstration</a>
+              <a className="os-btn solid" href="#simulator">Run Your AI Company <span aria-hidden="true">→</span></a>
+              <a className="os-btn line" href="#proof">See Our Results</a>
             </div>
-            <p className="hero-facts">30 days with a personal supervisor. {mastery.refundPolicy}</p>
           </div>
-          <HeroStage team={TEAMS.flatMap((t) => t.people).map(({ name, say }) => ({ name, say }))} />
+          <HeroBrain />
+          <div className="wrap flow">
+            <ol aria-label="How the work happens">
+              <li>You Provide Context</li><li>AI Brain Assigns Tasks</li><li>AI Employees Execute</li><li>You Review and Deliver</li>
+            </ol>
+            <ul className="flow-work" aria-label="Examples of finished work">
+              <li className="f-ad"><Image src="/mastery/os/maple-poster.webp" alt="An advertisement for Maple House" width={1080} height={1350} sizes="96px" /><span>Advertisement</span></li>
+              <li className="f-site"><Image src="/mastery/os/maple-house.webp" alt="" width={1600} height={1000} sizes="160px" /><b>Maple House</b><small>Request a tour</small><span>Website</span></li>
+              <li className="f-chat"><q>Can I visit Maple House this Saturday at 4 PM?</q><span>Customer inquiry</span></li>
+              <li className="f-app"><b>Book a tour</b><p><em>11 am</em><em className="on">4 pm</em></p><strong>Request sent</strong><span>Working app</span></li>
+              <li className="f-dash"><p><b>Sara</b><em>Waiting</em></p><p><b>Sat 4 pm</b><i>Maple House</i></p><p><b>Follow-up</b><i>Sunday</i></p><span>Business dashboard</span></li>
+            </ul>
+            <p className="flow-note">Examples from the course demo. Juniper Realty is a fictional client.</p>
+          </div>
         </header>
 
-        <section id="proof" className="proof wrap" aria-labelledby="proof-h">
-          <h2 id="proof-h">We run our own company on this. The numbers are from our dashboards.</h2>
+        <section id="proof" className="wrap proof3" aria-labelledby="proof-h">
+          <div className="head"><h2 id="proof-h">We Built Our Business With the Same AI System We Teach You.</h2>
+            <p>Over six months, we used AI Employees to create content, manage inquiries, support customers and run our business.</p></div>
           <dl>
-            <div className="big"><dt>{agency.revenue.proofLabel}</dt><dd>{agency.revenue.headline}<em>{proofPeriod}</em></dd><dd className="src">DSP Agent Hub, {fmt(agency.revenue.asOf)}</dd></div>
-            <div><dt>students enrolled, fee recorded</dt><dd>{entity.studentsEnrolled}</dd><dd className="src">DSP Reports, {fmt(entity.studentsEnrolledAsOf)}</dd></div>
-            <div><dt>leads handled by our own AI sales employee</dt><dd>{agency.proof.leads.toLocaleString('en-US')}</dd><dd className="src">Agent Hub Reports, 90-day view, {fmt(agency.proof.kpiAsOf)}</dd></div>
-            {attention && <div><dt><a href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></dt><dd>{attention.display}{attention.highlight && <em>{attention.highlight}</em>}</dd><dd className="src">Page Insights, {attention.period}</dd></div>}
+            <div><dd>{masteryProof.revenue.display}</dd><dt>{masteryProof.revenue.label}</dt></div>
+            <div><dd>{masteryProof.students.display}</dd><dt>{masteryProof.students.label}</dt></div>
+            <div><dd>{masteryProof.views.display}</dd><dt>{masteryProof.views.label}</dt></div>
           </dl>
-          <p className="fine">{agency.revenue.footnote}</p>
+          <ProofShots shots={shots.map((x) => ({ ...x }))} />
+          <p className="fine">Actual DSP business results. Individual results vary. Revenue and enrolment are all-time totals from the DSP business report; views are from {masteryProof.views.source}.</p>
+        </section>
+
+        <section id="context" className="wrap" aria-labelledby="cx-h">
+          <div className="head"><h2 id="cx-h">The Better the Context, the Better the Work.</h2>
+            <p>One job, asked two ways. Switch between them and watch the draft change.</p></div>
+          <ContextDemo />
+        </section>
+
+        <section id="ai-team" className="wrap" aria-labelledby="team-h"><Was ids="why" />
+          <div className="head"><h2 id="team-h">One AI Brain. {N} AI Employees. Four Specialized Teams.</h2>
+            <p>Your AI Brain holds your business, your voice and your goals. Every AI Employee reads it before starting work, and checks with you before anything goes out.</p></div>
+          <Workforce teams={TEAMS} work={{
+            attention: <figure className="wk wk-ad"><Image src="/mastery/os/maple-poster.webp" alt="A campaign poster for Maple House with tour times" width={1080} height={1350} sizes="(max-width: 900px) 150px, 190px" /><figcaption><b>Campaign poster</b>Poster Designer, from the Content Creator&apos;s copy.<small>Example for a fictional client</small></figcaption></figure>,
+            clients: <figure className="wk wk-doc"><div><small>Proposal · Example</small><b>Juniper Realty</b><p><span>Need</span>Buyers ask at night, and staff lose track of requests.</p><p><span>Scope</span>Booking website with a request inbox.</p><p className="t"><span>Example total</span>$1,200</p></div><figcaption><b>Client proposal</b>Proposal Writer, from the call notes.<small>Example for a fictional client</small></figcaption></figure>,
+            deliver: <figure className="wk wk-site"><div><Image src="/mastery/os/maple-house.webp" alt="" width={1600} height={1000} sizes="(max-width: 900px) 220px, 280px" /><b>Maple House</b><small>Saturday tours</small><p><em>11 am</em><em className="on">4 pm</em></p><strong>Request this time</strong></div><figcaption><b>Working listing page</b>Software Engineer, in the Brand Designer&apos;s colours.<small>Example for a fictional client</small></figcaption></figure>,
+            run: <figure className="wk wk-run"><div><p className="rp"><small>Draft reply · needs your yes</small>Hi Sara, your Saturday 4 pm tour is confirmed. Reply here if you need to change it.</p><ul><li><b>11:00</b>Tour, Maple House</li><li><b>4:00</b>Tour, Maple House (Sara)</li><li><b>Sun</b>Follow-up messages</li></ul></div><figcaption><b>Reply and day plan</b>Customer Support and the Personal Assistant.<small>Example for a fictional client</small></figcaption></figure>,
+          }} />
+          <div className="eng" id="software-engineer">
+            <div><p className="sx-kicker">Inside the Deliver the Work team</p>
+              <h3>Your AI Software Team, Inside One AI Employee.</h3>
+              <p>The Software Engineer takes a client requirement to a working application by playing ten roles in order. You say &ldquo;go&rdquo; at three gates. These are roles inside one AI Employee, not ten more employees.</p></div>
+            <ol className="eng-path" aria-label="From a client requirement to a working application">
+              {['Client requirements', 'Application architecture', 'Database structure', 'Working application', 'Testing report', 'Security checks', 'Deployment preparation', 'Client handover'].map((x, i) => <li key={x}><i>{i + 1}</i>{x}</li>)}
+            </ol>
+            <details className="fold"><summary>See all ten roles</summary>
+              <ol className="eng-roles">{DEV_ROLES.map(([role, gives], i) => <li key={role}><i>{String(i + 1).padStart(2, '0')}</i><b>{role}</b><span>hands over {gives.charAt(0).toLowerCase() + gives.slice(1)}</span></li>)}</ol>
+            </details>
+          </div>
         </section>
 
         <section id="simulator" className="sim-sec" aria-labelledby="sim-h">
           <div className="wrap">
-            <div className="head slim"><h2 id="sim-h">Run a company for one minute.</h2><p>Pick a business, give one instruction, and watch the team work. The last step is yours.</p></div>
+            <div className="head"><h2 id="sim-h">Give Your AI Employees a Job. Watch Them Deliver.</h2><p>Choose a business, provide the context and see how your AI team works together. The last step is yours.</p></div>
             <Simulator names={NAMES} enrolHref={ENROL} />
           </div>
+        </section>
+
+        <section id="levels" aria-labelledby="lev-h"><Was ids="client story change" />
+          <div className="wrap tour">
+            <div className="tour-head">
+              <h2 id="lev-h"><em>Build a Home Tour App</em></h2>
+              <p className="lede">Turn One Simple Customer Inquiry Into a Complete AI-Powered Business Solution for International Clients.</p>
+            </div>
+            <div className="brief">
+              <figure>
+                <Image src="/mastery/os/maple-house.webp" alt="Maple House, the home Juniper Realty is showing in Austin, Texas" width={1600} height={1000} sizes="(max-width: 900px) 100vw, 620px" />
+                <figcaption>Maple House · Austin, Texas<small>Fictional client scenario · AI-generated image</small></figcaption>
+              </figure>
+              <div className="brief-paper">
+                <p className="brief-brand"><i aria-hidden="true">J</i><span><b>Juniper Realty</b><small>Austin, Texas, USA</small></span><em>Your client</em></p>
+                <p className="brief-story">Meet Sara, a potential homebuyer in Austin, Texas. She finds a property online and sends a message after business hours.</p>
+                <blockquote><p>Hi, can I visit Maple House this Saturday at 4 PM?</p></blockquote>
+                <p className="brief-task"><span>Your assignment</span>Build the system that answers her, records the request and lets staff confirm it.</p>
+              </div>
+            </div>
+            <h3 className="sub-h">Follow Sara&apos;s request through the finished solution</h3>
+            <SaraStory />
+            <details className="fold"><summary>What changes for the business</summary><BeforeAfter /></details>
+            <h3 className="sub-h">Now build it, one level at a time</h3>
+            <p className="tour-say">Seven levels, each with a short demo you run yourself. <a href="#curriculum">Skip to the modules</a></p>
+          </div>
+          <Journey levels={JOURNEY} />
+        </section>
+
+        <section id="curriculum" className="wrap" aria-labelledby="cur-h"><Was ids="modules" />
+          <div className="head"><h2 id="cur-h">16 Practical Modules. One Complete Business Solution.</h2>
+            <p>Choose a level, then open a module to see what you learn, what you build and how a business can use it. About {mastery.lectureHours} hours of lessons today, plus {mastery.bonusHours} hours of bonus classes. <Link href="/mastery/curriculum">The full curriculum on one page</Link></p></div>
+          <Curriculum levels={CURRICULUM} />
+        </section>
+
+        <section id="gallery" className="wrap" aria-labelledby="ga-h"><Was ids="sell" />
+          <div className="head"><h2 id="ga-h">What Could You Build for Your Clients?</h2>
+            <p>The same skills, four kinds of business. The first is the project above. The other three show where the skills transfer; they are not projects in the curriculum.</p></div>
+          <Gallery items={GALLERY} />
+          <details className="fold"><summary>How Module 16 teaches you to sell it</summary>
+            <p className="fold-say">Two recorded lessons, The AI Lead Generation Machine and 10 Ways to Find Clients Worldwide, and seven working documents you fill in for a real business. The course teaches the method. It does not promise clients, jobs or income.</p>
+            <ul className="kit" aria-label="The seven documents in Module 16">
+              {KIT.map(([name, what, parts], i) => (
+                <li key={name}><span className="kit-n">{String(i + 1).padStart(2, '0')}</span><h3>{name}</h3><p>{what}</p><ol>{parts.map((x) => <li key={x}>{x}</li>)}</ol></li>
+              ))}
+            </ul>
+            <SellPath />
+          </details>
+          <p className="fine">Fictional businesses, shown as illustrative examples. Photographs are AI-generated.</p>
         </section>
 
         {welcomeEmbedPath && (
@@ -131,52 +298,9 @@ export default function MasteryPage() {
           </section>
         )}
 
-        <section id="ai-team" className="wrap" aria-labelledby="team-h"><Was ids="why" />
-          <div className="head"><h2 id="team-h">Your AI team, at work from the first week.</h2>
-            <p>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</p></div>
-          <TeamMap teams={TEAMS} />
-          <div className="notes">
-            <p><b>Installed in under 25 minutes.</b> In Claude, with your supervisor on the call. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
-            <p><b>Your brand, built with them.</b> The AI Branding System takes you through 15 steps in 4 stages, Foundation, Identity, Presence and Reputation, with you approving the work.</p>
-            <p><b>On your own account.</b> Module 3 shows the free route; a paid Claude plan is optional.</p>
-          </div>
-        </section>
-
-        <section id="levels" aria-labelledby="lev-h">
-          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
-            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. <a href="#curriculum">Skip to the modules</a></p></div>
-          <Journey levels={JOURNEY} />
-        </section>
-
-        <section id="curriculum" className="wrap" aria-labelledby="cur-h"><Was ids="modules" />
-          <div className="head"><h2 id="cur-h">Sixteen modules, in teaching order.</h2>
-            <p>You describe what you want. AI writes the code. You ship it. About {mastery.lectureHours} hours of lessons today, cut into short chapters, plus {mastery.bonusHours} hours of bonus classes. <Link href="/mastery/curriculum">The full curriculum on one page</Link></p></div>
-          <Curriculum levels={CURRICULUM} />
-        </section>
-
-        <section id="graduation" className="wrap" aria-labelledby="gr-h"><Was ids="portfolio" />
-          <div className="head"><h2 id="gr-h">Graduate with a file you can open in front of a client.</h2><p>{mastery.graduationDefinition}</p></div>
-          <CaseFile items={DELIVERABLES.map(({ n, name, accepted }) => ({ n, name, accepted }))} />
-          <p className="fine">The brief and the 100-mark rubric are public: <Link href="/mastery/graduation">read the full rubric, the pass rules and the review procedure</Link>.</p>
-        </section>
-
-        <section id="certificates" className="wrap cert" aria-labelledby="ce-h">
-          <figure><Image src="/mastery/cert-dsp-master.jpg" alt="DSP AI Agent Mastery certificate with its verification address" width={1366} height={928} sizes="(max-width: 900px) 100vw, 660px" /></figure>
-          <div>
-            <h2 id="ce-h">A certificate that links to your live project.</h2>
-            <p>Issued when you pass the Graduation Challenge. Its verification page shows your result, your live project and your repository. DSP&apos;s own certificate, not an accredited qualification.</p>
-            <h3>Along the way, three completion badges issued by Anthropic (Claude Academy)</h3>
-            <ul>
-              {[['cert-claude-101', 'Claude 101'], ['cert-claude-code-101', 'Claude Code 101'], ['cert-claude-cowork', 'Introduction to Claude Cowork']].map(([f, t]) => (
-                <li key={f}><Image src={`/mastery/${f}.jpg`} alt="" width={150} height={101} sizes="150px" /><span>{t}</span></li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section id="students" className="students" aria-labelledby="st-h">
           <div className="wrap">
-            <div className="head"><h2 id="st-h">They started where you are.</h2></div>
+            <div className="head"><h2 id="st-h">They started where you are.</h2><p>Real students, on camera, saying what they built. The words beside each video are theirs.</p></div>
             <ul className="reel">
               {stories.map((v) => (
                 <li key={v.name} data-wide={!v.portrait || undefined}>
@@ -204,29 +328,50 @@ export default function MasteryPage() {
           </div>
         </section>
 
-        <section id="support" className="wrap" aria-labelledby="su-h">
-          <div className="head"><h2 id="su-h">You are never on your own. Here is exactly what that means.</h2></div>
-          <div className="line30">
-            <div className="d30"><h3>Days 1 to 30</h3><p>A personal supervisor, from the AI Brain install on day one to your first level badges. Most students reach Level 2 or 3 inside the 30 days.</p></div>
-            <div className="after"><h3>After day 30</h3><p>The remaining levels at your own pace. Only the personal supervisor ends.</p></div>
-            <ul>
-              <li><b>Every weekend</b> a live debugging session with Sardar, recorded.</li>
-              <li><b>Any hour</b> Ustad, the AI tutor in your dashboard, trained on the course materials.</li>
-              <li><b>The group</b> the DSP WhatsApp group of students and alumni, with Sardar in it.</li>
-            </ul>
+        <section id="graduation" className="wrap" aria-labelledby="gr-h"><Was ids="portfolio certificates" />
+          <div className="head"><h2 id="gr-h">Graduate With Something You Can Show a Client.</h2><p>{mastery.graduationDefinition}</p></div>
+          <CaseFile items={DELIVERABLES.map(({ n, name, accepted }) => ({ n, name, accepted }))} />
+          <div className="cert">
+            <figure><Image src="/mastery/cert-dsp-master.jpg" alt="DSP AI Agent Mastery certificate with its verification address" width={1366} height={928} sizes="(max-width: 900px) 100vw, 660px" /></figure>
+            <div>
+              <h3 className="cert-h">A certificate that links to your live project.</h3>
+              <p>Issued when you pass the Graduation Challenge; it is earned, not automatic. Its verification page shows your result, your live project and your repository. DSP&apos;s own certificate, not an accredited qualification.</p>
+              <h3>Along the way, three completion badges issued by Anthropic (Claude Academy)</h3>
+              <ul>
+                {[['cert-claude-101', 'Claude 101'], ['cert-claude-code-101', 'Claude Code 101'], ['cert-claude-cowork', 'Introduction to Claude Cowork']].map(([f, t]) => (
+                  <li key={f}><Image src={`/mastery/${f}.jpg`} alt="" width={150} height={101} sizes="150px" /><span>{t}</span></li>
+                ))}
+              </ul>
+            </div>
           </div>
+          <details className="fold"><summary>How the {RUBRIC_TOTAL} marks are given</summary>
+            <div className="grad">
+              <ol className="grad-steps">
+                <li><b>Complete the lessons</b><p>Watching a lesson moves your progress. It earns no badge.</p></li>
+                <li><b>Earn level badges</b><p>Each of the {LEVELS.length} levels ends in a gate: something you made, plus a short check. Badges are learning milestones, not qualifications.</p></li>
+                <li><b>Pass the Graduation Challenge</b><p>Your own project with twelve deliverables, reviewed by the DSP team. Only this earns the certificate.</p></li>
+              </ol>
+              <div className="marks">
+                <ul>{RUBRIC.map((c) => <li key={c.n}><span>{c.name}</span><i style={{ width: `${c.max * 6}%` }} /><b>{c.max}</b></li>)}</ul>
+                <p>{BANDS.map((b) => `${b.name} ${b.range}`).join(' · ')}. Below {BANDS[0].range.split(' ')[0]} you revise and resubmit, with no limit and no fee.</p>
+              </div>
+            </div>
+          </details>
+          <p className="fine">The brief and the rubric are public: <Link href="/mastery/graduation">read the full rubric, the pass rules and the review procedure</Link>.</p>
         </section>
 
-        <section id="price" className="wrap price" aria-labelledby="pr-h"><Was ids="pricing included" />
+        <section id="price" className="wrap price" aria-labelledby="pr-h"><Was ids="pricing included support" />
           <div>
             <h2 id="pr-h">One payment. Everything. For as long as the programme exists.</h2>
             <ul className="incl">
-              <li>Your AI Brain with {N} AI Employees and the 15-step AI Branding System</li>
-              <li>{mastery.modules} modules in {LEVELS.length} levels, from your first AI instruction to a deployed system</li>
-              <li>30 days with a personal supervisor; weekend live sessions, the group and Ustad after that</li>
-              <li>The Graduation Challenge, reviewed against the published rubric</li>
-              <li>Lifetime access: every new and re-recorded lesson included, for as long as DSP offers the programme</li>
+              <li><b>Yours immediately</b> Module 1 and your dashboard. The AI Brain with {N} AI Employees and the 15-step AI Branding System unlock when you finish Module 1, and install in under 25 minutes.</li>
+              <li><b>What you build</b> {mastery.modules} modules in {LEVELS.length} levels, from your first AI instruction to a deployed system</li>
+              <li><b>Days 1 to 30</b> A personal supervisor, from the AI Brain install to your first level badges. Most students reach Level 2 or 3 inside the 30 days; the remaining levels are at your own pace.</li>
+              <li><b>After day 30</b> A live debugging session with Sardar every weekend, Ustad the AI tutor at any hour, and the DSP WhatsApp group</li>
+              <li><b>Graduation</b> The Graduation Challenge, reviewed against the published rubric</li>
+              <li><b>Access</b> Lifetime: every new and re-recorded lesson included, for as long as DSP offers the programme</li>
             </ul>
+            <p className="three-prices"><b>Three different prices appear on this page.</b> The course fee, here, is the only payment DSP takes. The tools&apos; prices below are the vendors&apos; own. The project prices in the demos are illustrations of client work, not earnings and not this fee.</p>
           </div>
           <aside className="ticket" aria-label="Course fee">
             <p className="amount">{mastery.priceDisplay}<span>one time</span></p>
@@ -264,9 +409,9 @@ export default function MasteryPage() {
               <img src="/mastery/os/final.webp" alt="" width={1800} height={760} loading="lazy" decoding="async" className="os-still" /></picture>
           </StageAnchor>
           <div className="wrap">
-            <h2 id="en-h">Your AI Brain is waiting with {N} AI Employees.</h2>
-            <p>Install your AI team this week. Build your own by graduation. Show both to a client.</p>
-            <div className="btns">{enrol(16, 'os_final')}{zara(16, 'os_final', 'Talk to Zara on WhatsApp')}</div>
+            <h2 id="en-h">Ready to Lead Your Own AI Workforce?</h2>
+            <p className="end-three">Give AI the right context. Build real solutions. Deliver professional work to international clients.</p>
+            <div className="btns"><EnrolButton href={ENROL} section={16} location="os_final" className="os-btn solid">Join DSP AI Mastery</EnrolButton>{zara(16, 'os_final', 'Talk to Zara on WhatsApp')}</div>
           </div>
         </section>
       </main>
