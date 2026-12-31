@@ -20,7 +20,7 @@ import { CANONICAL, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import { STUDENT_BUILDS } from './students'
 import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
-import { BUILD_VIDEO, GROUPS, LEAD, MONTHLY, RECEIVES, ROLES, SAMPLE_VIDEO_GUID, SOLUTIONS } from './client-project'
+import { GROUPS, MONTHLY, SAMPLE_VIDEO_GUID, SOLUTIONS } from './client-project'
 import { LEVELS } from '@/content/mastery/levels'
 import { DELIVERABLES } from '@/content/mastery/rubric'
 import { CHECKED, OPTIONAL, PRODUCTION, REQUIRED } from '@/content/mastery/tools-costs'
@@ -30,9 +30,9 @@ import './os.css'
 
 // /mastery, the redesign the owner approved on 30 Dec 2026, repositioned on
 // 1 Jan 2027 around building solutions for international clients. One 3D stage
-// (the AI Brain) travels down the page; one labelled example project shows the
-// AI Employees doing the work (it replaced the simulator, whose files stay for
-// /mastery/classic's sake and `npm run test:demos`). The HTML and still images
+// (the AI Brain) travels down the page; the seven-level demo ("Build a home tour
+// app", one fictional client project) comes straight after the proof strip, in
+// the place the simulator once had (its files stay for `npm run test:demos`). The HTML and still images
 // carry the whole page; the 3D is an extra (src/components/mastery-os/stage.tsx).
 // The page never says "student": it says "professionals", or "you".
 // Facts, FAQ and modules are rendered from the same data files as the JSON-LD
@@ -59,8 +59,7 @@ const DEV_ROLES = 'Runs 10 roles: Requirements, Architect, Database, Backend, Fr
 // touched); the list beside them uses the four client-work headings.
 const grouped = GROUPS.flatMap((g) => g.employees)
 if (grouped.length !== NAMES.length || new Set(grouped).size !== NAMES.length || grouped.some((n) => !NAMES.includes(n))) throw new Error('/mastery: the four groups must hold exactly the AI Brain pack\'s AI Employees, each once')
-if (!NAMES.includes(LEAD) || MONTHLY.some((m) => !NAMES.includes(m.name))) throw new Error('/mastery: client-project.ts names an AI Employee who is not in the AI Brain pack')
-if (!ROLES.every((r) => DEV_ROLES.includes(r.name)) || DEV_ROLES.split(': ')[1].split(', ').map((x) => x.replace('.', '')).join() !== ROLES.map((r) => r.name).join()) throw new Error('/mastery: the ten roles in client-project.ts and DEV_ROLES must match, in order')
+if (MONTHLY.some((m) => !NAMES.includes(m.name))) throw new Error('/mastery: client-project.ts names an AI Employee who is not in the AI Brain pack')
 const TEAMS = GROUPS.map((t) => ({
   name: t.name,
   people: t.employees.map((name) => {
@@ -106,7 +105,7 @@ export default function MasteryPage() {
             <p className="hero-sub">The same AI Brain + {N} AI Employees our company, DSP, runs on. Already used by more than 300 professionals from different fields worldwide.</p>
             <ul className="hero-sols" aria-label="Solutions you build for clients">{SOLUTIONS.map((x) => <li key={x}>{x}</li>)}</ul>
             <div className="btns">
-              <a className="os-btn solid" href="#client-project">See One Client Project</a>
+              <a className="os-btn solid" href="#levels">See One Client Project</a>
               <a className="os-btn line" href="#welcome">Watch the Demonstration</a>
             </div>
             <p className="hero-facts">30 days with a personal supervisor. {mastery.refundPolicy}</p>
@@ -126,36 +125,10 @@ export default function MasteryPage() {
           <p className="fine">{agency.revenue.footnote}</p>
         </section>
 
-        <section id="client-project" className="wrap project" aria-labelledby="cp-h"><Was ids="simulator" />
-          <div className="head"><h2 id="cp-h">One client. One project. {N} AI Employees.</h2>
-            <p>Here is how the team handles one client project.</p></div>
-          <div className="proj-top">
-            <div className="brief">
-              <p className="tag">Example project</p>
-              <p><b>The client:</b> a clinic in Canada. <b>The request:</b> <q>We want patients to book a visit from their phone.</q></p>
-              <p>You give the brief to your {LEAD}, the team lead. It plays ten roles in turn and never skips one. You approve at three points: the spec, the preview and the go-live.</p>
-            </div>
-            {bunnyConfigured && (
-              <figure className="proj-video">
-                <LazyEmbed src={`/api/video/${BUILD_VIDEO.guid}`} title="The Software Engineer builds a clinic booking app" caption="Watch a build" poster={BUILD_VIDEO.poster} portrait load="click" className="reel-v" style={{ paddingTop: '177.78%' }} />
-                <figcaption>Watch the {LEAD} build this booking app, in 48 seconds. A demo build, in Urdu: the names are fictional and the time is speeded up.</figcaption>
-              </figure>
-            )}
-          </div>
-          <ol className="cur roles">
-            {ROLES.map((r, i) => (
-              <li key={r.name}><article>
-                <span className="no">{String(i + 1).padStart(2, '0')}</span>
-                <div><h3>{r.name}</h3><p>{r.does}</p><p className="build"><b>Hands over</b> {r.hands}</p></div>
-              </article></li>
-            ))}
-          </ol>
-          <div className="gets">
-            <h3>What the client receives</h3>
-            <ul>{RECEIVES.map((x) => <li key={x}>{x}</li>)}</ul>
-          </div>
-          <p>The other {N - 1} AI Employees win the client before the build and keep them after it. <a href="#ai-team">Meet all {N}</a></p>
-          <p className="fine">Example project. The clinic and every output named here are examples, not a DSP client.</p>
+        <section id="levels" aria-labelledby="lev-h"><Was ids="simulator client-project" />
+          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
+            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. <a href="#curriculum">Skip to the modules</a></p></div>
+          <Journey levels={JOURNEY} />
         </section>
 
         {welcomeEmbedPath && (
@@ -208,12 +181,6 @@ export default function MasteryPage() {
           <div className="head"><h2 id="gr-h">Your first international client project</h2><p>{mastery.graduationDefinition}</p></div>
           <CaseFile items={DELIVERABLES.map(({ n, name, accepted }) => ({ n, name, accepted }))} />
           <p className="fine">The brief and the 100-mark rubric are public: <Link href="/mastery/graduation">read the full rubric, the pass rules and the review procedure</Link>.</p>
-        </section>
-
-        <section id="levels" aria-labelledby="lev-h">
-          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
-            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. <a href="#curriculum">Skip to the modules</a></p></div>
-          <Journey levels={JOURNEY} />
         </section>
 
         <section id="curriculum" className="wrap" aria-labelledby="cur-h"><Was ids="modules" />
