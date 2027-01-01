@@ -22,9 +22,9 @@ import { CANONICAL, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import { STUDENT_BUILDS } from './students'
 import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
-import { GROUPS, MONTHLY, SAMPLE_VIDEO_GUID, SOLUTIONS } from './client-project'
+import { GROUPS, MONTHLY, SAMPLE_VIDEO_GUID } from './client-project'
 import { LEVELS } from '@/content/mastery/levels'
-import { HEADING, SUBLINE } from '@/content/message'
+import { HEADING, PART_1, PART_2, SUBLINE } from '@/content/message'
 import { DELIVERABLES } from '@/content/mastery/rubric'
 import { CHECKED, OPTIONAL, PRODUCTION, REQUIRED } from '@/content/mastery/tools-costs'
 import { EMPLOYEE_DETAIL, cap } from '@/content/mastery/ai-employees'
@@ -109,13 +109,16 @@ export default function MasteryPage() {
             <p className="hero-eye">AI Brain + {N} AI Employees</p>
             <h1>{HEADING}</h1>
             <p className="hero-line">{SUBLINE}</p>
-            <p className="hero-sub">The same AI Brain + {N} AI Employees our company, DSP, runs on. Already used by more than 300 professionals from different fields worldwide.</p>
-            <ul className="hero-sols" aria-label="Solutions you build for clients">{SOLUTIONS.map((x) => <li key={x}>{x}</li>)}</ul>
-            <div className="btns">
-              <a className="os-btn solid" href="#levels">See One Client Project</a>
-              <a className="os-btn line" href="#welcome">Watch the Demonstration</a>
+            {/* Owner, 1 Jan 2027: Part 1 and Part 2 sit here, in place of the old sub-line, list, buttons and refund line. */}
+            <div className="hero-two">
+              {[PART_1, PART_2].map((p, i) => (
+                <a key={p.label} href={i ? '#curriculum' : '#ai-team'}>
+                  <span className="h2-label">{p.label}</span>
+                  <b>{p.title}</b>
+                  <span>{p.line}</span>
+                </a>
+              ))}
             </div>
-            <p className="hero-facts">30 days with a personal supervisor. {mastery.refundPolicy}</p>
           </div>
           <HeroStage team={NAMES.map((name) => ({ name, say: EMPLOYEE_DETAIL[name].say }))} />
         </header>
@@ -132,8 +135,8 @@ export default function MasteryPage() {
           <p className="fine">{agency.revenue.footnote}</p>
         </section>
 
-        {/* Part 1 and Part 2, in the owner's words (1 Jan 2027), with the 18 solutions. */}
-        <OneMessage heading={false} local={['#ai-team', '#curriculum']} solutions />
+        {/* The 18 solutions, one per AI Employee (Part 1 and Part 2 are in the hero). */}
+        <OneMessage heading={false} parts={false} solutions />
 
         {welcomeEmbedPath && (
           <section id="welcome" className="film" aria-labelledby="film-h">

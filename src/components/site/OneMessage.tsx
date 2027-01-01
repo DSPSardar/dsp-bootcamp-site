@@ -8,24 +8,24 @@ import Link from 'next/link'
 import { HEADING, PART_1, PART_2, SOLUTION_OF, SUBLINE, SUPPORT, TEAMS } from '@/content/message'
 import './one-message.css'
 
-export default function OneMessage({ as: H = 'h2', heading = true, local, solutions = false }: {
-  as?: 'h1' | 'h2'; heading?: boolean; local?: readonly [string, string]; solutions?: boolean
+export default function OneMessage({ as: H = 'h2', heading = true, parts: showParts = true, local, solutions = false }: {
+  as?: 'h1' | 'h2'; heading?: boolean; parts?: boolean; local?: readonly [string, string]; solutions?: boolean
 }) {
   const parts = [PART_1, PART_2].map((p, i) => ({ ...p, href: local ? local[i] : p.href }))
   return (
-    <section className="onemsg" id="one-message" aria-label={heading ? undefined : 'The two parts'} aria-labelledby={heading ? 'one-message-h' : undefined}>
+    <section className="onemsg" id="one-message" aria-label={heading ? undefined : showParts ? 'The two parts' : `The ${Object.keys(SOLUTION_OF).length} solutions`} aria-labelledby={heading ? 'one-message-h' : undefined}>
       <div className="onemsg-in">
         {heading && <><H className="onemsg-h" id="one-message-h">{HEADING}</H><p className="onemsg-sub">{SUBLINE}</p></>}
-        <div className="onemsg-parts">
+        {showParts && <div className="onemsg-parts">
           {parts.map((p) => {
             const inner = <><span className="onemsg-label">{p.label}</span><span className="onemsg-title">{p.title}</span><span className="onemsg-line">{p.line}</span><span className="onemsg-go">{p.go} &rarr;</span></>
             return local
               ? <a className="onemsg-part" href={p.href} key={p.label}>{inner}</a>
               : <Link prefetch={false} className="onemsg-part" href={p.href} key={p.label}>{inner}</Link>
           })}
-        </div>
+        </div>}
         {solutions && (
-          <div className="onemsg-sols">
+          <div className="onemsg-sols" style={showParts ? undefined : { marginTop: 0 }}>
             {TEAMS.map((t) => (
               <div key={t.name}>
                 <h3>{t.name}</h3>

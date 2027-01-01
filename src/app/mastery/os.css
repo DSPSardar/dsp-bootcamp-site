@@ -445,3 +445,11 @@ html:has(.os),body:has(.os){overflow-x:clip}
    page menu then sticks, and still floats over the hero as before. */
 .os-sitebar .site-header{position:relative}
 .os .os-nav{position:sticky;left:auto;translate:none;margin:14px auto -62px}
+
+/* Part 1 and Part 2 in the hero (1 Jan 2027). */
+.os .hero-two{display:grid;gap:12px;margin-top:22px;max-width:560px}
+.os .hero-two a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;background:rgba(11,31,54,.55);color:var(--white);text-decoration:none;transition:border-color .2s}
+.os .hero-two a:hover{border-color:#F0B39A}
+.os .hero-two .h2-label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#F0B39A}
+.os .hero-two b{font-size:1.25rem;line-height:1.2}
+.os .hero-two a>span:last-child{font-size:.9375rem;line-height:1.5;color:var(--soft)}
