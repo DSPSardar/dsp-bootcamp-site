@@ -238,7 +238,8 @@ export const agency = {
     pkr: 10_000_000,
     /** Owner rule, 27 Dec 2026: always say "more than 1 crore (PKR 10 million)". */
     display: 'More than 1 crore (PKR 10 million)',
-    headline: 'More than 1 crore',
+    // Owner, 1 Jan 2027: the figure itself says what it is ("revenue", "views").
+    headline: 'More than 1 crore revenue',
     proofLabel: 'PKR 10 million in sales by our company, DSP, sold by two AI sales agents',
     label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
@@ -616,10 +617,10 @@ export const distribution: ReadonlyArray<DistributionStage> = [
     // call this figure "reel views". `highlight` must stay true of `period`.
     // 1 Jan 2027: Views 21M, Page Insights, custom range 1 Jul – 31 Dec 2026
     // (owner screenshot; the card shows the rounded figure only).
-    display: '21 million',
+    display: '21 million views',
     highlight: proofPeriod,
     exact: '21 million (rounded by Facebook)',
-    metric: 'views on our company\u2019s Facebook Page',
+    metric: 'on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
     period: '1 Jul – 31 Dec 2026',
   },
@@ -653,7 +654,7 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'More than 1 crore',
+    display: 'More than 1 crore revenue',
     highlight: proofPeriod,
     exact: 'Rs. 10,144,000',
     metric: 'PKR 10 million in sales by our company, DSP',
