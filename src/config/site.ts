@@ -238,11 +238,12 @@ export const agency = {
     pkr: 10_000_000,
     /** Owner rule, 27 Dec 2026: always say "more than 1 crore (PKR 10 million)". */
     display: 'More than 1 crore (PKR 10 million)',
-    headline: 'More than 1 crore',
+    // Owner, 1 Jan 2027: the figure itself says what it is ("revenue", "views").
+    headline: 'More than 1 crore revenue',
     proofLabel: 'PKR 10 million in sales by our company, DSP, sold by two AI sales agents',
     label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
-    asOf: '2026-12-27',
+    asOf: '2027-01-01',
   },
 
   /** Product proof bar — our own DSP Agent Hub numbers (DSP tenant). Update
@@ -255,15 +256,19 @@ export const agency = {
   proof: {
     // 30 Nov 2026, owner screenshot of DSP Reports (90-day view): Total
     // Leads 4,377 · Enrolled 488 (all time) · AI Handle Rate 48.0%.
-    leads: 4_377,
+    // 1 Jan 2027, owner screenshot of DSP Reports (90-day view): Total Leads
+    // 3,619 · Enrolled 541 · AI Handle Rate 50.6% · Revenue Rs. 10,144,000.
+    // Owner asked for the site to carry these latest figures.
+    leads: 3_619,
     // 27 Dec 2026: Enrolled 537 (all time), same page. Leads and zero-takeover
     // stay on the 30 Nov reading: the 90-day window has since moved.
-    sales: 537,
-    zeroTakeoverPct: 48.0,
+    // 1 Jan 2027: Enrolled 541 (all time), owner screenshot of DSP Reports.
+    sales: 541,
+    zeroTakeoverPct: 50.6,
     daysToLive: 7,
-    asOf: '2026-12-27',
+    asOf: '2027-01-01',
     kpiSource: 'Agent Hub Reports, 90-day view',
-    kpiAsOf: '2026-11-30',
+    kpiAsOf: '2027-01-01',
   },
 
   /** Zara's public WhatsApp demo line — confirmed Aug 2026: Zara works as
@@ -569,8 +574,9 @@ export const entity = {
    *  dashboard and move `studentsEnrolledAsOf` with it. */
   // 30 Nov 2026: "Enrolled: 488", DSP Reports header (owner screenshot).
   // 27 Dec 2026: "Enrolled: 537", DSP Reports header (owner screenshot).
-  studentsEnrolled: 537,
-  studentsEnrolledAsOf: '2026-12-27',
+  // 1 Jan 2027: "Enrolled: 541", DSP Reports header (owner screenshot).
+  studentsEnrolled: 541,
+  studentsEnrolledAsOf: '2027-01-01',
 } as const
 
 /** Owner, 27 Dec 2026: every result in the proof strips happened within six
@@ -609,12 +615,14 @@ export const distribution: ReadonlyArray<DistributionStage> = [
     // views, custom range 1 Jul – 27 Dec 2026, so just under six months; owner
     // asked for the time to be highlighted). Reels are about 87% of it, so never
     // call this figure "reel views". `highlight` must stay true of `period`.
-    display: '20 million+',
+    // 1 Jan 2027: Views 21M, Page Insights, custom range 1 Jul – 31 Dec 2026
+    // (owner screenshot; the card shows the rounded figure only).
+    display: '21 million views',
     highlight: proofPeriod,
-    exact: 20_329_078,
-    metric: 'views on our company\u2019s Facebook Page',
+    exact: '21 million (rounded by Facebook)',
+    metric: 'on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
-    period: '1 Jul – 27 Dec 2026',
+    period: '1 Jul – 31 Dec 2026',
   },
   {
     id: 'engagement',
@@ -628,30 +636,30 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'leads',
     stage: 'Leads',
-    display: '4,377',
-    exact: 4_377,
+    display: '3,619',
+    exact: 3_619,
     metric: 'leads processed by Zara on DSP Agent Hub',
     source: 'DSP Agent Hub Reports',
-    period: 'as of 30 Nov 2026 (90-day view)',
+    period: 'as of 1 Jan 2027 (90-day view)',
   },
   {
     id: 'customers',
     stage: 'Customers',
-    display: '537',
-    exact: 537,
+    display: '541',
+    exact: 541,
     metric: 'students enrolled, fee recorded',
     source: 'DSP Agent Hub · DSP Reports',
-    period: 'as of 27 Dec 2026',
+    period: 'as of 1 Jan 2027',
   },
   {
     id: 'revenue',
     stage: 'Revenue',
-    display: 'More than 1 crore',
+    display: 'More than 1 crore revenue',
     highlight: proofPeriod,
-    exact: 'Rs. 10,004,000',
+    exact: 'Rs. 10,144,000',
     metric: 'PKR 10 million in sales by our company, DSP',
     source: 'DSP Agent Hub · ASOS',
-    period: 'as of 27 Dec 2026',
+    period: 'as of 1 Jan 2027',
   },
 ]
 

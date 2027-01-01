@@ -1,9 +1,11 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
+import { SITE_NAV } from '@/content/nav'
 
-const LINKS = [['levels', 'One project'], ['stories', 'Stories'], ['ai-team', 'AI team'], ['curriculum', 'Curriculum'], ['price', 'Price'], ['faq', 'FAQ']] as const
-const SITE = [['/', 'Home'], ['/ai-brain', 'AI Brain'], ['/ai-employees', 'AI Employees'], ['/pricing', 'Pricing'], ['/agents/case-studies', 'Case Studies'], ['/about', 'About'], ['/blog', 'Blog']] as const
+const LINKS = [['part-1', 'Part 1'], ['part-2', 'Part 2'], ['support', 'Supervisor'], ['stories', 'Stories'], ['price', 'Price'], ['faq', 'FAQ']] as const
+// Home, then the same menu as every other page (src/content/nav.ts).
+const SITE = [['/', 'Home'], ...SITE_NAV.map((l) => [l.href, l.label])] as [string, string][]
 
 /** One bar. It knows where you are, and the menu holds the rest of the site. */
 export default function Nav({ enrol, zara }: { enrol: ReactNode; zara: ReactNode }) {

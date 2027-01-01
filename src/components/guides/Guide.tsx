@@ -12,6 +12,7 @@
 // The Urdu block is real content (lang="ur", dir="rtl") for the audience the
 // Urdu queries come from — never decoration. Facts about DSP come from
 // src/config/site.ts; the guide's own content is the page's responsibility.
+import { PART_1, PART_2 } from '@/content/message'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
@@ -124,8 +125,8 @@ export default function Guide({ path, title, crumb, eyebrow, answer, published, 
             {system && (
               <div className="guide-system">
                 <div className="grid3" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
-                  <div className="card"><div className="k">Your AI workforce</div><h3>An AI Brain with {brain.pack.employees} AI Employees</h3><p>The same system DSP runs on. Install it once, and they work from your business details the next day.</p></div>
-                  <div className="card"><div className="k">Build it yourself</div><h3>From your first website to production AI</h3><p>{mastery.modules} modules in Urdu and English, with a supervisor for 30 days.</p></div>
+                  <div className="card"><div className="k">{PART_1.label}: {PART_1.title}</div><h3>An AI Brain with {brain.pack.employees} AI Employees</h3><p>The same system DSP runs on. Install it once, and they work from your business details the next day.</p></div>
+                  <div className="card"><div className="k">{PART_2.label}: {PART_2.title}</div><h3>From your first website to production AI</h3><p>{mastery.modules} modules in Urdu and English, with a supervisor for 30 days.</p></div>
                 </div>
               </div>
             )}

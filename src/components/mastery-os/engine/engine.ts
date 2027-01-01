@@ -40,12 +40,22 @@ type Shot = { frame: [number, number]; pitch: number; yaw: number; calm: number 
 const SHOT: Record<Act, Shot> = {
   hero: { frame: [1.82, 1.52], pitch: 0, yaw: 0, calm: 1 },          // portrait: the object fills the frame
   sim: { frame: [1.95, 1.62], pitch: 0.1, yaw: 0, calm: 0.4 },        // the floor: brain above, team on the bench under it
-  team: { frame: [2.4, 1.76], pitch: 0.38, yaw: 0, calm: 0.35 },        // from above: three orbits, one per team
+  team: { frame: [2.4, 1.76], pitch: 0.38, yaw: 0, calm: 0.35 },        // from above: one orbit per team
   levels: { frame: [2.35, 1.66], pitch: 0.05, yaw: 0, calm: 0.45 },
   final: { frame: [3.15, 1.5], pitch: 0.13, yaw: 0, calm: 0.4 },      // the wide shot: everything the course builds, wired together
 }
 const LINKS = 21, TAU = Math.PI * 2
-const RING = [1.12, 1.68, 2.16]
+// One orbit per team, the largest team on the outer ring (four teams since
+// 1 Jan 2027; three still works).
+const RADII = [2.16, 1.74, 1.36, 1.0]
+let ringKey: number[] | null = null, ringVal: number[] = []
+function rings(teams: number[]): number[] {
+  if (ringKey === teams) return ringVal
+  const count = Math.max(...teams) + 1, size = Array.from({ length: count }, (_, t) => teams.filter((x) => x === t).length)
+  const order = size.map((_, t) => t).sort((a, b) => size[b] - size[a])
+  const out: number[] = []; order.forEach((t, rank) => { out[t] = RADII[Math.min(rank, RADII.length - 1)] })
+  ringKey = teams; ringVal = out; return out
+}
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -98,7 +108,7 @@ export class BrainEngine {
   private parts: { back: Mesh; front: Mesh; wires: Mesh; halos: Points }
   private drawings: { o: { value: number }; g: Group; level: number }[] = []
   private kit: { window: Group; shop: Group; rack: Group; orbits: Group; oo: { value: number } }
-  private spin = [0, 0, 0]
+  private spin = [0, 0, 0, 0]
   private arrive = 0
   private fx: { inner: WebGLRenderTarget; a: WebGLRenderTarget; b: WebGLRenderTarget; c: WebGLRenderTarget; d: WebGLRenderTarget; scene: Scene; cam: OrthographicCamera; quad: Mesh; blur: ShaderMaterial; bloom: ShaderMaterial } | null = null
   private bloomOn = false
@@ -182,7 +192,7 @@ export class BrainEngine {
     lv(3, drawFlow()); lv(4, drawWindow(1.08)); lv(5, drawRack()); lv(5, drawWindow(0.62, 0.72)); lv(6, drawShop())
     const ko = { value: 1 }, oo = { value: 0.4 }
     const orbit: number[][] = []
-    for (const r of RING) for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU, b = ((i + 1) / 96) * TAU; orbit.push([Math.cos(a) * r, 0, Math.sin(a) * r, Math.cos(b) * r, 0, Math.sin(b) * r]) }
+    for (const r of rings(o.teams)) for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU, b = ((i + 1) / 96) * TAU; orbit.push([Math.cos(a) * r, 0, Math.sin(a) * r, Math.cos(b) * r, 0, Math.sin(b) * r]) }
     this.kit = { window: make(drawWindow(), ko), shop: make(drawShop(), ko), rack: make(drawRack(), ko), orbits: make({ segs: orbit, panes: [] }, oo), oo }
 
     if (o.fx) {
@@ -345,13 +355,13 @@ export class BrainEngine {
     } else if (this.act === 'team') {
       p.brain = [1, 0.82, 0, 0.62, 0]; k.oo.value = 0.42
       const f = this.state.focus
-      for (let t = 0; t < 3; t++) {
+      for (let t = 0; t < this.spin.length; t++) {
         if (f !== null && teams[f] === t) this.spin[t] = lerp(this.spin[t], this.facing(f), 1 - Math.exp(-4.5 * dt))
-        else this.spin[t] += dt * (t === 1 ? -0.035 : 0.045)
+        else this.spin[t] += dt * (t % 2 ? -0.035 : 0.045)
       }
-      const seen = [0, 0, 0]
+      const seen = [0, 0, 0, 0]
       for (let i = 0; i < n.length; i++) {
-        const t = teams[i], a = (seen[t]++ / teams.filter((x) => x === t).length) * TAU + this.spin[t], r = RING[t]
+        const t = teams[i], a = (seen[t]++ / teams.filter((x) => x === t).length) * TAU + this.spin[t], r = rings(teams)[t]
         put(i, Math.cos(a) * r, -0.34, Math.sin(a) * r, 1.35)
       }
     } else {

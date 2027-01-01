@@ -3,20 +3,13 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { agency, site } from '@/config/site'
+import { SITE_NAV } from '@/content/nav'
 import { track } from '@/lib/track'
 
 // V3 nav (owner ruling 15 Sep 2026), identical to SiteHeader on the company
 // shell: AI Brain · AI Employees · Mastery · Agent Hub · Case Studies · About ·
 // Blog + one CTA [Talk to Zara] → WhatsApp. Guarded by test:nav.
-const links = [
-  { label: 'AI Brain', href: '/ai-brain' },
-  { label: 'AI Employees', href: '/ai-employees' },
-  { label: 'Mastery', href: '/mastery' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Case Studies', href: '/agents/case-studies' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
-]
+const links = SITE_NAV
 
 const CTA_LABEL = 'Talk to Zara'
 const CTA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`

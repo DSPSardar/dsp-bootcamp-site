@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { agency, site } from '@/config/site'
+import { SITE_NAV } from '@/content/nav'
 import TrackedLink from '@/components/site/TrackedLink'
 
 // V3 nav (owner ruling 15 Sep 2026), identical on both shells:
@@ -12,15 +13,7 @@ import TrackedLink from '@/components/site/TrackedLink'
 // anchor. /agents, /channelops, /academy/bootcamp and /contact are out of
 // nav but stay live and linked from both footers. scripts/check-nav-links.mjs
 // guards this list on both shells.
-const links = [
-  { label: 'AI Brain', href: '/ai-brain' },
-  { label: 'AI Employees', href: '/ai-employees' },
-  { label: 'Mastery', href: '/mastery' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Case Studies', href: '/agents/case-studies' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
-]
+const links = SITE_NAV
 
 const CTA_LABEL = 'Talk to Zara'
 const CTA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`

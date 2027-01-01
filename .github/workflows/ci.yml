@@ -36,6 +36,9 @@ jobs:
       - name: Nav and footer links
         run: npm run test:nav
 
+      - name: One message on every page
+        run: npm run test:message
+
       - name: Blog CTA
         run: npm run test:blog-cta
 
