@@ -34,7 +34,7 @@ export default function OneMessage({ as: H = 'h2', heading = true, parts: showPa
             ))}
           </div>
         )}
-        <p className="onemsg-support">{SUPPORT}{!local && <> <Link prefetch={false} href="/mastery" style={{ color: '#F0B39A' }}>See AI Mastery</Link></>}</p>
+        {showParts && <p className="onemsg-support">{SUPPORT}{!local && <> <Link prefetch={false} href="/mastery" style={{ color: '#F0B39A' }}>See AI Mastery</Link></>}</p>}
       </div>
     </section>
   )

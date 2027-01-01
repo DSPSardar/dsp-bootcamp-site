@@ -112,7 +112,7 @@ export default function MasteryPage() {
             {/* Owner, 1 Jan 2027: Part 1 and Part 2 sit here, in place of the old sub-line, list, buttons and refund line. */}
             <div className="hero-two">
               {[PART_1, PART_2].map((p, i) => (
-                <a key={p.label} href={i ? '#curriculum' : '#ai-team'}>
+                <a key={p.label} href={i ? '#part-2' : '#part-1'}>
                   <span className="h2-label">{p.label}</span>
                   <b>{p.title}</b>
                   <span>{p.line}</span>
@@ -135,8 +135,29 @@ export default function MasteryPage() {
           <p className="fine">{agency.revenue.footnote}</p>
         </section>
 
-        {/* The 18 solutions, one per AI Employee (Part 1 and Part 2 are in the hero). */}
+        {/* PART 1 (owner, 1 Jan 2027): the page is two parts, in his words. */}
+        <section id="part-1" className="wrap part" aria-labelledby="p1-h">
+          <p className="part-k">{PART_1.label}</p>
+          <h2 id="p1-h">{PART_1.title}</h2>
+          <p className="part-line">{PART_1.line}</p>
+          <ol className="part-steps">
+            <li><b>1</b>Download your AI Brain after Module 1.</li>
+            <li><b>2</b>Install it in Claude in under 25 minutes. Your supervisor helps you.</li>
+            <li><b>3</b>Tomorrow, give your first task to an AI Employee by name.</li>
+          </ol>
+        </section>
         <OneMessage heading={false} parts={false} solutions />
+
+        <section id="ai-team" className="wrap" aria-labelledby="team-h"><Was ids="why" />
+          <div className="head"><h2 id="team-h">Meet your {N} AI Employees.</h2>
+            <p>This is not a demo. More than 300 professionals from different fields are running it right now. Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</p></div>
+          <TeamMap teams={TEAMS} />
+          <div className="notes">
+            <p><b>Installed in under 25 minutes.</b> In Claude, with your supervisor on the call. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
+            <p><b>Your brand, built with them.</b> The AI Branding System takes you through 15 steps in 4 stages, Foundation, Identity, Presence and Reputation, with you approving the work.</p>
+            <p><b>On your own account.</b> Module 3 shows the free route; a paid Claude plan is optional.</p>
+          </div>
+        </section>
 
         {welcomeEmbedPath && (
           <section id="welcome" className="film" aria-labelledby="film-h">
@@ -146,6 +167,78 @@ export default function MasteryPage() {
             </div>
           </section>
         )}
+
+        <section id="monthly" className="wrap monthly" aria-labelledby="mo-h">
+          <div className="head"><h2 id="mo-h">What clients buy every month</h2>
+            <p>A solution is built once. Video and content are bought every month. They open the door, and they keep the client.</p></div>
+          <div className="notes">
+            {MONTHLY.map((m) => <p key={m.name}><b>{m.name}{m.label ? ` (${m.label})` : ''}</b>{m.line}</p>)}
+          </div>
+          {/* The slot for a real sample video: nothing is shown until the owner supplies one. */}
+          {SAMPLE_VIDEO_GUID && bunnyConfigured && <div className="sample"><LazyEmbed src={`/api/video/${SAMPLE_VIDEO_GUID}`} title="A sample video made with the Video Editor" load="click" /></div>}
+        </section>
+
+        {/* PART 2: the seven levels, each with its 3D piece from the same engine as the AI Brain. */}
+        <section id="part-2" className="wrap part" aria-labelledby="p2-h">
+          <p className="part-k">{PART_2.label}</p>
+          <h2 id="p2-h">{PART_2.title}</h2>
+          <p className="part-line">{PART_2.line}</p>
+          <ol className="part-levels">
+            {LEVELS.map((l) => (
+              <li key={l.n}><a href={`#level-${l.n}`}>
+                <img src={`/mastery/os/level-${l.n}.webp`} alt="" width={1132} height={800} loading="lazy" decoding="async" />
+                <span>Level {l.n}</span>
+                <b>{l.name}</b>
+                <em>{l.artefact}</em>
+              </a></li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="curriculum" className="wrap" aria-labelledby="cur-h"><Was ids="modules" />
+          <div className="head"><h2 id="cur-h">Seven levels. Sixteen modules.</h2>
+            <p>You describe what you want. AI writes the code. You ship it. About {mastery.lectureHours} hours of lessons today, cut into short chapters, plus {mastery.bonusHours} hours of bonus classes. <Link href="/mastery/curriculum">The full curriculum on one page</Link></p></div>
+          <Curriculum levels={CURRICULUM} />
+        </section>
+
+        <section id="levels" aria-labelledby="lev-h"><Was ids="simulator client-project" />
+          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
+            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. You build it with what the <a href="#curriculum">sixteen modules</a> teach.</p></div>
+          <Journey levels={JOURNEY} />
+        </section>
+
+        <section id="graduation" className="wrap" aria-labelledby="gr-h"><Was ids="portfolio" />
+          <div className="head"><h2 id="gr-h">Your first international client project</h2><p>{mastery.graduationDefinition}</p></div>
+          <CaseFile items={DELIVERABLES.map(({ n, name, accepted }) => ({ n, name, accepted }))} />
+          <p className="fine">The brief and the 100-mark rubric are public: <Link href="/mastery/graduation">read the full rubric, the pass rules and the review procedure</Link>.</p>
+        </section>
+
+        <section id="certificates" className="wrap cert" aria-labelledby="ce-h">
+          <figure><Image src="/mastery/cert-dsp-master.jpg" alt="DSP AI Agent Mastery certificate with its verification address" width={1366} height={928} sizes="(max-width: 900px) 100vw, 660px" /></figure>
+          <div>
+            <h2 id="ce-h">A certificate that links to your live project.</h2>
+            <p>Issued when you pass the Graduation Challenge. Its verification page shows your result, your live project and your repository. DSP&apos;s own certificate, not an accredited qualification.</p>
+            <h3>Along the way, three completion badges issued by Anthropic (Claude Academy)</h3>
+            <ul>
+              {[['cert-claude-101', 'Claude 101'], ['cert-claude-code-101', 'Claude Code 101'], ['cert-claude-cowork', 'Introduction to Claude Cowork']].map(([f, t]) => (
+                <li key={f}><Image src={`/mastery/${f}.jpg`} alt="" width={150} height={101} sizes="150px" /><span>{t}</span></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="support" className="wrap" aria-labelledby="su-h">
+          <div className="head"><h2 id="su-h">You are never on your own. Here is exactly what that means.</h2></div>
+          <div className="line30">
+            <div className="d30"><h3>Days 1 to 30</h3><p>A personal supervisor, from the AI Brain install on day one to your first level badges. Most people reach Level 2 or 3 inside the 30 days.</p></div>
+            <div className="after"><h3>After day 30</h3><p>The remaining levels at your own pace. Only the personal supervisor ends.</p></div>
+            <ul>
+              <li><b>Every weekend</b> a live debugging session with Sardar, recorded.</li>
+              <li><b>Any hour</b> Ustad, the AI tutor in your dashboard, trained on the course materials.</li>
+              <li><b>The group</b> the DSP WhatsApp group of professionals and alumni, with Sardar in it.</li>
+            </ul>
+          </div>
+        </section>
 
         <section id="stories" className="stories" aria-labelledby="st-h"><Was ids="students" />
           <div className="wrap">
@@ -163,60 +256,6 @@ export default function MasteryPage() {
           </div>
         </section>
 
-        <section id="monthly" className="wrap monthly" aria-labelledby="mo-h">
-          <div className="head"><h2 id="mo-h">What clients buy every month</h2>
-            <p>A solution is built once. Video and content are bought every month. They open the door, and they keep the client.</p></div>
-          <div className="notes">
-            {MONTHLY.map((m) => <p key={m.name}><b>{m.name}{m.label ? ` (${m.label})` : ''}</b>{m.line}</p>)}
-          </div>
-          {/* The slot for a real sample video: nothing is shown until the owner supplies one. */}
-          {SAMPLE_VIDEO_GUID && bunnyConfigured && <div className="sample"><LazyEmbed src={`/api/video/${SAMPLE_VIDEO_GUID}`} title="A sample video made with the Video Editor" load="click" /></div>}
-        </section>
-
-        <section id="ai-team" className="wrap" aria-labelledby="team-h"><Was ids="why" />
-          <div className="head"><h2 id="team-h">Meet your {N} AI Employees.</h2>
-            <p>This is not a demo. More than 300 professionals from different fields are running it right now. Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</p></div>
-          <TeamMap teams={TEAMS} />
-          <div className="notes">
-            <p><b>Installed in under 25 minutes.</b> In Claude, with your supervisor on the call. They keep work moving while you&apos;re away, and check in with you before anything goes out.</p>
-            <p><b>Your brand, built with them.</b> The AI Branding System takes you through 15 steps in 4 stages, Foundation, Identity, Presence and Reputation, with you approving the work.</p>
-            <p><b>On your own account.</b> Module 3 shows the free route; a paid Claude plan is optional.</p>
-          </div>
-        </section>
-
-        <section id="graduation" className="wrap" aria-labelledby="gr-h"><Was ids="portfolio" />
-          <div className="head"><h2 id="gr-h">Your first international client project</h2><p>{mastery.graduationDefinition}</p></div>
-          <CaseFile items={DELIVERABLES.map(({ n, name, accepted }) => ({ n, name, accepted }))} />
-          <p className="fine">The brief and the 100-mark rubric are public: <Link href="/mastery/graduation">read the full rubric, the pass rules and the review procedure</Link>.</p>
-        </section>
-
-        <section id="curriculum" className="wrap" aria-labelledby="cur-h"><Was ids="modules" />
-          <div className="head"><h2 id="cur-h">Sixteen modules, in teaching order.</h2>
-            <p>You describe what you want. AI writes the code. You ship it. About {mastery.lectureHours} hours of lessons today, cut into short chapters, plus {mastery.bonusHours} hours of bonus classes. <Link href="/mastery/curriculum">The full curriculum on one page</Link></p></div>
-          <Curriculum levels={CURRICULUM} />
-        </section>
-
-        {/* Owner, 1 Jan 2027: the client project comes after the curriculum, so people see what is taught before what they build with it. */}
-        <section id="levels" aria-labelledby="lev-h"><Was ids="simulator client-project" />
-          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
-            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. You build it with what the <a href="#curriculum">sixteen modules</a> teach.</p></div>
-          <Journey levels={JOURNEY} />
-        </section>
-
-        <section id="certificates" className="wrap cert" aria-labelledby="ce-h">
-          <figure><Image src="/mastery/cert-dsp-master.jpg" alt="DSP AI Agent Mastery certificate with its verification address" width={1366} height={928} sizes="(max-width: 900px) 100vw, 660px" /></figure>
-          <div>
-            <h2 id="ce-h">A certificate that links to your live project.</h2>
-            <p>Issued when you pass the Graduation Challenge. Its verification page shows your result, your live project and your repository. DSP&apos;s own certificate, not an accredited qualification.</p>
-            <h3>Along the way, three completion badges issued by Anthropic (Claude Academy)</h3>
-            <ul>
-              {[['cert-claude-101', 'Claude 101'], ['cert-claude-code-101', 'Claude Code 101'], ['cert-claude-cowork', 'Introduction to Claude Cowork']].map(([f, t]) => (
-                <li key={f}><Image src={`/mastery/${f}.jpg`} alt="" width={150} height={101} sizes="150px" /><span>{t}</span></li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section id="instructor" className="wrap teacher" aria-labelledby="te-h">
           <div className="teacher-img"><Image src={founder.image} alt="Sardar Ghaffar, founder and lead instructor, Digital Services Program" width={900} height={1125} sizes="(max-width: 900px) 100vw, 520px" /></div>
           <div>
@@ -227,19 +266,6 @@ export default function MasteryPage() {
               <li>Agentic AI Foundations, <mark>Harvard Online</mark> (2026)</li>
               <li><a href={founder.credentials[0].url} target="_blank" rel="noopener noreferrer">Gemini Certified Educator, Google for Education</a></li>
               <li><a href={founder.credentials[1].url} target="_blank" rel="noopener noreferrer">Google/Kaggle AI Agents Intensive certification</a></li>
-            </ul>
-          </div>
-        </section>
-
-        <section id="support" className="wrap" aria-labelledby="su-h">
-          <div className="head"><h2 id="su-h">You are never on your own. Here is exactly what that means.</h2></div>
-          <div className="line30">
-            <div className="d30"><h3>Days 1 to 30</h3><p>A personal supervisor, from the AI Brain install on day one to your first level badges. Most people reach Level 2 or 3 inside the 30 days.</p></div>
-            <div className="after"><h3>After day 30</h3><p>The remaining levels at your own pace. Only the personal supervisor ends.</p></div>
-            <ul>
-              <li><b>Every weekend</b> a live debugging session with Sardar, recorded.</li>
-              <li><b>Any hour</b> Ustad, the AI tutor in your dashboard, trained on the course materials.</li>
-              <li><b>The group</b> the DSP WhatsApp group of professionals and alumni, with Sardar in it.</li>
             </ul>
           </div>
         </section>

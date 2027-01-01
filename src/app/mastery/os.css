@@ -453,3 +453,21 @@ html:has(.os),body:has(.os){overflow-x:clip}
 .os .hero-two .h2-label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#F0B39A}
 .os .hero-two b{font-size:1.25rem;line-height:1.2}
 .os .hero-two a>span:last-child{font-size:.9375rem;line-height:1.5;color:var(--soft)}
+
+/* The two parts of the page (1 Jan 2027). */
+.os .part{padding-top:72px;padding-bottom:8px}
+.os .part-k{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--copper);color:#fff;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+.os .part h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.05;max-width:20ch}
+.os .part-line{max-width:62ch;margin-top:14px;font-size:1.125rem;color:var(--soft)}
+.os .part-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;padding:0}
+.os .part-steps li{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;color:var(--white);font-size:1rem;line-height:1.45}
+.os .part-steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--copper);color:#fff;display:grid;place-items:center;font-size:.9375rem}
+.os .part-levels{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:28px;padding:0}
+.os .part-levels a{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px;border:1px solid var(--rule);border-radius:16px;color:var(--white);text-decoration:none;transition:border-color .2s}
+.os .part-levels a:hover{border-color:#F0B39A}
+.os .part-levels img{width:100%;height:auto;aspect-ratio:1132/800;object-fit:contain;margin-bottom:6px}
+.os .part-levels span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#F0B39A}
+.os .part-levels b{font-size:1rem;line-height:1.2}
+.os .part-levels em{font-style:normal;font-size:.8125rem;line-height:1.4;color:var(--soft)}
+@media(max-width:1100px){.os .part-levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.os .part{padding-top:52px}.os .part-steps{grid-template-columns:1fr}.os .part-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}

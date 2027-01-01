@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SITE_NAV } from '@/content/nav'
 
-const LINKS = [['stories', 'Stories'], ['ai-team', 'AI team'], ['curriculum', 'Curriculum'], ['levels', 'One project'], ['price', 'Price'], ['faq', 'FAQ']] as const
+const LINKS = [['part-1', 'Part 1'], ['part-2', 'Part 2'], ['support', 'Supervisor'], ['stories', 'Stories'], ['price', 'Price'], ['faq', 'FAQ']] as const
 // Home, then the same menu as every other page (src/content/nav.ts).
 const SITE = [['/', 'Home'], ...SITE_NAV.map((l) => [l.href, l.label])] as [string, string][]
 
