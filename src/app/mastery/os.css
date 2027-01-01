@@ -440,3 +440,8 @@ html:has(.os),body:has(.os){overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   .os *,.os *::before{animation:none!important;transition:none!important}
 }
+
+/* Site header above the page menu (1 Jan 2027). The site bar scrolls away; the
+   page menu then sticks, and still floats over the hero as before. */
+.os-sitebar .site-header{position:relative}
+.os .os-nav{position:sticky;left:auto;translate:none;margin:14px auto -62px}

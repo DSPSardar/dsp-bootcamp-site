@@ -11,6 +11,7 @@ import HeroStage from '@/components/mastery-os/Hero'
 import TeamMap from '@/components/mastery-os/TeamMap'
 import Journey from '@/components/mastery-os/Journey'
 import Nav from '@/components/mastery-os/Nav'
+import SiteHeader from '@/components/site/SiteHeader'
 import { CaseFile, Curriculum } from '@/components/mastery-os/Explorer'
 import { StageAnchor, StageHost } from '@/components/mastery-os/stage'
 import { breadcrumbLd } from '@/lib/schema'
@@ -27,6 +28,7 @@ import { DELIVERABLES } from '@/content/mastery/rubric'
 import { CHECKED, OPTIONAL, PRODUCTION, REQUIRED } from '@/content/mastery/tools-costs'
 import { EMPLOYEE_DETAIL, cap } from '@/content/mastery/ai-employees'
 import brain from '@/content/mastery/ai-brain.json'
+import '@/app/site.css'
 import './os.css'
 
 // /mastery, the redesign the owner approved on 30 Dec 2026, repositioned on
@@ -89,6 +91,9 @@ export default function MasteryPage() {
   const enrol = (section: number, location: string, cls = 'os-btn solid') => <EnrolButton href={ENROL} section={section} location={location} className={cls} />
   const zara = (section: number, location: string, text: string, cls = 'os-btn line') => <WhatsAppButton href={ZARA} section={section} location={location} className={cls}>{text}</WhatsAppButton>
   return (
+    <>
+    {/* The same site header as every other page (owner, 1 Jan 2027): back and forward from /mastery. */}
+    <div className="dsp-site os-sitebar"><SiteHeader /></div>
     <div className={`os ${display.variable} ${mono.variable}`} id="top">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(masterySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: 'AI Agent Mastery', path: '/mastery' }])) }} />
@@ -291,5 +296,6 @@ export default function MasteryPage() {
         <p><a href={socials.facebook}>Facebook</a> <a href={socials.youtube}>YouTube</a> <a href={socials.linkedin}>LinkedIn</a> <Link href="/contact">Contact</Link> <Link href="/blog">Free lessons on the blog</Link></p>
       </div></footer>
     </div>
+    </>
   )
 }
