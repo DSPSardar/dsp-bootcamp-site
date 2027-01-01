@@ -255,16 +255,19 @@ export const agency = {
   proof: {
     // 30 Nov 2026, owner screenshot of DSP Reports (90-day view): Total
     // Leads 4,377 · Enrolled 488 (all time) · AI Handle Rate 48.0%.
-    leads: 4_377,
+    // 1 Jan 2027, owner screenshot of DSP Reports (90-day view): Total Leads
+    // 3,619 · Enrolled 541 · AI Handle Rate 50.6% · Revenue Rs. 10,144,000.
+    // Owner asked for the site to carry these latest figures.
+    leads: 3_619,
     // 27 Dec 2026: Enrolled 537 (all time), same page. Leads and zero-takeover
     // stay on the 30 Nov reading: the 90-day window has since moved.
     // 1 Jan 2027: Enrolled 541 (all time), owner screenshot of DSP Reports.
     sales: 541,
-    zeroTakeoverPct: 48.0,
+    zeroTakeoverPct: 50.6,
     daysToLive: 7,
     asOf: '2027-01-01',
     kpiSource: 'Agent Hub Reports, 90-day view',
-    kpiAsOf: '2026-11-30',
+    kpiAsOf: '2027-01-01',
   },
 
   /** Zara's public WhatsApp demo line — confirmed Aug 2026: Zara works as
@@ -611,12 +614,14 @@ export const distribution: ReadonlyArray<DistributionStage> = [
     // views, custom range 1 Jul – 27 Dec 2026, so just under six months; owner
     // asked for the time to be highlighted). Reels are about 87% of it, so never
     // call this figure "reel views". `highlight` must stay true of `period`.
-    display: '20 million+',
+    // 1 Jan 2027: Views 21M, Page Insights, custom range 1 Jul – 31 Dec 2026
+    // (owner screenshot; the card shows the rounded figure only).
+    display: '21 million',
     highlight: proofPeriod,
-    exact: 20_329_078,
+    exact: '21 million (rounded by Facebook)',
     metric: 'views on our company\u2019s Facebook Page',
     source: 'Facebook Page Insights',
-    period: '1 Jul – 27 Dec 2026',
+    period: '1 Jul – 31 Dec 2026',
   },
   {
     id: 'engagement',
@@ -630,11 +635,11 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'leads',
     stage: 'Leads',
-    display: '4,377',
-    exact: 4_377,
+    display: '3,619',
+    exact: 3_619,
     metric: 'leads processed by Zara on DSP Agent Hub',
     source: 'DSP Agent Hub Reports',
-    period: 'as of 30 Nov 2026 (90-day view)',
+    period: 'as of 1 Jan 2027 (90-day view)',
   },
   {
     id: 'customers',
