@@ -22,7 +22,7 @@ import { CANONICAL, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import { STUDENT_BUILDS } from './students'
 import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
-import { GROUPS, MONTHLY, SAMPLE_VIDEO_GUID } from './client-project'
+import { GROUPS } from './client-project'
 import { LEVELS } from '@/content/mastery/levels'
 import { HEADING, PART_1, PART_2, SUBLINE } from '@/content/message'
 import { DELIVERABLES } from '@/content/mastery/rubric'
@@ -63,7 +63,6 @@ const DEV_ROLES = 'Runs 10 roles: Requirements, Architect, Database, Backend, Fr
 // (src/content/message.ts reads them from the pack data).
 const grouped = GROUPS.flatMap((g) => g.employees)
 if (grouped.length !== NAMES.length || new Set(grouped).size !== NAMES.length || grouped.some((n) => !NAMES.includes(n))) throw new Error('/mastery: the four groups must hold exactly the AI Brain pack\'s AI Employees, each once')
-if (MONTHLY.some((m) => !NAMES.includes(m.name))) throw new Error('/mastery: client-project.ts names an AI Employee who is not in the AI Brain pack')
 const TEAMS = GROUPS.map((t) => ({
   name: t.name,
   people: t.employees.map((name) => {
@@ -167,16 +166,6 @@ export default function MasteryPage() {
             </div>
           </section>
         )}
-
-        <section id="monthly" className="wrap monthly" aria-labelledby="mo-h">
-          <div className="head"><h2 id="mo-h">What clients buy every month</h2>
-            <p>A solution is built once. Video and content are bought every month. They open the door, and they keep the client.</p></div>
-          <div className="notes">
-            {MONTHLY.map((m) => <p key={m.name}><b>{m.name}{m.label ? ` (${m.label})` : ''}</b>{m.line}</p>)}
-          </div>
-          {/* The slot for a real sample video: nothing is shown until the owner supplies one. */}
-          {SAMPLE_VIDEO_GUID && bunnyConfigured && <div className="sample"><LazyEmbed src={`/api/video/${SAMPLE_VIDEO_GUID}`} title="A sample video made with the Video Editor" load="click" /></div>}
-        </section>
 
         {/* PART 2: the seven levels, each with its 3D piece from the same engine as the AI Brain. */}
         <section id="part-2" className="wrap part" aria-labelledby="p2-h">
