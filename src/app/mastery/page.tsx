@@ -12,6 +12,7 @@ import TeamMap from '@/components/mastery-os/TeamMap'
 import Journey from '@/components/mastery-os/Journey'
 import Nav from '@/components/mastery-os/Nav'
 import SiteHeader from '@/components/site/SiteHeader'
+import OneMessage from '@/components/site/OneMessage'
 import { CaseFile, Curriculum } from '@/components/mastery-os/Explorer'
 import { StageAnchor, StageHost } from '@/components/mastery-os/stage'
 import { breadcrumbLd } from '@/lib/schema'
@@ -34,8 +35,8 @@ import './os.css'
 // /mastery, the redesign the owner approved on 30 Dec 2026, repositioned on
 // 1 Jan 2027 around building solutions for international clients. One 3D stage
 // (the AI Brain) travels down the page; the seven-level demo ("Build a home tour
-// app", one fictional client project) comes straight after the proof strip, in
-// the place the simulator once had (its files stay for `npm run test:demos`). The HTML and still images
+// app", one fictional client project) comes after the curriculum (owner, 1 Jan
+// 2027; it first sat after the proof strip) (its files stay for `npm run test:demos`). The HTML and still images
 // carry the whole page; the 3D is an extra (src/components/mastery-os/stage.tsx).
 // The page never says "student": it says "professionals", or "you".
 // Facts, FAQ and modules are rendered from the same data files as the JSON-LD
@@ -131,11 +132,8 @@ export default function MasteryPage() {
           <p className="fine">{agency.revenue.footnote}</p>
         </section>
 
-        <section id="levels" aria-labelledby="lev-h"><Was ids="simulator client-project" />
-          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
-            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. <a href="#curriculum">Skip to the modules</a></p></div>
-          <Journey levels={JOURNEY} />
-        </section>
+        {/* Part 1 and Part 2, in the owner's words (1 Jan 2027), with the 18 solutions. */}
+        <OneMessage heading={false} local={['#ai-team', '#curriculum']} solutions />
 
         {welcomeEmbedPath && (
           <section id="welcome" className="film" aria-labelledby="film-h">
@@ -193,6 +191,13 @@ export default function MasteryPage() {
           <div className="head"><h2 id="cur-h">Sixteen modules, in teaching order.</h2>
             <p>You describe what you want. AI writes the code. You ship it. About {mastery.lectureHours} hours of lessons today, cut into short chapters, plus {mastery.bonusHours} hours of bonus classes. <Link href="/mastery/curriculum">The full curriculum on one page</Link></p></div>
           <Curriculum levels={CURRICULUM} />
+        </section>
+
+        {/* Owner, 1 Jan 2027: the client project comes after the curriculum, so people see what is taught before what they build with it. */}
+        <section id="levels" aria-labelledby="lev-h"><Was ids="simulator client-project" />
+          <div className="wrap head"><h2 id="lev-h">Build a home tour app.</h2>
+            <p>Help Sara tour Maple House in Austin, Texas. Run a short demo at each step, from her first message to your client proposal. Juniper Realty is a fictional client. You build it with what the <a href="#curriculum">sixteen modules</a> teach.</p></div>
+          <Journey levels={JOURNEY} />
         </section>
 
         <section id="certificates" className="wrap cert" aria-labelledby="ce-h">

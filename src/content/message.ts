@@ -12,7 +12,8 @@ export const SUBLINE = 'Let Your AI Employees Do the Work.'
 export const PART_1 = {
   label: 'Part 1',
   title: 'Download it. Put it to work.',
-  line: `Your AI Brain with ${N} AI Employees is already built. You do not start from zero. You download it, install it, and give your first task the next day.`,
+  // Owner's words, 1 Jan 2027. The 18 solutions are SOLUTION_OF below, one per AI Employee.
+  line: `Your AI Brain with ${N} AI-Powered Business Solutions for International Clients, already built. You do not start from zero. You download it, install it, and give your first task the next day.`,
   href: '/ai-employees',
   go: `See the ${N} AI Employees`,
 } as const
@@ -20,7 +21,8 @@ export const PART_1 = {
 export const PART_2 = {
   label: 'Part 2',
   title: 'You describe it. AI writes the code. You ship it.',
-  line: `Seven levels, from ${LEVELS[0].name} to ${LEVELS[LEVELS.length - 1].name}. You build the same kind of system yourself, step by step.`,
+  // Owner's words, 1 Jan 2027: taught in seven levels, each one named.
+  line: `We teach you in seven levels: ${LEVELS.map((l) => l.name).join(', ')}.`,
   href: '/mastery/curriculum',
   go: 'See the seven levels',
 } as const

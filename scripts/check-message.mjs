@@ -16,7 +16,7 @@ if (!heading || !subline) fail('src/content/message.ts: HEADING and SUBLINE must
 
 // 1. Every main page shows the message from the shared file.
 const band = ['src/app/ai-brain/page.tsx', 'src/app/ai-employees/page.tsx', 'src/app/pricing/page.tsx', 'src/app/about/page.tsx']
-for (const f of band) if (!read(f).includes('<OneMessage')) fail(`${f}: must show the <OneMessage /> band`)
+for (const f of [...band, 'src/app/mastery/page.tsx']) if (!read(f).includes('<OneMessage')) fail(`${f}: must show the <OneMessage /> band (Part 1 and Part 2)`)
 for (const f of ['src/app/page.tsx', 'src/app/mastery/page.tsx']) {
   const s = read(f)
   if (!s.includes("from '@/content/message'") || !s.includes('<h1>{HEADING}</h1>')) fail(`${f}: the h1 must be {HEADING} from src/content/message.ts`)

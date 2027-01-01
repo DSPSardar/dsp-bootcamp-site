@@ -14,3 +14,11 @@ section.onemsg .onemsg-go{font-weight:600;font-size:15px;color:#F0B39A}
 section.onemsg .onemsg-support{margin:22px 0 0;font-size:15.5px;color:rgba(255,255,255,.84)}
 @media(max-width:760px){section.onemsg{padding:40px 0}section.onemsg .onemsg-parts{grid-template-columns:1fr;gap:12px}section.onemsg .onemsg-part{padding:18px}}
 @media(prefers-reduced-motion:reduce){section.onemsg .onemsg-part{transition:none}}
+section.onemsg .onemsg-sols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+section.onemsg .onemsg-sols h3{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#F0B39A;font-weight:600}
+section.onemsg .onemsg-sols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+section.onemsg .onemsg-sols li{display:flex;flex-direction:column;gap:2px;padding:0}
+section.onemsg .onemsg-sols b{font-size:15.5px;line-height:1.3;color:#fff;font-weight:600}
+section.onemsg .onemsg-sols span{font-size:13.5px;color:rgba(255,255,255,.7)}
+@media(max-width:900px){section.onemsg .onemsg-sols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){section.onemsg .onemsg-sols{grid-template-columns:1fr}}
