@@ -27,12 +27,6 @@ export const MONTHLY: readonly { name: string; label?: string; line: string }[] 
  *  point this at a generated or invented sample. */
 export const SAMPLE_VIDEO_GUID: string | null = null
 
-/** The 18 AI Employees under the four client-work headings. Names only: the
- *  job lines stay in ai-employees.ts, and the page stops the build if these
- *  eighteen are not exactly the pack's eighteen. */
-export const GROUPS: readonly { name: string; employees: readonly string[] }[] = [
-  { name: 'Win the client', employees: ['Outreach Expert', 'Competitor Analyst', 'Proposal Writer', 'Follow-up Manager', 'Presentation Designer'] },
-  { name: 'Build the solution', employees: ['Software Engineer', 'Brand Strategist', 'Brand Designer'] },
-  { name: 'Grow the client', employees: ['Content Creator', 'Social Growth Strategist', 'YouTube Growth Strategist', 'Ads Reviewer', 'SEO & AI Search Specialist', 'PR & Reputation Manager', 'Poster Designer', 'Video Editor'] },
-  { name: 'Run and retain', employees: ['Personal Assistant', 'Customer Support'] },
-]
+/** The four client-work teams now live with the pack data (ai-brain.json), so
+ *  every page and the 3D brain show the same four. */
+export { TEAMS as GROUPS } from '@/content/message'

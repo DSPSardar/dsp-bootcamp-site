@@ -16,6 +16,14 @@ const navSources = [
   'src/components/site/SiteHeader.tsx', // company shell
 ]
 
+{
+  const nav = readFileSync(join(root, 'src/content/nav.ts'), 'utf8')
+  const missing = ['/ai-brain', '/ai-employees', '/pricing', '/mastery', '/agents/case-studies', '/about', '/blog'].filter((href) => !nav.includes(`href: '${href}'`))
+  if (missing.length > 0) { console.error(`src/content/nav.ts: missing required nav links: ${missing.join(', ')}`); process.exitCode = 1 }
+  const os = readFileSync(join(root, 'src/components/mastery-os/Nav.tsx'), 'utf8')
+  if (!os.includes("from '@/content/nav'")) { console.error('src/components/mastery-os/Nav.tsx: the /mastery menu must read src/content/nav.ts'); process.exitCode = 1 }
+}
+
 const requiredLinks = [
   '/ai-employees',
   '/pricing',
@@ -43,9 +51,14 @@ let failed = false
 for (const file of navSources) {
   const source = readFileSync(join(root, file), 'utf8')
 
-  const missing = requiredLinks.filter((href) => !source.includes(`href: '${href}'`))
-  if (missing.length > 0) {
-    console.error(`${file}: missing required nav links: ${missing.join(', ')}`)
+  // Since 1 Jan 2027 the list lives in src/content/nav.ts; a menu must read it
+  // and must not keep a copy of its own.
+  if (!source.includes("from '@/content/nav'") || !source.includes('SITE_NAV')) {
+    console.error(`${file}: must read its links from src/content/nav.ts (SITE_NAV)`)
+    failed = true
+  }
+  if (/href: '\//.test(source)) {
+    console.error(`${file}: keeps its own nav links; they belong in src/content/nav.ts`)
     failed = true
   }
 

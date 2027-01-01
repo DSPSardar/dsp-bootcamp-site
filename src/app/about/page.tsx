@@ -8,6 +8,7 @@
 // The FAQ answers the questions an engine asks about the entity, including
 // the two name collisions (the government "digital services programme" and
 // the DSP acronym). No prices here: they live on /mastery and /pricing.
+import { PART_1, PART_2 } from '@/content/message'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -16,6 +17,7 @@ import { cofounder, entity, founder, mastery, site } from '@/config/site'
 import { ogImage } from '@/lib/og'
 import brain from '@/content/mastery/ai-brain.json'
 import Mentions from '@/components/site/Mentions'
+import OneMessage from '@/components/site/OneMessage'
 import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 import { PAGE_LAST_MODIFIED } from './seo'
 
@@ -92,6 +94,7 @@ export default function AboutPage() {
           <p className="hero-refund">Last updated 19 December 2026</p>
         </div>
       </div></header>
+      <OneMessage />
 
       {/* 2. WHAT DSP DOES */}
       <section className="band"><div className="wrap">
@@ -99,8 +102,8 @@ export default function AboutPage() {
         <h2>One product: DSP AI Agent Mastery.</h2>
         <p className="lead wide">DSP sells one thing, at one price. You get the AI team and you learn to build it.</p>
         <div className="grid3">
-          <div className="card"><div className="k">Your AI workforce</div><h3>An AI Brain with {N} AI Employees</h3><p>The AI Brain holds your business, your voice and your goals. Your AI Employees read it before every job, and start work the day after you install it. <Link className="il" href="/ai-employees">See the {N} AI Employees</Link>.</p></div>
-          <div className="card"><div className="k">Build it yourself</div><h3>From your first website to production AI</h3><p>Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed. You describe it, AI writes the code.</p></div>
+          <div className="card"><div className="k">{PART_1.label}: {PART_1.title}</div><h3>An AI Brain with {N} AI Employees</h3><p>The AI Brain holds your business, your voice and your goals. Your AI Employees read it before every job, and start work the day after you install it. <Link className="il" href="/ai-employees">See the {N} AI Employees</Link>.</p></div>
+          <div className="card"><div className="k">{PART_2.label}: {PART_2.title}</div><h3>From your first website to production AI</h3><p>Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed. You describe it, AI writes the code.</p></div>
           <div className="card"><div className="k">How it is taught</div><h3>Self-paced, in Urdu and English</h3><p>Lifetime access, a supervisor for the first 30 days, WhatsApp debugging and weekend live sessions. No coding background needed.</p></div>
         </div>
         <p className="keyline">DSP sells this program with the same AI Employees it teaches you to run.</p>

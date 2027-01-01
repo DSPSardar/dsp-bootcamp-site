@@ -5,11 +5,13 @@
 // $750/$299) are retired: never publish them again. The price is read from
 // `mastery` in src/config/site.ts, so this page, the meta description and
 // the schema always agree with /mastery.
+import { PART_1, PART_2 } from '@/content/message'
 import type { Metadata } from 'next'
 import { ORGANIZATION_ID, breadcrumbLd as breadcrumbLd_build, faqPageLd } from '@/lib/schema'
 import { COURSE_ID } from '@/app/mastery/schema'
 import { PAGE_LAST_MODIFIED } from './seo'
 import Link from 'next/link'
+import OneMessage from '@/components/site/OneMessage'
 import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 import { mastery, site } from '@/config/site'
 import { ogImage } from '@/lib/og'
@@ -63,9 +65,9 @@ const webPageLd = {
 const breadcrumbLd = breadcrumbLd_build([{ name: 'Pricing', path: '/pricing' }])
 
 const included = [
-  'Your AI workforce: an AI Brain with 18 AI Employees, working for you from day one',
+  `${PART_1.title} An AI Brain with 18 AI Employees, working for you from day one`,
   'The AI Branding System, 15 steps',
-  `Build it yourself: ${mastery.modules} modules in seven levels, from your first website to production-ready AI agents`,
+  `${PART_2.title} ${mastery.modules} modules in seven levels, from your first website to production-ready AI agents`,
   '30 days with a supervisor',
   `${mastery.access} access`,
   'Urdu and English, no coding needed',
@@ -102,6 +104,7 @@ export default function PricingPage() {
           <p className="lead hero-sub">{ANSWER}</p>
         </div>
       </div></header>
+      <OneMessage />
 
       {/* 2 · THE ONE PLAN */}
       <section id="included" className="band"><div className="wrap">

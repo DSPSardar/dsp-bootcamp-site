@@ -15,7 +15,8 @@ import { ogImage } from '@/lib/og'
 import brain from '@/content/mastery/ai-brain.json'
 import { STUDENT_BUILDS } from '@/app/mastery/students'
 import LazyEmbed from '@/components/site/LazyEmbed'
-import BuildPath from '@/components/mastery/BuildPath'
+import LevelPath from '@/components/mastery/LevelPath'
+import { HEADING, PART_1, PART_2, SUBLINE, SUPPORT } from '@/content/message'
 import IntegrationAutomation, { AI_AUTOMATION_ANSWER, AI_INTEGRATION_ANSWER, IntegrationAutomationPill } from '@/components/mastery/IntegrationAutomation'
 import MasteryShell, { SeeMastery, TalkToZara } from '@/components/mastery/MasteryShell'
 
@@ -61,8 +62,8 @@ export default function HomePage() {
     <MasteryShell
       navTitle="Digital Services Program"
       navLinks={[
-        { href: '#part-1', label: 'Your AI team' },
-        { href: '#part-2', label: 'What you build' },
+        { href: '#part-1', label: 'Part 1: Download it' },
+        { href: '#part-2', label: 'Part 2: Seven levels' },
         { href: '#students', label: 'Students' },
         { href: '#instructor', label: 'Instructor' },
         { href: '#faq', label: 'FAQ' },
@@ -76,19 +77,20 @@ export default function HomePage() {
           <IntegrationAutomationPill />
           <p className="hero-label">DIGITAL SERVICES PROGRAM · AN AI COMPANY</p>
           <p className="hero-tagline hero-tagline-xl">With AI, anyone can build. No code needed.</p>
-          <h1>Digital Services Program: step by step AI training, in Urdu.</h1>
-          <p className="lead hero-sub">Digital Services Program (DSP) is an AI company in Islamabad, Pakistan. DSP teaches beginners, non-coders and business owners to build AI agents through <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>, with an AI Brain and {N} AI Employees. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
+          <h1>{HEADING}</h1>
+          <p className="hero-tagline">{SUBLINE}</p>
+          <p className="lead hero-sub">Digital Services Program (DSP) is an AI company in Islamabad, Pakistan, with step by step AI training in Urdu. DSP teaches beginners, non-coders and business owners to build AI agents through <Link className="il" href="/mastery">DSP AI Agent Mastery</Link>, with an AI Brain and {N} AI Employees. First, an AI team that works for you from tomorrow. Then, the skills to build your own AI, step by step.</p>
           <div className="hero-parts">
             <a className="hero-part" href="#part-1">
-              <span className="hp-label">YOUR AI WORKFORCE</span>
-              <span className="hp-h">Your AI team, at work from tomorrow.</span>
-              <span className="hp-line">An AI Brain that remembers your business, and {N} AI Employees that work from it.</span>
+              <span className="hp-label">{PART_1.label}</span>
+              <span className="hp-h">{PART_1.title}</span>
+              <span className="hp-line">{PART_1.line}</span>
               <span className="hp-go">See your AI team ↓</span>
             </a>
             <a className="hero-part" href="#part-2">
-              <span className="hp-label">BUILD IT YOURSELF</span>
-              <span className="hp-h">From your first website to production-ready AI.</span>
-              <span className="hp-line">Websites, web apps, chatbots, AI agents and multi-agent systems, tested, secured and deployed.</span>
+              <span className="hp-label">{PART_2.label}</span>
+              <span className="hp-h">{PART_2.title}</span>
+              <span className="hp-line">{PART_2.line}</span>
               <span className="hp-go">See what you&apos;ll build ↓</span>
             </a>
           </div>
@@ -96,7 +98,7 @@ export default function HomePage() {
             <SeeMastery location="home_hero" />
             <TalkToZara location="home_hero" />
           </div>
-          <p className="hero-refund">No coding needed · Urdu and English · Lifetime access</p>
+          <p className="hero-refund">{SUPPORT} No coding needed · Urdu and English · Lifetime access</p>
         </div>
       </div>
 
@@ -121,8 +123,8 @@ export default function HomePage() {
 
       {/* 3. PART 1 */}
       <section id="part-1"><div className="wrap">
-        <p className="part-label">YOUR AI WORKFORCE</p>
-        <h2>Your AI team, at work from tomorrow.</h2>
+        <p className="part-label">{PART_1.label}</p>
+        <h2>{PART_1.title}</h2>
         <p className="lead wide"><em>Using ChatGPT, Claude or Gemini on their own is like hiring an employee with no memory. Every chat starts from zero.</em></p>
         <p className="lead wide"><b>Your AI Brain fixes that. It holds your business, your voice and your goals, and every AI Employee reads it before starting work.</b></p>
         <div className="steps steps-3">
@@ -136,11 +138,11 @@ export default function HomePage() {
 
       {/* 4. PART 2 */}
       <section id="part-2" className="band"><div className="wrap">
-        <p className="part-label">BUILD IT YOURSELF</p>
-        <h2 className="h2-big">Anyone can build now. No code needed.</h2>
-        <p className="lead wide">Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, then test, secure and deploy them. You describe what you want. AI writes the code. You ship it.</p>
-        <h3 className="sub-h">Your build path</h3>
-        <BuildPath />
+        <p className="part-label">{PART_2.label}</p>
+        <h2 className="h2-big">{PART_2.title}</h2>
+        <p className="lead wide">Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, then test, secure and deploy them, in seven levels.</p>
+        <h3 className="sub-h">The seven levels</h3>
+        <LevelPath />
         <div className="cta-row sec-cta"><SeeMastery location="home_part_2" label="See the full curriculum" /></div>
       </div></section>
 

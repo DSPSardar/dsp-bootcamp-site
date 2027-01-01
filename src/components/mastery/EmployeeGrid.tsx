@@ -41,7 +41,7 @@ function jobOf(name: string) {
 }
 
 /** `compact` (the 2027 /mastery page, owner 30 Dec 2026): the 18 names in
- *  their three teams, one job line each, no software-team block. The ten
+ *  their teams, one job line each, no software-team block. The ten
  *  roles the Software Engineer runs are named in one line under its card. */
 export default function EmployeeGrid({ compact = false }: { compact?: boolean } = {}) {
   if (!brain.teams.some((t) => t.employees.includes(FEATURED))) {

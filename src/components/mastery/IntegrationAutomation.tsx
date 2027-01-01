@@ -1,3 +1,4 @@
+import { PART_1, PART_2 } from '@/content/message'
 import brain from '@/content/mastery/ai-brain.json'
 
 /** AI Integration + AI Automation (owner, 26 to 27 Dec 2026): the two things
@@ -69,8 +70,8 @@ export default function IntegrationAutomation({ children }: { children?: React.R
               {DAY.map(([time, job]) => <li key={time}><b>{time}</b><span>{job}</span></li>)}
             </ol>
           </div>
-          <p className="ia-label">YOUR AI AUTOMATION SYSTEM</p>
-          <h3>Download it. Put it to work.</h3>
+          <p className="ia-label">{PART_1.label}</p>
+          <h3>{PART_1.title}</h3>
           <p className="ia-answer">Your AI Brain with {N} AI Employees is a complete AI automation system, already built. You do not start from zero. You download it, install it, and give your first task the next day.</p>
           <ol className="ia-steps">
             {USE.map((s) => <li key={s}><span>{s}</span></li>)}
@@ -87,8 +88,8 @@ export default function IntegrationAutomation({ children }: { children?: React.R
             <span className="ia-core">AI Brain</span>
             {TOOLS.map((t) => <span className="ia-tool" key={t}>{t}</span>)}
           </div>
-          <p className="ia-label">BUILD IT YOURSELF</p>
-          <h3>From idea to live production, step by step.</h3>
+          <p className="ia-label">{PART_2.label}</p>
+          <h3>{PART_2.title}</h3>
           <p className="ia-answer">Then you learn how this system is made, so you can build one for any business. AI integration and AI automation, in Urdu, with no code.</p>
           <ol className="ia-steps">
             {PATH.map(([name, line]) => <li key={name}><span><b>{name}.</b> {line}</span></li>)}

@@ -22,6 +22,7 @@ import { MASTERY_CURRICULUM, moduleLabel } from './curriculum'
 import { MASTERY_FAQS } from './faqs'
 import { GROUPS, MONTHLY, SAMPLE_VIDEO_GUID, SOLUTIONS } from './client-project'
 import { LEVELS } from '@/content/mastery/levels'
+import { HEADING, SUBLINE } from '@/content/message'
 import { DELIVERABLES } from '@/content/mastery/rubric'
 import { CHECKED, OPTIONAL, PRODUCTION, REQUIRED } from '@/content/mastery/tools-costs'
 import { EMPLOYEE_DETAIL, cap } from '@/content/mastery/ai-employees'
@@ -55,8 +56,8 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
 const NAMES = brain.teams.flatMap((t) => t.employees)
 const TEAM_OF = brain.teams.flatMap((t, i) => t.employees.map(() => i))
 const DEV_ROLES = 'Runs 10 roles: Requirements, Architect, Database, Backend, Frontend, QA, Code Review, Security, Deploy, Docs.'
-// The 3D nodes keep the pack's order and its three teams (the artwork is not
-// touched); the list beside them uses the four client-work headings.
+// The 3D nodes and the list beside them use the same four client-work teams
+// (src/content/message.ts reads them from the pack data).
 const grouped = GROUPS.flatMap((g) => g.employees)
 if (grouped.length !== NAMES.length || new Set(grouped).size !== NAMES.length || grouped.some((n) => !NAMES.includes(n))) throw new Error('/mastery: the four groups must hold exactly the AI Brain pack\'s AI Employees, each once')
 if (MONTHLY.some((m) => !NAMES.includes(m.name))) throw new Error('/mastery: client-project.ts names an AI Employee who is not in the AI Brain pack')
@@ -100,8 +101,8 @@ export default function MasteryPage() {
           <div className="wrap hero-copy">
             <p className="hero-tag">With AI, anyone can build. No code needed.</p>
             <p className="hero-eye">AI Brain + {N} AI Employees</p>
-            <h1>Build AI-Powered Business Solutions for International Clients.</h1>
-            <p className="hero-line">Let Your AI Employees Do the Work.</p>
+            <h1>{HEADING}</h1>
+            <p className="hero-line">{SUBLINE}</p>
             <p className="hero-sub">The same AI Brain + {N} AI Employees our company, DSP, runs on. Already used by more than 300 professionals from different fields worldwide.</p>
             <ul className="hero-sols" aria-label="Solutions you build for clients">{SOLUTIONS.map((x) => <li key={x}>{x}</li>)}</ul>
             <div className="btns">

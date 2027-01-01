@@ -242,7 +242,7 @@ export const agency = {
     proofLabel: 'PKR 10 million in sales by our company, DSP, sold by two AI sales agents',
     label: 'closed on WhatsApp through DSP Agent Hub',
     footnote: 'DSP\u2019s own sales, recorded in the platform. Direct payments outside the system are not included.',
-    asOf: '2026-12-27',
+    asOf: '2027-01-01',
   },
 
   /** Product proof bar — our own DSP Agent Hub numbers (DSP tenant). Update
@@ -258,10 +258,11 @@ export const agency = {
     leads: 4_377,
     // 27 Dec 2026: Enrolled 537 (all time), same page. Leads and zero-takeover
     // stay on the 30 Nov reading: the 90-day window has since moved.
-    sales: 537,
+    // 1 Jan 2027: Enrolled 541 (all time), owner screenshot of DSP Reports.
+    sales: 541,
     zeroTakeoverPct: 48.0,
     daysToLive: 7,
-    asOf: '2026-12-27',
+    asOf: '2027-01-01',
     kpiSource: 'Agent Hub Reports, 90-day view',
     kpiAsOf: '2026-11-30',
   },
@@ -569,8 +570,9 @@ export const entity = {
    *  dashboard and move `studentsEnrolledAsOf` with it. */
   // 30 Nov 2026: "Enrolled: 488", DSP Reports header (owner screenshot).
   // 27 Dec 2026: "Enrolled: 537", DSP Reports header (owner screenshot).
-  studentsEnrolled: 537,
-  studentsEnrolledAsOf: '2026-12-27',
+  // 1 Jan 2027: "Enrolled: 541", DSP Reports header (owner screenshot).
+  studentsEnrolled: 541,
+  studentsEnrolledAsOf: '2027-01-01',
 } as const
 
 /** Owner, 27 Dec 2026: every result in the proof strips happened within six
@@ -637,21 +639,21 @@ export const distribution: ReadonlyArray<DistributionStage> = [
   {
     id: 'customers',
     stage: 'Customers',
-    display: '537',
-    exact: 537,
+    display: '541',
+    exact: 541,
     metric: 'students enrolled, fee recorded',
     source: 'DSP Agent Hub · DSP Reports',
-    period: 'as of 27 Dec 2026',
+    period: 'as of 1 Jan 2027',
   },
   {
     id: 'revenue',
     stage: 'Revenue',
     display: 'More than 1 crore',
     highlight: proofPeriod,
-    exact: 'Rs. 10,004,000',
+    exact: 'Rs. 10,144,000',
     metric: 'PKR 10 million in sales by our company, DSP',
     source: 'DSP Agent Hub · ASOS',
-    period: 'as of 27 Dec 2026',
+    period: 'as of 1 Jan 2027',
   },
 ]
 

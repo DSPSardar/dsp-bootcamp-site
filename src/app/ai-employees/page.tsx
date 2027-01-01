@@ -28,6 +28,7 @@ import MasteryClient from '@/app/mastery/MasteryClient'
 import { COURSE_ID } from '@/app/mastery/schema'
 import { agency, distribution, founder, mastery, site } from '@/config/site'
 import { PAGE_LAST_MODIFIED } from './seo'
+import OneMessage from '@/components/site/OneMessage'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import './ai-employees.css'
@@ -71,7 +72,7 @@ const TEAMS = brain.teams.map((t) => ({
   }),
 }))
 const EMPLOYEES = TEAMS.flatMap((t) => t.members)
-// Running number 01–18 across the three teams.
+// Running number 01–18 across the teams.
 const NUM = new Map(EMPLOYEES.map((e, i) => [e.name, String(i + 1).padStart(2, '0')]))
 // The count is derived, never typed: the page cannot claim a number the
 // AI Brain does not contain.
@@ -80,7 +81,7 @@ const COUNT = EMPLOYEES.length
 // The direct answer. First body text on the page, and reused verbatim as the
 // WebPage description — one string, never reworded per surface.
 const ANSWER =
-  `The ${COUNT} AI Employees are ready-made AI workers that come inside your AI Brain: ${TEAMS.map((t) => `${t.members.length} ${t.name === 'Get clients' ? 'to get clients' : t.name === 'Run the business' ? 'to run the business' : `for ${t.name.toLowerCase()}`}`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. The AI Brain holds who you are, how you work and your business details. You add it to Claude once, say an employee’s name and give the task, and it works as someone who already knows your business. They are included in ${mastery.name}, taught in Urdu and English by Sardar Ghaffar.`
+  `The ${COUNT} AI Employees are ready-made AI workers that come inside your AI Brain: ${TEAMS.map((t) => `${t.members.length} to ${t.name.toLowerCase()}`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. The AI Brain holds who you are, how you work and your business details. You add it to Claude once, say an employee’s name and give the task, and it works as someone who already knows your business. They are included in ${mastery.name}, taught in Urdu and English by Sardar Ghaffar.`
 
 // "Talk to Zara": the same label, colour and WhatsApp line as the header.
 const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
@@ -133,7 +134,7 @@ const webPageLd = {
 const faqs = [
   {
     q: `What are the ${COUNT} AI Employees?`,
-    a: `${COUNT} ready-made AI workers in three teams. ${TEAMS.map((t) => `${t.name}: ${t.members.map((m) => m.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`).join(' ')} Each one is a single file in your AI Brain.`,
+    a: `${COUNT} ready-made AI workers in ${TEAMS.length} teams. ${TEAMS.map((t) => `${t.name}: ${t.members.map((m) => m.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`).join(' ')} Each one is a single file in your AI Brain.`,
   },
   {
     q: 'What is the AI Brain?',
@@ -241,6 +242,7 @@ export default function AiEmployeesPage() {
     {proof.map((p) => (<li key={p.id} className={p.id === 'revenue' ? 'wide' : undefined}><b>{p.display}</b>{p.highlight && <em className="proof-time">{p.highlight}</em>}<span>{p.metric}</span></li>))}
   </ul>
 </div></header>
+<OneMessage />
 
 {/* ANSWER-FIRST DEFINITION — the same string as the WebPage description */}
 <section id="what" className="tight"><div className="wrap">

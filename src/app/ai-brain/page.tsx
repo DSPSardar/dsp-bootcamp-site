@@ -22,6 +22,8 @@ import MasteryClient from '@/app/mastery/MasteryClient'
 import { COURSE_ID } from '@/app/mastery/schema'
 import { agency, distribution, mastery, site, proofPeriod } from '@/config/site'
 import { PAGE_LAST_MODIFIED, SEO_DESCRIPTION, SEO_TITLE } from './seo'
+import { TEAMS as SITE_TEAMS } from '@/content/message'
+import OneMessage from '@/components/site/OneMessage'
 import '@/app/site.css'
 import '@/app/mastery/mastery.css'
 import '@/app/ai-employees/ai-employees.css'
@@ -47,9 +49,9 @@ const MAIN_LABEL = 'Get the AI Brain'
 const ZARA_HREF = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
 
 // The 18 AI Employees, one line each (WEBSITE-CONTENT.md 2).
-const TEAMS: { name: string; people: [string, string][] }[] = [
+const LINES: { name: string; people: [string, string][] }[] = [
   {
-    name: 'Get clients',
+    name: 'lines 1',
     people: [
       ['Outreach Expert', 'finds the right prospects and drafts the first message.'],
       ['Competitor Analyst', 'studies your competitors and shows the gap you can win.'],
@@ -58,7 +60,7 @@ const TEAMS: { name: string; people: [string, string][] }[] = [
     ],
   },
   {
-    name: 'Marketing and brand',
+    name: 'lines 2',
     people: [
       ['Brand Strategist', 'sets your mission, values, positioning, story and names, and checks every quarter that the brand still matches.'],
       ['Content Creator', 'posts, scripts, captions and emails in your voice.'],
@@ -73,7 +75,7 @@ const TEAMS: { name: string; people: [string, string][] }[] = [
     ],
   },
   {
-    name: 'Run the business',
+    name: 'lines 3',
     people: [
       ['Personal Assistant', 'plans your day and prepares you for meetings.'],
       ['Customer Support', 'drafts replies to questions and complaints.'],
@@ -82,7 +84,13 @@ const TEAMS: { name: string; people: [string, string][] }[] = [
     ],
   },
 ]
-// Running number 01–18 across the three teams.
+// The job lines above are regrouped under the site's four teams (message.ts).
+const LINE_OF = new Map(LINES.flatMap((t) => t.people).map((p) => [p[0], p]))
+const TEAMS: { name: string; people: [string, string][] }[] = SITE_TEAMS.map((t) => ({
+  name: t.name,
+  people: t.employees.map((n) => { const p = LINE_OF.get(n); if (!p) throw new Error(`/ai-brain: no job line for "${n}"`); return p }),
+}))
+// Running number 01–18 across the teams.
 const ALL = TEAMS.flatMap((t) => t.people)
 const NUM = new Map(ALL.map(([name], i) => [name, String(i + 1).padStart(2, '0')]))
 // The list above and the pack students download must agree, or the build stops.
@@ -260,6 +268,7 @@ export default function AiBrainPage() {
     {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span>{attention.metric}</span></li>}
   </ul>
 </div></header>
+<OneMessage />
 
 {/* WHAT IS THE AI BRAIN? */}
 <section id="what" className="tight"><div className="wrap">

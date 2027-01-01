@@ -70,45 +70,16 @@
     }
   ],
   "teams": [
-    {
-      "name": "Get clients",
-      "employees": [
-        "Outreach Expert",
-        "Competitor Analyst",
-        "Proposal Writer",
-        "Follow-up Manager"
-      ]
-    },
-    {
-      "name": "Marketing and brand",
-      "employees": [
-        "Brand Strategist",
-        "Brand Designer",
-        "Content Creator",
-        "Social Growth Strategist",
-        "YouTube Growth Strategist",
-        "Ads Reviewer",
-        "SEO & AI Search Specialist",
-        "PR & Reputation Manager",
-        "Poster Designer",
-        "Video Editor"
-      ]
-    },
-    {
-      "name": "Run the business",
-      "employees": [
-        "Personal Assistant",
-        "Customer Support",
-        "Software Engineer",
-        "Presentation Designer"
-      ]
-    }
+    { "name": "Win the client", "employees": ["Outreach Expert", "Competitor Analyst", "Proposal Writer", "Follow-up Manager", "Presentation Designer"] },
+    { "name": "Build the solution", "employees": ["Software Engineer", "Brand Strategist", "Brand Designer"] },
+    { "name": "Grow the client", "employees": ["Content Creator", "Social Growth Strategist", "YouTube Growth Strategist", "Ads Reviewer", "SEO & AI Search Specialist", "PR & Reputation Manager", "Poster Designer", "Video Editor"] },
+    { "name": "Run and retain", "employees": ["Personal Assistant", "Customer Support"] }
   ],
   "archived": [
     {
       "id": "L03",
       "title": "Meet Your AI Employees",
-      "blurb": "The three teams, what each employee needs, and one live demo of how to give a task.",
+      "blurb": "The teams, what each employee needs, and one live demo of how to give a task.",
       "thumb": "/mastery/ai-brain/L03.jpg",
       "bunny": {
         "guid": "df381d84-9e56-442c-adb9-7d7f0dbc09ec",
