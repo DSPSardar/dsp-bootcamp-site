@@ -6,6 +6,8 @@ import { modules, unlockState, moduleNo } from '@/lib/mastery/course'
 import { unlockAllFor } from '@/lib/mastery/access'
 import { postAsosEvent } from '@/lib/mastery/asos'
 import { LEVELS } from '@/content/mastery/levels'
+import { roadmapVideoId } from '@/lib/mastery/course'
+import { signedEmbedUrl } from '@/lib/mastery/bunny'
 import { gateFor, PASS_MARK } from '@/content/mastery/gates'
 import { loadGates, gateOpen, checkPassed, markCheck, levelModulesDone, type GateRow } from '@/lib/mastery/gates'
 
@@ -73,6 +75,7 @@ export default async function LevelsPage() {
   const unlockAll = await unlockAllFor(sb, user)
   const state = unlockState(new Set((rows ?? []).map((r) => r.lesson_file)), unlockAll)
   const gates = await loadGates(sb, user.id)
+  const roadmapSrc = roadmapVideoId?.status === 'ready' ? signedEmbedUrl(roadmapVideoId.guid) : null
 
   return (
     <>
@@ -82,6 +85,23 @@ export default async function LevelsPage() {
         <p className="md">Watching a lesson unlocks the next one. A level badge is earned at its <b>gate</b>: a ten-question check (pass {PASS_MARK}/10, retake any time), your level artefacts as links, and a short checklist. The DSP team reviews the artefacts and approves. Levels are learning milestones, not formal qualifications; the certificate comes at the end, from the <Link href="/app/capstone">Graduation Challenge</Link>.</p>
         <p className="muted">All seven gates are open, in order: finish a level’s modules and submit the previous gate, and its gate opens. Every check answer is in the module’s downloads.</p>
       </div>
+
+      {roadmapSrc && (
+        <div className="panel" id="roadmap">
+          <div className="eyebrow">The complete roadmap</div>
+          <h2 style={{ margin: '6px 0 0' }}>AI Explorer to AI Entrepreneur in seven levels <span className="muted">· 15 min</span></h2>
+          <div style={{ position: 'relative', paddingTop: '56.25%', borderRadius: 12, overflow: 'hidden', marginTop: 12 }}>
+            <iframe
+              src={roadmapSrc}
+              title="Your roadmap: AI Explorer to AI Entrepreneur"
+              loading="lazy"
+              allow="accelerometer; gyroscope; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+            />
+          </div>
+        </div>
+      )}
 
       {LEVELS.map((l) => {
         const gate = gateFor(l.n)

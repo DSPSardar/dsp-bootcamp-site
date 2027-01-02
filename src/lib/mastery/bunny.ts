@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { welcomeVideoId } from '@/lib/mastery/course'
+import { welcomeVideoId, roadmapVideoId } from '@/lib/mastery/course'
 
 const LIB = process.env.BUNNY_STREAM_LIBRARY_ID
 const TOKEN_KEY = process.env.BUNNY_STREAM_TOKEN_KEY
@@ -13,6 +13,10 @@ export const bunnyConfigured = Boolean(LIB && TOKEN_KEY)
  *  in that case. */
 export const welcomeEmbedPath =
   welcomeVideoId?.status === 'ready' && bunnyConfigured ? `/api/video/${welcomeVideoId.guid}` : null
+
+/** Site-relative embed path of the public roadmap video (00-W11), or null when it is not ready. */
+export const roadmapEmbedPath =
+  roadmapVideoId?.status === 'ready' && bunnyConfigured ? `/api/video/${roadmapVideoId.guid}` : null
 
 /** Signed embed URL for Bunny Stream with "Embed view token authentication" enabled.
  *  token = SHA256(token_key + video_id + expires) — valid for `ttlSeconds`. Server-only:
@@ -53,6 +57,7 @@ export function signedEmbedUrl(
 const PUBLIC_EMBED_GUIDS = new Set(
   [
     welcomeVideoId?.status === 'ready' ? welcomeVideoId.guid : null,
+    roadmapVideoId?.status === 'ready' ? roadmapVideoId.guid : null, // roadmap video, Part 2 of /mastery (2 Jan 2027)
     'fe8541cb-ba74-43c2-b2b0-7cd7b2d139e3', // student story — Taha, MC Square (13 Dec 2026)
     'e50847ea-7fa4-4e26-ae72-1273fec6ae33', // student story — Agentic Master Class
     'a8ec0ab2-8217-45aa-a9b6-aa6814fe98d3', // student story — website and dashboard for his company
