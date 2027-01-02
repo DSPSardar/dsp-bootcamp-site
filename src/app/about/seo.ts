@@ -15,4 +15,4 @@
 //   2026-10-04 · Answered the Digital Services Pakistan company-name and
 //                Deputy Superintendent of Police acronym collisions, both
 //                measured on the live brand SERP.
-export const PAGE_LAST_MODIFIED = '2027-01-01T12:00:00+05:00'
+export const PAGE_LAST_MODIFIED = '2027-01-02T22:00:00+05:00'

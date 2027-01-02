@@ -112,7 +112,7 @@ export default function HomePage() {
           <li><b>{mastery.studentCompaniesDisplay}</b><em className="proof-time">{proofPeriod}</em><span>students have started their own companies</span></li>
           {attention && <li><b>{attention.display}</b>{attention.highlight && <em className="proof-time">{attention.highlight}</em>}<span><a className="il" href={socials.facebook} target="_blank" rel="noopener">{attention.metric}</a></span></li>}
         </ul>
-        <p className="proof-cred"><span className="proof-who">Led by our founder, <a href={founder.path}>{founder.name}</a></span><span className="proof-creds"><em className="proof-time">Harvard Online</em> Agentic AI Foundations · Teaching and consulting since 2002 · Google-certified AI Agentic Trainer</span></p>
+        <p className="proof-cred"><span className="proof-who">Led by our founder, <a href={founder.path}>{founder.name}</a></span><span className="proof-creds"><em className="proof-time">Harvard University</em> Agentic AI Foundations · Teaching and consulting since 2002 · Google-certified AI Agentic Trainer</span></p>
       </div></header>
 
       {/* AI INTEGRATION + AI AUTOMATION (owner, 26 Dec 2026), shared with /mastery */}
@@ -172,7 +172,7 @@ export default function HomePage() {
             <h3><Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of Digital Services Program</h3>
             <ul className="getlist">
               <li>Teaching, training and consulting since 2002, in London, the UAE and Pakistan</li>
-              <li>Agentic AI Foundations, Harvard Online (2026)</li>
+              <li>Agentic AI Foundations, Harvard University (2026)</li>
               <li>Google-certified AI Agentic Trainer · Gemini Certified Educator</li>
             </ul>
             <p className="keyline">Our company, DSP, sells Mastery with the same AI Employees it teaches you to run.</p>
