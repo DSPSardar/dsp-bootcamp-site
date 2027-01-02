@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { agency, distribution, mastery, socials, proofPeriod, founder } from '@/config/site'
-import { bunnyConfigured } from '@/lib/mastery/bunny'
+import { bunnyConfigured, softwareHouseEmbedPath } from '@/lib/mastery/bunny'
 import { faqPageLd } from '@/lib/schema'
 import { ogImage } from '@/lib/og'
 import brain from '@/content/mastery/ai-brain.json'
@@ -141,6 +141,14 @@ export default function HomePage() {
         <p className="part-label">{PART_2.label}</p>
         <h2 className="h2-big">{PART_2.title}</h2>
         <p className="lead wide">Step by step, you build websites, web apps, chatbots, AI agents and multi-agent systems, then test, secure and deploy them, in seven levels.</p>
+        {softwareHouseEmbedPath && (
+          <div id="software-house" style={{ marginBlock: '36px 44px' }}>
+            <p className="lead wide"><b>Watch how it works.</b> One human, an AI Brain and a ten-role AI software engineering team take a client brief to a live product. 76 seconds.</p>
+            <div style={{ width: 'min(1100px, 100%)', marginTop: 18 }}>
+              <LazyEmbed src={softwareHouseEmbedPath} title="How to run a software house with an AI Brain, an AI software engineering team and one human in the loop" poster="/software-house-poster.jpg" load="click" style={{ borderRadius: '12px' }} />
+            </div>
+          </div>
+        )}
         <h3 className="sub-h">The seven levels</h3>
         <LevelPath />
         <div className="cta-row sec-cta"><SeeMastery location="home_part_2" label="See the full curriculum" /></div>

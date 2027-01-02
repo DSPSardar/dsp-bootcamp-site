@@ -18,6 +18,13 @@ export const welcomeEmbedPath =
 export const roadmapEmbedPath =
   roadmapVideoId?.status === 'ready' && bunnyConfigured ? `/api/video/${roadmapVideoId.guid}` : null
 
+/** Bunny GUID of the 76-second 3D film "AI Software House: One Human in the Loop" (3 Jan 2027),
+ *  shown in Part 2 of the home page. Not a course lesson, so it is not in course.json. */
+export const SOFTWARE_HOUSE_GUID = '19a8a506-abdf-4c8d-a747-2c7bd4766704'
+
+/** Site-relative embed path of the software-house film, or null when Bunny is not configured. */
+export const softwareHouseEmbedPath = bunnyConfigured ? `/api/video/${SOFTWARE_HOUSE_GUID}` : null
+
 /** Signed embed URL for Bunny Stream with "Embed view token authentication" enabled.
  *  token = SHA256(token_key + video_id + expires) — valid for `ttlSeconds`. Server-only:
  *  TOKEN_KEY must never reach the client, so only server components and route
@@ -58,6 +65,7 @@ const PUBLIC_EMBED_GUIDS = new Set(
   [
     welcomeVideoId?.status === 'ready' ? welcomeVideoId.guid : null,
     roadmapVideoId?.status === 'ready' ? roadmapVideoId.guid : null, // roadmap video, Part 2 of /mastery (2 Jan 2027)
+    SOFTWARE_HOUSE_GUID, // AI Software House film, Part 2 of the home page (3 Jan 2027)
     'fe8541cb-ba74-43c2-b2b0-7cd7b2d139e3', // student story — Taha, MC Square (13 Dec 2026)
     'e50847ea-7fa4-4e26-ae72-1273fec6ae33', // student story — Agentic Master Class
     'a8ec0ab2-8217-45aa-a9b6-aa6814fe98d3', // student story — website and dashboard for his company
