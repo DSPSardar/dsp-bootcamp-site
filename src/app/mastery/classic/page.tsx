@@ -253,7 +253,7 @@ export default function MasteryPage() {
       <h3><Link href="/sardar-ghaffar">Sardar Ghaffar</Link>, founder of DSP, an AI company</h3>
       <p className="lead wide">I run DSP, an AI company in Islamabad, and the business runs on the same AI Employees you&apos;ll install: one of them answers our leads and recorded our sales. I&apos;ve taught technology since 2002 in London, the UAE and Pakistan, and for the last two years I&apos;ve taught Pakistanis to build AI agents in Urdu, with no code. I&apos;ll show you what works, where it breaks and what it costs, and I&apos;ll debug your project with you on the weekend sessions.</p>
       <ul className="getlist">
-        <li>Agentic AI Foundations, Harvard Online (2026)</li>
+        <li>Agentic AI Foundations, Harvard University (2026)</li>
         <li><a className="il" href={founder.credentials[0].url} target="_blank" rel="noopener noreferrer">Gemini Certified Educator, Google for Education</a></li>
         <li><a className="il" href={founder.credentials[1].url} target="_blank" rel="noopener noreferrer">Google/Kaggle AI Agents Intensive certification</a></li>
       </ul>

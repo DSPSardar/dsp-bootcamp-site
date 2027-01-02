@@ -118,7 +118,7 @@ export default function AboutPage() {
             <h3><Link href={founder.path}>{founder.name}</Link>, {founder.jobTitle}</h3>
             <ul className="getlist">
               <li>Teaching, training and consulting since 2002, in London, the UAE and Pakistan</li>
-              <li>Agentic AI Foundations, Harvard Online (2026)</li>
+              <li>Agentic AI Foundations, Harvard University (2026)</li>
               <li>Google-certified AI Agentic Trainer · Gemini Certified Educator</li>
               <li>Founder of the {site.parentCompany}</li>
             </ul>

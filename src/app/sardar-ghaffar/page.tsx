@@ -95,7 +95,7 @@ export default function SardarGhaffarPage() {
         <p className="lead wide">He teaches the DSP method himself: students describe an agent in plain words, Claude writes the code, and every student finishes with an AI Employee running at a live URL.</p>
         <ul className="getlist">
           <li>Founder &amp; Lead Instructor, Digital Services Program (DSP), Islamabad</li>
-          <li>Agentic AI Foundations, Harvard Online (2026)</li>
+          <li>Agentic AI Foundations, Harvard University (2026)</li>
           <li>Google Certified AI Agentic Trainer · Gemini Certified Educator (2025–2028)</li>
           <li>24+ years in IT in London, the UAE and Pakistan; teaching since 2002</li>
           <li>Founder, {site.parentCompany}</li>

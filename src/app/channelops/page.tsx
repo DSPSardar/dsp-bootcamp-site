@@ -282,7 +282,7 @@ export default function ChannelOpsPage() {
               ChannelOps comes from Digital Services Program — an SECP-registered AI agent
               company in Islamabad. Built by Sardar Ghaffar: 24+ years in IT, Google &amp;
               Kaggle certified in agentic AI, Google Gemini Educator, and Agentic AI
-              Foundations at Harvard Online. The system was built and battle-tested in production before it was ever
+              Foundations at Harvard University. The system was built and battle-tested in production before it was ever
               offered to anyone else.
             </p>
           </div>
