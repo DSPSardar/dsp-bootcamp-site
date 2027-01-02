@@ -84,3 +84,6 @@ export type WelcomeBunny = { guid: string; status: string; uploaded_at?: string;
 
 /** Bunny GUID of the public welcome video (00-W10 "AI Brain, 18 AI Employees and the four-part course walkthrough", since 16 Dec 2026; was 00-W09 "AI Brain with 18 AI Employees: one person runs the business", since 14 Dec 2026; was 00-W08 "AI Brain with 18 AI Employees" (14 Dec), 00-W07 "Build your AI Brain", 00-W06 "Meet your 12 AI employees", 00-W05 "Rs. 8 million with Claude", 00-W03, before that 00-W01) — used on the landing page and the free page. */
 export const welcomeVideoId = (course.welcome as { file: string; bunny?: WelcomeBunny }[]).find((l) => l.file.startsWith('00-W10'))?.bunny
+
+/** Bunny metadata of the roadmap video (00-W11 "Your roadmap: AI Explorer to AI Entrepreneur", 2 Jan 2027) — first Start-here video, top of /app/levels and Part 2 of /mastery. */
+export const roadmapVideoId = (course.welcome as { file: string; bunny?: WelcomeBunny }[]).find((l) => l.file.startsWith('00-W11'))?.bunny

@@ -57,7 +57,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How long is each module?',
-    a: `Long enough to finish its build. The course is about ${mastery.lectureHours} hours of lessons today, plus ${mastery.bonusHours} hours of bonus classes; the figure is checked against the lesson data on every build. Most students who do an hour a day reach Level 2 or 3 inside their 30 days of supervision; the rest is self-paced with lifetime access.`,
+    a: `Long enough to finish its build. The course is about ${mastery.lectureHours} hours of lessons today, plus ${mastery.bonusHours} hours of bonus classes; the figure is checked against the lesson data on every build. Students complete all seven levels inside their 30 days of supervision, and every lesson stays theirs with lifetime access.`,
   },
   {
     q: 'What earns the certificate?',

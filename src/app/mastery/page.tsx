@@ -4,7 +4,7 @@ import { display, mono } from './fonts'
 import ToolsBeside from '@/components/mastery-os/ToolsBeside'
 import Link from 'next/link'
 import { site, mastery, distribution, agency, socials, proofPeriod, founder, entity } from '@/config/site'
-import { bunnyConfigured, welcomeEmbedPath } from '@/lib/mastery/bunny'
+import { bunnyConfigured, welcomeEmbedPath, roadmapEmbedPath } from '@/lib/mastery/bunny'
 import { EnrolButton, WhatsAppButton } from '@/components/mastery/CtaButtons'
 import LazyEmbed from '@/components/site/LazyEmbed'
 import HeroStage from '@/components/mastery-os/Hero'
@@ -172,6 +172,14 @@ export default function MasteryPage() {
           <p className="part-k">{PART_2.label}</p>
           <h2 id="p2-h">{PART_2.title}</h2>
           <p className="part-line">{PART_2.line}</p>
+          {roadmapEmbedPath && (
+            <div id="roadmap" style={{ marginBlock: '32px 40px' }}>
+              <p className="part-line"><b>Watch the complete roadmap.</b> Sardar walks through the seven levels, how to use your supervisor and how the first client comes. 15 minutes, in Urdu and English.</p>
+              <div className="film-frame" style={{ marginTop: 16 }}>
+                <LazyEmbed src={roadmapEmbedPath} title="Your roadmap: AI Explorer to AI Entrepreneur in seven levels" poster="/mastery/roadmap-poster.jpg" load="click" />
+              </div>
+            </div>
+          )}
           <ol className="part-levels">
             {LEVELS.map((l) => (
               <li key={l.n}><a href={`#level-${l.n}`}>
@@ -219,8 +227,8 @@ export default function MasteryPage() {
         <section id="support" className="wrap" aria-labelledby="su-h">
           <div className="head"><h2 id="su-h">You are never on your own. Here is exactly what that means.</h2></div>
           <div className="line30">
-            <div className="d30"><h3>Days 1 to 30</h3><p>A personal supervisor, from the AI Brain install on day one to your first level badges. Most people reach Level 2 or 3 inside the 30 days.</p></div>
-            <div className="after"><h3>After day 30</h3><p>The remaining levels at your own pace. Only the personal supervisor ends.</p></div>
+            <div className="d30"><h3>Days 1 to 30</h3><p>A personal supervisor, from the AI Brain install on day one to Level 7. You complete all seven levels inside the 30 days.</p></div>
+            <div className="after"><h3>After day 30</h3><p>Every lesson stays yours, with lifetime access. Only the personal supervisor ends.</p></div>
             <ul>
               <li><b>Every weekend</b> a live debugging session with Sardar, recorded.</li>
               <li><b>Any hour</b> Ustad, the AI tutor in your dashboard, trained on the course materials.</li>

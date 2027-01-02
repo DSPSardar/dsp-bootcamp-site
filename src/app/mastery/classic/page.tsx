@@ -265,13 +265,13 @@ export default function MasteryPage() {
 {/* 11. MENTORSHIP AND SUPPORT: exactly what is promised, and what ends after day 30. */}
 <section id="support" className="band"><div className="wrap">
   <h2>You are never on your own. Here is exactly what that means.</h2>
-  <p className="lead wide">Two different things, kept apart on purpose: <b>30 days of personal supervision</b>, which start the day you enrol and end on day 30, and <b>the self-paced programme</b>, sixteen modules in seven levels with lifetime access and no end date. Most students reach Level 2 or 3 inside the 30 days; the rest is yours at your own pace.</p>
+  <p className="lead wide">Two different things, kept apart on purpose: <b>30 days of personal supervision</b>, which start the day you enrol and end on day 30, and <b>lifetime access to the programme</b>, sixteen modules in seven levels with no end date. Students complete all seven levels inside the 30 days; the lessons stay yours to repeat.</p>
   <ul className="getlist">
-    <li><b>Days 1 to 30:</b> a personal supervisor, from the AI Brain install on day one to your first level badges.</li>
+    <li><b>Days 1 to 30:</b> a personal supervisor, from the AI Brain install on day one to Level 7.</li>
     <li><b>Every weekend:</b> a live debugging session with Sardar, recorded.</li>
     <li><b>Any hour:</b> Ustad, the AI tutor in your dashboard, trained on the course materials.</li>
     <li><b>The group:</b> the DSP WhatsApp group of students and alumni, with Sardar in it.</li>
-    <li><b>After day 30:</b> the remaining levels at your own pace, with the weekend sessions, the group and Ustad. Only the personal supervisor ends.</li>
+    <li><b>After day 30:</b> lifetime access to every lesson, with the weekend sessions, the group and Ustad. Only the personal supervisor ends.</li>
   </ul>
 </div></section>
 

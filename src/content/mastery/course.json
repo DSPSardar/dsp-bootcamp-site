@@ -2958,6 +2958,27 @@
         "aspect": 1.7778
       },
       "master": "00-W10_AI-Mastery-Walkthrough-Dec-2026.mp4"
+    },
+    {
+      "file": "00-W11_Your-Roadmap-AI-Explorer-to-AI-Entrepreneur.mp4",
+      "folder": "00-Welcome",
+      "title": "Your roadmap: AI Explorer to AI Entrepreneur",
+      "youtube_id": null,
+      "minutes": 15,
+      "source": "ZOOM",
+      "status": "Recorded 2 Jan 2027, edited",
+      "chapters": [],
+      "kind": "welcome",
+      "note": "Roadmap video (2 Jan 2027): first Start-here video on the dashboard (before 00-W10), top of /app/levels, and Part 2 of the public /mastery page. Edited cut: clean slides left, camera top-right, chapter list, contact bar.",
+      "master": "00-W11_Your-Roadmap-AI-Explorer-to-AI-Entrepreneur_v0.mp4",
+      "bunny": {
+        "guid": "179d76bd-db89-4336-b6f1-d9b2c25513b0",
+        "status": "ready",
+        "version": 0,
+        "uploaded_at": "2027-01-02T11:28:15.291Z",
+        "length_sec": 914,
+        "thumbnail": "thumbnail.jpg"
+      }
     }
   ],
   "vault": [
