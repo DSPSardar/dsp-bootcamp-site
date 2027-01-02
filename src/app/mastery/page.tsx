@@ -16,7 +16,6 @@ import OneMessage from '@/components/site/OneMessage'
 import { CaseFile, Curriculum } from '@/components/mastery-os/Explorer'
 import { StageAnchor, StageHost } from '@/components/mastery-os/stage'
 import { breadcrumbLd } from '@/lib/schema'
-import { ogImage } from '@/lib/og'
 import { masterySchema } from './schema'
 import { CANONICAL, SEO_DESCRIPTION, SEO_TITLE } from './seo'
 import { STUDENT_BUILDS } from './students'
@@ -41,13 +40,24 @@ import './os.css'
 // The page never says "student": it says "professionals", or "you".
 // Facts, FAQ and modules are rendered from the same data files as the JSON-LD
 // graph, and `npm run test:schema` checks the two still match.
+
+// The owner's share image (2 Jan 2027), in place of the generated /og card.
+// Facebook and WhatsApp cache by address: give a new picture a new file name.
+const SHARE_IMAGE = {
+  url: `${site.url}/mastery/og-mastery-18-employees.jpg`,
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'One AI Brain. 18 AI Employees. They can start work for you tomorrow.',
+}
+
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
   description: SEO_DESCRIPTION,
   alternates: { canonical: CANONICAL },
   robots: { index: true, follow: true },
-  openGraph: { title: SEO_TITLE, description: SEO_DESCRIPTION, url: CANONICAL, siteName: site.name, type: 'website', images: [ogImage(SEO_TITLE, '/mastery')] },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: [ogImage(SEO_TITLE, '/mastery').url] },
+  openGraph: { title: SEO_TITLE, description: SEO_DESCRIPTION, url: CANONICAL, siteName: site.name, type: 'website', images: [SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESCRIPTION, images: [SHARE_IMAGE.url] },
 }
 
 const ZARA = `https://wa.me/${agency.zaraDemoWaNumber ?? site.whatsappNumber}?text=${encodeURIComponent('Hi Zara!')}`
